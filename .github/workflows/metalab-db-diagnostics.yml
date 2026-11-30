@@ -29,3 +29,15 @@ jobs:
           const q='.cache/metalab-auto/state.json';
           if(fs.existsSync(q)){const s=JSON.parse(fs.readFileSync(q,'utf8'));console.log(JSON.stringify({retryStates:Object.entries(s.sources||{}).filter(([,v])=>v.failures).map(([id,v])=>({id,failures:v.failures,lastAttemptAt:v.lastAttemptAt,nextAttemptAfter:v.nextAttemptAfter}))}));}
           NODE
+      - name: One bounded current OPCG index check
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {parseOpcgTopdecksIndex,readOpcgCanonical} from './data-pipeline/auto/opcg-adapter.mjs';
+          const source=JSON.parse(fs.readFileSync('data-pipeline/auto/sources.json','utf8')).sources.find(s=>s.parser==='opcg-topdecks');
+          const r=await fetch(source.url,{redirect:'error',headers:{Accept:'text/html,application/json,application/rss+xml','User-Agent':'META-LAB-Public-Data-Collector/1.0 (+https://www.cardcountrymetalab.run.place/)'},signal:AbortSignal.timeout(20000)});
+          const reader=r.body.getReader(),parts=[];let bytes=0;for(;;){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>4194304){await reader.cancel();throw Error('Diagnostic payload cap');}parts.push(value);}
+          const body=Buffer.concat(parts.map(v=>Buffer.from(v))).toString('utf8');
+          const info={http:r.status,bytes,expectedTable:body.includes('tablepress-46'),title:(body.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'').replace(/<[^>]*>/g,'').slice(0,150),challenge:/cf-chl-|Just a moment|Access Denied|captcha/i.test(body)};
+          try{const D=readOpcgCanonical(process.cwd()),result=parseOpcgTopdecksIndex(body,{indexUrl:source.url,knownCards:D.cards,existingDecks:D.lists,today:'2026-11-30',checkedOn:'2026-11-30',since:source.since,maxLists:1});console.log(JSON.stringify({opcgIndexDiagnostic:{...info,parsed:true,candidates:result.candidates.length,pending:result.pending.length}}));}catch(e){console.log(JSON.stringify({opcgIndexDiagnostic:{...info,parsed:false,reason:e.message}}));}
+          NODE
