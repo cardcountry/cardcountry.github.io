@@ -9,7 +9,7 @@
   "gcg-jp-recent.js": "2026111301",
   "gcg.js": "2026112403",
   "opcg-eb05-jp.js": "2026111301",
-  "opcg.js": "2026112303",
+  "opcg.js": "2026113001",
   "unionarena-data.js": "2026111301",
   "unionarena-recipes.js": "2026111301",
   "unionarena-card-details.js": "2026111301",
@@ -29,7 +29,7 @@
   "media-video-data.js": "2026112004",
   "media-deck-videos.js": "2026112004",
   "media-library.css": "2026111409",
-  "unionarena-library.js": "2026112202",
+  "unionarena-library.js": "2026113001",
   "ptcg-matchups.js": "2026111411",
   "ptcg-matchups.css": "2026111411",
   "gcg-preview-increment.js": "2026111501",
@@ -58,5 +58,8 @@
   "battle-records.js": "2026112401",
   "battle-records.css": "2026112306",
   "gcg-auto-events.js": "2026112402",
-  "activity-feed.css": "2026112403"
+  "activity-feed.css": "2026112403",
+  "ptcg-auto-decks.js": "2026113001",
+  "opcg-auto-decks.js": "2026113001",
+  "ua-auto-decks.js": "2026113001"
 }

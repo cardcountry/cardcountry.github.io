@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "decks": [
+    {
+      "id": "opcg-auto-ed4079f5e429164e2102c48d",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=GB%20Luffy&date=11/11/2026&cn=JP&au=Ry&pl=1st%20Place&tn=EGB&hs=Cardbox&dg=1nOP16-022a4nOP16-034a3nST30-014a1nOP15-032a2nOP16-032a4nOP16-054a4nOP16-055a4nEB05-025a4nOP16-045a4nOP16-056a2nEB05-028a4nOP16-048a4nOP16-042a4nOP16-042a1nOP12-037a3nOP16-038a1nOP02-068a1nOP06-058&cs=217",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-11-11",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "GB Luffy",
+      "player": "Ry",
+      "placement": "1st Place",
+      "event": "EGB",
+      "host": "Cardbox",
+      "leader": "OP16-022",
+      "color": "Green/Blue",
+      "format": "JP EB05",
+      "formatKey": "EB05JP",
+      "cards": [
+        {
+          "code": "OP16-034",
+          "qty": 4,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "ST30-014",
+          "qty": 3,
+          "name": "Mr.3(Galdino)",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-032",
+          "qty": 1,
+          "name": "Brook",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-032",
+          "qty": 2,
+          "name": "Boa Hancock",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-054",
+          "qty": 4,
+          "name": "Mr.1(Daz.Bonez)",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-055",
+          "qty": 4,
+          "name": "Mr.2.Bon.Kurei(Bentham)",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-025",
+          "qty": 4,
+          "name": "Domino",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-045",
+          "qty": 4,
+          "name": "Crocodile",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-056",
+          "qty": 4,
+          "name": "Mr.3(Galdino)",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-028",
+          "qty": 2,
+          "name": "Boa Hancock",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-048",
+          "qty": 4,
+          "name": "Buggy",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-042",
+          "qty": 8,
+          "name": "Prisoner of Impel Down",
+          "category": "Character"
+        },
+        {
+          "code": "OP12-037",
+          "qty": 1,
+          "name": "Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game",
+          "category": "Event"
+        },
+        {
+          "code": "OP16-038",
+          "qty": 3,
+          "name": "Let's Go!! To the Navy Headquarters!!",
+          "category": "Event"
+        },
+        {
+          "code": "OP02-068",
+          "qty": 1,
+          "name": "Gum-Gum Rain",
+          "category": "Event"
+        },
+        {
+          "code": "OP06-058",
+          "qty": 1,
+          "name": "Gravity Blade Raging Tiger",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-11-25",
+      "containsOP18": false,
+      "placementScope": "source-reported",
+      "copyLimitException": {
+        "cardCodes": [
+          "OP16-042"
+        ],
+        "basis": "Known official card effect explicitly permits any number; other cards remain limited to four.",
+        "checkedOn": "2026-11-25"
+      },
+      "detailEvidence": {
+        "htmlSha256": "9f11156b34efcae8fae0f739457f6a3fe8485d93e89724f0c12f9db4feab29b3",
+        "checkedOn": "2026-11-25",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "d04fcd91aa6a3d381d519a678962ec05262840a5de25faf0be9ac35937fc698c",
+      "searchAliases": [
+        "GB Luffy",
+        "Green Blue Luffy",
+        "Green/Blue Luffy",
+        "绿蓝路飞",
+        "綠藍魯夫",
+        "路飞",
+        "魯夫",
+        "緑青ルフィ",
+        "青緑ルフィ",
+        "ルフィ"
+      ]
+    }
+  ]
+}

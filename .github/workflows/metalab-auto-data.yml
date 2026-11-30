@@ -45,6 +45,10 @@ jobs:
           node data-pipeline/auto/test.mjs
           node data-pipeline/auto/publish.test.mjs
           node data-pipeline/auto/refresh.test.mjs
+          node data-pipeline/auto/deck-drivers.test.mjs
+          node data-pipeline/auto/opcg-adapter.test.mjs
+          node data-pipeline/auto/ptcg-adapter.test.mjs
+          node data-pipeline/auto/ua-adapter.test.mjs
       - name: Collect and validate incremental public data
         env:
           FORCE_REFRESH: ${{ github.event_name != 'schedule' && '1' || '0' }}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-23T17:39:13.417Z",
-  "sourcePolicy": "Public official metadata sources; retain original title/date/url and index evidence, no private/social-login scraping; disabled discovery feeds not imported.",
+  "checkedAt": "2026-11-24T22:32:11.546Z",
+  "sourcePolicy": "Public official indexes and source-traceable complete public decks. Preserve original publication/event/update dates and exact card identity; no private/social-login scraping or partial-photo guessing.",
   "sources": [
     {
       "id": "ptcg-ja",
@@ -815,24 +815,30 @@
       "maxBytes": 4194304
     },
     {
-      "id": "opcg-jp-decks-discovery",
+      "id": "opcg-jp-complete",
       "game": "opcg",
-      "name": "ONE PIECE TOP DECKS Japan EB05+OP18",
+      "name": "ONE PIECE TOP DECKS 日本公开完整赛事表",
       "url": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
-      "language": "ja",
-      "parser": "html-list",
-      "enabled": false,
-      "disabledReason": "HTTP200publicindex verified, but automatic tournament import requires dedicated detail-card-count, leader, date and placement validation. Listing alone must not become a complete deck.",
+      "language": "en",
+      "parser": "opcg-topdecks",
+      "enabled": true,
+      "intervalHours": 72,
+      "region": "Japan",
+      "since": "2026-10-31",
+      "maxLists": 20,
+      "maxRequests": 21,
+      "maxBytes": 4194304,
       "allowedHosts": [
         "onepiecetopdecks.com"
       ],
       "linkHosts": [
         "onepiecetopdecks.com"
       ],
-      "intervalHours": 24,
-      "maxItems": 30,
       "revision": 1,
-      "maxBytes": 4194304
+      "limitations": [
+        "Complete source-reported Japanese event lists; not an official legality certification.",
+        "Current OP18 source coverage remains source stated; historical EB05 additions retain event date."
+      ]
     },
     {
       "id": "ptcg-tcgdex-sets-en",
@@ -895,6 +901,94 @@
       "revision": 1,
       "maxEvents": 100,
       "maxLists": 1000
+    },
+    {
+      "id": "ptcg-jp-city-complete",
+      "game": "ptcg",
+      "name": "Pokecahack日本赛事＋Pokémon官方完整配方",
+      "url": "https://pokecahack.com/",
+      "language": "ja",
+      "parser": "ptcg-city-official",
+      "enabled": true,
+      "intervalHours": 72,
+      "region": "Japan",
+      "maxArticles": 3,
+      "maxDecks": 40,
+      "maxRecipeRequests": 80,
+      "maxCardDetails": 120,
+      "maxRequests": 250,
+      "maxBytes": 4194304,
+      "allowedHosts": [
+        "pokecahack.com",
+        "www.pokemon-card.com"
+      ],
+      "linkHosts": [
+        "pokecahack.com",
+        "www.pokemon-card.com"
+      ],
+      "revision": 1,
+      "limitations": [
+        "Source-stated City League result matched to official 60-card recipe and exact Japanese card details.",
+        "Publication,source update,event and collection dates remain separate; source attendance is not independently confirmed."
+      ]
+    },
+    {
+      "id": "ua-jp-complete-examples",
+      "game": "unionarena",
+      "name": "UNION ARENA 日本官方完整构筑示例",
+      "url": "https://www.unionarena-tcg.com/jp/decks/titles/",
+      "language": "ja",
+      "parser": "ua-official-recipes",
+      "enabled": true,
+      "intervalHours": 72,
+      "region": "Japan",
+      "maxDecks": 12,
+      "maxRequests": 150,
+      "maxBytes": 4194304,
+      "allowedHosts": [
+        "www.unionarena-tcg.com",
+        "www.bandai-tcg-plus.com",
+        "api.bandai-tcg-plus.com",
+        "files.bandai-tcg-plus.com"
+      ],
+      "linkHosts": [
+        "www.unionarena-tcg.com",
+        "www.bandai-tcg-plus.com"
+      ],
+      "revision": 1,
+      "limitations": [
+        "Official 50-card recommendations are not tournament results and do not contribute to usage rankings.",
+        "Source reveal/update dates retained; exact native print required,unknown translation not inferred."
+      ]
+    },
+    {
+      "id": "ua-en-complete-examples",
+      "game": "unionarena",
+      "name": "UNION ARENA 北美英文官方完整构筑示例",
+      "url": "https://www.unionarena-tcg.com/na/decks/titles/",
+      "language": "en",
+      "parser": "ua-official-recipes",
+      "enabled": true,
+      "intervalHours": 72,
+      "region": "North America",
+      "maxDecks": 12,
+      "maxRequests": 150,
+      "maxBytes": 4194304,
+      "allowedHosts": [
+        "www.unionarena-tcg.com",
+        "www.bandai-tcg-plus.com",
+        "api.bandai-tcg-plus.com",
+        "files.bandai-tcg-plus.com"
+      ],
+      "linkHosts": [
+        "www.unionarena-tcg.com",
+        "www.bandai-tcg-plus.com"
+      ],
+      "revision": 1,
+      "limitations": [
+        "Official 50-card recommendations are not tournament results and do not contribute to usage rankings.",
+        "Source reveal/update dates retained; exact native print required,unknown translation not inferred."
+      ]
     }
   ]
 }

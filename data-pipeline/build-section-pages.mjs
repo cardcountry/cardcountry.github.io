@@ -32,7 +32,7 @@ function hub(g,t='overview'){
 <footer class="ml-hub-footer"><a href="index.html?connectionCheck=202611230219" data-section-word="all">${w.all}</a> · META LAB / CARD COUNTRY KC</footer></body></html>\n`;
 }
 const changes=['comfort-ui.js','app.js','app-v22.js','gcg.js','opcg.js','riftbound.js','marvel.js','unionarena.js','unionarena-library.js','beyblade.js','usage-ranking.js','site-data-quality.js','activity-feed.js'];
-function versionAssets(text){for(const asset of new Set([...changes,...Object.keys(assetVersions)]))text=text.replace(new RegExp(`((?:src|href)=["']${asset.replaceAll('.','\\.')})(?:\\?[^"']*)?(["'])`,'g'),(_,a,b)=>`${a}?v=${assetVersions[asset]||version}${b}`);return text;}
+function versionAssets(text){text=text.replace(/href=(["'])index\.html\1/g,(_,q)=>'href='+q+'index.html?connectionCheck=202611230219'+q);for(const asset of new Set([...changes,...Object.keys(assetVersions)]))text=text.replace(new RegExp(`((?:src|href)=["']${asset.replaceAll('.','\\.')})(?:\\?[^"']*)?(["'])`,'g'),(_,a,b)=>`${a}?v=${assetVersions[asset]||version}${b}`);return text;}
 function markSections(main,active){let depth=0,stack=[];return main.replace(/<\/?section\b[^>]*>/gi,tag=>{if(/^<\//.test(tag)){depth--;stack.pop();if(depth<0)throw Error('Unbalanced section');return tag;}const id=tag.match(/\bid=["']([^"']+)["']/)?.[1];const isRoot=depth++===0;stack.push(id);if(!isRoot)return tag;if(active.includes(id)){if(/\bclass=/.test(tag))return tag.replace(/\bclass=(["'])(.*?)\1/,(_,q,c)=>`class=${q}${c} ml-active-section${q}`);return tag.replace(/>$/,' class="ml-active-section">');}return tag.replace(/>$/,' data-inactive-root hidden inert aria-hidden="true">');});}
 function documentPage(g,t){let source=fs.readFileSync(path.join(site,'data-pipeline/page-templates',g+'.html'),'utf8');source=versionAssets(source);
  source=source.replace(/<html\b([^>]*)>/,`<html$1 data-page-game="${g}" data-page-view="${t}" style="--ml-accent:${games[g].accent}">`);
@@ -43,7 +43,7 @@ function documentPage(g,t){let source=fs.readFileSync(path.join(site,'data-pipel
  source=source.replace(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/,(_,a,body,z)=>a+heading(g,t)+markSections(body,games[g].roots[t]||[])+z);
  // Native lazy images in hidden support sections never start network requests.
  source=source.replace(/<img\b([^>]*)>/gi,(tag,attrs)=>/\bloading=/.test(attrs)?tag:`<img loading="lazy"${attrs}>`);
- if(g==='unionarena'&&!['cards','decks'].includes(t))source=source.replace(/<script\b[^>]*\bsrc=["']unionarena-(?:catalog(?:-jp)?|library)\.js[^"']*["'][^>]*>\s*<\/script>/g,'');
+ if(g==='unionarena'&&!['cards','decks'].includes(t))source=source.replace(/<script\b[^>]*\bsrc=["'](?:unionarena-(?:catalog(?:-jp)?|library)|ua-auto-decks)\.js[^"']*["'][^>]*>\s*<\/script>/g,'');
  // Replace obsolete top-of-monolith footer links with the category landing page.
  source=source.replace(/<a\b([^>]*?)href=["']#(?:home|top)["']([^>]*)>[\s\S]*?<\/a>/g,(_,a,b)=>`<a ${a.replace(/data-i18n=["'][^"']+["']/g,'')}href="${g}.html" ${b.replace(/data-i18n=["'][^"']+["']/g,'')} data-section-word="back">${w.back}</a>`);
  source=source.replace(/<footer\b/,`<nav class="ml-page-heading ml-return" aria-label="Return"><a href="${g}.html" data-section-word="back">${w.back}</a> · <a href="index.html?connectionCheck=202611230219" data-section-word="all">${w.all}</a></nav><footer`);

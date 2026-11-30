@@ -136,7 +136,22 @@
     const leader=cardMap.get(deck.leader)||{code:deck.leader};const image=cardImage(leader);
     const label=uiLang==='ja'?'リスト':uiLang==='en'?'LISTS':uiLang==='zh'?'牌組':'卡表';return `<button class="rogue-card" data-open-deck="${esc(deck.leader)}"><span class="rogue-card-art"><img class="rogue-art-bg" src="${esc(image)}" alt="" aria-hidden="true"><img class="rogue-art-card" src="${esc(image)}" alt="${esc(deck.name)}" loading="lazy"></span><div class="rogue-card-copy"><b>${esc(deck.name)}</b><small>${esc(deck.leader)} · ${deck.lists.length} ${label}</small></div></button>`;
   }
-  function searchableDecks(){if(!deckQuery.trim())return D.meta[currentFormat]||[];const pool=new Map();for(const deck of Object.values(D.meta).flat()){if(!deck.lists?.length)continue;let group=pool.get(deck.leader);if(!group){group={...deck,share:null,priorShare:null,winrate:null,rank:null,lists:[]};pool.set(deck.leader,group)}const seen=new Set(group.lists.map(l=>l.id||l.sourceUrl));for(const list of deck.lists)if(!seen.has(list.id||list.sourceUrl)){group.lists.push(list);seen.add(list.id||list.sourceUrl)}group.lists.sort((a,b)=>String(b.date).localeCompare(String(a.date)));}return [...pool.values()];}
+  function searchableDecks(){
+    if(!deckQuery.trim())return D.meta[currentFormat]||[];
+    const pool=new Map();
+    for(const deck of Object.values(D.meta).flat()){
+      if(!deck.lists?.length)continue;
+      let group=pool.get(deck.leader);
+      if(!group){group={...deck,share:null,priorShare:null,winrate:null,rank:null,aliases:[],lists:[]};pool.set(deck.leader,group)}
+      // Keep every indexed name when the same Leader appears in several formats.
+      // These are search-only aliases; the original format records stay untouched.
+      group.aliases=[...new Set([group.name,group.color,...group.aliases,deck.name,deck.color,...(deck.aliases||[])].flat().filter(value=>typeof value==='string'&&value.trim()))];
+      const seen=new Set(group.lists.map(list=>list.id||list.sourceUrl));
+      for(const list of deck.lists)if(!seen.has(list.id||list.sourceUrl)){group.lists.push(list);seen.add(list.id||list.sourceUrl)}
+      group.lists.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    }
+    return [...pool.values()];
+  }
   function renderMeta(){if(!pageAllows('decks'))return;
     const all=searchableDecks();const query=deckQuery.trim().toLowerCase();const decks=all.filter(deck=>deck.lists?.length&&(!query||(window.MetaSearch?window.MetaSearch.matches(query,[deckHaystack(deck)]):deckHaystack(deck).includes(query))));
     const main=decks.filter(deck=>!deck.rogue),rogue=decks.filter(deck=>deck.rogue);
@@ -190,7 +205,8 @@
     const attendance=currentList.players?`${currentList.players} ${uiLang==='ja'?'人':uiLang==='en'?'players':'人'}`:uiLang==='ja'?'参加人数未公開':uiLang==='en'?'attendance not published':'参赛人数未公开';const cardCount=uiLang==='ja'?`${total}枚`:uiLang==='en'?`${total} cards`:`${total} 张`;const stored=uiLang==='ja'?'サイト内表示':uiLang==='en'?'stored on-site':'站内显示';
     const header=`<div class="deck-detail-head"><div><h3>${esc(currentList.player)} · ${esc(currentList.placement)}</h3><p>${esc(currentList.format||currentFormat)} · ${esc(displayDate(currentList.date))} · ${esc(currentList.event)}${currentList.host?' / '+esc(currentList.host):''} · ${attendance} · ${cardCount}</p><p>${esc(currentList.source)} · ${stored}</p></div><div class="deck-view-toggle"><button class="${deckView==='image'?'active':''}" data-deck-view="image">${t('imageView')}</button><button class="${deckView==='name'?'active':''}" data-deck-view="name">${t('nameView')}</button></div></div>`;
     const intel=renderListIntel(currentList);
-    const provenance=/OP18/.test(currentList.format||'')?`<p class="list-intel-note"><a href="${esc(currentList.sourceUrl)}" target="_blank" rel="noopener noreferrer">${uiLang==='ja'?'元の大会リスト':uiLang==='en'?'Original tournament list':'原始赛事卡表'}</a> · ${uiLang==='ja'?'確認日':uiLang==='en'?'Checked':'来源核验'} ${esc(currentList.checked)}${/3(?:v|on)3/i.test(currentList.event)?' · '+(uiLang==='ja'?'チーム大会の原文戦績。個人順位は推定しません。':uiLang==='en'?'Source-reported team event result; individual placement not inferred.':'团队赛事按原文记录，不推算个人名次。'):''}${currentList.reportedRegionNote?' · '+esc(currentList.reportedRegionNote):''}</p>`:'';
+    const sourceHref=(()=>{try{const u=new URL(currentList.sourceUrl);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return'';}})();
+    const provenance=sourceHref?`<p class="list-intel-note"><a href="${esc(sourceHref)}" target="_blank" rel="noopener noreferrer">${uiLang==='ja'?'元の大会リスト':uiLang==='en'?'Original tournament list':'原始赛事卡表'}</a> · ${uiLang==='ja'?'確認日':uiLang==='en'?'Checked':'来源核验'} ${esc(currentList.checked||'—')}${/3(?:v|on)3/i.test(currentList.event)?' · '+(uiLang==='ja'?'チーム大会の原文戦績。個人順位は推定しません。':uiLang==='en'?'Source-reported team event result; individual placement not inferred.':'团队赛事按原文记录，不推算个人名次。'):''}${currentList.reportedRegionNote?' · '+esc(currentList.reportedRegionNote):''}</p>`:'';
     if(deckView==='name')return header+provenance+intel+`<div class="deck-name-rows">${currentList.cards.map(row=>{const card=cardMap.get(row.code);return `<button class="deck-name-row" data-card-code="${esc(row.code)}"><b>${row.qty}×</b><span>${esc(cardName(card)||row.name)}<small>${esc(row.code)} · ${esc(card?.category||row.category||'')}</small></span><span aria-hidden="true">›</span></button>`}).join('')}</div>`+relatedDeckVideosPanel();
     return header+provenance+intel+`<div class="deck-cards">${currentList.cards.map(row=>{const card=cardMap.get(row.code)||{code:row.code};return `<button class="deck-card-item" data-card-code="${esc(row.code)}"><span class="qty-badge" data-qty="${row.qty}"><img src="${esc(cardImage(card))}" alt="${esc(cardName(card)||row.name)}" loading="lazy"></span><b>${esc(cardName(card)||row.name)}</b><small>${esc(row.code)}</small></button>`}).join('')}</div>`+relatedDeckVideosPanel();
   }
