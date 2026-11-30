@@ -1,0 +1,31 @@
+name: META LAB cached source diagnostic
+on:
+  push:
+    branches: [metalab-db-diagnostics-20261130]
+    paths: ['.github/workflows/metalab-db-diagnostics.yml']
+permissions:
+  contents: read
+jobs:
+  read-public-source-checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 4a5efa69e20aee9391f7a894ab9984b757c79cdd
+          persist-credentials: false
+      - uses: actions/cache/restore@v5
+        with:
+          path: .cache/metalab-auto
+          key: Linux-metalab-auto-v1-46344626173-1
+      - name: Read redacted cached statuses without fetching sources
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const p='.cache/metalab-auto/last-run.json';
+          if(!fs.existsSync(p))throw Error('Saved public collection checkpoint unavailable');
+          const r=JSON.parse(fs.readFileSync(p,'utf8'));
+          console.log(JSON.stringify({checkedAt:r.checkedAt,failures:r.failures,sources:(r.sources||[]).map(s=>({id:s.id,status:s.status,reason:s.reason||null,added:s.added,updated:s.updated,decksAdded:s.decksAdded}))}));
+          const q='.cache/metalab-auto/state.json';
+          if(fs.existsSync(q)){const s=JSON.parse(fs.readFileSync(q,'utf8'));console.log(JSON.stringify({retryStates:Object.entries(s.sources||{}).filter(([,v])=>v.failures).map(([id,v])=>({id,failures:v.failures,lastAttemptAt:v.lastAttemptAt,nextAttemptAfter:v.nextAttemptAfter}))}));}
+          NODE
