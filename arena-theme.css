@@ -336,3 +336,6 @@ html[data-page-game=marvel] #cardModal h4{color:#e8dce4!important}
 html[data-page-view] .list-composition>div{background:#171217;border-color:#4d3240}
 html[data-page-view] .list-composition .composition-chips span{background:#24171f;border-color:#54313f;color:#e9d9e3}
 html[data-page-view] .list-composition :is(h4,.composition-chips small),html[data-page-view] .list-composition-summary small{color:#c8bac5;font-size:12px;line-height:1.5}
+
+/* Pagination engines hide this control when no further results remain. */
+.load-more[hidden]{display:none!important}

@@ -227,13 +227,13 @@
       "path": "marvel-decks.html",
       "game": "marvel",
       "view": "decks",
-      "bytes": 16420
+      "bytes": 16429
     },
     {
       "path": "marvel-cards.html",
       "game": "marvel",
       "view": "cards",
-      "bytes": 16402
+      "bytes": 16411
     },
     {
       "path": "marvel-news.html",
@@ -245,25 +245,25 @@
       "path": "marvel-events.html",
       "game": "marvel",
       "view": "events",
-      "bytes": 16394
+      "bytes": 16403
     },
     {
       "path": "marvel-usage.html",
       "game": "marvel",
       "view": "usage",
-      "bytes": 16459
+      "bytes": 16468
     },
     {
       "path": "marvel-rules.html",
       "game": "marvel",
       "view": "rules",
-      "bytes": 16408
+      "bytes": 16417
     },
     {
       "path": "marvel-sources.html",
       "game": "marvel",
       "view": "sources",
-      "bytes": 16422
+      "bytes": 16431
     },
     {
       "path": "beyblade.html",
