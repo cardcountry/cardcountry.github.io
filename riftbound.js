@@ -32,6 +32,13 @@
     riven:['锐雯','銳雯','リヴェン','放逐之刃','broken blade'],kennen:['凯南','凱南','ケネン','狂暴之心'],kaisa:['卡莎','カイサ','虚空之女','虛空之女','daughter void'],rengar:['雷恩加尔','雷恩加爾','レンガー','傲之追猎者','獅子狗'],akali:['阿卡丽','阿卡麗','アカリ','离群之刺'],vex:['薇古丝','薇古絲','ヴェックス','愁云使者'],irelia:['艾瑞莉娅','艾瑞莉婭','イレリア','刀锋舞者'],azir:['阿兹尔','阿茲爾','アジール','沙漠皇帝'],body:['体魄','體魄','ボディ'],fury:['狂怒','フューリー'],calm:['平静','平靜','カーム'],chaos:['混沌','カオス'],mind:['心灵','心靈','マインド'],order:['秩序','オーダー']
   };
   let language='zh-cn',cardLimit=48,cardView='image',filteredCards=[],activeArchetype=null,activeDeckIndex=0,activeDeckTab='list';
+  let cardSearchTimer=null,cardSearchComposing=false,lastCardSearchKey='';
+  const cardSearchCache=new WeakMap();
+  const cancelCardSearch=()=>{clearTimeout(cardSearchTimer);cardSearchTimer=null;};
+  function queueCardSearch(){cancelCardSearch();if(cardSearchComposing)return;if(!$('#cardSearch').value.trim()){renderCards(true);return;}cardSearchTimer=setTimeout(()=>{cardSearchTimer=null;renderCards(true);},150);}
+  const normalizeCardHaystack=value=>String(value??'').normalize('NFKC').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]/gu,'');
+  function cardSearchEntry(card){let byLanguage=cardSearchCache.get(card);if(!byLanguage){byLanguage=new Map();cardSearchCache.set(card,byLanguage);}if(byLanguage.has(language))return byLanguage.get(language);const local=localizedCard(card),allLocales=Object.values(card.l||{}).flatMap(value=>[value?.[0],value?.[1],value?.[3]]).join(' '),fields=[[local.displayName,12],[[card.name,card.subtitle].filter(Boolean).join(' '),11],[allLocales,10],[card.code,10],[card.tags.join(' '),7],[card.text,6],[local.displayText,6],[card.set.join(' '),5],[card.domains.join(' '),5],[card.type,4],[card.rarity,3]],entry={fields,haystack:normalizeCardHaystack(fields.map(field=>field[0]).join(' ')),weighted:fields.map(([value,weight])=>{const field=normalize(value);return{field,weight,words:tokens(field)};})};byLanguage.set(language,entry);return entry;}
+  function preparedCardScore(query,entry,compiled){const api=window.MetaSearch;if(compiled.variants){if(compiled.variants.some(variant=>entry.haystack.includes(variant)))return 1;return compiled.multiWord?api.score(query,entry.fields):0;}if(api)return api.score(query,entry.fields);let score=0;for(const needle of compiled.needles){let best=0;for(const{field,weight,words}of entry.weighted){if(!field)continue;if(field===needle)best=Math.max(best,weight*5);else if(field.startsWith(needle))best=Math.max(best,weight*3);else if(field.includes(needle))best=Math.max(best,weight*2);else if(needle.length>=4&&words.some(word=>Math.abs(word.length-needle.length)<=(needle.length>=8?2:1)&&distance(needle,word)<=(needle.length>=8?2:1)))best=Math.max(best,weight);}if(!best)return 0;score+=best;}return score||(!compiled.needles.length?1:0);}
   try{const saved=localStorage.getItem('metalab-riftbound-language');if(translations[saved])language=saved}catch(error){}
   const escapeHtml=value=>String(value??'').replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
   const RUNE_CHIP_STYLES={rainbow:'linear-gradient(135deg,#d84a4a,#e0b23c,#3f9d63,#3d8bd6,#8a63d2)',fury:'#c23a3a',mind:'#8a63d2',body:'#3f9d63',order:'#c99a3c',calm:'#3d8bd6',chaos:'#c96a3a'};
@@ -82,8 +89,8 @@
     return{validCards,validDecks,validEvents,validVideos,validSources,issues,quarantined:invalidCards.size+invalidDecks.size+invalidEvents.size+(DATA.videos.length-validVideos.length)+(DATA.sources.length-validSources.length)};
   }
   const AUDIT=auditData(),VERIFIED_CARDS=AUDIT.validCards,VERIFIED_DECKS=AUDIT.validDecks,VERIFIED_EVENTS=AUDIT.validEvents,VERIFIED_VIDEOS=AUDIT.validVideos,VERIFIED_SOURCES=AUDIT.validSources;
-  function localizedCard(card){
-    const local=card.l?.[language],hasText=value=>typeof value==='string'&&value.trim().length>0,textSources=[[language,local?.[3]],['en',card.text],...Object.entries(card.l||{}).map(([locale,values])=>[locale,values[3]])],text=textSources.find(([,value])=>hasText(value));
+  function localizedCard(card,textLanguage=language){
+    const local=card.l?.[language],hasText=value=>typeof value==='string'&&value.trim().length>0,textSources=[[textLanguage,textLanguage==='en'?card.text:card.l?.[textLanguage]?.[3]],['en',card.text],...Object.entries(card.l||{}).map(([locale,values])=>[locale,values[3]])],text=textSources.find(([,value])=>hasText(value));
     return{...card,displayName:local?[local[0]||card.name,local[1]||''].filter(Boolean).join(', '):[card.name,card.subtitle].filter(Boolean).join(', '),displayImage:local?.[2]||card.image,displayText:text?.[1]||card.text,displayImageLanguage:local?.[2]&&local[2]!==card.image?language:'en',displayTextLanguage:text?.[0]||'en'};
   }
   function cardById(id){return VERIFIED_CARDS.find(card=>card.id===id)}
@@ -97,7 +104,7 @@
   }
   function toast(message){const node=$('#toast');node.textContent=message;node.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.classList.remove('show'),2600)}
   function openModal(id){const modal=$('#'+id);modal.classList.add('open');document.body.style.overflow='hidden'}
-  function closeModal(modal){modal.classList.remove('open');if(!$('.modal.open'))document.body.style.overflow=''}
+  function closeModal(modal){if(modal.id==='cardModal')cardTextLanguage='';modal.classList.remove('open');if(!$('.modal.open'))document.body.style.overflow=''}
   function setLanguage(next){
     language=translations[next]?next:'zh-cn';$('#uiLang').value=language;document.documentElement.lang=language==='zh'?'zh-Hant':language==='zh-cn'?'zh-Hans':language;
     $$('[data-i18n]').forEach(node=>{const value=translations[language][node.dataset.i18n];if(value)node.textContent=value});
@@ -105,6 +112,7 @@
     try{localStorage.setItem('metalab-riftbound-language',language)}catch(error){}
     if(pageAllows('rules'))window.MetaLabRiftBans?.render(language);
     renderDecks();renderCards(true);renderSources();if(pageAllows('decks','matchups'))renderMatchup();renderQuality();if($('#deckModal').classList.contains('open')&&activeArchetype)renderDeckModal();
+    if(!pageAllows('cards')&&activeCardId&&$('#cardModal').classList.contains('open'))renderCardModal(activeCardId);
   }
   function renderUsage(){if(!pageAllows('decks','usage'))return;
     const measured=DATA.archetypes.filter(item=>typeof item.share==='number'&&Number.isFinite(item.share)),maxShare=Math.max(...measured.map(item=>item.share),1);
@@ -185,15 +193,14 @@
   function renderMatchup(){const mine=DATA.archetypes.find(item=>item.key===$('#matchupMine').value)||DATA.archetypes[0],opp=DATA.archetypes.find(item=>item.key===$('#matchupOpp').value)||DATA.archetypes[1];if(!mine||!opp)return;$('#matchupResult').innerHTML=window.MetaLabMatchups?.render?.('riftbound',{archetype:mine.key,name:mine.legend,opponent:opp.key,opponentName:opp.legend,format:DATA.snapshot||'Constructed',region:'',uiLang:language,date:DATA.generatedAt||''})||'<section class="matchup-panel"><h3>等待当前版本对局样本</h3><p>环境总胜率差不能推算两套卡组直接交锋的优劣，暂不显示推测标签。</p></section>';}
 
   let activeCardId=null;
-  function cardScore(card){
-    const local=localizedCard(card),query=$('#cardSearch').value.trim(),set=$('#setFilter').value,domain=$('#domainFilter').value,type=$('#typeFilter').value,rarity=$('#rarityFilter').value;
+  let cardTextLanguage='';
+  function cardScore(card,context){
+    const{query,set,domain,type,rarity,compiled}=context;
     if((set&&card.set[0]!==set)||(domain&&!card.domains.includes(domain))||(type&&card.type!==type)||(rarity&&card.rarity!==rarity))return 0;
-    if(!query)return 1;
-    const allLocales=Object.values(card.l||{}).flatMap(value=>[value?.[0],value?.[1],value?.[3]]).join(' ');
-    return smartScore(query,[[local.displayName,12],[[card.name,card.subtitle].filter(Boolean).join(' '),11],[allLocales,10],[card.code,10],[card.tags.join(' '),7],[card.text,6],[local.displayText,6],[card.set.join(' '),5],[card.domains.join(' '),5],[card.type,4],[card.rarity,3]]);
+    return query?preparedCardScore(query,cardSearchEntry(card),compiled):1;
   }
-  function renderCards(reset=false){if(!pageAllows('cards'))return;
-    if(reset)cardLimit=48;filteredCards=VERIFIED_CARDS.map((card,index)=>({card,index,score:cardScore(card)})).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.index-b.index).map(item=>item.card);const visible=filteredCards.slice(0,cardLimit);
+  function renderCards(reset=false){cancelCardSearch();if(!pageAllows('cards')||cardSearchComposing)return;
+    const query=$('#cardSearch').value.trim(),context={query,set:$('#setFilter').value,domain:$('#domainFilter').value,type:$('#typeFilter').value,rarity:$('#rarityFilter').value,compiled:{variants:window.MetaSearch?.queryVariants?.(query),multiWord:query.split(/\s+/).length>1,needles:tokens(query)}},searchKey=JSON.stringify([language,query,context.set,context.domain,context.type,context.rarity]);if(reset||searchKey!==lastCardSearchKey)cardLimit=48;lastCardSearchKey=searchKey;filteredCards=VERIFIED_CARDS.map((card,index)=>({card,index,score:cardScore(card,context)})).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.index-b.index).map(item=>item.card);const visible=filteredCards.slice(0,cardLimit);
     $('#cardResultCount').textContent=`${filteredCards.length.toLocaleString()} / ${VERIFIED_CARDS.length.toLocaleString()} VERIFIED PRINTS`;
     $('#cardGrid').classList.toggle('name-view',cardView==='name');
     $('#cardGrid').innerHTML=visible.map(card=>{const local=localizedCard(card);return`<button class="card-item" data-card-id="${card.id}"><img src="${local.displayImage}" alt="${escapeHtml(local.displayName)}" loading="lazy"><b>${escapeHtml(local.displayName)}</b><small>${escapeHtml(card.code)} · ${escapeHtml(card.set[0])} · ${escapeHtml(card.type)}</small><span class="name-effect">${renderCardText(local.displayText)||'—'}</span></button>`}).join('')||'<p class="no-data">NO MATCHING CARDS</p>';
@@ -201,13 +208,18 @@
     $$('#cardGrid [data-card-id]').forEach(button=>button.addEventListener('click',()=>openCard(button.dataset.cardId)));
     if(activeCardId&&$('#cardModal').classList.contains('open'))renderCardModal(activeCardId);
   }
+  function renderCardTextSelector(available,selected,onChange){
+    let host=$('#cardTextControl');if(!host){host=document.createElement('div');host.id='cardTextControl';host.style.cssText='margin:16px 0;min-width:0';const label=document.createElement('label');label.htmlFor='cardTextLanguage';label.style.cssText='display:block;margin-bottom:7px;font-size:13px';label.dataset.cardTextLabel='';const select=document.createElement('select');select.id='cardTextLanguage';select.style.cssText='display:block;width:100%;max-width:100%;min-height:44px;padding:9px 12px;background:#17131a;color:#f4f0f5;border:1px solid #62515f;border-radius:7px;font:inherit;font-size:14px';const note=document.createElement('p');note.id='cardTextLanguageStatus';note.setAttribute('role','status');note.style.cssText='margin:7px 0 0;color:#bcb3c0;font-size:12px;line-height:1.6;overflow-wrap:anywhere';select.setAttribute('aria-describedby',note.id);host.append(label,select,note);$('#cardModal .effect-panel').before(host);}
+    const lang=document.documentElement.lang||'',copy=lang.startsWith('en')?{label:'Card text language',missing:'not collected',none:'Original text not collected',note:'Only collected original text can be selected. Artwork and interface language stay unchanged.'}:lang.startsWith('ja')?{label:'カード本文の言語',missing:'未収録',none:'原文未収録',note:'収録済みの原文のみ選択できます。画像と画面の言語は変更しません。'}:lang==='zh-Hant'?{label:'卡文語言',missing:'尚未收錄',none:'原文尚未收錄',note:'只切換此卡已收錄的原文；卡圖與介面語言保持不變。未收錄的語言暫不可選。'}:{label:'卡文语言',missing:'尚未收录',none:'原文尚未收录',note:'只切换此卡已收录的原文；卡图与界面语言保持不变。未收录的语言暂不可选。'},select=host.querySelector('select');host.querySelector('[data-card-text-label]').textContent=copy.label;select.setAttribute('aria-label',copy.label);select.replaceChildren();for(const [value,name]of[['en','English'],['ja','日本語'],['zh-cn','简体中文'],['zh','繁體中文']]){const option=document.createElement('option');option.value=value;option.disabled=!available.includes(value);option.textContent=name+(option.disabled?' · '+copy.missing:'');select.append(option);}select.disabled=!available.length;if(!available.length){const option=document.createElement('option');option.value='';option.textContent=copy.none;select.prepend(option);}select.value=available.includes(selected)?selected:available[0]||'';host.querySelector('p').textContent=copy.note;select.onchange=()=>{if(available.includes(select.value))onChange(select.value);};
+  }
   function renderCardModal(id){
-    const card=cardById(id);if(!card)return;const local=localizedCard(card);activeCardId=id;
+    const card=cardById(id);if(!card)return;if(activeCardId!==id)cardTextLanguage='';const local=localizedCard(card);activeCardId=id;
     $('#cardModalImage').src=local.displayImage;delete $('#cardModalImage').dataset.sameCardRetry;$('#cardModalImage').style.opacity='';$('#cardModalImage').alt=local.displayName;$('#cardModalCode').textContent=`${card.code} · ${card.set[1]} · ART ${local.displayImageLanguage.toUpperCase()} · TEXT ${local.displayTextLanguage.toUpperCase()}`;$('#cardModalName').textContent=local.displayName;
     $('#cardModalBadges').innerHTML=[card.type,...card.super,card.rarity,...card.domains,...(card.tags||[]).slice(0,4)].filter(Boolean).map(value=>`<span>${escapeHtml(value)}</span>`).join('');
     const nums=[card.energy!=null&&`ENERGY ${card.energy}`,card.might!=null&&`MIGHT ${card.might}`,card.power!=null&&`POWER ${card.power}`].filter(Boolean);$('#cardModalNumbers').innerHTML=nums.map(value=>`<span>${escapeHtml(value)}</span>`).join('');
-    $('#cardModalEffect').innerHTML=renderCardText(local.displayText)||'—';
+    renderModalCardText(card);
   }
+  function renderModalCardText(card){if(activeCardId!==card.id)return;const local=localizedCard(card,cardTextLanguage||language),available=['en','ja','zh-cn','zh'].filter(locale=>typeof(locale==='en'?card.text:card.l?.[locale]?.[3])==='string'&&String(locale==='en'?card.text:card.l?.[locale]?.[3]).trim()),selected=local.displayTextLanguage,names=card.l?.[selected];$('#cardModalEffect').innerHTML=renderCardText(local.displayText)||'—';$('#cardModalName').textContent=names?[names[0]||card.name,names[1]||''].filter(Boolean).join(', '):[card.name,card.subtitle].filter(Boolean).join(', ');$('#cardModalCode').textContent=`${card.code} · ${card.set[1]} · ART ${local.displayImageLanguage.toUpperCase()} · TEXT ${selected.toUpperCase()}`;renderCardTextSelector(available,selected,value=>{if(activeCardId!==card.id||!$('#cardModal').classList.contains('open'))return;cardTextLanguage=value;renderModalCardText(card);});}
   function openCard(id){if(!cardById(id)){toast(language==='en'?'Card record unavailable; no other card was substituted.':'这张卡的资料暂缺，不替换为其他卡片。');return}renderCardModal(id);openModal('cardModal')}
   function sourceTier(source){
     if(source.type==='OFFICIAL')return['A','tier-a'];
@@ -246,7 +258,7 @@
   $('#runIntegrityCheck').addEventListener('click',()=>{const panel=$('#qualityConsole'),copy=qualityLocales[language];panel.classList.add('checking');$('#qualityStatus').textContent=copy.checking;setTimeout(()=>{renderQuality();panel.classList.remove('checking');toast(copy.healthy)},420)});
   $$('.format-tabs [data-archive]').forEach(button=>button.addEventListener('click',()=>toast(language==='ja'?'Vendetta はカード図鑑に収録。大会アーカイブは次回公開。':language==='en'?'VENDETTA CARDS ARE IN THE CATALOG; EVENT ARCHIVE FOLLOWS IN A LATER SNAPSHOT.':language==='zh'?'Vendetta 卡牌已收錄；賽事封存將在後續快照加入。':'Vendetta 卡牌已收录；赛事存档将在后续快照加入。')));
   ['matchupMine','matchupOpp'].forEach(id=>$('#'+id).addEventListener('change',renderMatchup));
-  ['cardSearch','setFilter','domainFilter','typeFilter','rarityFilter'].forEach(id=>$('#'+id).addEventListener(id==='cardSearch'?'input':'change',()=>renderCards(true)));$('#clearCardFilters').addEventListener('click',()=>{$('#cardSearch').value='';['setFilter','domainFilter','typeFilter','rarityFilter'].forEach(id=>$('#'+id).value='');renderCards(true)});$('#loadMoreCards').addEventListener('click',()=>{cardLimit+=48;renderCards()});
+  $('#cardSearch').addEventListener('compositionstart',()=>{cardSearchComposing=true;cancelCardSearch();});$('#cardSearch').addEventListener('compositionend',()=>{cardSearchComposing=false;queueCardSearch();});$('#cardSearch').addEventListener('input',event=>{if(event.isComposing||cardSearchComposing){cancelCardSearch();return;}queueCardSearch();});['setFilter','domainFilter','typeFilter','rarityFilter'].forEach(id=>$('#'+id).addEventListener('change',()=>renderCards(true)));$('#clearCardFilters').addEventListener('click',()=>{cardSearchComposing=false;cancelCardSearch();$('#cardSearch').value='';['setFilter','domainFilter','typeFilter','rarityFilter'].forEach(id=>$('#'+id).value='');renderCards(true)});$('#loadMoreCards').addEventListener('click',()=>{cardLimit+=48;renderCards()});
   $$('.view-toggle button').forEach(button=>button.addEventListener('click',()=>{cardView=button.dataset.view;$$('.view-toggle button').forEach(item=>item.classList.toggle('active',item===button));renderCards()}));
   $$('.deck-tabs button').forEach(button=>button.addEventListener('click',()=>{activeDeckTab=button.dataset.deckTab;renderDeckModal()}));
   $$('.modal-close').forEach(button=>button.addEventListener('click',()=>closeModal(button.closest('.modal'))));$$('.modal').forEach(modal=>modal.addEventListener('click',event=>{if(event.target===modal)closeModal(modal)}));document.addEventListener('keydown',event=>{if(event.key==='Escape')$$('.modal.open').forEach(closeModal)});

@@ -10,6 +10,7 @@
   const cardMap=new Map(cards.map(card=>[card.code,card]));
   const AUTO_KEY='metalab-auto-update';
   let uiLang='zh-cn',currentFormat='OP18JP',deckQuery='',cardQuery='',cardPage=1,cardView='image',deckView='image',currentDeck=null,currentList=null,currentDeckTab='list',currentCard=null,chartExpanded=false;
+  let cardTextLanguage='';
   const extraVideos={
     'ST30-001':[{id:'U9iZjF5FVlM',title:'赤エース／赤緑系 実戦プレイガイド'}],
     'OP17-039':[{id:'ccWHYBP9cqw',title:'青ロックス 最新環境対戦（日本語）'},{id:'-zqn8AYXRco',title:'青ロックス デッキ解説＆実戦（日本語）'}],
@@ -61,12 +62,12 @@
     return candidates.filter((entry,index)=>candidates.findIndex(item=>item.src===entry.src)===index);
   }
   const cardImage=card=>imageCandidates(card)[0]?.src||'';
-  const cardTextLocale=(card,field)=>{const preferred=uiLang==='ja'?'ja':'en',other=preferred==='ja'?'en':'ja',value=locale=>locale==='ja'?card?.[field+'_ja']:card?.[field];return String(value(preferred)||'').trim()?preferred:String(value(other)||'').trim()?other:preferred;};
-  const cardEffect=card=>{const locale=cardTextLocale(card,'effect');return(locale==='ja'?card?.effect_ja:card?.effect)||'—';};
-  const cardTrigger=card=>{const locale=cardTextLocale(card,'trigger');return(locale==='ja'?card?.trigger_ja:card?.trigger)||'—';};
+  const cardTextLocale=(card,field,preference='')=>{const preferred=preference||(uiLang==='ja'?'ja':'en'),other=preferred==='ja'?'en':'ja',value=locale=>locale==='ja'?card?.[field+'_ja']:card?.[field];return String(value(preferred)||'').trim()?preferred:String(value(other)||'').trim()?other:preferred;};
+  const cardEffect=(card,preference='')=>{const locale=cardTextLocale(card,'effect',preference);return(locale==='ja'?card?.effect_ja:card?.effect)||'—';};
+  const cardTrigger=(card,preference='')=>{const locale=cardTextLocale(card,'trigger',preference);return(locale==='ja'?card?.trigger_ja:card?.trigger)||'—';};
   const displayDate=value=>{if(!value)return '—';const match=String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(match)return `${match[1]}.${match[2]}.${match[3]}`;return value};
   const imageObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target._opcgImage?.watch();imageObserver.unobserve(entry.target)}}),{rootMargin:'200px'}):null;
-  function cardImageCaption(card,img){return`${card.code} · ${card.rarity||'—'} · ${card.category||'—'} · ART ${img.dataset.imageFailed==='true'?'UNAVAILABLE':(img.dataset.imageLocale||'—').toUpperCase()} · TEXT ${cardTextLocale(card,'effect').toUpperCase()} · TRIGGER ${cardTextLocale(card,'trigger').toUpperCase()}`;}
+  function cardImageCaption(card,img){const preference=img.id==='cardModalImage'&&currentCard?.code===card.code?cardTextLanguage:'';return`${card.code} · ${card.rarity||'—'} · ${card.category||'—'} · ART ${img.dataset.imageFailed==='true'?'UNAVAILABLE':(img.dataset.imageLocale||'—').toUpperCase()} · TEXT ${cardTextLocale(card,'effect',preference).toUpperCase()} · TRIGGER ${cardTextLocale(card,'trigger',preference).toUpperCase()}`;}
   function bindCardImage(img,code){
     code=code||img.dataset.cardCode||img.closest?.('[data-card-code]')?.dataset.cardCode||img.closest?.('[data-open-deck]')?.dataset.openDeck||img.getAttribute('src')?.match(/([A-Z]+\d*-\d{3})/)?.[1];
     if(!code)return;const card=cardMap.get(code)||{code},candidates=imageCandidates(card);if(!candidates.length)return;
@@ -89,6 +90,7 @@
     return labels[uiLang]+' · '+checked;
   }
   function setLanguage(next){
+    syncCardSearch();
     uiLang=text[next]?next:'zh-cn';$('#uiLang').value=uiLang;
     document.documentElement.lang=uiLang==='zh'?'zh-Hant':uiLang==='zh-cn'?'zh-Hans':uiLang;
     $$('[data-i18n]').forEach(node=>{const value=text[uiLang]?.[node.dataset.i18n];if(value)node.textContent=value});
@@ -100,7 +102,7 @@
     if(currentDeck)renderDeckModal(false);if(currentCard)openCard(currentCard.code,false);if(!pageView)bindCardImages($('.hero'));
   }
   function openModal(id){const modal=$('#'+id);modal.classList.add('open');document.body.style.overflow='hidden'}
-  function closeModal(id){$('#'+id)?.classList.remove('open');if(!$('.modal.open'))document.body.style.overflow=''}
+  function closeModal(id){if(id==='cardModal')cardTextLanguage='';$('#'+id)?.classList.remove('open');if(!$('.modal.open'))document.body.style.overflow=''}
   function deckHaystack(deck){const listText=(deck.lists||[]).flatMap(list=>[list.player,list.event,list.host,list.country,...list.cards.flatMap(card=>[card.code,card.name])]).join(' ');return `${deck.name} ${(deck.aliases||[]).join(' ')} ${deck.leader} ${deck.color} ${listText}`.toLowerCase()}
   function localizedGuide(deck){return deck.guide?.[uiLang]||deck.guide?.en||''}
   function formatLabel(){if(deckQuery.trim())return 'ALL VERSIONS · 跨语言搜索';return isJapaneseSample()?'JAPAN · '+sampleSet():currentFormat==='OP17'?'OP17.5 HISTORICAL SAMPLE':'OP16 ARCHIVE'}
@@ -152,21 +154,36 @@
     }
     return [...pool.values()];
   }
+  const deckSectionCopy={
+    'zh-cn':{sampleMainTitle:'收录较多的牌型',sampleMainText:'本站完整收录超过2份的牌型；不代表全赛区使用率或强度。',sampleOtherTitle:'低样本与新收录牌型',sampleOtherText:'本站完整收录2份及以下的牌型，含新收录构筑；不等同真实低使用率或低强度。',sampleKicker:'小样本收录',sampleMainEmpty:'此环境暂无完整收录超过2份的牌型。',sampleOtherEmpty:'此环境暂无完整收录2份及以下的牌型。',mainEmpty:'没有符合条件的主流卡表。',rogueEmpty:'没有符合条件的非主流卡表。',searchTitle:'卡组搜索结果 · 所有版本',searchText:'汇总已收录的各版本卡表；原始环境与来源见详情，不混合判断主流或非主流。',searchEmpty:'没有符合搜索条件的完整卡表。',matched:'个牌型符合条件',searchSectionTitle:'跨语言卡组搜索 · 所有版本',searchStamp:'ALL LANGUAGES · ALL INDEXED FORMATS · 原始环境与来源见详情'},
+    zh:{sampleMainTitle:'收錄較多的牌型',sampleMainText:'本站完整收錄超過2份的牌型；不代表全賽區使用率或強度。',sampleOtherTitle:'低樣本與新收錄牌型',sampleOtherText:'本站完整收錄2份及以下的牌型，含新收錄構築；不等同真實低使用率或低強度。',sampleKicker:'小樣本收錄',sampleMainEmpty:'此環境暫無完整收錄超過2份的牌型。',sampleOtherEmpty:'此環境暫無完整收錄2份及以下的牌型。',mainEmpty:'沒有符合條件的主流牌組。',rogueEmpty:'沒有符合條件的非主流牌組。',searchTitle:'牌組搜尋結果 · 所有版本',searchText:'彙整已收錄的各版本牌組；原始環境與來源見詳情，不混合判斷主流或非主流。',searchEmpty:'沒有符合搜尋條件的完整牌組。',matched:'個牌型符合條件',searchSectionTitle:'跨語言牌組搜尋 · 所有版本',searchStamp:'ALL LANGUAGES · ALL INDEXED FORMATS · 原始環境與來源見詳情'},
+    en:{sampleMainTitle:'More collected archetypes',sampleMainText:'Archetypes with more than 2 complete lists in this archive; not a field-wide usage or strength rating.',sampleOtherTitle:'Low-sample & newly collected decks',sampleOtherText:'Archetypes with at most 2 complete lists here, including newly collected builds. This does not establish low field usage or low strength.',sampleKicker:'INDEXED SMALL SAMPLES',sampleMainEmpty:'No archetypes with more than 2 complete lists are collected for this format.',sampleOtherEmpty:'No archetypes with at most 2 complete lists are collected for this format.',mainEmpty:'No matching mainstream decklists.',rogueEmpty:'No matching rogue decklists.',searchTitle:'Deck search results · all formats',searchText:'Collected lists across indexed formats. Original format and sources remain in the details; no combined mainstream or rogue classification.',searchEmpty:'No complete decklists match this search.',matched:'archetypes matched',searchSectionTitle:'Cross-language deck search · all formats',searchStamp:'ALL LANGUAGES · ALL INDEXED FORMATS · Original formats and sources in details'},
+    ja:{sampleMainTitle:'収録数の多いデッキ',sampleMainText:'完全リストを3件以上収録した型。地域全体の使用率や強さの判定ではありません。',sampleOtherTitle:'少数サンプル・新規収録デッキ',sampleOtherText:'収録済みの完全リストが2件以下の型。実際の使用率・強さや非主流を断定する分類ではありません。',sampleKicker:'収録済み少数サンプル',sampleMainEmpty:'この環境で完全リストを3件以上収録した型はありません。',sampleOtherEmpty:'この環境で完全リストを2件以下収録した型はありません。',mainEmpty:'条件に合う主流デッキはありません。',rogueEmpty:'条件に合う非主流デッキはありません。',searchTitle:'デッキ検索結果・収録済み全環境',searchText:'収録済みの各環境のリストを検索します。元の環境と出典は詳細に保持し、主流・非主流を混合して判定しません。',searchEmpty:'検索条件に合う完全リストはありません。',matched:'件のデッキタイプ',searchSectionTitle:'言語横断デッキ検索・収録済み全環境',searchStamp:'全言語・収録済み全環境・元の環境と出典は詳細へ'}
+  };
   function renderMeta(){if(!pageAllows('decks'))return;
     const all=searchableDecks();const query=deckQuery.trim().toLowerCase();const decks=all.filter(deck=>deck.lists?.length&&(!query||(window.MetaSearch?window.MetaSearch.matches(query,[deckHaystack(deck)]):deckHaystack(deck).includes(query))));
-    const main=decks.filter(deck=>!deck.rogue),rogue=decks.filter(deck=>deck.rogue);
+    const sampleOnly=isJapaneseSample()&&!query,L=deckSectionCopy[uiLang]||deckSectionCopy['zh-cn'];
+    // JP imports are a collected-list sample,not a field-wide rogue/mainstream verdict.
+    const main=query?decks:sampleOnly?decks.filter(deck=>deck.lists.length>2):decks.filter(deck=>!deck.rogue),rogue=query?[]:sampleOnly?decks.filter(deck=>deck.lists.length<=2):decks.filter(deck=>deck.rogue);
     renderChart(all);renderForecast();
-    $('#deckGrid').innerHTML=main.length?main.map(deckCard).join(''):`<p class="no-data">${uiLang==='en'?'No matching mainstream decklists.':'没有符合条件的主流卡表。'}</p>`;
-    $('#rogueGrid').innerHTML=rogue.length?rogue.map(rogueCard).join(''):`<p class="no-data">${uiLang==='en'?'No matching rogue decklists.':'没有符合条件的非主流卡表。'}</p>`;
+    $('#deckGrid').innerHTML=main.length?main.map(deckCard).join(''):`<p class="no-data">${esc(query?L.searchEmpty:sampleOnly?L.sampleMainEmpty:L.mainEmpty)}</p>`;
+    $('#rogueGrid').innerHTML=rogue.length?rogue.map(rogueCard).join(''):`<p class="no-data">${esc(sampleOnly?L.sampleOtherEmpty:L.rogueEmpty)}</p>`;
+    const mainTitle=$('[data-i18n="mainDecksTitle"]'),mainText=$('[data-i18n="mainDecksText"]'),otherTitle=$('[data-i18n="rogueTitle"]'),otherText=$('[data-i18n="rogueText"]'),otherSection=$('#rogueGrid').closest('.rogue-block');
+    if(mainTitle)mainTitle.textContent=query?L.searchTitle:sampleOnly?L.sampleMainTitle:t('mainDecksTitle');
+    if(mainText)mainText.textContent=query?L.searchText:sampleOnly?L.sampleMainText:t('mainDecksText');
+    if(otherTitle)otherTitle.textContent=sampleOnly?L.sampleOtherTitle:t('rogueTitle');
+    if(otherText)otherText.textContent=sampleOnly?L.sampleOtherText:t('rogueText');
+    if(otherSection){otherSection.hidden=!!query;otherSection.style.display=query?'none':'';const kicker=otherSection.querySelector('.subhead>span');if(kicker)kicker.textContent=sampleOnly?L.sampleKicker:'ROGUE & EMERGING';}
+    const mainKicker=$('.deck-head>span');if(mainKicker)mainKicker.textContent=query?'SEARCH RESULTS':sampleOnly?'INDEXED COMPLETE LISTS':'VERIFIED DECKLISTS';
     bindCardImages($('#deckGrid'));bindCardImages($('#rogueGrid'));
-    $('#deckResultNote').textContent=query?`${decks.length} ${uiLang==='ja'?'件のデッキタイプ':uiLang==='en'?'archetypes matched':'个牌型符合条件'}`:'';
+    $('#deckResultNote').textContent=query?`${decks.length} ${L.matched}`:'';
     const title=$('#meta .section-head h2');
     if(currentFormat==='OP16')title.textContent=uiLang==='ja'?'OP16 大会アーカイブ':uiLang==='en'?'OP16 TOURNAMENT ARCHIVE':uiLang==='zh'?'OP16 賽事環境歸檔':'OP16 赛事环境归档';
     else title.textContent=isJapaneseSample()?(uiLang==='ja'?'日本 '+sampleSet()+'・収録大会リスト':uiLang==='en'?'JAPAN '+sampleSet()+' · INDEXED TOURNAMENT LISTS':uiLang==='zh'?'日本 '+sampleSet()+' · 已收錄賽事牌組':'日本 '+sampleSet()+' · 已收录赛事卡表'):'OP17.5 · HISTORICAL SAMPLE';
     $('#syncText').textContent=sourceCheckLabel();
     $('#metaStamp').textContent=isJapaneseSample()?`${sampleInfo()?.lists||0} VERIFIED LISTS · ${sampleInfo()?.from||'—'} — ${sampleInfo()?.to||'—'} · JP ${sampleSet()}`:currentFormat==='OP17'?'HISTORICAL SNAPSHOT · COMPLETE LISTS THROUGH 2026-11-03':'LIMITLESS OFFLINE EVENTS · JUNE—JULY 2026';
     $('[data-i18n="chartNote"]').textContent=isJapaneseSample()?(uiLang==='ja'?'収録した日本'+sampleSet()+'リスト内の比率です。全参加者の使用率ではありません。同一大会の異なる選手は別リストとして数え、比較可能な過去基準がないため増減は表示しません。':uiLang==='en'?'Share of indexed Japanese '+sampleSet()+' lists, not the entire tournament field. Different players at one event count separately. No comparable historical baseline is claimed.':uiLang==='zh'?'日本 '+sampleSet()+' 已收錄牌組的份數占比，並非全體參賽者使用率；同場不同選手分別計數。沒有可比歷史基線，不顯示增減結論。':'日本 '+sampleSet()+' 已收录卡表的份数占比，并非全体参赛者使用率；同场不同选手分别计数。缺少可比历史基线，不显示涨跌结论。'):t('chartNote');
-    $('#forecastGrid').parentElement.hidden=isJapaneseSample()||!!query;if(query){title.textContent='跨语言卡组搜索 · 所有版本';$('#metaStamp').textContent='ALL LANGUAGES · ALL INDEXED FORMATS · 来源与版本见卡表详情';}
+    $('#forecastGrid').parentElement.hidden=isJapaneseSample()||!!query;if(query){title.textContent=L.searchSectionTitle;$('#metaStamp').textContent=L.searchStamp;}
     $$('.format-tabs button').forEach(button=>button.classList.toggle('active',button.dataset.format===currentFormat));
   }
   function findDeck(leader){return searchableDecks().find(deck=>deck.leader===leader)||Object.values(D.meta).flat().find(deck=>deck.leader===leader)}
@@ -223,12 +240,24 @@
   function renderDeckDetail(){if(!currentDeck)return;const detail=$('#deckDetail');detail.innerHTML=currentDeckTab==='list'?renderDeckList():currentDeckTab==='guide'?guideSteps():currentDeckTab==='matchup'?matchupPanel():videoPanel();bindCardImages(detail)}
   function setCode(code){const match=String(code).match(/^([A-Z]+\d*)-/);return match?match[1]:'OTHER'}
   function populateSetFilter(){const select=$('#setFilter');const sets=[...new Set(cards.map(card=>setCode(card.code)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));select.innerHTML='<option value="">ALL SETS</option>'+sets.map(set=>`<option value="${esc(set)}">${esc(set)}</option>`).join('')}
+  // Keep card catalog input work off the keystroke path; deck search uses its own controls.
+  const cardSearchIndex=new WeakMap();
+  let cardSearchTimer=null,cardSearchComposing=false;
+  const normalizeCardSearch=value=>String(value??'').normalize('NFKC').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]/gu,'');
+  function cardSearchValues(fields){return fields.flatMap(value=>Array.isArray(value)?typeof value[1]==='number'?cardSearchValues([value[0]]):cardSearchValues(value):value&&typeof value==='object'?cardSearchValues(Object.values(value)):[value]).filter(value=>value!=null);}
+  function cachedCardSearch(card,fields){let entry=cardSearchIndex.get(card);if(!entry){const raw=cardSearchValues(fields()).join(' ');entry={raw,lower:raw.toLowerCase(),normalized:normalizeCardSearch(raw)};cardSearchIndex.set(card,entry);}return entry;}
+  function cardSearchMatcher(query){const search=window.MetaSearch,q=String(query).trim();if(!q)return()=>true;if(!search?.queryVariants)return entry=>search?search.matches(q,[entry.raw]):entry.lower.includes(q.toLowerCase());const variants=search.queryVariants(q),words=q.split(/\s+/),wordVariants=words.length>1?words.map(word=>search.queryVariants(word)):[];return entry=>variants.some(value=>entry.normalized.includes(value))||(wordVariants.length>1&&wordVariants.every(values=>values.some(value=>entry.normalized.includes(value)))&&search.matches(q,[entry.raw]));}
+  function cancelCardSearch(){clearTimeout(cardSearchTimer);cardSearchTimer=null;}
+  function syncCardSearch(){cancelCardSearch();if(cardSearchComposing)return false;const next=$('#cardSearch').value,changed=next!==cardQuery;cardQuery=next;if(changed)cardPage=1;return changed;}
+  function applyCardSearch(){cancelCardSearch();cardQuery=$('#cardSearch').value;cardPage=1;renderCards();}
+  function queueCardSearch(event){cancelCardSearch();const input=$('#cardSearch');if(!input.value.trim()){cardSearchComposing=false;applyCardSearch();return;}if(cardSearchComposing||event?.isComposing)return;cardSearchTimer=setTimeout(applyCardSearch,150);}
+  function bindCardSearchInput(){const input=$('#cardSearch');input.addEventListener('compositionstart',()=>{cardSearchComposing=true;cancelCardSearch();});input.addEventListener('compositionend',()=>{cardSearchComposing=false;queueCardSearch();});input.addEventListener('input',queueCardSearch);}
   function filteredCards(){
-    const set=$('#setFilter').value,color=$('#colorFilter').value,type=$('#typeFilter').value,cost=$('#costFilter').value,query=cardQuery.trim().toLowerCase();
+    const set=$('#setFilter').value,color=$('#colorFilter').value,type=$('#typeFilter').value,cost=$('#costFilter').value,query=cardQuery.trim().toLowerCase(),matches=cardSearchMatcher(query);
     return cards.filter(card=>{
       if(set&&setCode(card.code)!==set)return false;if(color&&!String(card.color).includes(color))return false;if(type&&String(card.category).toLowerCase()!==type.toLowerCase())return false;
       if(cost){const value=parseInt(card.cost,10);if(cost==='10+'?!(value>=10):String(value)!==cost)return false}
-      const fields=[card.code,card.name,card.name_ja,card.effect,card.effect_ja,card.traits,card.traits_ja,card.set,card.color,card.category,card.cost];if(query&&!(window.MetaSearch?window.MetaSearch.matches(query,fields):fields.join(' ').toLowerCase().includes(query)))return false;
+      if(query&&!matches(cachedCardSearch(card,()=>[card.code,card.name,card.name_ja,card.effect,card.effect_ja,card.traits,card.traits_ja,card.set,card.color,card.category,card.cost])))return false;
       return true;
     });
   }
@@ -239,12 +268,17 @@
     $('#cardResultCount').textContent=uiLang==='ja'?`${results.length.toLocaleString()}件中 ${shown.length.toLocaleString()}件を表示`:uiLang==='en'?`SHOWING ${shown.length.toLocaleString()} OF ${results.length.toLocaleString()} CARDS`:`显示 ${shown.length.toLocaleString()} / ${results.length.toLocaleString()} 张卡牌`;
     $('#loadMoreCards').hidden=shown.length>=results.length;$$('.view-toggle button').forEach(button=>button.classList.toggle('active',button.dataset.view===cardView));
   }
+  function renderCardTextSelector(available,selected,onChange){
+    let host=$('#cardTextControl');if(!host){host=document.createElement('div');host.id='cardTextControl';host.style.cssText='margin:16px 0;min-width:0';const label=document.createElement('label');label.htmlFor='cardTextLanguage';label.style.cssText='display:block;margin-bottom:7px;font-size:13px';label.dataset.cardTextLabel='';const select=document.createElement('select');select.id='cardTextLanguage';select.style.cssText='display:block;width:100%;max-width:100%;min-height:44px;padding:9px 12px;background:#17131a;color:#f4f0f5;border:1px solid #62515f;border-radius:7px;font:inherit;font-size:14px';const note=document.createElement('p');note.id='cardTextLanguageStatus';note.setAttribute('role','status');note.style.cssText='margin:7px 0 0;color:#bcb3c0;font-size:12px;line-height:1.6;overflow-wrap:anywhere';select.setAttribute('aria-describedby',note.id);host.append(label,select,note);$('#cardModal .effect-panel').before(host);}
+    const lang=document.documentElement.lang||'',copy=lang.startsWith('en')?{label:'Card text language',missing:'not collected',none:'Original text not collected',note:'Only collected original text can be selected. Artwork and interface language stay unchanged.'}:lang.startsWith('ja')?{label:'カード本文の言語',missing:'未収録',none:'原文未収録',note:'収録済みの原文のみ選択できます。画像と画面の言語は変更しません。'}:lang==='zh-Hant'?{label:'卡文語言',missing:'尚未收錄',none:'原文尚未收錄',note:'只切換此卡已收錄的原文；卡圖與介面語言保持不變。未收錄的語言暫不可選。'}:{label:'卡文语言',missing:'尚未收录',none:'原文尚未收录',note:'只切换此卡已收录的原文；卡图与界面语言保持不变。未收录的语言暂不可选。'},select=host.querySelector('select');host.querySelector('[data-card-text-label]').textContent=copy.label;select.setAttribute('aria-label',copy.label);select.replaceChildren();for(const [value,name]of[['en','English'],['ja','日本語'],['zh-cn','简体中文'],['zh','繁體中文']]){const option=document.createElement('option');option.value=value;option.disabled=!available.includes(value);option.textContent=name+(option.disabled?' · '+copy.missing:'');select.append(option);}select.disabled=!available.length;if(!available.length){const option=document.createElement('option');option.value='';option.textContent=copy.none;select.prepend(option);}select.value=available.includes(selected)?selected:available[0]||'';host.querySelector('p').textContent=copy.note;select.onchange=()=>{if(available.includes(select.value))onChange(select.value);};
+  }
   function openCard(code,open=true){
-    const card=cardMap.get(code);if(!card){showToast(uiLang==='en'?'Card data not found.':'没有找到这张卡的资料。');return}currentCard=card;
+    const card=cardMap.get(code);if(!card){showToast(uiLang==='en'?'Card data not found.':'没有找到这张卡的资料。');return}if(currentCard?.code!==card.code)cardTextLanguage='';currentCard=card;
     $('#cardModalImage').alt=cardName(card);bindCardImage($('#cardModalImage'),card.code);$('#cardModalName').textContent=cardName(card);
     const stats=[card.color,card.cost&&(card.category==='Leader'?`LIFE ${card.cost}`:`COST ${card.cost}`),card.power&&`POWER ${card.power}`,card.counter&&`COUNTER ${card.counter}`,card.attribute,uiLang==='ja'?(card.traits_ja||card.traits):card.traits].filter(Boolean);
-    $('#cardModalBadges').innerHTML=stats.map(value=>`<span>${esc(value)}</span>`).join('');$('#cardModalEffect').textContent=cardEffect(card);$('#cardModalTrigger').textContent=cardTrigger(card);if(open)openModal('cardModal');
+    $('#cardModalBadges').innerHTML=stats.map(value=>`<span>${esc(value)}</span>`).join('');renderModalCardText(card);if(open)openModal('cardModal');
   }
+  function renderModalCardText(card){if(currentCard!==card)return;const available=['en','ja'].filter(locale=>[locale==='ja'?card.effect_ja:card.effect,locale==='ja'?card.trigger_ja:card.trigger].some(value=>typeof value==='string'&&value.trim())),selected=cardTextLocale(card,'effect',cardTextLanguage);$('#cardModalEffect').textContent=cardEffect(card,cardTextLanguage);$('#cardModalTrigger').textContent=cardTrigger(card,cardTextLanguage);$('#cardModalName').textContent=selected==='ja'?(card.name_ja||card.name):card.name||card.name_ja;$('#cardModalCode').textContent=cardImageCaption(card,$('#cardModalImage'));renderCardTextSelector(available,selected,value=>{if(currentCard!==card||!$('#cardModal').classList.contains('open'))return;cardTextLanguage=value;renderModalCardText(card);});}
   function renderEvents(){if(!pageAllows('decks','events'))return;const rows=isJapaneseSample()?Object.values(Object.fromEntries((D.meta[currentFormat]||[]).flatMap(d=>d.lists.map(l=>[l.date+'|'+l.event+'|'+l.host,{date:l.date,name:l.event+' · '+l.host,source:l.source,players:l.players,winner:'参见完整卡表'}])))):D.events.filter(event=>event.format===currentFormat);$('#eventRows').innerHTML=rows.map(event=>`<tr><td>${esc(displayDate(event.date))}</td><td><b>${esc(event.name)}</b><small>${esc(event.source)}</small></td><td>${event.players==null?'—':event.players.toLocaleString()}</td><td>${esc(event.winner)}</td></tr>`).join('')}
   function xDescription(signal){if(uiLang==='zh'||uiLang==='zh-cn')return signal.detail;if(uiLang==='ja'){
     if(signal.deck==='OP15-001')return '128人のStore Championshipで7-0優勝。公開大会の同リーダーリストと照合済み。';
@@ -271,11 +305,11 @@
     $$('.format-tabs button').forEach(button=>button.addEventListener('click',()=>{currentFormat=button.dataset.format;deckQuery='';$('#deckSearch').value='';renderMeta();renderEvents()}));
     $('#deckSearch').addEventListener('input',event=>{deckQuery=event.target.value;renderMeta()});
     $('#clearDeckSearch').addEventListener('click',()=>{deckQuery='';$('#deckSearch').value='';renderMeta();$('#deckSearch').focus()});
-    $('#cardSearch').addEventListener('input',event=>{cardQuery=event.target.value;cardPage=1;renderCards()});
-    ['setFilter','colorFilter','typeFilter','costFilter'].forEach(id=>$('#'+id).addEventListener('change',()=>{cardPage=1;renderCards()}));
-    $('#clearCardFilters').addEventListener('click',()=>{cardQuery='';$('#cardSearch').value='';['setFilter','colorFilter','typeFilter','costFilter'].forEach(id=>$('#'+id).value='');cardPage=1;renderCards()});
-    $$('.view-toggle button').forEach(button=>button.addEventListener('click',()=>{cardView=button.dataset.view;renderCards()}));
-    $('#loadMoreCards').addEventListener('click',()=>{cardPage++;renderCards()});
+    bindCardSearchInput();
+    ['setFilter','colorFilter','typeFilter','costFilter'].forEach(id=>$('#'+id).addEventListener('change',applyCardSearch));
+    $('#clearCardFilters').addEventListener('click',()=>{cardSearchComposing=false;$('#cardSearch').value='';['setFilter','colorFilter','typeFilter','costFilter'].forEach(id=>$('#'+id).value='');applyCardSearch()});
+    $$('.view-toggle button').forEach(button=>button.addEventListener('click',()=>{syncCardSearch();cardView=button.dataset.view;renderCards()}));
+    $('#loadMoreCards').addEventListener('click',()=>{if(!syncCardSearch())cardPage++;renderCards()});
     $('#deckListPicker').addEventListener('change',event=>{if(event.target.id==='deckListSelect'&&currentDeck){const list=currentDeck.lists[Number(event.target.value)];if(list){currentList=list;renderDeckModal(false)}}});
     document.addEventListener('click',event=>{
       const more=event.target.closest('[data-usage-more]');if(more){chartExpanded=!chartExpanded;renderChart(searchableDecks());return}

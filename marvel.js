@@ -10,6 +10,13 @@
   const AUTO_KEY='metalab-auto-update';
   let cardRequestEpoch=0,uiLang='zh-cn',deckQuery='',cardQuery='',cardPage=1,cardView='image',deckView='image';
   let currentDeck=null,currentList=null,currentDeckTab='list',currentCard=null,toastTimer=null;
+  let cardTextLanguage='';
+  let cardSearchTimer=null,cardSearchComposing=false,lastCardSearchKey='';
+  const cardSearchCache=new WeakMap();
+  const cancelCardSearch=()=>{clearTimeout(cardSearchTimer);cardSearchTimer=null;};
+  function queueCardSearch(){cancelCardSearch();cardQuery=$('#cardSearch').value;if(cardSearchComposing)return;if(!cardQuery.trim()){cardPage=1;renderCards();return;}cardSearchTimer=setTimeout(()=>{cardSearchTimer=null;cardPage=1;renderCards();},150);}
+  const normalizeCardHaystack=value=>String(value??'').normalize('NFKC').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]/gu,'');
+  function cardSearchEntry(card){let entry=cardSearchCache.get(card);if(!entry){const fields=[card.code,...Object.values(card.names||{}),...Object.values(card.effects||{}),...Object.values(card.traits||{}),card.color,normalizeColor(card.color),card.rarity],raw=fields.join(' ');entry={fields,haystack:normalizeCardHaystack(raw),fallback:raw.toLowerCase()};cardSearchCache.set(card,entry);}return entry;}
 
   // TRANSLATIONS
   const copy={
@@ -51,9 +58,9 @@
   const langKey=()=>uiLang==='ja'?'en':uiLang;
   const cardLocale=card=>[langKey(),'en','zh-cn','zh'].find(locale=>!isCopiedLocale(card,locale)&&card?.names?.[locale]&&(card?.images?.[locale]||card?.large?.[locale]||card?.fallback?.[locale]))||'en';
   const cardName=card=>card?.names?.[cardLocale(card)]||card?.names?.en||card?.code||'—';
-  const cardTextLocale=(card,field='effects')=>[langKey(),cardLocale(card),'en','zh-cn','zh'].find(locale=>!isCopiedLocale(card,locale)&&typeof card?.[field]?.[locale]==='string'&&card[field][locale].trim())||cardLocale(card);
-  const cardEffect=card=>card?.effects?.[cardTextLocale(card)]||'—';
-  const cardTrait=card=>card?.traits?.[cardTextLocale(card,'traits')]||'—';
+  const cardTextLocale=(card,field='effects',preference='')=>[preference||langKey(),cardLocale(card),'en','zh-cn','zh'].find(locale=>!isCopiedLocale(card,locale)&&typeof card?.[field]?.[locale]==='string'&&card[field][locale].trim())||cardLocale(card);
+  const cardEffect=(card,preference='')=>card?.effects?.[cardTextLocale(card,'effects',preference)]||'—';
+  const cardTrait=(card,preference='')=>card?.traits?.[cardTextLocale(card,'traits',preference)]||'—';
   const cardImage=(card,large=false)=>{const locale=cardLocale(card),key=card?.fallback?.[locale];if(key&&cachedImageKeys.has(key))return `marvel-cards/${encodeURIComponent(key)}.webp`;return card?.[large?'large':'images']?.[locale]||card?.images?.[locale]||''};
   const unverifiedLocaleNote=card=>{const locale=langKey();if(!isCopiedLocale(card,locale))return'';const requested=locale==='zh'?'ZH-TW':locale.toUpperCase();return uiLang==='en'?` · COLLECTED ${requested} UNVERIFIED; RETAINED ZH-CN`:uiLang==='ja'?` · 収録${requested}は未確認・保持した簡体字原文を表示`:uiLang==='zh'?` · 目前收錄未核驗${requested}；顯示保留的簡中原文`:` · 当前收录未核验${requested}；显示保留的简中原文`};
   const displayDate=value=>String(value||'—').replace(/-/g,'.');
@@ -63,7 +70,7 @@
   const attendance=event=>event.players?`${event.players} ${uiLang==='en'?'players':'人'}`:(uiLang==='ja'?'参加人数未公開':uiLang==='en'?'attendance not published':uiLang==='zh'?'參賽人數未公開':'参赛人数未公开');
   const showToast=message=>{const toast=$('#toast');toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2800)};
   const openModal=id=>{$('#'+id).classList.add('open');document.body.style.overflow='hidden'};
-  const closeModal=id=>{if(id==='cardModal'){cardRequestEpoch++;currentCard=null}$('#'+id)?.classList.remove('open');if(!$('.modal.open'))document.body.style.overflow=''};
+  const closeModal=id=>{if(id==='cardModal'){cardRequestEpoch++;currentCard=null;cardTextLanguage=''}$('#'+id)?.classList.remove('open');if(!$('.modal.open'))document.body.style.overflow=''};
 
   function setLanguage(value){
     uiLang=copy[value]?value:'zh-cn';document.documentElement.lang=uiLang==='zh-cn'?'zh-Hans':uiLang==='zh'?'zh-Hant':uiLang;
@@ -186,29 +193,35 @@
     select.value=rarities.includes(selected)?selected:'';
   }
   function filteredCards(){
-    const set=$('#setFilter').value,color=$('#colorFilter').value,level=$('#levelFilter').value,rarity=$('#rarityFilter').value,query=cardQuery.trim().toLowerCase();
+    const set=$('#setFilter').value,color=$('#colorFilter').value,level=$('#levelFilter').value,rarity=$('#rarityFilter').value,query=cardQuery.trim().toLowerCase(),api=window.MetaSearch,variants=api?.queryVariants?.(query),multiWord=query.split(/\s+/).length>1;
     return cards.filter(card=>{
       if(set&&card.series!==set)return false;if(color&&normalizeColor(card.color)!==normalizeColor(color))return false;if(level&&String(card.level)!==level)return false;if(rarity&&card.rarity!==rarity)return false;
-      const fields=[card.code,...Object.values(card.names||{}),...Object.values(card.effects||{}),...Object.values(card.traits||{}),card.color,normalizeColor(card.color),card.rarity];
-      return !query||(window.MetaSearch?window.MetaSearch.matches(query,fields):fields.join(' ').toLowerCase().includes(query));
+      if(!query)return true;const entry=cardSearchEntry(card);
+      if(variants){if(variants.some(variant=>entry.haystack.includes(variant)))return true;return multiWord?api.matches(query,entry.fields):false;}
+      return api?api.matches(query,entry.fields):entry.fallback.includes(query);
     });
   }
   function freshImageUrl(value){try{const expires=Number(new URL(value,location.href).searchParams.get('e'));return !expires||expires*1000>Date.now()}catch(error){return false}}
   async function imageError(event){const img=event.currentTarget,card=img.dataset.cardId?cards.find(item=>item.id===img.dataset.cardId):cardMap.get(img.dataset.cardCode||img.closest?.('[data-card-code]')?.dataset.cardCode);if(!card){img.style.opacity='.18';return}const locale=cardLocale(card),before=img.src,cardId=img.dataset.cardId||card.id,modalRequest=img.id==='cardModalImage'?cardRequestEpoch:null;let remote=card.images?.[locale]||card.large?.[locale];if(remote&&freshImageUrl(remote)&&!img.dataset.fallback&&remote!==before){img.dataset.fallback='1';img.src=remote;return}if(!img.dataset.signatureRefreshed){img.dataset.signatureRefreshed='1';let pending=imageRefreshes.get(locale);if(!pending){pending=fetchOfficialLanguage(apiLanguage[locale]).then(payload=>{mergeOfficial(payload,apiLanguage[locale]);return true}).catch(()=>false).finally(()=>imageRefreshes.delete(locale));imageRefreshes.set(locale,pending)}await pending;if(img.src!==before||img.isConnected===false||img.dataset.cardId&&img.dataset.cardId!==cardId||modalRequest!==null&&(modalRequest!==cardRequestEpoch||currentCard?.id!==cardId||!$('#cardModal').classList.contains('open')))return;remote=card.images?.[locale]||card.large?.[locale];if(remote&&freshImageUrl(remote)&&remote!==img.src&&cardLocale(card)===locale){img.src=remote;img.style.opacity='';return}}img.style.opacity='.18';img.alt=card.code+' · image unavailable';}
-  function renderCards(){if(!pageAllows('cards'))return;
+  function renderCards(){cancelCardSearch();if(!pageAllows('cards')||cardSearchComposing)return;cardQuery=$('#cardSearch').value;const searchKey=JSON.stringify([cardQuery,$('#setFilter').value,$('#colorFilter').value,$('#levelFilter').value,$('#rarityFilter').value]);if(searchKey!==lastCardSearchKey)cardPage=1;lastCardSearchKey=searchKey;
     const results=filteredCards(),shown=results.slice(0,cardPage*56),grid=$('#cardGrid');grid.classList.toggle('name-view',cardView==='name');
     grid.innerHTML=shown.map(card=>`<button class="card-item" data-card-id="${esc(card.id)}"><img src="${esc(cardImage(card))}" data-card-id="${esc(card.id)}" alt="${esc(cardName(card))}" loading="lazy"><b>${esc(cardName(card))}</b><small>${esc(card.code)} · ${esc(colorLabel(card.color))} · LV ${esc(card.level)} · ${esc(card.rarity)}</small><span class="name-effect">${esc(cardEffect(card))}</span></button>`).join('');
     grid.querySelectorAll('img').forEach(img=>img.addEventListener('error',imageError));
     $('#cardResultCount').textContent=uiLang==='ja'?`${results.length.toLocaleString()}件中 ${shown.length.toLocaleString()}件を表示`:uiLang==='en'?`SHOWING ${shown.length.toLocaleString()} OF ${results.length.toLocaleString()} PRINTS`:`显示 ${shown.length.toLocaleString()} / ${results.length.toLocaleString()} 张官方卡图记录`;
     $('#loadMoreCards').hidden=shown.length>=results.length;$$('.view-toggle button').forEach(button=>button.classList.toggle('active',button.dataset.view===cardView));
   }
+  function renderCardTextSelector(available,selected,onChange){
+    let host=$('#cardTextControl');if(!host){host=document.createElement('div');host.id='cardTextControl';host.style.cssText='margin:16px 0;min-width:0';const label=document.createElement('label');label.htmlFor='cardTextLanguage';label.style.cssText='display:block;margin-bottom:7px;font-size:13px';label.dataset.cardTextLabel='';const select=document.createElement('select');select.id='cardTextLanguage';select.style.cssText='display:block;width:100%;max-width:100%;min-height:44px;padding:9px 12px;background:#17131a;color:#f4f0f5;border:1px solid #62515f;border-radius:7px;font:inherit;font-size:14px';const note=document.createElement('p');note.id='cardTextLanguageStatus';note.setAttribute('role','status');note.style.cssText='margin:7px 0 0;color:#bcb3c0;font-size:12px;line-height:1.6;overflow-wrap:anywhere';select.setAttribute('aria-describedby',note.id);host.append(label,select,note);$('#cardModal .effect-panel').before(host);}
+    const lang=document.documentElement.lang||'',copy=lang.startsWith('en')?{label:'Card text language',missing:'not collected',none:'Original text not collected',note:'Only collected original text can be selected. Artwork and interface language stay unchanged.'}:lang.startsWith('ja')?{label:'カード本文の言語',missing:'未収録',none:'原文未収録',note:'収録済みの原文のみ選択できます。画像と画面の言語は変更しません。'}:lang==='zh-Hant'?{label:'卡文語言',missing:'尚未收錄',none:'原文尚未收錄',note:'只切換此卡已收錄的原文；卡圖與介面語言保持不變。未收錄的語言暫不可選。'}:{label:'卡文语言',missing:'尚未收录',none:'原文尚未收录',note:'只切换此卡已收录的原文；卡图与界面语言保持不变。未收录的语言暂不可选。'},select=host.querySelector('select');host.querySelector('[data-card-text-label]').textContent=copy.label;select.setAttribute('aria-label',copy.label);select.replaceChildren();for(const [value,name]of[['en','English'],['ja','日本語'],['zh-cn','简体中文'],['zh','繁體中文']]){const option=document.createElement('option');option.value=value;option.disabled=!available.includes(value);option.textContent=name+(option.disabled?' · '+copy.missing:'');select.append(option);}select.disabled=!available.length;if(!available.length){const option=document.createElement('option');option.value='';option.textContent=copy.none;select.prepend(option);}select.value=available.includes(selected)?selected:available[0]||'';host.querySelector('p').textContent=copy.note;select.onchange=()=>{if(available.includes(select.value))onChange(select.value);};
+  }
   function openCard(reference,open=true){
-    const card=cards.find(item=>item.id===reference)||cardMap.get(reference);if(!card){showToast(uiLang==='en'?'Card data not found.':'没有找到这张卡的资料。');return}currentCard=card;cardRequestEpoch++;
+    const card=cards.find(item=>item.id===reference)||cardMap.get(reference);if(!card){showToast(uiLang==='en'?'Card data not found.':'没有找到这张卡的资料。');return}if(currentCard?.id!==card.id)cardTextLanguage='';currentCard=card;cardRequestEpoch++;
     $('#cardModalImage').src=cardImage(card,true)||cardImage(card);$('#cardModalImage').dataset.cardId=card.id;delete $('#cardModalImage').dataset.fallback;delete $('#cardModalImage').dataset.signatureRefreshed;$('#cardModalImage').style.opacity='';$('#cardModalImage').alt=cardName(card);$('#cardModalImage').onerror=imageError;
     $('#cardModalCode').textContent=`${card.code} · ${card.series} · ${card.rarity} · ART ${cardLocale(card).toUpperCase()} · TEXT ${cardTextLocale(card).toUpperCase()} · TRAITS ${cardTextLocale(card,'traits').toUpperCase()}${unverifiedLocaleNote(card)}`;$('#cardModalName').textContent=cardName(card);
     const badges=[colorLabel(card.color),`LV ${card.level}`,card.power&&`POWER ${card.power}`,card.range&&`R ${card.range}`,card.type].filter(Boolean);$('#cardModalBadges').innerHTML=badges.map(value=>`<span>${esc(value)}</span>`).join('');
-    $('#cardModalEffect').textContent=cardEffect(card);$('#cardModalTrait').textContent=cardTrait(card);if(open)openModal('cardModal');
+    renderModalCardText(card);if(open)openModal('cardModal');
   }
+  function renderModalCardText(card){if(currentCard!==card)return;const available=['en','ja','zh-cn','zh'].filter(locale=>!isCopiedLocale(card,locale)&&[card.effects?.[locale],card.traits?.[locale]].some(value=>typeof value==='string'&&value.trim())),selected=cardTextLocale(card,'effects',cardTextLanguage);$('#cardModalEffect').textContent=cardEffect(card,cardTextLanguage);$('#cardModalTrait').textContent=cardTrait(card,cardTextLanguage);$('#cardModalName').textContent=card.names?.[selected]||cardName(card);$('#cardModalCode').textContent=`${card.code} · ${card.series} · ${card.rarity} · ART ${cardLocale(card).toUpperCase()} · TEXT ${selected.toUpperCase()} · TRAITS ${cardTextLocale(card,'traits',cardTextLanguage).toUpperCase()}${unverifiedLocaleNote(card)}`;renderCardTextSelector(available,selected,value=>{if(currentCard!==card||!$('#cardModal').classList.contains('open'))return;cardTextLanguage=value;renderModalCardText(card);});}
 
   // AUXILIARY SECTIONS
   function renderRuleVideos(){if(!pageAllows('rules'))return;$('#ruleVideos').innerHTML=(D.videos.rules||[]).map(video=>`<article><iframe src="https://www.youtube-nocookie.com/embed/${esc(video.id)}" title="${esc(video.title)}" loading="lazy" allowfullscreen></iframe><h4>${esc(video.title)}</h4></article>`).join('')}
@@ -248,7 +261,7 @@
     payload.list.forEach(raw=>{
       const bucket=`${raw.card_no}|${raw.rarity}`,keyId=raw.image?.key;let card=(buckets.get(bucket)||[]).find(item=>!used.has(item)&&keyId&&item.fallback?.[key]===keyId)||cards.find(item=>!used.has(item)&&raw.id!=null&&item.id===`live-${language}-${raw.id}`);
       if(!card){if(!raw.card_no||raw.id==null)return;card={id:`live-${language}-${raw.id}`,code:raw.card_no,series:raw.product_series,rarity:raw.rarity,level:Number(raw.level)||0,range:Number(raw.attack_range)||0,power:Number(raw.power)||0,color:raw.attribute,type:raw.card_type,names:{},effects:{},traits:{},images:{},large:{},fallback:{}};cards.push(card);(buckets.get(bucket)||buckets.set(bucket,[]).get(bucket)).push(card)}
-      used.add(card);card.series=raw.product_series||card.series;card.level=Number(raw.level)||card.level;card.range=Number(raw.attack_range)||card.range;card.power=Number(raw.power)||card.power;card.color=normalizeColor(raw.attribute||card.color);card.type=raw.card_type||card.type;
+      used.add(card);cardSearchCache.delete(card);card.series=raw.product_series||card.series;card.level=Number(raw.level)||card.level;card.range=Number(raw.attack_range)||card.range;card.power=Number(raw.power)||card.power;card.color=normalizeColor(raw.attribute||card.color);card.type=raw.card_type||card.type;
       if(typeof raw.name==='string'&&raw.name.trim())card.names[key]=raw.name;if(typeof raw.effect==='string'&&raw.effect.trim())card.effects[key]=raw.effect;if(typeof raw.feature==='string'&&raw.feature.trim())card.traits[key]=raw.feature;card.images[key]=raw.image?.variants?.small?.url||raw.image?.url||card.images[key];card.large[key]=raw.image?.variants?.medium?.url||raw.image?.variants?.large?.url||raw.image?.url||card.large[key];card.fallback[key]=raw.image?.key||card.fallback[key];
     });
     cardMap=pickCanonical(cards);
@@ -279,9 +292,9 @@
     $('#deckListPicker').addEventListener('change',event=>{if(event.target.id!=='marvelDeckListSelect'||!currentDeck)return;const index=Number(event.target.value);if(!Number.isInteger(index)||index<0||index>=currentDeck.lists.length)return;currentList=currentDeck.lists[index];renderDeckDetail();});
     $('#menuBtn').addEventListener('click',()=>$('#nav').classList.toggle('open'));$$('#nav a').forEach(link=>link.addEventListener('click',()=>$('#nav').classList.remove('open')));
     $('#deckSearch').addEventListener('input',event=>{deckQuery=event.target.value;renderDecks()});$('#clearDeckSearch').addEventListener('click',()=>{deckQuery='';$('#deckSearch').value='';renderDecks();$('#deckSearch').focus()});
-    $('#cardSearch').addEventListener('input',event=>{cardQuery=event.target.value;cardPage=1;renderCards()});
+    $('#cardSearch').addEventListener('compositionstart',()=>{cardSearchComposing=true;cancelCardSearch();});$('#cardSearch').addEventListener('compositionend',()=>{cardSearchComposing=false;queueCardSearch();});$('#cardSearch').addEventListener('input',event=>{cardQuery=event.target.value;if(event.isComposing||cardSearchComposing){cancelCardSearch();return;}queueCardSearch();});
     ['setFilter','colorFilter','levelFilter','rarityFilter'].forEach(id=>$('#'+id).addEventListener('change',()=>{cardPage=1;renderCards()}));
-    $('#clearFilters').addEventListener('click',()=>{cardQuery='';$('#cardSearch').value='';['setFilter','colorFilter','levelFilter','rarityFilter'].forEach(id=>$('#'+id).value='');cardPage=1;renderCards()});
+    $('#clearFilters').addEventListener('click',()=>{cardSearchComposing=false;cancelCardSearch();cardQuery='';$('#cardSearch').value='';['setFilter','colorFilter','levelFilter','rarityFilter'].forEach(id=>$('#'+id).value='');cardPage=1;renderCards()});
     $$('.view-toggle button').forEach(button=>button.addEventListener('click',()=>{cardView=button.dataset.view;renderCards()}));$('#loadMoreCards').addEventListener('click',()=>{cardPage++;renderCards()});
     document.addEventListener('click',event=>{
       const eventList=event.target.closest('[data-event-id]');if(eventList){const tournament=D.tournaments.find(item=>item.id===eventList.dataset.eventId),list=tournament?.lists[Number(eventList.dataset.eventList)];if(list){openDeck(list.archetype);currentList=currentDeck.lists.find(item=>item.event.id===tournament.id&&item.eventIndex===Number(eventList.dataset.eventList))||currentList;renderDeckModal(false)}return}
