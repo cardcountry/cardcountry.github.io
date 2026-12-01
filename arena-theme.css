@@ -8,6 +8,8 @@ html[data-page-view] ::selection,body[data-home-page] ::selection{color:#fff3f4;
 html[data-page-view] .ml-site-header{background:#09090dee!important;border-top:2px solid color-mix(in srgb,var(--ml-accent) 80%,#463039)!important;border-bottom:1px solid #343039!important;box-shadow:0 9px 30px #0003;backdrop-filter:blur(16px)}
 html[data-page-view] .ml-site-header .ml-site-brand b{font-family:var(--arena-display);font-weight:850;letter-spacing:.08em;color:#faf9fb}
 html[data-page-view] .ml-brand-symbol{border-color:color-mix(in srgb,var(--ml-accent) 60%,#6b535d);box-shadow:0 0 18px color-mix(in srgb,var(--ml-accent) 16%,transparent),inset 0 0 14px #ff657414}
+html[data-page-view] .ml-brand-symbol{background:radial-gradient(circle,#ff465a 0 6px,transparent 7px)}
+html[data-page-view] .ml-brand-symbol:after{border-color:#cf6275}
 html[data-page-view] .ml-site-header .ml-header-nav a{font-weight:650;color:#bfc0c8;transition:color .18s,background .18s,border-color .18s}
 html[data-page-view] .ml-site-header .ml-header-nav a:hover{color:#ffffff;background:#ffffff06}
 html[data-page-view] .ml-site-header .ml-header-nav a[aria-current=page]{color:var(--ml-accent);background:color-mix(in srgb,var(--ml-accent) 10%,#1c1117);border-color:color-mix(in srgb,var(--ml-accent) 45%,#4e2c36);text-shadow:none}
@@ -339,3 +341,238 @@ html[data-page-view] .list-composition :is(h4,.composition-chips small),html[dat
 
 /* Pagination engines hide this control when no further results remain. */
 .load-more[hidden]{display:none!important}
+
+/* ── ARENA / COMPETITION EDITION ──────────────────────────────────────────
+   Static shared chrome. Motion is a separate opt-in layer. These rules frame
+   information without tinting printed art, deck colours or result states. */
+html[data-page-view],
+body[data-records-page]{
+ --arena-energy:#ff3558;
+ --arena-energy-edge:#ad2944;
+ --arena-plate:#111217;
+ --arena-plate-raised:#191a21;
+ --arena-hud-line:#51404b;
+}
+
+/* A crisp broadcast-style masthead keeps the tested navigation dimensions. */
+html[data-page-view] .ml-site-header{
+ background:linear-gradient(110deg,#0b0c11 10%,#141117 72%,#261019)!important;
+ border-bottom-color:#a12944!important;
+ box-shadow:0 1px 0 #ff35583d,0 10px 26px #0005;
+}
+html[data-page-view] .ml-site-header::after{
+ content:"";
+ position:absolute;
+ left:0;
+ bottom:-1px;
+ width:clamp(72px,24vw,320px);
+ height:2px;
+ background:linear-gradient(90deg,#ff3558 0 65%,#ff355800);
+ pointer-events:none;
+}
+html[data-page-view] .ml-site-header :is(#uiLang,#menuBtn,.ml-header-game){
+ border-radius:3px;
+ border-color:#5d3c49;
+ background:#101116;
+}
+html[data-page-view] .ml-site-header .ml-header-nav a{
+ border-radius:2px;
+ letter-spacing:.035em;
+}
+html[data-page-view] .ml-site-header .ml-header-nav a[aria-current=page]{
+ color:#fff5f7;
+ background:linear-gradient(110deg,#af1637,#6e142c);
+ border-color:#ff4d6c;
+ box-shadow:inset 3px 0 0 #ff6683;
+}
+html[data-page-view] .ml-site-header .ml-header-nav.open{
+ border-radius:4px;
+ border-top:2px solid #ed3153!important;
+ background:linear-gradient(145deg,#1d121a,#101116)!important;
+}
+
+/* Category covers use clipped outer corners; content keeps its safe padding. */
+html[data-page-view] .ml-overview-hero{
+ border-radius:0;
+ border-color:#9c2d46;
+ clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+ background:
+  linear-gradient(135deg,transparent calc(100% - 19px),#fa3657 calc(100% - 18px),#fa3657 calc(100% - 16px),transparent calc(100% - 15px)),
+  radial-gradient(ellipse at 88% 30%,#d81c3b2b,transparent 53%),
+  linear-gradient(112deg,#21121b,#101116 66%);
+ box-shadow:inset 4px 0 0 #f32950,inset 0 1px 0 #ff7b8b29,0 22px 46px #0005;
+}
+html[data-page-view] .ml-overview-hero::before{
+ border-left-color:#ff426350;
+ border-right-color:#ff426322;
+ background:repeating-linear-gradient(90deg,#ff33500b 0 1px,transparent 1px 32px);
+}
+html[data-page-view] .ml-overview-hero::after{
+ color:#ff355816;
+ -webkit-text-stroke:1px #ff355822;
+ font-style:italic;
+}
+html[data-page-view] .ml-overview-hero .ml-kicker{
+ color:#ffb4c3;
+ font-weight:800;
+ letter-spacing:.14em;
+}
+html[data-page-view] .ml-overview-hero .ml-kicker::before{
+ width:30px;
+ height:4px;
+ background:linear-gradient(90deg,#ff3558 0 70%,transparent 70% 78%,#ff3558 78%);
+ box-shadow:none;
+ transform:skewX(-24deg);
+}
+html[data-page-view] :is(.ml-overview-hero h1,.ml-page-title){
+ color:#fff8fb!important;
+ font-weight:900!important;
+ text-shadow:none;
+}
+html[data-page-view] .ml-page-heading:not(.ml-return)::after{
+ height:2px;
+ background:linear-gradient(90deg,#ff3558 0 58px,#713044 58px 25%,#46323d 25% 80%,transparent);
+}
+
+/* Short entry cards carry the cut-corner motif without clipping form panels. */
+html[data-page-view] .ml-topic-card{
+ border-radius:0;
+ border-color:#583744;
+ clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+ background:linear-gradient(115deg,#1c151d,#121319 72%);
+ box-shadow:inset 0 1px 0 #ff4d6c1c;
+}
+html[data-page-view] .ml-topic-card::before{
+ color:#df8299;
+ opacity:.8;
+}
+html[data-page-view] .ml-topic-card::after{
+ width:3px;
+ background:#f82b51;
+ opacity:1;
+}
+html[data-page-view] .ml-topic-card:hover,
+html[data-page-view] .ml-topic-card:focus-visible{
+ border-color:#ff496b;
+ background:linear-gradient(115deg,#351624,#17131b 76%);
+ box-shadow:inset 0 0 0 1px #ff496b70;
+}
+html[data-page-view] .ml-topic-card:focus-visible{
+ outline:none;
+ box-shadow:inset 0 0 0 3px #ffe4eb;
+}
+html[data-page-view] .ml-topic-icon{
+ border-radius:2px;
+ border-color:#a73752;
+ background:#361522;
+ color:#ffb3c5;
+}
+html[data-page-view] :is(.ml-recent-list>a,.source-card,.rule-card,.event-card,.placement-card){
+ border-radius:3px;
+ border-color:#593c4a;
+ box-shadow:inset 0 1px 0 #ff69771c,0 4px 0 #0003;
+}
+
+/* Search and analysis plates stay rectangular so controls and menus can spill. */
+html[data-page-view] :is(.deck-finder,.search-panel,.card-toolbar,.meta-panel,.usage-ranking,.matchup-lab,.quality-console,.builder-shell,.smart-builder){
+ border-radius:4px;
+ border-color:#65404e;
+ box-shadow:inset 0 2px 0 #ed2d5152,0 12px 30px #0004;
+}
+html[data-page-view] :is(.card-search,.deck-finder input,.card-extra-filters,.ua-advanced){
+ border-radius:3px;
+ border-color:#65424f;
+ background:#0c0e13;
+}
+html[data-page-view] .card-search{
+ box-shadow:inset 3px 0 0 #d52446;
+}
+html[data-page-view] :is(.card-search,.deck-finder):focus-within{
+ border-color:#ff5a77;
+ box-shadow:inset 3px 0 0 #ff3558,0 0 0 1px #ff355838;
+}
+html[data-page-view] :is(.deck-card,.event-deck-card,.config-card,.search-result-deck,.deck-choice,.list-pick){
+ border-radius:4px;
+ border-color:#60404d;
+ box-shadow:inset 0 1px 0 #f44c681a,0 3px 0 #0004;
+}
+html[data-page-view] :is(.format-tabs,.view-toggle,.deck-tabs,.deck-view-toggle,.builder-mode,.usage-tabs,.part-tabs) button{
+ border-radius:2px;
+}
+html[data-page-view] :is(.format-tabs,.view-toggle,.deck-tabs,.deck-view-toggle,.builder-mode,.usage-tabs,.part-tabs) button.active{
+ color:#fff7fa;
+ background:linear-gradient(110deg,#c71d40,#92132f);
+ border-color:#ff5371;
+ box-shadow:inset 0 -2px 0 #ff6c86;
+}
+
+/* Modal chrome frames the original card and factual badges, never their pixels. */
+html[data-page-view] :is(.modal-card,.modal-shell,.ua-card-dialog){
+ border-radius:4px;
+ border-color:#bd3452;
+ box-shadow:0 0 0 1px #ff35581c,0 30px 80px #000b;
+}
+html[data-page-view] :is(.deck-modal-head,.modal-hero,.ua-modal-head){
+ border-bottom-color:#a12b47;
+ background:linear-gradient(112deg,#25131e,#111218 80%);
+}
+html[data-page-view] :is(.effect-panel,.effect-box,.ua-card-effect-panel){
+ border-radius:3px;
+ border-color:#67414f;
+ background:#0d1015;
+}
+html[data-page-view] :is(.modal-close,.ua-card-dialog-close){
+ border-radius:3px;
+ border-color:#f74465;
+ background:#a71938;
+ color:#fff6f9;
+}
+
+/* News and local records use the same frame; result colours remain untouched. */
+.activity-card,.activity-controls,.activity-coverage{
+ border-radius:4px;
+ border-color:#63414f;
+ box-shadow:inset 0 1px 0 #ff456724;
+}
+body[data-records-page] :is(.record-library,.record-editor,.empty-workspace,.battle-report){
+ border-radius:4px;
+ border-color:#793045;
+ box-shadow:inset 0 2px 0 #e62a4b80,0 12px 30px #0004;
+}
+body[data-records-page] :is(.record-list-item,.view-switch,.icon-picker,.conflict-dialog){
+ border-radius:4px;
+ border-color:#783b50;
+}
+body[data-records-page] .record-card[aria-current=true]{
+ background:linear-gradient(110deg,#301521,#151319);
+ box-shadow:inset 3px 0 0 #f33559;
+}
+body[data-records-page] :is(.page-intro h1,.editor-heading h2){
+ color:#fff4f8;
+ font-weight:900;
+ text-shadow:none;
+}
+@media(max-width:600px){
+ html[data-page-view] .ml-overview-hero{
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+ }
+ html[data-page-view] .ml-site-header::after{width:112px}
+}
+@media print{
+ body[data-records-page] .battle-report{
+  border-radius:0;
+  border-color:#45652d;
+  box-shadow:none;
+ }
+}
+/* The independent recovery entrance shares the arena palette as well. */
+body[data-arena-start]{--bg:#08090c;--surface:#121217;--line:#4b2a34;--ink:#f5f3f7;--muted:#b8aeb9;--lime:#ff465a;background:radial-gradient(ellipse at 85% 0,#6c142528,transparent 52%),var(--bg)}
+body[data-arena-start] .header{border-top:2px solid #ff465a}
+body[data-arena-start] .orbit{border-color:#a94357;background:radial-gradient(circle,#ff465a 0 7px,transparent 8px)}
+body[data-arena-start] .orbit:after{border-color:#ff465a70}
+body[data-arena-start] :is(.game,.personal){border-radius:4px;background:linear-gradient(120deg,#20131b,#101115 78%);border-color:#4b2a34}
+body[data-arena-start] .game{--accent:#ff465a!important}
+body[data-arena-start] .game-symbol{border-radius:3px;background:#190e15}
+body[data-arena-start] :is(.personal-link,.nav a){border-radius:4px;border-color:#6a3442;background:#211219}
+body[data-arena-start] .personal-link strong{color:#ffc3cd}
+body[data-arena-start] :is(.game,.personal-link,.nav a):hover{background:#2a1720;border-color:#ff465a}

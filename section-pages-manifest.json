@@ -5,313 +5,313 @@
       "path": "ptcg.html",
       "game": "ptcg",
       "view": "overview",
-      "bytes": 6230
+      "bytes": 6348
     },
     {
       "path": "ptcg-decks.html",
       "game": "ptcg",
       "view": "decks",
-      "bytes": 81085
+      "bytes": 81203
     },
     {
       "path": "ptcg-cards.html",
       "game": "ptcg",
       "view": "cards",
-      "bytes": 81067
+      "bytes": 81185
     },
     {
       "path": "ptcg-news.html",
       "game": "ptcg",
       "view": "news",
-      "bytes": 4399
+      "bytes": 4517
     },
     {
       "path": "ptcg-usage.html",
       "game": "ptcg",
       "view": "usage",
-      "bytes": 81124
+      "bytes": 81242
     },
     {
       "path": "ptcg-rules.html",
       "game": "ptcg",
       "view": "rules",
-      "bytes": 81073
+      "bytes": 81191
     },
     {
       "path": "ptcg-sources.html",
       "game": "ptcg",
       "view": "sources",
-      "bytes": 81087
+      "bytes": 81205
     },
     {
       "path": "gcg.html",
       "game": "gcg",
       "view": "overview",
-      "bytes": 6780
+      "bytes": 6898
     },
     {
       "path": "gcg-decks.html",
       "game": "gcg",
       "view": "decks",
-      "bytes": 18857
+      "bytes": 18975
     },
     {
       "path": "gcg-cards.html",
       "game": "gcg",
       "view": "cards",
-      "bytes": 18839
+      "bytes": 18957
     },
     {
       "path": "gcg-news.html",
       "game": "gcg",
       "view": "news",
-      "bytes": 4581
+      "bytes": 4699
     },
     {
       "path": "gcg-official.html",
       "game": "gcg",
       "view": "official",
-      "bytes": 18851
+      "bytes": 18969
     },
     {
       "path": "gcg-usage.html",
       "game": "gcg",
       "view": "usage",
-      "bytes": 18896
+      "bytes": 19014
     },
     {
       "path": "gcg-rules.html",
       "game": "gcg",
       "view": "rules",
-      "bytes": 18845
+      "bytes": 18963
     },
     {
       "path": "gcg-sources.html",
       "game": "gcg",
       "view": "sources",
-      "bytes": 18859
+      "bytes": 18977
     },
     {
       "path": "opcg.html",
       "game": "opcg",
       "view": "overview",
-      "bytes": 6254
+      "bytes": 6372
     },
     {
       "path": "opcg-decks.html",
       "game": "opcg",
       "view": "decks",
-      "bytes": 23659
+      "bytes": 23777
     },
     {
       "path": "opcg-cards.html",
       "game": "opcg",
       "view": "cards",
-      "bytes": 23641
+      "bytes": 23759
     },
     {
       "path": "opcg-news.html",
       "game": "opcg",
       "view": "news",
-      "bytes": 4413
+      "bytes": 4531
     },
     {
       "path": "opcg-usage.html",
       "game": "opcg",
       "view": "usage",
-      "bytes": 23698
+      "bytes": 23816
     },
     {
       "path": "opcg-rules.html",
       "game": "opcg",
       "view": "rules",
-      "bytes": 23647
+      "bytes": 23765
     },
     {
       "path": "opcg-sources.html",
       "game": "opcg",
       "view": "sources",
-      "bytes": 23661
+      "bytes": 23779
     },
     {
       "path": "unionarena.html",
       "game": "unionarena",
       "view": "overview",
-      "bytes": 6330
+      "bytes": 6448
     },
     {
       "path": "unionarena-decks.html",
       "game": "unionarena",
       "view": "decks",
-      "bytes": 16454
+      "bytes": 16572
     },
     {
       "path": "unionarena-cards.html",
       "game": "unionarena",
       "view": "cards",
-      "bytes": 16436
+      "bytes": 16554
     },
     {
       "path": "unionarena-news.html",
       "game": "unionarena",
       "view": "news",
-      "bytes": 4500
+      "bytes": 4618
     },
     {
       "path": "unionarena-usage.html",
       "game": "unionarena",
       "view": "usage",
-      "bytes": 16239
+      "bytes": 16357
     },
     {
       "path": "unionarena-rules.html",
       "game": "unionarena",
       "view": "rules",
-      "bytes": 16188
+      "bytes": 16306
     },
     {
       "path": "unionarena-sources.html",
       "game": "unionarena",
       "view": "sources",
-      "bytes": 16202
+      "bytes": 16320
     },
     {
       "path": "riftbound.html",
       "game": "riftbound",
       "view": "overview",
-      "bytes": 6310
+      "bytes": 6428
     },
     {
       "path": "riftbound-decks.html",
       "game": "riftbound",
       "view": "decks",
-      "bytes": 22466
+      "bytes": 22584
     },
     {
       "path": "riftbound-cards.html",
       "game": "riftbound",
       "view": "cards",
-      "bytes": 22448
+      "bytes": 22566
     },
     {
       "path": "riftbound-news.html",
       "game": "riftbound",
       "view": "news",
-      "bytes": 4478
+      "bytes": 4596
     },
     {
       "path": "riftbound-usage.html",
       "game": "riftbound",
       "view": "usage",
-      "bytes": 22505
+      "bytes": 22623
     },
     {
       "path": "riftbound-rules.html",
       "game": "riftbound",
       "view": "rules",
-      "bytes": 22454
+      "bytes": 22572
     },
     {
       "path": "riftbound-sources.html",
       "game": "riftbound",
       "view": "sources",
-      "bytes": 22468
+      "bytes": 22586
     },
     {
       "path": "marvel.html",
       "game": "marvel",
       "view": "overview",
-      "bytes": 6813
+      "bytes": 6931
     },
     {
       "path": "marvel-decks.html",
       "game": "marvel",
       "view": "decks",
-      "bytes": 16429
+      "bytes": 16547
     },
     {
       "path": "marvel-cards.html",
       "game": "marvel",
       "view": "cards",
-      "bytes": 16411
+      "bytes": 16529
     },
     {
       "path": "marvel-news.html",
       "game": "marvel",
       "view": "news",
-      "bytes": 4630
+      "bytes": 4748
     },
     {
       "path": "marvel-events.html",
       "game": "marvel",
       "view": "events",
-      "bytes": 16403
+      "bytes": 16521
     },
     {
       "path": "marvel-usage.html",
       "game": "marvel",
       "view": "usage",
-      "bytes": 16468
+      "bytes": 16586
     },
     {
       "path": "marvel-rules.html",
       "game": "marvel",
       "view": "rules",
-      "bytes": 16417
+      "bytes": 16535
     },
     {
       "path": "marvel-sources.html",
       "game": "marvel",
       "view": "sources",
-      "bytes": 16431
+      "bytes": 16549
     },
     {
       "path": "beyblade.html",
       "game": "beyblade",
       "view": "overview",
-      "bytes": 6869
+      "bytes": 6987
     },
     {
       "path": "beyblade-configs.html",
       "game": "beyblade",
       "view": "configs",
-      "bytes": 14170
+      "bytes": 14288
     },
     {
       "path": "beyblade-parts.html",
       "game": "beyblade",
       "view": "parts",
-      "bytes": 14142
+      "bytes": 14260
     },
     {
       "path": "beyblade-builder.html",
       "game": "beyblade",
       "view": "builder",
-      "bytes": 14182
+      "bytes": 14300
     },
     {
       "path": "beyblade-news.html",
       "game": "beyblade",
       "view": "news",
-      "bytes": 4670
+      "bytes": 4788
     },
     {
       "path": "beyblade-decks.html",
       "game": "beyblade",
       "view": "decks",
-      "bytes": 14168
+      "bytes": 14286
     },
     {
       "path": "beyblade-usage.html",
       "game": "beyblade",
       "view": "usage",
-      "bytes": 14213
+      "bytes": 14331
     },
     {
       "path": "beyblade-sources.html",
       "game": "beyblade",
       "view": "sources",
-      "bytes": 14176
+      "bytes": 14294
     },
     {
       "path": "v22.html",
