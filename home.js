@@ -14,6 +14,8 @@ ja:{eyebrow:'カード / 競技 / 新たな発見',heroTitle:'環境を読む。
 en:{eyebrow:'Cards / Competition / Discovery',heroTitle:'READ THE FIELD.\nPLAY YOUR GAME.',gameTools:'Decks · Cards · Updates',beyTools:'Combos · Parts · Builder',systems:'systems',newsEyebrow:'Public intel / New discoveries'}
 };
 for(const [key,value]of Object.entries(visualCopy))Object.assign(copy[key],value);
+const registrationLabels={'zh-cn':'店家活动报名',zh:'店家活動報名',ja:'店舗イベント参加申込',en:'Store event registration'};
+for(const [lang,label] of Object.entries(registrationLabels))copy[lang].navRegister=label;
 let language='zh-cn',items=null,failed=false;
 const isLanguage=key=>typeof key==='string'&&Object.prototype.hasOwnProperty.call(copy,key);
 function validDate(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value?value:'';}
