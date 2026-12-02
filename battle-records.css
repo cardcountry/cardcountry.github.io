@@ -58,3 +58,39 @@
 /* Explicit opt-in tournament sharing; the local record editor remains independent. */
 .records-groups-link{min-width:130px}.report-actions{flex-wrap:wrap}#shareGroupReport{border-color:#a43d54;background:#381522;color:#ffe5ed}@media(max-width:600px){.intro-actions .records-groups-link{width:100%}.report-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.report-actions .button{min-width:0;white-space:normal;font-size:13px}#shareGroupReport{grid-column:1/-1}}
 @media print{.records-groups-link,#shareGroupReport{display:none!important}}
+
+/* Screen chrome for personal match reports. Saved records, PNG drawing and print rules are unchanged. */
+@media screen{
+ body[data-records-page] .app-header .brand-mark{display:block;flex:0 0 32px;width:32px;height:32px;object-fit:contain;border-radius:3px}
+ body[data-records-page] .brand small{font:650 12px/1.6 var(--font);letter-spacing:.025em;color:#b8c6d8}
+ body[data-records-page] .brand-orbit{box-shadow:none;border-color:#8595ac}
+ body[data-records-page] .page-intro h1{font-size:clamp(34px,4.5vw,52px)}
+ body[data-records-page] .eyebrow{font:650 13px/1.6 var(--font);letter-spacing:.025em}
+ body[data-records-page] .season-summary{background:#161e29;box-shadow:none}
+ body[data-records-page] .season-summary strong{letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+ body[data-records-page] :is(.season-summary small,.backup-note,.pagination-note,.library-heading>span,.record-card-meta,.record-card-footer,.sync-state){font-size:13px;line-height:1.65}
+ body[data-records-page] .season-summary>div:nth-child(3) strong{color:#eef4fc}
+ body[data-records-page] .record-list-item{background:#161e29;border-color:#46556a;border-radius:5px}
+ body[data-records-page] .record-list-item:has(>.record-card[aria-current=true]){border-color:#c9526c}
+ body[data-records-page] .record-list-item>.record-delete{background:#242531;border-color:#475367;color:#ffd0da}
+ body[data-records-page] .record-card-meta b{font-size:12px;letter-spacing:0}
+ body[data-records-page] .record-card-deck{font-size:14px;line-height:1.65}
+ body[data-records-page] .empty-symbol{transform:none}
+ body[data-records-page] .empty-symbol span{background:#222d3c;border-color:#53667f;color:#d3dff0;transform:none}
+ body[data-records-page] .empty-symbol span:first-child{border-color:#c44861;color:#f2f6fc}
+ body[data-records-page] .battle-report{background:#101720;background-image:none;border-color:#586b83;border-radius:5px;box-shadow:none}
+ body[data-records-page] .battle-report:before{display:none}
+ body[data-records-page] .report-topline{font-family:var(--font);font-size:13px;letter-spacing:.025em;color:#c1d0e4;border-color:#4c5d73}
+ body[data-records-page] .report-deck{background:#1c2736;border-color:#465b76}
+ body[data-records-page] .report-deck small{font-size:13px;color:#b9c9de}
+ body[data-records-page] .report-event-meta{color:#bfcee2}
+ body[data-records-page] .report-footer{font-family:var(--font);font-size:12px;letter-spacing:.01em;color:#afc0d7;border-color:#465972}
+ body[data-records-page] :is(.rounds-heading p:not(.eyebrow),.round-editor label,.round-shortcuts>span,.icon-picker-status,.icon-picker-note,.cover-upload>span){font-size:13px;line-height:1.65}
+ body[data-records-page] .round-phase-badge{font-size:13px}
+ body[data-records-page] .top-cut-single button{min-height:44px}
+ body[data-records-page] .delete-record-dialog{background:#171d28;border-color:#955268;color:#f4f7fc}
+ body[data-records-page] .delete-record-dialog p{color:#c5d1e2}
+ body[data-records-page] .icon-picker{box-shadow:0 24px 60px #0008}
+ body[data-records-page] .bey-config-table thead th{font-size:14px}
+}
+@media screen and (max-width:760px){body[data-records-page] .app-header .brand-mark{flex-basis:28px;width:28px;height:28px}}

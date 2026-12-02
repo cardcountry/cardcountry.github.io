@@ -89,3 +89,24 @@ if(view==='overview'){const host=document.querySelector('[data-hub-updates]');if
  for(const modal of dialogs)observer.observe(modal,{attributes:true,attributeFilter:['class']});
  reconcile();
 })();
+
+/* Keep provenance available without placing the full source index above mobile results. */
+(()=>{
+ 'use strict';
+ const html=document.documentElement;
+ if(html.dataset.pageGame!=='ptcg'||html.dataset.pageView!=='decks')return;
+ const words={'zh-cn':'来源与搜索说明',zh:'來源與搜尋說明',en:'Sources and search help',ja:'情報源と検索のヒント'};
+ const language=()=>html.lang.startsWith('en')?'en':html.lang.startsWith('ja')?'ja':html.lang==='zh-Hant'?'zh':'zh-cn';
+ function install(){
+  const host=document.querySelector('.deck-finder');if(!host||host.querySelector('[data-deck-source-details]'))return;
+  const notes=[...host.querySelectorAll('.source-legend,.cross-search-hint')];if(!notes.length)return;
+  const details=document.createElement('details');details.className='ml-search-details';details.dataset.deckSourceDetails='';
+  const summary=document.createElement('summary');summary.textContent=words[language()];
+  const content=document.createElement('div');content.className='ml-search-details-body';details.append(summary,content);
+  for(const note of notes)content.append(note);host.append(details);
+  const update=()=>{summary.textContent=words[language()];};
+  document.addEventListener('metalab:section-language',update);
+  document.getElementById('uiLang')?.addEventListener('change',()=>queueMicrotask(update));
+ }
+ if(document.readyState==='complete')install();else document.addEventListener('DOMContentLoaded',install,{once:true});
+})();
