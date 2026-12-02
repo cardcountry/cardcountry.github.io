@@ -165,3 +165,8 @@ html[data-page-view] .ml-search-details-body :is(.source-legend,.cross-search-hi
 @media print{html[data-page-view] .ml-search-details{display:none}}
 
 html[data-page-view] .ml-brand-logo{display:block;width:32px;height:32px;flex:0 0 32px;object-fit:contain;border-radius:4px} @media(max-width:600px){html[data-page-view] .ml-brand-logo{width:28px;height:28px;flex-basis:28px}}
+
+html[data-page-view] .ml-brand-words{display:grid;gap:3px;min-width:0;line-height:1.05}html[data-page-view] .ml-site-brand .ml-brand-words b{font-size:21px;letter-spacing:-.03em;white-space:nowrap}html[data-page-view] .ml-brand-words small{font:650 11px/1.1 system-ui,sans-serif;letter-spacing:.13em;color:#d18a94}@media(max-width:600px){html[data-page-view] .ml-site-brand .ml-brand-words b{font-size:16px}html[data-page-view] .ml-brand-words small{font-size:10px;letter-spacing:.06em}}@media(max-width:360px){html[data-page-view] .ml-brand-logo{width:24px;height:24px;flex-basis:24px}html[data-page-view] .ml-site-brand{gap:6px}html[data-page-view] .ml-site-brand .ml-brand-words b{font-size:14px}html[data-page-view] .ml-brand-words small{font-size:10px}}
+
+/* Keep the longer Card Country mark and both44px controls inside Bey small screens. */
+@media(max-width:360px){html[data-page-game="beyblade"] .ml-site-header .ml-header-tools{gap:6px!important}html[data-page-game="beyblade"] .ml-site-header #uiLang{width:96px!important;max-width:96px!important;min-width:0}}

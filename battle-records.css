@@ -94,3 +94,36 @@
  body[data-records-page] .bey-config-table thead th{font-size:14px}
 }
 @media screen and (max-width:760px){body[data-records-page] .app-header .brand-mark{flex-basis:28px;width:28px;height:28px}}
+
+/* Match-day report chrome; result, stage, image and print palettes remain independent. */
+@media screen{
+ body[data-records-page] .app-header{background:#0c0f14f5;border-top-color:#de3351;border-bottom-color:#70273c}
+ body[data-records-page] .brand{font-weight:900;letter-spacing:.01em}
+ body[data-records-page] .page-intro>.intro-actions .button.primary{background:#c12b48;border-color:#ef5a75}
+ body[data-records-page] .page-intro .eyebrow{display:inline-flex;max-width:100%;padding:5px 10px;background:#bd2946;color:#fff;font-weight:850;letter-spacing:.035em}
+ body[data-records-page] .page-intro h1{position:relative;padding-left:18px;font-weight:900;letter-spacing:-.035em}
+ body[data-records-page] .page-intro h1::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:7px;background:#e63857}
+ body[data-records-page] .season-summary{border-top:3px solid #cf304e;background:#141820}
+ body[data-records-page] .season-summary strong{font-weight:850}
+ body[data-records-page] .battle-report{--cc-report-pad:clamp(18px,3vw,32px);padding:var(--cc-report-pad);background:#10141c;border-top:4px solid #d43150;border-color:#4e5666;border-top-color:#d43150;border-radius:4px}
+ body[data-records-page] .report-topline{margin:calc(-1 * var(--cc-report-pad)) calc(-1 * var(--cc-report-pad)) 0;padding:13px var(--cc-report-pad);background:#ae243f;color:#fff;border:0;font-weight:800;font-size:13px;letter-spacing:.035em}
+ body[data-records-page] .report-event h2{font-size:clamp(26px,2.6vw,34px);font-weight:850;letter-spacing:-.03em;color:#f7f8fb}
+ body[data-records-page] .report-deck{background:#211b25;border-color:#69404e;border-left:4px solid #d53553;border-radius:4px;box-shadow:3px 3px 0 #050609}
+ body[data-records-page] .report-deck small{color:#d3bec9;font-weight:700}
+ body[data-records-page] .report-scoreline{margin:16px 0 20px;padding:16px;border:1px solid #3f4959;border-radius:4px;background:#181e28}
+ body[data-records-page] .report-score{gap:7px}
+ body[data-records-page] .report-round{min-height:72px;padding-block:15px}
+ body[data-records-page] .report-round-label{font-weight:850}
+ body[data-records-page] .report-order{font-size:13px}
+ body[data-records-page] .view-switch button[aria-pressed=true]{background:#bd2b48;border-color:#eb5873}
+ body[data-records-page] #shareGroupReport{background:#b92a46;border-color:#ec5874;color:#fff}
+ body[data-records-page] .record-list-item:has(>.record-card[aria-current=true]){border-color:#d64562}
+ body[data-records-page] .record-card[aria-current=true]{background:#2c1b27;border-color:#ce3e5a;box-shadow:inset 3px 0 #e23e5c}
+}
+@media screen and (max-width:760px){
+ body[data-records-page] .page-intro h1{padding-left:14px}
+ body[data-records-page] .page-intro h1::before{width:5px}
+ body[data-records-page] .report-scoreline{padding:13px;gap:12px}
+ body[data-records-page] .report-score b{font-size:32px}
+ body[data-records-page] .report-score span{font-size:12px;margin-right:1px}
+}
