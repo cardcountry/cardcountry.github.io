@@ -7,10 +7,10 @@ html[data-arena-motion="on"] .arena-enter{animation:arena-enter .18s ease-out ba
 html[data-arena-motion="on"] :where(button,.btn,.ml-topic-card,.deck-card,.event-deck-card,.config-card,.home-game,.home-action-primary,.home-action-secondary,.home-tool-link){transition:background-color .18s ease,border-color .18s ease,color .18s ease,opacity .18s ease,transform .18s ease}
 html[data-arena-motion="on"] :where(button,.btn,.home-action-primary,.home-action-secondary,.home-tool-link):not(:disabled):active{scale:.99;translate:0 1px}
 html[data-arena-motion="off"] :where(.arena-enter,.ml-topic-card,.deck-card,.event-deck-card,.config-card,.home-game,.home-action-primary,.home-action-secondary,.home-tool-link){animation:none!important;transition:none!important}
-.arena-motion-control{position:fixed;z-index:40;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;height:44px;margin:0;padding:0 12px;box-sizing:border-box;border:1px solid #58677b;border-radius:5px;background:#171f2b;color:#e5edf8;font:650 12px/1.2 system-ui,sans-serif;letter-spacing:0;cursor:pointer;box-shadow:0 3px 10px #0004;touch-action:manipulation}
-.arena-motion-control:hover{border-color:#9cabbf;background:#263348}
-.arena-motion-control[aria-pressed=true]{border-color:#b54a60}
-.arena-motion-control:focus-visible{outline:3px solid #ef667c;outline-offset:3px}
+.arena-motion-control{position:fixed;z-index:40;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;height:44px;margin:0;padding:0 12px;box-sizing:border-box;border:1px solid #3c424c;border-radius:5px;background:#22272e;color:#e8ebef;font:650 14px/1.2 system-ui,sans-serif;letter-spacing:0;cursor:pointer;box-shadow:0 3px 10px #0004;touch-action:manipulation}
+.arena-motion-control:hover{border-color:#68717e;background:#2b3038}
+.arena-motion-control[aria-pressed=true]{border-color:#bf777c}
+.arena-motion-control:focus-visible{outline:3px solid #bf777c;outline-offset:3px}
 .arena-motion-control[hidden]{display:none!important}
 .arena-motion-control svg{display:block;width:17px;height:17px;fill:currentColor;flex:none}
 .arena-motion-clearance{display:block;height:62px;pointer-events:none}

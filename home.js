@@ -15,10 +15,10 @@ en:{brandModule:'TCG DATABASE',eyebrow:'META LAB · CARDS & BEYBLADE',gameTools:
 };
 for(const [key,value]of Object.entries(visualCopy))Object.assign(copy[key],value);
 const arenaCopy={
-'zh-cn':{heroLead:'赛前查卡表，',heroStrike:'赛后记战报。',intro:'查卡表、图鉴与赛事资讯；记录自己的对局。',toolRegister:'活动报名',toolRegisterHint:'店家赛事',toolRecords:'我的战报',toolRecordsHint:'仅存本机',toolsLabel:'常用入口',cardShelf:'卡牌图鉴',cardShelfHint:'点卡图，进入对应图鉴'},
-zh:{heroLead:'賽前查牌組，',heroStrike:'賽後記戰報。',intro:'查牌組、圖鑑與賽事資訊；記錄自己的對局。',toolRegister:'活動報名',toolRegisterHint:'店家賽事',toolRecords:'我的戰報',toolRecordsHint:'僅存本機',toolsLabel:'常用入口',cardShelf:'卡牌圖鑑',cardShelfHint:'點卡圖，進入對應圖鑑'},
-ja:{heroLead:'対戦前はデッキを。',heroStrike:'対戦後は戦績を。',intro:'デッキ・カード・大会情報をゲーム別に。自分の対戦も記録。',toolRegister:'イベント',toolRegisterHint:'店舗参加申込',toolRecords:'自分の戦績',toolRecordsHint:'この端末のみ',toolsLabel:'クイックリンク',cardShelf:'カード図鑑',cardShelfHint:'カード画像から図鑑へ'},
-en:{heroLead:'FIND YOUR DECK.',heroStrike:'RECORD YOUR MATCH.',intro:'Decklists, cards and tournament news, by game.',toolRegister:'Event signup',toolRegisterHint:'Store events',toolRecords:'My records',toolRecordsHint:'On this device',toolsLabel:'Quick links',cardShelf:'Card encyclopedia',cardShelfHint:'Choose a card to browse its game'}
+'zh-cn':{heroLead:'Card Country，',heroStrike:'让每一场对战更精彩。',intro:'查卡表、图鉴与赛事资讯；记录自己的对局。',toolRegister:'活动报名',toolRegisterHint:'店家赛事',toolRecords:'我的战报',toolRecordsHint:'仅存本机',toolsLabel:'常用入口',cardShelf:'卡牌图鉴',cardShelfHint:'点卡图，进入对应图鉴'},
+zh:{heroLead:'Card Country，',heroStrike:'讓每一場對戰更精彩。',intro:'查牌組、圖鑑與賽事資訊；記錄自己的對局。',toolRegister:'活動報名',toolRegisterHint:'店家賽事',toolRecords:'我的戰報',toolRecordsHint:'僅存本機',toolsLabel:'常用入口',cardShelf:'卡牌圖鑑',cardShelfHint:'點卡圖，進入對應圖鑑'},
+ja:{heroLead:'Card Country',heroStrike:'もっと楽しい対戦を。',intro:'デッキ・カード・大会情報をゲーム別に。自分の対戦も記録。',toolRegister:'イベント',toolRegisterHint:'店舗参加申込',toolRecords:'自分の戦績',toolRecordsHint:'この端末のみ',toolsLabel:'クイックリンク',cardShelf:'カード図鑑',cardShelfHint:'カード画像から図鑑へ'},
+en:{heroLead:'Card Country',heroStrike:'Make every match count.',intro:'Decklists, cards and tournament news, by game.',toolRegister:'Event signup',toolRegisterHint:'Store events',toolRecords:'My records',toolRecordsHint:'On this device',toolsLabel:'Quick links',cardShelf:'Card encyclopedia',cardShelfHint:'Choose a card to browse its game'}
 };
 for(const [key,value]of Object.entries(arenaCopy))Object.assign(copy[key],value);
 const registrationLabels={'zh-cn':'店家活动报名',zh:'店家活動報名',ja:'店舗イベント参加申込',en:'Store event registration'};
@@ -38,6 +38,7 @@ select?.addEventListener('change',()=>setLanguage(select.value));setLanguage(lan
 if(root)fetch('activity-feed.json?v=2026110801',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{if(data.schemaVersion!==1||!Array.isArray(data.items))throw Error('Invalid feed');items=data.items;renderRecent();}).catch(()=>{failed=true;renderRecent();});
 window.MetaLabHome={selectRecent,categoryNews,dated,setLanguage};
 })();
+
 
 
 

@@ -13,7 +13,7 @@
 .battle-icons{display:inline-flex;align-items:center;justify-content:flex-start;gap:4px;min-width:0;vertical-align:middle;flex-shrink:0}.battle-icon{position:relative;display:inline-grid;place-items:center;flex:0 0 30px;width:30px;height:42px;overflow:hidden;border:1px solid #425361;border-radius:5px;background:#111b24;isolation:isolate}.battle-icon img{position:relative;display:block;width:100%;height:100%;min-width:0;object-fit:contain;z-index:1}.battle-icon-fallback{position:absolute;inset:0;display:none;place-items:center;color:#b4c5d1;font:750 10px/1.1 ui-monospace,monospace;z-index:0}.battle-icon.is-unavailable .battle-icon-fallback,.battle-icon.empty-icon{display:grid;color:#a7b9c6;font:750 11px/1.1 ui-monospace,monospace}.battle-icon.empty-icon{border-style:dashed;background:#18232d}.report-deck{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}.report-deck-copy{min-width:0}.my-deck-icons .battle-icon{width:40px;height:56px;flex-basis:40px}.report-matchup{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:9px;min-width:0}.opponent-icons .battle-icon{width:34px;height:46px;flex-basis:34px}.report-opponent{min-width:0}.report-round-label{overflow-wrap:anywhere}.report-order{display:grid;place-items:center;min-height:32px;padding:4px;border:1px solid #445566;border-radius:4px;font-size:12px;text-align:center;line-height:1.3;white-space:nowrap}.report-order.order-first{color:#a8ceff;border-color:#37679d;background:#122a47}.report-order.order-second{color:#ffc08a;border-color:#9c5f29;background:#3a2413}.report-order.order-unknown{color:#a7b7c3;background:#1a2530;border-color:#465462}
 .icon-editor{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid #3c5141;border-radius:7px;background:#121d17}.icon-editor-copy{min-width:0}.icon-editor-copy strong,.icon-editor-copy small{display:block;overflow-wrap:anywhere}.icon-editor-copy strong{font-size:14px;color:#dae9d3}.icon-editor-copy small{font-size:12px;color:#a1b49a;line-height:1.5;margin-top:3px}.icon-editor-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-width:0;flex-wrap:wrap}.icon-editor-actions .button{font-size:13px}.editor-icon-preview .battle-icon{width:30px;height:42px;flex-basis:30px}.round-icon-editor{grid-column:1/-1;padding:7px 8px;background:#101b14}.round-icon-editor .icon-editor-copy{display:none}.round-icon-editor.icon-editor{display:flex;justify-content:space-between;gap:9px}.round-icon-editor .icon-editor-actions .button{padding:8px 12px}.round-icon-editor .text-button{font-size:12px;padding-inline:8px}
 .icon-picker{width:min(760px,calc(100vw - 24px));max-height:min(850px,92dvh);padding:22px;border:1px solid #688456;border-radius:14px;background:#0e1812;color:#e9f2e5;overflow:auto;overscroll-behavior:contain}.icon-picker::backdrop{background:#020609ce;backdrop-filter:blur(7px)}.icon-picker-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.icon-picker-heading h2{margin:0;font-size:24px;line-height:1.4}.icon-picker-heading .eyebrow{margin-bottom:5px}.icon-picker-heading>button{display:grid;place-items:center;flex:0 0 44px;min-width:44px;min-height:44px;border:1px solid #3f5743;border-radius:7px;background:#152219;color:#d4e6ca;font-size:26px;line-height:1}.icon-picker-note{font-size:13px;line-height:1.7;color:#adbf9f;margin:12px 0}.icon-picker-selected{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid #354b34;border-radius:8px;background:#142010;min-height:66px}.icon-selection-empty{display:flex;align-items:center;color:#a8be9d;font-size:13px;line-height:1.6}.icon-selected-chip{display:flex;align-items:center;gap:7px;min-width:0;max-width:100%;flex:0 1 calc(50% - 4px);min-height:44px;padding:5px 8px;border:1px solid #688e42;border-radius:6px;background:#26371b;color:#e5f2da;font-size:12px;text-align:left}.icon-selected-chip>span:not(.battle-icons){overflow-wrap:anywhere;min-width:0}.icon-remove-mark{margin-left:auto;font-size:20px;color:#bed1ae}.icon-picker-search{display:flex;align-items:stretch;gap:8px;margin:15px 0 10px}.icon-picker-search>label{flex:1;min-width:0}.icon-picker-search input{display:block;width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid #456043;border-radius:6px;background:#07120b;color:#f2f7ed;font-size:16px;line-height:1.5}.icon-picker-search .button{font-size:13px;flex:0 0 auto}.icon-picker-status{font-size:13px;line-height:1.6;color:#b2c6a5;margin:8px 0 12px}.icon-picker-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.icon-option{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-width:0;min-height:120px;padding:9px 6px;border:1px solid #344d36;border-radius:8px;background:#131f16;color:#dcebd5;font-size:13px;text-align:center;line-height:1.5}.icon-option[aria-pressed=true]{border-color:#b3ff49;background:#2c421d;box-shadow:inset 0 0 0 1px #b3ff49}.icon-option>.battle-icons .battle-icon{width:43px;height:60px;flex-basis:43px}.icon-option>span:not(.battle-icons){overflow-wrap:anywhere;min-width:0}.icon-picker-empty{grid-column:1/-1;color:#afc39f;padding:18px 8px;font-size:14px;line-height:1.8}.icon-picker-footer{position:sticky;bottom:-22px;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:20px;padding:14px 0 2px;background:#0e1812f5;border-top:1px solid #3c5438;backdrop-filter:blur(12px)}.icon-picker-footer>.text-button{margin-right:auto}.icon-picker #iconPickerMore{display:flex;margin:14px auto 0}.icon-picker [hidden]{display:none!important}
-@media screen{.battle-report{border-color:#3c5263;background:linear-gradient(#afc3d205 1px,transparent 1px),linear-gradient(90deg,#afc3d205 1px,transparent 1px),#0b1118;background-size:32px 32px,32px 32px,auto}.battle-report:before{background:#43dda3}.report-topline{color:#84e0bf;border-color:#334d5d}.report-event-meta{color:#bacbd6}.report-deck{border-color:#354859;background:#161e2b}.report-deck small{color:#a4b8c9}.report-deck strong{color:#eef4f8}.report-score b{color:#44e5a3}.report-score .loss{color:#ff557b}.report-score .draw{color:#bfcbd5}.report-placement b{color:#f2cf68}.report-rounds{display:grid;gap:8px;border-top:0}.report-round{grid-template-columns:65px 35px minmax(0,1fr) 44px;padding:11px 10px;gap:10px;border:1px solid #354d5b;border-left:4px solid #8b9ba6;border-radius:6px;background:#17222a}.report-round:nth-child(2n){background:#17222a}.report-round.is-win{background:#0a281f;border-color:#235a46;border-left-color:#30d59b}.report-round.is-loss{background:#30131d;border-color:#733044;border-left-color:#ff4d74}.report-round.is-draw{background:#1a242d;border-color:#4c5b68;border-left-color:#b4c2cd}.report-round.is-pending{background:#131e27;border-style:dashed;border-left-style:solid}.report-round.is-knockout .report-round-label{color:#f3cc58}.result-chip{border:0;border-radius:5px;background:#18b882;color:#08291d;font-weight:900}.result-chip.loss{border:0;background:#ed3d67;color:#fff3f6}.result-chip.draw{border:1px solid #70818d;background:#374550;color:#e3ebf0}.result-chip.pending{border:1px solid #4e606c;background:#24323d;color:#b1c0ca}.report-opponent{color:#edf4f7}.report-round-note{color:#b0c0ca}.report-footer{border-color:#354b5b;color:#9fb3c1}.report-notes{border-color:#57b798}.report-notes h3{color:#9ed5c5}.report-notes p{color:#d1e0e8}}
+@media screen{.battle-report{border-color:#3c5263;background:linear-gradient(#afc3d205 1px,transparent 1px),linear-gradient(90deg,#afc3d205 1px,transparent 1px),#0b1118;background-size:32px 32px,32px 32px,auto}.battle-report:before{background:#43dda3}.report-topline{color:#84e0bf;border-color:#334d5d}.report-event-meta{color:#bacbd6}.report-deck{border-color:#354859;background:#161e2b}.report-deck small{color:#a4b8c9}.report-deck strong{color:#eef4f8}.report-score b{color:#44e5a3}.report-score .loss{color:#ff557b}.report-score .draw{color:#bfcbd5}.report-placement b{color:#f2cf68}.report-rounds{display:grid;gap:8px;border-top:0}.report-round{grid-template-columns:65px 35px minmax(0,1fr) 44px;padding:11px 10px;gap:10px;border:1px solid #354d5b;border-left:4px solid #8b9ba6;border-radius:6px;background:#17222a}.report-round:nth-child(2n){background:#17222a}.report-round.is-win{background:#0a281f;border-color:#235a46;border-left-color:#30d59b}.report-round.is-loss{background:#30131d;border-color:#733044;border-left-color:#ff4d74}.report-round.is-draw{background:#1a242d;border-color:#4c5b68;border-left-color:#b4c2cd}.report-round.is-pending{background:#131e27;border-style:dashed;border-left-style:solid}.report-round.is-knockout .report-round-label{color:#f3cc58}.result-chip{border:0;border-radius:5px;background:#18b882;color:#08291d;font-weight:900}.result-chip.loss{border:0;background:#a62447;color:#fff3f6}.result-chip.draw{border:1px solid #70818d;background:#374550;color:#e3ebf0}.result-chip.pending{border:1px solid #4e606c;background:#24323d;color:#b1c0ca}.report-opponent{color:#edf4f7}.report-round-note{color:#b0c0ca}.report-footer{border-color:#354b5b;color:#9fb3c1}.report-notes{border-color:#57b798}.report-notes h3{color:#9ed5c5}.report-notes p{color:#d1e0e8}}
 @media(max-width:1100px){.icon-picker-grid{grid-template-columns:repeat(5,minmax(0,1fr))}@media screen{.report-round{grid-template-columns:55px 30px minmax(0,1fr) 42px;gap:7px;padding-inline:7px}}}
 @media(max-width:760px){.icon-editor{grid-template-columns:auto minmax(0,1fr);gap:10px}.icon-editor-actions{grid-column:1/-1;justify-content:flex-end}.round-icon-editor.icon-editor{display:flex}.round-icon-editor .icon-editor-actions{flex-wrap:nowrap}.report-deck{gap:9px}.my-deck-icons .battle-icon{width:34px;height:48px;flex-basis:34px}.opponent-icons .battle-icon{width:27px;height:38px;flex-basis:27px}.report-matchup{gap:7px}.report-round-note{font-size:12px}.report-order{min-height:32px;font-size:12px}.icon-picker{padding:17px}.icon-picker-heading h2{font-size:22px}.icon-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.icon-picker-footer{bottom:-17px}.icon-picker-search .button{padding-inline:10px}.icon-picker-note{font-size:12px}.icon-option{font-size:13px;min-height:120px}.icon-selected-chip{font-size:12px}.icon-selected-chip>.battle-icons .battle-icon{width:25px;height:35px;flex-basis:25px}@media screen{.report-round{grid-template-columns:45px 29px minmax(0,1fr) 42px;gap:7px;padding:10px 7px;min-height:68px}.report-round-label{font-size:13px}.report-opponent{font-size:14px}.report-order{padding:4px 3px}}}
 @media(max-width:360px){.report-matchup{gap:5px}.opponent-icons .battle-icon{width:22px;height:32px;flex-basis:22px}.my-deck-icons .battle-icon{width:30px;height:42px;flex-basis:30px}.battle-icons{gap:3px}.icon-picker{padding:14px}.icon-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.icon-picker-footer{bottom:-14px}.icon-picker-footer .button{font-size:13px;padding-inline:10px}.icon-picker-search{flex-wrap:wrap}.icon-picker-search .button{width:100%}.icon-selected-chip{flex-basis:100%}@media screen{.report-round{grid-template-columns:37px 26px minmax(0,1fr) 38px;gap:5px;padding-inline:5px}.report-order{font-size:11px}.report-opponent{font-size:13px}}}
@@ -59,71 +59,89 @@
 .records-groups-link{min-width:130px}.report-actions{flex-wrap:wrap}#shareGroupReport{border-color:#a43d54;background:#381522;color:#ffe5ed}@media(max-width:600px){.intro-actions .records-groups-link{width:100%}.report-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.report-actions .button{min-width:0;white-space:normal;font-size:13px}#shareGroupReport{grid-column:1/-1}}
 @media print{.records-groups-link,#shareGroupReport{display:none!important}}
 
-/* Screen chrome for personal match reports. Saved records, PNG drawing and print rules are unchanged. */
+/* Unified graphite screen chrome; semantic result and print rules above are retained. */
 @media screen{
- body[data-records-page] .app-header .brand-mark{display:block;flex:0 0 32px;width:32px;height:32px;object-fit:contain;border-radius:3px}
- body[data-records-page] .brand small{font:650 12px/1.6 var(--font);letter-spacing:.025em;color:#b8c6d8}
- body[data-records-page] .brand-orbit{box-shadow:none;border-color:#8595ac}
- body[data-records-page] .page-intro h1{font-size:clamp(34px,4.5vw,52px)}
- body[data-records-page] .eyebrow{font:650 13px/1.6 var(--font);letter-spacing:.025em}
- body[data-records-page] .season-summary{background:#161e29;box-shadow:none}
- body[data-records-page] .season-summary strong{letter-spacing:-.025em;font-variant-numeric:tabular-nums}
- body[data-records-page] :is(.season-summary small,.backup-note,.pagination-note,.library-heading>span,.record-card-meta,.record-card-footer,.sync-state){font-size:13px;line-height:1.65}
- body[data-records-page] .season-summary>div:nth-child(3) strong{color:#eef4fc}
- body[data-records-page] .record-list-item{background:#161e29;border-color:#46556a;border-radius:5px}
- body[data-records-page] .record-list-item:has(>.record-card[aria-current=true]){border-color:#c9526c}
- body[data-records-page] .record-list-item>.record-delete{background:#242531;border-color:#475367;color:#ffd0da}
- body[data-records-page] .record-card-meta b{font-size:12px;letter-spacing:0}
- body[data-records-page] .record-card-deck{font-size:14px;line-height:1.65}
- body[data-records-page] .empty-symbol{transform:none}
- body[data-records-page] .empty-symbol span{background:#222d3c;border-color:#53667f;color:#d3dff0;transform:none}
- body[data-records-page] .empty-symbol span:first-child{border-color:#c44861;color:#f2f6fc}
- body[data-records-page] .battle-report{background:#101720;background-image:none;border-color:#586b83;border-radius:5px;box-shadow:none}
- body[data-records-page] .battle-report:before{display:none}
- body[data-records-page] .report-topline{font-family:var(--font);font-size:13px;letter-spacing:.025em;color:#c1d0e4;border-color:#4c5d73}
- body[data-records-page] .report-deck{background:#1c2736;border-color:#465b76}
- body[data-records-page] .report-deck small{font-size:13px;color:#b9c9de}
- body[data-records-page] .report-event-meta{color:#bfcee2}
- body[data-records-page] .report-footer{font-family:var(--font);font-size:12px;letter-spacing:.01em;color:#afc0d7;border-color:#465972}
- body[data-records-page] :is(.rounds-heading p:not(.eyebrow),.round-editor label,.round-shortcuts>span,.icon-picker-status,.icon-picker-note,.cover-upload>span){font-size:13px;line-height:1.65}
- body[data-records-page] .round-phase-badge{font-size:13px}
- body[data-records-page] .top-cut-single button{min-height:44px}
- body[data-records-page] .delete-record-dialog{background:#171d28;border-color:#955268;color:#f4f7fc}
- body[data-records-page] .delete-record-dialog p{color:#c5d1e2}
- body[data-records-page] .icon-picker{box-shadow:0 24px 60px #0008}
- body[data-records-page] .bey-config-table thead th{font-size:14px}
-}
-@media screen and (max-width:760px){body[data-records-page] .app-header .brand-mark{flex-basis:28px;width:28px;height:28px}}
+body[data-records-page]{--bg:#101216;--panel:#191d23;--raised:#22272e;--ink:#e8ebef;--muted:#b6bdc7;--line:#3c424c;background:#101216;color:#e8ebef;font-family:var(--arena-body);font-size:16px;line-height:1.7}
+body[data-records-page] :is(.season-summary,.record-library,.empty-workspace,.record-editor,.icon-picker,.conflict-dialog,.top-cut-builder){background:#191d23;border-color:#3c424c;color:#eef3fa;box-shadow:none;border-radius:5px}
+body[data-records-page] :is(.record-card,.round-editor,.bey-bout-editor,.icon-editor,.round-icon-editor,.icon-option,.icon-selected-chip){background:#22272e;border-color:#3c424c;color:#e8ebef;box-shadow:none}
+body[data-records-page] .intro-copy{font-size:16px;line-height:1.8}
+body[data-records-page] :is(.season-summary span,.season-summary small,.privacy-note,.sync-state,.intro-copy,.library-heading>span,.record-card-deck,.backup-note,.list-empty,.icon-picker-note,.icon-selection-empty,.icon-picker-status,.icon-picker-empty,.record-card-meta,.record-card-footer,.icon-editor-copy small){color:#b6bdc7}
+body[data-records-page] :is(.record-card>strong,.icon-editor-copy strong){color:#e8ebef}
+body[data-records-page] :is(.field,.round-editor,.search-field,.icon-picker-search,.bey-bout-toolbar) :is(input,select,textarea){background:#101216;border-color:#3c424c;color:#e8ebef;box-shadow:none}
+body[data-records-page] :is(.field,.round-editor,.search-field,.icon-picker-search) input::placeholder{color:#b6bdc7}
+body[data-records-page] :is(.view-switch,.icon-picker-selected,.icon-picker-footer,.editor-footer){background:#191d23;border-color:#3c424c}
+body[data-records-page] :is(.view-switch button,.game-filters button,.round-shortcuts button,.top-cut-single button){background:#22272e;border-color:#3c424c;color:#e8ebef;box-shadow:none}
+body[data-records-page] :is(.view-switch button[aria-pressed=true],.game-filters button[aria-pressed=true],.icon-option[aria-pressed=true]){background:#ae2942;border-color:#dc536c;color:#fff;box-shadow:none}
+body[data-records-page] .button:not(.danger){background:#22272e;border-color:#3c424c;color:#e8ebef;box-shadow:none}
+body[data-records-page] .button.primary{background:var(--arena-metal);border-color:#bf777c;color:#fff;box-shadow:inset 0 1px #e7c0c022}
+body[data-records-page] .button.secondary,body[data-records-page] .button.quiet{background:#22272e;border-color:#3c424c;color:#e8ebef}
+body[data-records-page] :is(.draft-recovery,.text-button){background:transparent;border-color:#52647c;color:#e8ebef}
+body[data-records-page] :is(.eyebrow,.title-mark,.record-card-meta b,.home-link){color:#b6bdc7}
+body[data-records-page] #signInLink{color:#b6bdc7}
+body[data-records-page] :is(.page-intro h1,.editor-heading h2){color:#e8ebef;font-weight:800;letter-spacing:-.025em}
+body[data-records-page] .app-header .brand-mark{display:block;border-radius:3px;width:32px;height:32px;flex:0 0 32px;object-fit:contain}
+body[data-records-page] .brand small{font:650 12px/1.6 var(--font);letter-spacing:.025em;color:#b8c6d8}
+body[data-records-page] .brand-orbit{box-shadow:none;border-color:#8595ac}
+body[data-records-page] .eyebrow{font:650 13px/1.6 var(--font);letter-spacing:.025em}
+body[data-records-page] :is(.season-summary small,.backup-note,.pagination-note,.library-heading>span,.record-card-meta,.record-card-footer,.sync-state){font-size:13px;line-height:1.65}
+body[data-records-page] .season-summary>div:nth-child(3) strong{color:#eef4fc}
+body[data-records-page] .record-list-item{background:#161e29;border-color:#46556a;border-radius:5px}
+body[data-records-page] .record-list-item>.record-delete{background:#242531;border-color:#475367;color:#ffd0da}
+body[data-records-page] .record-card-meta b{font-size:12px;letter-spacing:0}
+body[data-records-page] .record-card-deck{font-size:14px;line-height:1.65}
+body[data-records-page] .empty-symbol{transform:none}
+body[data-records-page] .empty-symbol span{background:#22272e;border-color:#53667f;color:#d3dff0;transform:none}
+body[data-records-page] .empty-symbol span:first-child{border-color:#c44861;color:#f2f6fc}
+body[data-records-page] .battle-report:before{display:none}
+body[data-records-page] .report-event-meta{font-size:13px;line-height:1.7;color:#b6bdc7}
+body[data-records-page] .app-footer{font-size:12px}
+body[data-records-page] :is(.button,.view-switch button,.game-filters button,.backup-tools .button,.record-card-score,.record-card-placement){font-size:14px;line-height:1.5}
+body[data-records-page] .library-heading h2{font-size:16px}
+body[data-records-page] .report-footer{font-family:var(--font);font-size:12px;letter-spacing:.01em;color:#afc0d7;border-color:#465972}
+body[data-records-page] :is(.rounds-heading p:not(.eyebrow),.round-editor label,.round-shortcuts>span,.icon-picker-status,.icon-picker-note,.cover-upload>span){font-size:13px;line-height:1.65}
+body[data-records-page] .round-phase-badge{font-size:13px}
+body[data-records-page] .top-cut-single button{min-height:44px}
+body[data-records-page] .delete-record-dialog{background:#171d28;border-color:#955268;color:#f4f7fc}
+body[data-records-page] .delete-record-dialog p{color:#c5d1e2}
+body[data-records-page] .icon-picker{box-shadow:0 24px 60px #0008}
+body[data-records-page] .bey-config-table thead th{font-size:14px}
+body[data-records-page] .app-header{box-shadow:none;background:#101216f8;border-top-color:#60212b;border-bottom-color:#3c424c}
+body[data-records-page] .brand{font-weight:900;letter-spacing:.01em}
+body[data-records-page] .page-intro>.intro-actions .button.primary{background:var(--arena-metal);border-color:#bf777c;color:#fff}
+body[data-records-page] .page-intro .eyebrow{display:inline-flex;max-width:100%;padding:5px 9px;background:var(--arena-metal);border:1px solid #bf777c;border-radius:3px;color:#fff;font-weight:750;letter-spacing:.02em}
+body[data-records-page] .page-intro h1{font-size:clamp(34px,4.5vw,52px);position:relative;padding-left:18px;font-weight:900;letter-spacing:-.035em}
+body[data-records-page] .page-intro h1::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;background:#862d38;width:5px}
+body[data-records-page] .season-summary{background:#191d23;border-color:#3c424c;border-top:2px solid #60212b;box-shadow:none}
+body[data-records-page] .season-summary strong{letter-spacing:-.025em;font-variant-numeric:tabular-nums;font-weight:850}
+body[data-records-page] .battle-report{border-color:#4e5666;border-top-color:#60212b;padding:clamp(18px,3vw,28px);background:#191d23;background-image:none;border:1px solid #525963;border-top:2px solid #60212b;border-radius:5px;box-shadow:none}
+body[data-records-page] .report-topline{font-family:var(--font);border-color:#4c5d73;border:0;margin:0;padding:0 0 14px;background:none;color:#b6bdc7;border-bottom:1px solid #3c424c;font-size:13px;font-weight:650;letter-spacing:.015em;gap:12px}
+body[data-records-page] .report-event h2{font-weight:850;letter-spacing:-.03em;font-size:clamp(26px,2.6vw,34px);line-height:1.35;color:#e8ebef}
+body[data-records-page] .report-deck{border-radius:4px;background:#22272e;border-color:#3c424c;border-left:3px solid #862d38;box-shadow:inset 0 1px #ffffff06;padding:14px}
+body[data-records-page] .report-deck small{font-weight:700;color:#b6bdc7;font-size:13px}
+body[data-records-page] .report-scoreline{border:1px solid #3f4959;border-radius:4px;margin:18px 0 22px;padding:16px;background:#22272e;border-color:#3c424c;gap:14px;font-variant-numeric:tabular-nums}
+body[data-records-page] .report-score{gap:7px}
+body[data-records-page] .report-round{min-height:72px;padding-block:14px}
+body[data-records-page] .report-round-label{font-weight:850;font-size:14px;line-height:1.55}
+body[data-records-page] .report-order{font-size:13px}
+body[data-records-page] .report-placement small{font-size:12px}
+body[data-records-page] .report-notes h3{font-size:14px}
+body[data-records-page] .view-switch button[aria-pressed=true]{background:var(--arena-metal);border-color:#bf777c;color:#fff}
+body[data-records-page] #shareGroupReport{background:var(--arena-metal);border-color:#bf777c;color:#fff}
+body[data-records-page] .record-list-item:has(>.record-card[aria-current=true]){border-color:#a5656f}
+body[data-records-page] .record-card[aria-current=true]{background:#292228;border-color:#8d4c57;box-shadow:inset 3px 0 #862d38}
+body[data-records-page] .report-topline>span:first-child{padding:5px 9px;background:var(--arena-metal);border:1px solid #bf777c;border-radius:3px;color:#fff;font-weight:750}
+body[data-records-page] .report-event{margin:22px 0 20px}
+body[data-records-page] .report-deck strong{font-size:18px;line-height:1.55}
+body[data-records-page] .report-opponent{font-size:16px;line-height:1.65}
+body[data-records-page] .field>span{font-size:14px;line-height:1.6;color:#e8ebef}
+body[data-records-page] .icon-picker-group[aria-pressed=true]{background:var(--arena-metal);border-color:#bf777c;color:#fff}
+body[data-records-page] .private-badge{font-size:12px;color:#b6bdc7;background:#22272e;border-color:#3c424c}
+body[data-records-page] :is(table,.season-summary strong,.report-score){font-variant-numeric:tabular-nums}
+body[data-records-page] :is(.view-switch button[aria-pressed=true],.game-filters button[aria-pressed=true],.icon-option[aria-pressed=true]){background:var(--arena-metal);border-color:#bf777c;color:#fff;box-shadow:inset 0 1px #e7c0c022}
+body[data-records-page] .button.danger{background:#491b23;border-color:#8f505b;color:#f4dfe2}
+body[data-records-page] :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #bf777c;outline-offset:3px}
 
-/* Match-day report chrome; result, stage, image and print palettes remain independent. */
-@media screen{
- body[data-records-page] .app-header{background:#0c0f14f5;border-top-color:#de3351;border-bottom-color:#70273c}
- body[data-records-page] .brand{font-weight:900;letter-spacing:.01em}
- body[data-records-page] .page-intro>.intro-actions .button.primary{background:#c12b48;border-color:#ef5a75}
- body[data-records-page] .page-intro .eyebrow{display:inline-flex;max-width:100%;padding:5px 10px;background:#bd2946;color:#fff;font-weight:850;letter-spacing:.035em}
- body[data-records-page] .page-intro h1{position:relative;padding-left:18px;font-weight:900;letter-spacing:-.035em}
- body[data-records-page] .page-intro h1::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:7px;background:#e63857}
- body[data-records-page] .season-summary{border-top:3px solid #cf304e;background:#141820}
- body[data-records-page] .season-summary strong{font-weight:850}
- body[data-records-page] .battle-report{--cc-report-pad:clamp(18px,3vw,32px);padding:var(--cc-report-pad);background:#10141c;border-top:4px solid #d43150;border-color:#4e5666;border-top-color:#d43150;border-radius:4px}
- body[data-records-page] .report-topline{margin:calc(-1 * var(--cc-report-pad)) calc(-1 * var(--cc-report-pad)) 0;padding:13px var(--cc-report-pad);background:#ae243f;color:#fff;border:0;font-weight:800;font-size:13px;letter-spacing:.035em}
- body[data-records-page] .report-event h2{font-size:clamp(26px,2.6vw,34px);font-weight:850;letter-spacing:-.03em;color:#f7f8fb}
- body[data-records-page] .report-deck{background:#211b25;border-color:#69404e;border-left:4px solid #d53553;border-radius:4px;box-shadow:3px 3px 0 #050609}
- body[data-records-page] .report-deck small{color:#d3bec9;font-weight:700}
- body[data-records-page] .report-scoreline{margin:16px 0 20px;padding:16px;border:1px solid #3f4959;border-radius:4px;background:#181e28}
- body[data-records-page] .report-score{gap:7px}
- body[data-records-page] .report-round{min-height:72px;padding-block:15px}
- body[data-records-page] .report-round-label{font-weight:850}
- body[data-records-page] .report-order{font-size:13px}
- body[data-records-page] .view-switch button[aria-pressed=true]{background:#bd2b48;border-color:#eb5873}
- body[data-records-page] #shareGroupReport{background:#b92a46;border-color:#ec5874;color:#fff}
- body[data-records-page] .record-list-item:has(>.record-card[aria-current=true]){border-color:#d64562}
- body[data-records-page] .record-card[aria-current=true]{background:#2c1b27;border-color:#ce3e5a;box-shadow:inset 3px 0 #e23e5c}
 }
-@media screen and (max-width:760px){
- body[data-records-page] .page-intro h1{padding-left:14px}
- body[data-records-page] .page-intro h1::before{width:5px}
- body[data-records-page] .report-scoreline{padding:13px;gap:12px}
- body[data-records-page] .report-score b{font-size:32px}
- body[data-records-page] .report-score span{font-size:12px;margin-right:1px}
-}
+
+@media screen and (max-width:760px){body[data-records-page] .app-header .brand-mark{width:28px;height:28px;flex-basis:28px}body[data-records-page] .report-scoreline{padding:14px;gap:12px}body[data-records-page] .report-score b{font-size:30px}body[data-records-page] .report-score span{font-size:13px;margin-right:2px}body[data-records-page] .report-opponent{font-size:16px}body[data-records-page] .record-editor{padding:20px 16px}}
+@media screen and (max-width:359px){body[data-records-page] .report-scoreline{grid-template-columns:1fr}body[data-records-page] .report-placement{text-align:left;max-width:none}body[data-records-page] .report-placement small{display:inline;margin-right:8px}}
