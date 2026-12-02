@@ -540,3 +540,112 @@ html[data-page-view] #cardModal .card-modal-copy>span{font-size:13px;line-height
  html[data-page-game=unionarena] #uaDeckMeta,
  html[data-page-game=unionarena] #uaDeckEvent{font-size:12px;line-height:1.65}
 }
+
+/* Dynamic deck reading panels: actual guide, matchup and video markup across six card games. */
+@media screen{
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;min-width:0}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel>article,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid>article,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-panel>article,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-grid>article{min-width:0;padding:22px;background:#191d23;color:#e8ebef;border-radius:5px;box-shadow:none;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-guide,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-guide-panel,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-panel{background:#191d23;color:#e8ebef;border-color:#3c424c;min-width:0}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel h3,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid h3,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-guide-panel>h3,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-head h3,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-panel>h3,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-related-videos>h3,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-head h3{font-size:20px;line-height:1.45;color:#e8ebef;margin:0 0 12px;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel p,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel li,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid p,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid li,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-guide-panel>p,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-timeline p,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-win strong{font-size:16px;line-height:1.8;color:#e8ebef;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel p>b,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel li>b,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid p>b{color:#e8ebef}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel ol,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid ol{margin:12px 0 0;padding-left:24px}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel li+li,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid li+li{margin-top:12px}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel>article>span,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid>article>span,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-head span,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-head small,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-sources,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-head>span{font-size:12px;line-height:1.7;color:#b6bdc7;letter-spacing:.025em;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-win,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-timeline article{min-width:0;background:#22272e;border-color:#3c424c}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-win>span,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-timeline b{font-size:14px;line-height:1.6;color:#e8ebef}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-timeline i{font-size:12px;line-height:1.7;color:#b6bdc7}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence.matchup-panel{display:block;min-width:0;background:#191d23;color:#e8ebef;border-color:#3c424c}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence>header{position:static;display:block;min-height:0;padding:0;background:none;border:0}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence h3,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-panel>h3,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .ptcg-matchup-simple h3{font-size:20px;line-height:1.45;color:#e8ebef;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence>header>p,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence .matchup-empty,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-panel>p,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .ptcg-matchup-simple>p{font-size:16px;line-height:1.8;color:#b6bdc7}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence-meta,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence-meta>span,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence .matchup-evidence-note,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .ptcg-matchup-simple .ptcg-matchup-coverage{font-size:13px;line-height:1.8;color:#b6bdc7;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence th,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence td{font-size:14px;line-height:1.7;color:#e8ebef;border-color:#3c424c}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence th small,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence td small{font-size:12px;line-height:1.65;color:#b6bdc7}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence .matchup-more>summary,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .ptcg-matchup-simple summary{min-height:44px;font-size:14px;line-height:1.6;padding-block:12px}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence a,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .related-video-actions a,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .related-video-actions button{display:inline-flex;align-items:center;min-height:44px;font-size:14px;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-grid,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;min-width:0}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-grid>article,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-video-grid>article{min-width:0;background:#191d23;border-color:#3c424c}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .related-video .video-meta{padding:18px;min-width:0;background:#191d23}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-grid h4,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-video-grid h4,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-meta>b{font-size:18px;line-height:1.5;color:#e8ebef;white-space:normal;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .related-video .video-meta>p{font-size:16px;line-height:1.8;color:#b6bdc7}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-meta>span,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-meta>small,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .related-video-actions>span{font-size:12px;line-height:1.7;color:#b6bdc7;overflow-wrap:anywhere}
+html[data-page-game=opcg] #deckModal .list-analysis-more>summary{min-height:44px;padding-block:12px;font-size:14px;line-height:1.6;color:#e8ebef}
+html[data-page-game=opcg] #deckModal .list-composition>div,
+html[data-page-game=opcg] #deckModal .list-intel-stats>span,
+html[data-page-game=opcg] #deckModal .list-core button,
+html[data-page-game=opcg] #deckModal .list-intel-advice{background:#22272e;color:#e8ebef;border-color:#3c424c}
+html[data-page-game=opcg] #deckModal .composition-chips>span{background:#191d23;color:#e8ebef;border-color:#3c424c}
+html[data-page-game=opcg] #deckModal .list-intel-stats small,
+html[data-page-game=opcg] #deckModal .composition-chips small,
+html[data-page-game=opcg] #deckModal .list-core small{font-size:12px;line-height:1.65;color:#b6bdc7;white-space:normal;overflow-wrap:anywhere}
+html[data-page-game=opcg] #deckModal .list-intel-body h4,
+html[data-page-game=opcg] #deckModal .list-composition h4{font-size:18px;line-height:1.5;color:#e8ebef}
+html[data-page-game=opcg] #deckModal .list-core button{min-height:44px}
+html[data-page-game=opcg] #deckModal .list-core button>b{color:#e8ebef}
+html[data-page-game=opcg] #deckModal .list-core button>span,
+html[data-page-game=opcg] #deckModal .list-curve label,
+html[data-page-game=opcg] #deckModal .list-curve strong{font-size:14px;line-height:1.6;color:#e8ebef;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+html[data-page-game=opcg] #deckModal .list-intel-advice{font-size:16px;line-height:1.8}
+}
+@media screen and (max-width:760px){
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-grid,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-timeline,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-grid,
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-video-grid{grid-template-columns:minmax(0,1fr)}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) :is(.guide-panel>article,.guide-grid>article,.matchup-grid>article){padding:18px}
+}
+
+/* PTCG compact matchup header: readable copy and source metadata. */
+@media screen{html[data-page-game=ptcg] #deckModal .ptcg-matchup-simple>header>small{font-size:12px;line-height:1.5}html[data-page-game=ptcg] #deckModal .ptcg-matchup-simple>header>p{font-size:16px;line-height:1.8}}
