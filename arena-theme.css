@@ -1,18 +1,18 @@
-/* CARD COUNTRY / graphite reading desk and static metallic-red emphasis. */
-:root{--arena-bg:#101216;--arena-surface:#191d23;--arena-raised:#22272e;--arena-line:#3c424c;--arena-text:#e8ebef;--arena-muted:#b6bdc7;--arena-mint:#bf777c;--arena-accent:#bf777c;--arena-action:#862d38;--arena-metal:linear-gradient(180deg,#ffffff12 0,#ffffff04 13%,transparent 16%,#00000014 100%),linear-gradient(112deg,#491b23 0%,#862d38 40%,#862d38 45%,#a84d55 47%,#a84d55 48%,#60212b 51%,#491b23 100%);--arena-body:Inter,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;--arena-display:Bahnschrift,"Segoe UI","Microsoft YaHei",sans-serif}
-html[data-page-view]{--ml-accent:var(--arena-accent)!important;--accent:var(--arena-accent);--acid:var(--arena-accent);--ink:var(--arena-bg);--bg:var(--arena-bg);--panel:var(--arena-surface);--panel2:var(--arena-raised);--line:var(--arena-line);--muted:var(--arena-muted);--text:var(--arena-text);color-scheme:dark;scrollbar-color:#5c626c #101216}
+/* Card Country: black steel, silver typography, static metallic crimson. */
+:root{--cc-bg:#0c0e13;--cc-panel:#15181f;--cc-elevated:#1c2028;--cc-border:#343b46;--cc-text:#e9edf3;--cc-muted:#adb4c2;--cc-crimson:#bd203d;--cc-accent-ink:#f17c90;--cc-red-bright:#c73850;--cc-metal:linear-gradient(112deg,#50101d 0%,#9d1c33 34%,#c73850 48%,#74162a 64%,#50101d 100%);--cc-radius:8px;--cc-radius-sm:5px;--arena-bg:var(--cc-bg);--arena-surface:var(--cc-panel);--arena-raised:var(--cc-elevated);--arena-line:var(--cc-border);--arena-text:var(--cc-text);--arena-muted:var(--cc-muted);--arena-mint:var(--cc-red-bright);--arena-accent:var(--cc-crimson);--arena-action:var(--cc-crimson);--arena-metal:var(--cc-metal);--arena-body:Inter,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;--arena-display:Bahnschrift,"Segoe UI","Microsoft YaHei",sans-serif}
+html[data-page-view]{--ml-accent:var(--arena-accent)!important;--accent:var(--arena-accent);--acid:var(--arena-accent);--ink:var(--arena-bg);--bg:var(--arena-bg);--panel:var(--arena-surface);--panel2:var(--arena-raised);--line:var(--arena-line);--muted:var(--arena-muted);--text:var(--arena-text);color-scheme:dark;scrollbar-color:#5c626c #0c0e13}
 html[data-page-view] :is(.meta-section,.card-section,.cards-section,.parts-section,.rules-section,.sources-section){background:transparent;color:var(--arena-text)}
 
 /* Preserved touch, language, disclosure and legacy contrast repairs. */
 /* 2026-11-22: readable controls and narrow-screen resilience; preserve each game's card-text palette. */
 html[data-page-view] :is(a,button,input,select,textarea,summary):focus-visible,
-body[data-home-page] :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #bf777c;outline-offset:3px}
+body[data-home-page] :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #c73850;outline-offset:3px}
 html[data-page-view] .ml-site-header :is(.ml-site-brand,.ml-header-nav a){min-height:44px;display:flex;align-items:center}
 body[data-home-page] .home-nav a{min-height:44px;display:inline-flex;align-items:center;font-size:13px}
 body[data-home-page] :is(.home-game-name,.home-game-tools,.home-update-meta,.home-update-meta b,.home-update>small,.home-footer){font-size:12px;line-height:1.65}
 body[data-home-page] .home-update>small{white-space:normal;overflow-wrap:anywhere}
 body[data-home-page] :is(.home-section-head>a,.home-section-count){font-size:12px}
-body[data-home-page] .home-section-kicker{font-size:10px;color:#a795a5}
+body[data-home-page] .home-section-kicker{font-size:10px;color:#adb4c2}
 html[data-page-view] :is(.ml-topic-card small,.ml-recent-list small,.ml-hub-footer){font-size:13px;line-height:1.7}
 html[data-page-view] .ml-overview-hero>div{min-width:0}
 html[data-page-view] .ml-overview-hero h1{overflow-wrap:anywhere}
@@ -59,7 +59,7 @@ body[data-home-page=news] .activity-section :is(.activity-alternates>summary,.ac
 }
 
 /* Optional follow-up after the shared bundle: labels confirmed in UA/Bey sources, awaiting rendered layout QA. */
-html[data-page-game=opcg] .deck-card-stats small{color:#adb0ba}
+html[data-page-game=opcg] .deck-card-stats small{color:#adb4c2}
 html[data-page-game=unionarena] :is(.event-deck-copy>p,.event-composition small,.ua-composition small,.event-deck-note,.ua-modal-toolbar span,.ua-modal-toolbar a,.ua-list-card small){font-size:12px;line-height:1.55;white-space:normal;overflow-wrap:anywhere}
 html[data-page-game=unionarena] .ua-modal-close{min-width:44px;min-height:44px}
 html[data-page-game=beyblade] :is(.smart-builder header p,.smart-system>span,.smart-targets label>span,.smart-result>div:first-child>span,.smart-result>strong small,.smart-actual small){font-size:12px;line-height:1.5}
@@ -69,7 +69,7 @@ html[data-page-game=beyblade] .smart-system select{font-size:16px}
 
 /* Rendered 390px UA review: preserve full card art and keep composition labels legible. */
 html[data-page-game=unionarena] .event-deck-card>img{object-fit:contain;padding:10px}
-html[data-page-game=unionarena] #decks .usage-controls input,html[data-page-game=unionarena] .usage-controls input[type=search]{min-height:44px;min-width:0;max-width:100%;padding:12px 14px;border:1px solid #60424f;border-radius:10px;background:#151017;color:#f4edf6;font:inherit;line-height:1.5}
+html[data-page-game=unionarena] #decks .usage-controls input,html[data-page-game=unionarena] .usage-controls input[type=search]{min-height:44px;min-width:0;max-width:100%;padding:12px 14px;border:1px solid #343b46;border-radius:10px;background:#0c0e13;color:#f4edf6;font:inherit;line-height:1.5}
 @media(max-width:680px){html[data-page-game=unionarena] .event-composition{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}html[data-page-game=unionarena] .event-composition span{padding:8px 5px}html[data-page-game=unionarena] .usage-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}html[data-page-game=unionarena] .usage-controls input[type=search]{grid-column:1/-1;width:100%;font-size:16px}html[data-page-game=unionarena] .ua-card-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* English narrow-screen review: retain full creator credit and rogue deck names. */
@@ -79,51 +79,51 @@ html[data-page-game=unionarena] #decks .usage-controls input,html[data-page-game
 
 /* Legacy paper layouts need explicit foregrounds after their surface changes. */
 html[data-page-view] :is(h1,h2,h3){font-family:var(--arena-display)}
-html[data-page-view] :is(.rule-video,.deck-guide-panel,.deck-guide,.guide-grid article,.matchup-grid article,.deck-guide-panel,.video-panel,.list-intel,.deck-intel,.composition-panel){background:#191217;color:#f4eaf6;border-color:#583947}
-html[data-page-view] :is(.list-intel,.deck-intel,.composition-panel) :is(h3,p,small,span){color:#d4c4d6}
-html[data-page-view] :is(.list-intel,.deck-intel,.composition-panel) h3{color:#fff3f9}
-html[data-page-game=opcg] #deckModal .list-intel{background:#191217;color:#f4eaf6;border-color:#583947}
-html[data-page-view] :is(.composition-head,.composition-grid article){background:#1c141a;border-color:#4b323f}
-html[data-page-view] .composition-head b{color:#ff9aad}
-html[data-page-view] .composition-head span{color:#c0aabf}
-html[data-page-view] .composition-grid article b{color:#faf1fc}
-html[data-page-view] .composition-grid article span{color:#cfb7cd}
-html[data-page-view] :is(.card-toolbar button,.load-more,.view-toggle button,.deck-name-row,.list-core button){background:#22141d;border-color:#724050;color:#f4e3f4}
+html[data-page-view] :is(.rule-video,.deck-guide-panel,.deck-guide,.guide-grid article,.matchup-grid article,.deck-guide-panel,.video-panel,.list-intel,.deck-intel,.composition-panel){background:#15181f;color:#e9edf3;border-color:#343b46}
+html[data-page-view] :is(.list-intel,.deck-intel,.composition-panel) :is(h3,p,small,span){color:#adb4c2}
+html[data-page-view] :is(.list-intel,.deck-intel,.composition-panel) h3{color:#e9edf3}
+html[data-page-game=opcg] #deckModal .list-intel{background:#15181f;color:#e9edf3;border-color:#343b46}
+html[data-page-view] :is(.composition-head,.composition-grid article){background:#15181f;border-color:#343b46}
+html[data-page-view] .composition-head b{color:#e9edf3}
+html[data-page-view] .composition-head span{color:#adb4c2}
+html[data-page-view] .composition-grid article b{color:#e9edf3}
+html[data-page-view] .composition-grid article span{color:#adb4c2}
+html[data-page-view] :is(.card-toolbar button,.load-more,.view-toggle button,.deck-name-row,.list-core button){background:#1c2028;border-color:#343b46;color:#e9edf3}
 html[data-page-view] :is(.load-more,.view-toggle button.active,.view-toggle button[aria-pressed=true]){background:var(--arena-action);border-color:#f25a71;color:#fff}
-html[data-page-view] .deck-list-select,html[data-page-game=marvel] #marvelDeckListSelect{background:#130d14;color:#f8edf9;border-color:#764157}
-html[data-page-game=unionarena] .ua-list-card>strong{color:#f8edf9;background:#241320}
-html[data-page-game=beyblade] :is(.meta-rank b,.placement-card i){background:#3b1726;color:#ffd6e2}
+html[data-page-view] .deck-list-select,html[data-page-game=marvel] #marvelDeckListSelect{background:#0c0e13;color:#e9edf3;border-color:#343b46}
+html[data-page-game=unionarena] .ua-list-card>strong{color:#e9edf3;background:#1c2028}
+html[data-page-game=beyblade] :is(.meta-rank b,.placement-card i){background:#1c2028;color:#e9edf3}
 
-html[data-page-view] :is(.source-card,.rule-video,.rule-card,.part-card,.source-policy,.update-policy){background:#191216;color:#f2e9ef;border-color:#50323e}
-html[data-page-view] :is(.source-card,.rule-video,.rule-card,.part-card,.source-policy,.update-policy) :is(h2,h3,h4,p,li){color:#f0e6ed}
-html[data-page-view] :is(.source-card p,.rule-card p,.source-policy p,.update-policy p,.part-card>span,.part-metrics small){color:#bdb0ba}
-html[data-page-view] :is(.source-card a,.source-policy b,.rule-video>div>span){color:#ff9bae}
-html[data-page-view] .part-metrics div{background:#261820;color:#f8edf5}
-html[data-page-view] .rule-main{background:linear-gradient(130deg,#381522,#171115);border-color:#a53a52}
-html[data-page-view] .rule-main>span{color:#ff93a9}
+html[data-page-view] :is(.source-card,.rule-video,.rule-card,.part-card,.source-policy,.update-policy){background:#15181f;color:#e9edf3;border-color:#343b46}
+html[data-page-view] :is(.source-card,.rule-video,.rule-card,.part-card,.source-policy,.update-policy) :is(h2,h3,h4,p,li){color:#e9edf3}
+html[data-page-view] :is(.source-card p,.rule-card p,.source-policy p,.update-policy p,.part-card>span,.part-metrics small){color:#adb4c2}
+html[data-page-view] :is(.source-card a,.source-policy b,.rule-video>div>span){color:#e9edf3}
+html[data-page-view] .part-metrics div{background:#1c2028;color:#e9edf3}
+html[data-page-view] .rule-main{background:linear-gradient(130deg,#381522,#0c0e13);border-color:#a53a52}
+html[data-page-view] .rule-main>span{color:#adb4c2}
 /* Contrast and mobile geometry repairs from the 112-scene review. */
-html[data-page-view] .language-image-note{background:#191216!important;border-color:#50323e!important;color:#c9bdc6!important}
-html[data-page-view] :is(.card-image-language,#cardResultCount,.card-results-head>span){color:#c6bac4!important}
+html[data-page-view] .language-image-note{background:#15181f!important;border-color:#343b46!important;color:#adb4c2!important}
+html[data-page-view] :is(.card-image-language,#cardResultCount,.card-results-head>span){color:#adb4c2!important}
 html[data-page-view] .source-tier.tier-c{background:#2d1820;border-color:#754455;color:#ffb4c9}
-body[data-records-page] .records-event-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 10px;border:1px solid #4b303a;border-radius:5px;background:#211318;color:#f3e9ef;font-size:13px;white-space:nowrap}
+body[data-records-page] .records-event-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 10px;border:1px solid #343b46;border-radius:var(--cc-radius);background:#1c2028;color:#f3e9ef;font-size:13px;white-space:nowrap}
 @media(max-width:600px){html[data-page-game=beyblade][data-page-view=builder] .assembly-ring.ring-one{width:min(280px,100%);height:auto;aspect-ratio:1}}
 /* Leaf-level modal contrast repairs: preserve card art and factual colour badges. */
-html[data-page-view] #deckDetail .deck-composition{background:#18151a;border-color:#50323e;color:#eee7ed}
-html[data-page-view] #deckDetail .deck-composition :is(h3,h4,b,strong){color:#f1eaf0}
-html[data-page-view] #deckDetail .deck-composition :is(p,small){color:#bfb1bc}
-html[data-page-game=marvel] :is(#deckDetail .deck-detail-head p,#deckListPicker label){color:#c8bac5!important}
-html[data-page-view] .card-modal-art{background:#100e12!important;border-color:#48323e;color:#c8bac5}
-html[data-page-view] #deckDetail .deck-composition :is(.composition-head span,.composition-grid article span){color:#c8bac5;font-size:12px;line-height:1.5}
-html[data-page-view] #deckDetail .deck-composition :is(.composition-head,.composition-grid article){border-color:#46333e}
+html[data-page-view] #deckDetail .deck-composition{background:#15181f;border-color:#343b46;color:#e9edf3}
+html[data-page-view] #deckDetail .deck-composition :is(h3,h4,b,strong){color:#e9edf3}
+html[data-page-view] #deckDetail .deck-composition :is(p,small){color:#adb4c2}
+html[data-page-game=marvel] :is(#deckDetail .deck-detail-head p,#deckListPicker label){color:#adb4c2!important}
+html[data-page-view] .card-modal-art{background:#0c0e13!important;border-color:#343b46;color:#adb4c2}
+html[data-page-view] #deckDetail .deck-composition :is(.composition-head span,.composition-grid article span){color:#adb4c2;font-size:12px;line-height:1.5}
+html[data-page-view] #deckDetail .deck-composition :is(.composition-head,.composition-grid article){border-color:#343b46}
 @media(max-width:600px){html[data-page-game=riftbound] #deckDetail .composition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-html[data-page-view] #deckListPicker label{color:#c8bac5!important}
-html[data-page-view] .list-composition-summary>span{background:#25191f!important;border-color:#52323f!important;color:#e8d9e2!important}
-html[data-page-view] .list-composition-summary .cost-chip,html[data-page-view] .cost-chip{background:#24171f!important;border-color:#54313f!important;color:#e9d9e3!important}
-html[data-page-game=riftbound] #cardModalCode{color:#ff9fb3!important}
-html[data-page-game=marvel] #cardModal h4{color:#e8dce4!important}
-html[data-page-view] .list-composition>div{background:#171217;border-color:#4d3240}
-html[data-page-view] .list-composition .composition-chips span{background:#24171f;border-color:#54313f;color:#e9d9e3}
-html[data-page-view] .list-composition :is(h4,.composition-chips small),html[data-page-view] .list-composition-summary small{color:#c8bac5;font-size:12px;line-height:1.5}
+html[data-page-view] #deckListPicker label{color:#adb4c2!important}
+html[data-page-view] .list-composition-summary>span{background:#1c2028!important;border-color:#343b46!important;color:#e9edf3!important}
+html[data-page-view] .list-composition-summary .cost-chip,html[data-page-view] .cost-chip{background:#1c2028!important;border-color:#343b46!important;color:#e9edf3!important}
+html[data-page-game=riftbound] #cardModalCode{color:#e9edf3!important}
+html[data-page-game=marvel] #cardModal h4{color:#e9edf3!important}
+html[data-page-view] .list-composition>div{background:#15181f;border-color:#343b46}
+html[data-page-view] .list-composition .composition-chips span{background:#1c2028;border-color:#343b46;color:#e9edf3}
+html[data-page-view] .list-composition :is(h4,.composition-chips small),html[data-page-view] .list-composition-summary small{color:#adb4c2;font-size:12px;line-height:1.5}
 
 /* Pagination engines hide this control when no further results remain. */
 .load-more[hidden]{display:none!important}
@@ -133,81 +133,84 @@ html[data-page-view] .list-composition :is(h4,.composition-chips small),html[dat
 /* META LAB / tournament desk: original art and factual states carry the colour. */
 html[data-page-view] body{background:var(--arena-bg);color:var(--arena-text)}
 html[data-page-view] body::before{display:none}
-html[data-page-view] .ml-site-header{background:#101216f8!important;border-top:2px solid #60212b!important;border-bottom:1px solid #3c424c!important;box-shadow:none;backdrop-filter:blur(10px)}
+html[data-page-view] .ml-site-header{background:#0c0e13!important;border-top:2px solid #74162a!important;border-bottom:1px solid #343b46!important;box-shadow:none;backdrop-filter:blur(10px)}
 html[data-page-view] .ml-site-header::after{display:none}
-html[data-page-view] .ml-site-header .ml-site-brand b{letter-spacing:.015em;font-weight:850;color:#e8ebef}
+html[data-page-view] .ml-site-header .ml-site-brand b{letter-spacing:.015em;font-weight:850;color:#e9edf3}
 html[data-page-view] .ml-brand-symbol{box-shadow:none;border-color:#78818e}
 html[data-page-view] .ml-brand-symbol:after{border-color:#78818e}
-html[data-page-view] .ml-site-header :is(#uiLang,#menuBtn,.ml-header-game){background:#191e26;border-color:#3c424c;border-radius:4px;box-shadow:none}
+html[data-page-view] .ml-site-header :is(#uiLang,#menuBtn,.ml-header-game){background:#15181f;border-color:#343b46;border-radius:var(--cc-radius-sm);box-shadow:none}
 html[data-page-view] .ml-site-header .ml-header-nav a{letter-spacing:0}
-html[data-page-view] .ml-site-header .ml-header-nav a[aria-current=page]{color:#fff;background:var(--arena-metal);border-color:#bf777c;box-shadow:inset 0 1px #e6b6b822}
-html[data-page-view] .ml-site-header .ml-header-nav.open{background:#14181f!important;border-color:#3c424c!important;box-shadow:0 14px 32px #0005;border-radius:4px}
-html[data-page-view] .ml-page-heading:not(.ml-return)::after{height:1px;background:#3c424c}
-html[data-page-view] .ml-page-title{font-weight:850!important;letter-spacing:-.025em!important;color:#e8ebef!important;position:relative;padding-left:16px}
-html[data-page-view] :is(.ml-breadcrumb,.ml-return){color:#b6bdc7;font-size:14px;line-height:1.7}
-html[data-page-view] .ml-overview-hero{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:28px;padding:28px 30px;border:1px solid #3c424c;border-radius:5px;clip-path:none;background:linear-gradient(112deg,transparent 0 77%,#491b23 77.2% 84%,#862d38 84.1% 89%,#a84d55 89.1% 90%,#60212b 90.1% 96%,#491b23 96.1% 100%),#191d23;box-shadow:inset 0 1px #ffffff08;border-color:#60434a}
-html[data-page-view] .ml-overview-hero>div:first-child{min-width:0;width:100%;max-width:100%;background:#191d23;border-radius:3px}
+html[data-page-view] .ml-site-header .ml-header-nav a[aria-current=page]{color:#fff;background:#1c2028;border-color:#343b46;box-shadow:inset 0 -3px #bd203d}
+html[data-page-view] .ml-site-header .ml-header-nav.open{background:#15181f!important;border-color:#343b46!important;box-shadow:0 14px 32px #0005;border-radius:var(--cc-radius-sm)}
+html[data-page-view] .ml-page-heading:not(.ml-return)::after{height:1px;background:#343b46}
+html[data-page-view] .ml-page-title{font-weight:850!important;letter-spacing:-.025em!important;color:#e9edf3!important;position:relative;padding-left:16px}
+html[data-page-view] :is(.ml-breadcrumb,.ml-return){color:#adb4c2;font-size:14px;line-height:1.7}
+html[data-page-view] .ml-overview-hero{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:32px;padding:32px;border:1px solid var(--cc-border);border-radius:var(--cc-radius);clip-path:none;background:linear-gradient(115deg,transparent 0 77%,#50101d 77.1%,#9d1c33 85%,#c73850 87%,#74162a 91%,#50101d 100%),linear-gradient(130deg,#1c2028,#15181f 70%);box-shadow:inset 0 1px #ffffff08,0 16px 40px #0002}
+html[data-page-view] .ml-overview-hero>div:first-child{min-width:0;width:100%;max-width:100%;background:transparent;border-radius:0}
 html[data-page-view] .ml-overview-hero p:not(.ml-kicker){width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 html[data-page-view] .ml-overview-hero::before,html[data-page-view] .ml-overview-hero::after{display:none}
-html[data-page-view] .ml-overview-hero .ml-kicker{font:750 12px/1.6 var(--arena-body);letter-spacing:.02em;color:#fff;display:inline-flex;max-width:100%;padding:5px 9px;background:var(--arena-metal);border:1px solid #bf777c;border-radius:3px;box-shadow:inset 0 1px #f2d0d122}
+html[data-page-view] .ml-overview-hero .ml-kicker{font:750 12px/1.6 var(--arena-body);letter-spacing:.02em;color:#adb4c2;display:inline-flex;max-width:100%;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
 html[data-page-view] .ml-overview-hero .ml-kicker::before{display:none}
-html[data-page-view] .ml-overview-hero h1{font-weight:850;letter-spacing:-.03em;color:#e8ebef;position:relative;padding-left:15px}
-html[data-page-view] .ml-overview-hero p{font-size:16px;line-height:1.75;color:#b6bdc7}
+html[data-page-view] .ml-overview-hero h1{font-weight:850;letter-spacing:-.03em;color:#e9edf3;position:relative;padding-left:15px}
+html[data-page-view] .ml-overview-hero p{font-size:16px;line-height:1.75;color:#adb4c2}
 html[data-page-view] .ml-overview-art,html[data-page-view] .ml-overview-hero:hover .ml-overview-art{transform:rotate(-2deg);filter:drop-shadow(0 8px 9px #0005);transition:none}
-html[data-page-view] .ml-topic-card{clip-path:none;border-radius:5px;border:1px solid #3c424c;background:#191d23;box-shadow:none;transform:none}
+html[data-page-view] .ml-topic-card{clip-path:none;border-radius:var(--cc-radius);border:1px solid #343b46;background:#15181f;box-shadow:none;transform:none}
 html[data-page-view] .ml-topic-card::before,html[data-page-view] .ml-topic-card::after{display:none}
-html[data-page-view] .ml-topic-card:hover{transform:none;background:#202630;border-color:#68717e;box-shadow:none}
-html[data-page-view] .ml-topic-card:focus-visible{outline:3px solid #bf777c;outline-offset:3px;box-shadow:none}
-html[data-page-view] .ml-topic-icon{background:#242b35;border-color:#465260;color:#e8edf5;border-radius:4px;box-shadow:none}
-html[data-page-view] .ml-topic-card strong{font-family:var(--arena-body);font-weight:750;color:#e8ebef}
-html[data-page-view] .ml-topic-card small{font-size:14px;line-height:1.65;color:#b6bdc7}
-html[data-page-view] .ml-topic-card .ml-arrow{color:#b6bdc7;transition:none}
+html[data-page-view] .ml-topic-card:hover{transform:none;background:#1c2028;border-color:#697382;box-shadow:inset 3px 0 var(--cc-crimson)}
+html[data-page-view] .ml-topic-card:focus-visible{outline:3px solid #c73850;outline-offset:3px;box-shadow:none}
+html[data-page-view] .ml-topic-icon{background:#0c0e13;border-color:#343b46;color:#e8edf5;border-radius:var(--cc-radius-sm);box-shadow:none}
+html[data-page-view] .ml-topic-card strong{font-family:var(--arena-body);font-weight:750;color:#e9edf3}
+html[data-page-view] .ml-topic-card small{font-size:14px;line-height:1.65;color:#adb4c2}
+html[data-page-view] .ml-topic-card .ml-arrow{color:#adb4c2;transition:none}
 html[data-page-view] .ml-topic-card:hover .ml-arrow{transform:none}
-html[data-page-view] :is(.ml-recent-head h2,.ml-recent-list strong){font-family:var(--arena-body);color:#e8ebef}
-html[data-page-view] .ml-recent-list>a{background:#191d23;border-color:#39434f;border-radius:5px;box-shadow:none;transform:none}
-html[data-page-view] .ml-recent-list>a:hover{background:#202630;border-color:#68717e;transform:none}
-html[data-page-view] .ml-recent-list small{font-size:13px;line-height:1.65;color:#b6bdc7}
-html[data-page-view] .ml-hub-footer{font:13px/1.8 var(--arena-body);letter-spacing:0;background:#101216;border-color:#3c424c;color:#b6bdc7}
+html[data-page-view] :is(.ml-recent-head h2,.ml-recent-list strong){font-family:var(--arena-body);color:#e9edf3}
+html[data-page-view] .ml-recent-list>a{background:#15181f;border-color:#343b46;border-radius:var(--cc-radius);box-shadow:none;transform:none}
+html[data-page-view] .ml-recent-list>a:hover{background:#1c2028;border-color:#343b46;transform:none}
+html[data-page-view] .ml-recent-list small{font-size:13px;line-height:1.65;color:#adb4c2}
+html[data-page-view] .ml-hub-footer{font:13px/1.8 var(--arena-body);letter-spacing:0;background:#0c0e13;border-color:#343b46;color:#adb4c2}
 
 /* Tools and information use quiet, flat surfaces. Active choices remain red. */
-html[data-page-view] :is(.deck-finder,.search-panel,.card-toolbar,.meta-panel,.usage-ranking,.matchup-lab,.quality-console,.builder-shell,.smart-builder,.forecast-block,.source-policy,.source-card,.rule-card,.rule-main,.rule-video,.update-policy,.guide-card,.guide-grid article,.deck-guide,.deck-guide-panel,.video-panel,.part-card,.config-card,.event-card,.placement-card,.rogue-card,.x-card,.x-signal-card,.meta-card){background:#191d23;border-color:#3c424c;border-radius:5px;box-shadow:none;color:#e8ebef}
-html[data-page-view] :is(.deck-card,.event-deck-card,.search-result-deck,.deck-choice,.list-pick){background:#191d23;border-color:#3c424c;border-radius:5px;box-shadow:none;color:#e8ebef;transform:none}
-html[data-page-view] :is(.deck-card,.event-deck-card,.search-result-deck,.deck-choice,.list-pick,.config-card):hover{background:#202731;border-color:#68717e;box-shadow:none;transform:none}
+html[data-page-view] :is(.deck-finder,.search-panel,.card-toolbar,.meta-panel,.usage-ranking,.matchup-lab,.quality-console,.builder-shell,.smart-builder,.forecast-block,.source-policy,.source-card,.rule-card,.rule-main,.rule-video,.update-policy,.guide-card,.guide-grid article,.deck-guide,.deck-guide-panel,.video-panel,.part-card,.config-card,.event-card,.placement-card,.rogue-card,.x-card,.x-signal-card,.meta-card){background:#15181f;border-color:#343b46;border-radius:var(--cc-radius);box-shadow:none;color:#e9edf3}
+html[data-page-view] :is(.deck-card,.event-deck-card,.search-result-deck,.deck-choice,.list-pick){background:#15181f;border-color:#343b46;border-radius:var(--cc-radius);box-shadow:none;color:#e9edf3;transform:none}
+html[data-page-view] :is(.deck-card,.event-deck-card,.search-result-deck,.deck-choice,.list-pick,.config-card):hover{background:#1c2028;border-color:#697382;box-shadow:inset 0 2px var(--cc-crimson);transform:none}
 html[data-page-view] :is(.deck-card h3,.event-deck-copy h3,.config-card h3){font-family:var(--arena-body);font-weight:750;line-height:1.4;letter-spacing:0}
-html[data-page-view] :is(.source-card p,.rule-card p,.source-policy p,.update-policy p,.part-card>span,.part-metrics small){color:#b9c3d0}
+html[data-page-view] :is(.source-card p,.rule-card p,.source-policy p,.update-policy p,.part-card>span,.part-metrics small){color:#adb4c2}
 html[data-page-view] :is(.source-card,.rule-video,.rule-card,.part-card,.source-policy,.update-policy) :is(h2,h3,h4){color:#f0f4f8}
 html[data-page-view] :is(.source-card a,.source-policy b,.rule-video>div>span){color:#dae2ed;text-underline-offset:4px}
-html[data-page-view] :is(.list-intel,.deck-intel,.deck-intel-panel,.composition-panel,.composition-head,.composition-grid article,.deck-guide-panel){background:#22272e;border-color:#3c424c;color:#ecf1f7;box-shadow:none}
-html[data-page-game=opcg] #deckModal .list-intel{background:#22272e;border-color:#3c424c;color:#ecf1f7}
-html[data-page-view] :is(.list-intel,.deck-intel,.composition-panel) :is(p,small,span){color:#b6bdc7}
-html[data-page-view] :is(.composition-head b,.composition-grid article b){color:#eff4fa}
-html[data-page-view] :is(.composition-head span,.composition-grid article span){color:#b6bdc7}
-html[data-page-view] .part-metrics div{background:#22272e;color:#eef3fa}
-html[data-page-view] .list-composition-summary>span,html[data-page-view] .list-composition-summary .cost-chip,html[data-page-view] .cost-chip{background:#232b35!important;border-color:#3c424c!important;color:#ecf2f9!important}
-html[data-page-view] .list-composition>div,html[data-page-view] .list-composition .composition-chips span{background:#22272e;border-color:#3c424c;color:#e9f0f8}
-html[data-page-view] .list-composition :is(h4,.composition-chips small),html[data-page-view] .list-composition-summary small{color:#b6bdc7;font-size:13px}
-html[data-page-view] :is(.card-search,.deck-finder input,.card-extra-filters,.ua-advanced,.deck-list-select,.search-box,.ua-local-library>input){background:#101216;border-color:#3c424c;border-radius:4px;box-shadow:none;color:#e8ebef}
-html[data-page-view] :is(.card-toolbar,.official-controls,.parts-toolbar,.config-tools,.card-filter-options,.usage-controls,.smart-builder,.builder-shell,.search-box,.ua-local-library) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){background:#101216;border-color:#3c424c;color:#e8ebef;box-shadow:none}
-html[data-page-view] .deck-finder :is(input,button){border-color:#3c424c}
-html[data-page-view] .deck-finder input::placeholder{color:#a8b6c8}
-html[data-page-view] .deck-finder button{background:#252e3a;color:#eef3fa}
-html[data-page-game=unionarena] #decks .usage-controls input,html[data-page-game=unionarena] .ua-local-library>input,html[data-page-game=marvel] #marvelDeckListSelect{background:#101216;border-color:#3c424c;color:#e8ebef}
-html[data-page-view] :is(.card-search,.deck-finder):focus-within{border-color:#bf777c;box-shadow:0 0 0 1px #bf777c}
-html[data-page-view] :is(.format-tabs,.view-toggle,.deck-tabs,.deck-view-toggle,.builder-mode,.usage-tabs,.part-tabs,.effect-langs) button,html[data-page-view] :is(.card-toolbar button,.deck-name-row,.list-core button){background:#252d38;border-color:#3c424c;color:#e2e9f3;box-shadow:none;border-radius:4px}
-html[data-page-view] :is(.format-tabs,.view-toggle,.deck-tabs,.deck-view-toggle,.builder-mode,.usage-tabs,.part-tabs,.effect-langs) :is(button.active,button[aria-pressed=true],button[aria-selected=true]),html[data-page-view] .load-more{background:var(--arena-metal);border-color:#bf777c;color:#fff;box-shadow:inset 0 1px #e7c0c022}
-html[data-page-view] :is(.modal-card,.modal-shell,.deck-modal-card,.source-modal-card,.ua-modal-card,.ua-card-dialog){background:#191d23;border-color:#3c424c;border-radius:5px;box-shadow:0 22px 65px #0008;color:#e8ebef}
-html[data-page-view] :is(.deck-modal-head,.deck-modal-header,.deck-modal-hero,.ua-modal-head,.modal-hero,.deck-detail-head){background:#22272e;background-image:none;border-bottom-color:#3c424c;color:#e8ebef}
-html[data-page-view] #deckModal .deck-detail-head p,html[data-page-view] .deck-modal-head p{font-size:13px;line-height:1.75;color:#b6bdc7}
-html[data-page-view] :is(.effect-panel,.effect-box,.ua-card-effect-panel){background:#101216;border-color:#3c424c;border-radius:4px;color:#e8ebef}
-html[data-page-view] :is(.effect-panel,.effect-box,.ua-card-effect-panel) :is(h3,p,li){color:#e8ebef}
-html[data-page-view] :is(.modal-close,.ua-modal-close,.ua-card-dialog-close){border-color:#3c424c;background:#242e3b;color:#fff;border-radius:4px;box-shadow:none}
-html[data-page-view] :is(.language-image-note){background:#1a222d!important;border-color:#435063!important;color:#b6bdc7!important}
-html[data-page-view] :is(.card-image-language,#cardResultCount,.card-results-head>span){color:#b6bdc7!important}
+html[data-page-view] :is(.list-intel,.deck-intel,.deck-intel-panel,.composition-panel,.composition-head,.composition-grid article,.deck-guide-panel){background:#1c2028;border-color:#343b46;color:#e9edf3;box-shadow:none}
+html[data-page-game=opcg] #deckModal .list-intel{background:#1c2028;border-color:#343b46;color:#e9edf3}
+html[data-page-view] :is(.list-intel,.deck-intel,.composition-panel) :is(p,small,span){color:#adb4c2}
+html[data-page-view] :is(.composition-head b,.composition-grid article b){color:#e9edf3}
+html[data-page-view] :is(.composition-head span,.composition-grid article span){color:#adb4c2}
+html[data-page-view] .part-metrics div{background:#1c2028;color:#e9edf3}
+html[data-page-view] .list-composition-summary>span,html[data-page-view] .list-composition-summary .cost-chip,html[data-page-view] .cost-chip{background:#1c2028!important;border-color:#343b46!important;color:#e9edf3!important}
+html[data-page-view] .list-composition>div,html[data-page-view] .list-composition .composition-chips span{background:#1c2028;border-color:#343b46;color:#e9edf3}
+html[data-page-view] .list-composition :is(h4,.composition-chips small),html[data-page-view] .list-composition-summary small{color:#adb4c2;font-size:13px}
+html[data-page-view] :is(.card-search,.deck-finder input,.card-extra-filters,.ua-advanced,.deck-list-select,.search-box,.ua-local-library>input){background:#0c0e13;border-color:#343b46;border-radius:var(--cc-radius-sm);box-shadow:none;color:#e9edf3}
+html[data-page-view] :is(.card-toolbar,.official-controls,.parts-toolbar,.config-tools,.card-filter-options,.usage-controls,.smart-builder,.builder-shell,.search-box,.ua-local-library) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){background:#0c0e13;border-color:#343b46;color:#e9edf3;box-shadow:none}
+html[data-page-view] .deck-finder :is(input,button){border-color:#343b46}
+html[data-page-view] .deck-finder input::placeholder{color:#adb4c2}
+html[data-page-view] .deck-finder button{background:#1c2028;color:#e9edf3}
+html[data-page-game=unionarena] #decks .usage-controls input,html[data-page-game=unionarena] .ua-local-library>input,html[data-page-game=marvel] #marvelDeckListSelect{background:#0c0e13;border-color:#343b46;color:#e9edf3}
+html[data-page-view] :is(.card-search,.deck-finder):focus-within{border-color:#c73850;box-shadow:0 0 0 1px #c73850}
+html[data-page-view] :is(.format-tabs,.view-toggle,.deck-tabs,.deck-view-toggle,.builder-mode,.usage-tabs,.part-tabs,.effect-langs) button,html[data-page-view] :is(.card-toolbar button,.deck-name-row,.list-core button){background:#1c2028;border-color:#343b46;color:#e9edf3;box-shadow:none;border-radius:var(--cc-radius-sm)}
+html[data-page-view] :is(.format-tabs,.view-toggle,.deck-tabs,.deck-view-toggle,.builder-mode,.usage-tabs,.part-tabs,.effect-langs) :is(button.active,button[aria-pressed=true],button[aria-selected=true]),html[data-page-view] .load-more{background:var(--arena-metal);border-color:#c73850;color:#fff;box-shadow:inset 0 1px #ffffff12}
+html[data-page-view] :is(.modal-card,.modal-shell,.deck-modal-card,.source-modal-card,.ua-modal-card,.ua-card-dialog){isolation:isolate;background:#15181f;border-color:#343b46;border-radius:var(--cc-radius);box-shadow:0 22px 65px #0008;color:#e9edf3}
+html[data-page-view] :is(.deck-modal-head,.deck-modal-header,.deck-modal-hero,.ua-modal-head,.modal-hero,.deck-detail-head){background:#1c2028;background-image:none;border-bottom-color:#343b46;color:#e9edf3}
+html[data-page-view] #deckModal .deck-detail-head p,html[data-page-view] .deck-modal-head p{font-size:13px;line-height:1.75;color:#adb4c2}
+html[data-page-view] :is(.effect-panel,.effect-box,.ua-card-effect-panel){background:#0c0e13;border-color:#343b46;border-radius:var(--cc-radius-sm);color:#e9edf3}
+html[data-page-view] :is(.effect-panel,.effect-box,.ua-card-effect-panel) :is(h3,p,li){color:#e9edf3}
+html[data-page-view] :is(.modal-close,.ua-modal-close,.ua-card-dialog-close){min-width:44px;min-height:44px;border-color:#343b46;background:#1c2028;color:#fff;border-radius:var(--cc-radius-sm);box-shadow:none}
+html[data-page-view] :is(.language-image-note){background:#1c2028!important;border-color:#343b46!important;color:#adb4c2!important}
+html[data-page-view] :is(.card-image-language,#cardResultCount,.card-results-head>span){color:#adb4c2!important}
 
-/* Source dates and articles keep an editorial hierarchy instead of HUD chrome. */
-:is(html[data-page-view=news],body[data-home-page=news]) :is(.activity-controls,.activity-card,.activity-coverage,.activity-item,.activity-details,.activity-alternates){background:#191d23;border-color:#3c424c;border-radius:5px;box-shadow:none;color:#e8ebef}
-:is(html[data-page-view=news],body[data-home-page=news]) .activity-section :is(input,select){background:#101216;border-color:#3c424c;color:#e8ebef;box-shadow:none}
-:is(html[data-page-view=news],body[data-home-page=news]) :is(.activity-summary,.activity-source-line,.activity-alternates a,.activity-item a){color:#b6bdc7}
+/* Source dates, controls, and articles share the Card Country reading rhythm. */
+:is(html[data-page-view=news],body[data-home-page=news]) :is(.activity-controls,.activity-card,.activity-coverage,.activity-item,.activity-details,.activity-alternates){background:#15181f;border-color:#343b46;border-radius:var(--cc-radius);box-shadow:none;color:#e9edf3}
+:is(html[data-page-view=news],body[data-home-page=news]) .activity-item{border-left:3px solid var(--cc-border);padding:24px}
+:is(html[data-page-view=news],body[data-home-page=news]) .activity-date{color:var(--cc-muted);font-variant-numeric:tabular-nums}
+:is(html[data-page-view=news],body[data-home-page=news]) .activity-item-content h3{font-size:20px;line-height:1.5}
+:is(html[data-page-view=news],body[data-home-page=news]) .activity-section :is(input,select){background:#0c0e13;border-color:#343b46;color:#e9edf3;box-shadow:none}
+:is(html[data-page-view=news],body[data-home-page=news]) :is(.activity-summary,.activity-source-line,.activity-alternates a,.activity-item a){color:#adb4c2}
 :is(html[data-page-view=news],body[data-home-page=news]) .activity-item-content h3{font-family:var(--arena-body);color:#f1f5fa;font-weight:750}
 :is(html[data-page-view=news],body[data-home-page=news]) .activity-item:hover{border-color:#78879a;box-shadow:none}
 
@@ -215,7 +218,7 @@ html[data-page-view] :is(.card-image-language,#cardResultCount,.card-results-hea
 @media(max-width:760px){
  html[data-page-view] .ml-overview-hero{grid-template-columns:minmax(0,1fr) 88px;gap:16px;padding:22px 18px}
  html[data-page-view] .ml-overview-art{max-width:88px;height:126px}
- html[data-page-view] .ml-overview-hero{border-radius:5px;clip-path:none}
+ html[data-page-view] .ml-overview-hero{border-radius:var(--cc-radius);clip-path:none}
  html[data-page-view] .ml-overview-hero p{font-size:14px;line-height:1.75}
  html[data-page-view] .ml-overview-hero .ml-kicker{font-size:12px;letter-spacing:0}
  html[data-page-view] .ml-topic-card small{font-size:13px;line-height:1.6}
@@ -223,30 +226,38 @@ html[data-page-view] :is(.card-image-language,#cardResultCount,.card-results-hea
 }
 @media print{body[data-records-page] .battle-report{border-radius:0;border-color:#45652d;box-shadow:none}}
 
-html[data-page-view] .ml-overview-hero::before{content:"";display:block;position:absolute;inset:auto;right:46px;top:28px;width:128px;height:174px;border:1px solid #8c5c62;border-radius:5px;background:#281c22;transform:rotate(5deg);z-index:-1;pointer-events:none}
+html[data-page-view] .ml-overview-hero::before{display:none}
 
-html[data-page-view] .ml-overview-hero h1::before{content:"";position:absolute;left:0;top:.13em;bottom:.13em;width:5px;background:#862d38}
+html[data-page-view] .ml-overview-hero h1::before{content:"";position:absolute;left:0;top:.13em;bottom:.13em;width:5px;background:#9d1c33}
 
-html[data-page-view] .modal .modal-close{background:#22272e;border:1px solid #68717e;color:#e8ebef}
+html[data-page-view] .modal .modal-close{background:#1c2028;border:1px solid #343b46;color:#e9edf3}
 
 /* Spacing and type follow the reading hierarchy, independent of game data. */
 html[data-page-view] body{font-size:16px;line-height:1.7}
-html[data-page-view] .ml-page-desc{font-size:16px!important;line-height:1.75!important;color:#b6bdc7;opacity:1}
+html[data-page-view] .ml-page-desc{font-size:16px!important;line-height:1.75!important;color:#adb4c2;opacity:1}
 html[data-page-view] .ml-page-title{font-weight:850!important;letter-spacing:-.025em!important}
-html[data-page-view] .ml-page-title::before{content:"";position:absolute;left:0;top:.14em;bottom:.14em;width:5px;background:#862d38}
-html[data-page-view] .ml-topic-card:first-child{background:#251e23;border-color:#725058;border-top:2px solid #862d38}
-html[data-page-view] .ml-topic-card:first-child .ml-topic-icon{background:var(--arena-metal);border-color:#bf777c;color:#fff}
-html[data-page-view] .ml-recent-head h2::before{content:"";display:inline-block;width:5px;height:.9em;margin-right:10px;vertical-align:-.02em;background:#862d38}
+html[data-page-view] .ml-page-title::before{content:"";position:absolute;left:0;top:.14em;bottom:.14em;width:5px;background:#9d1c33}
+html[data-page-view] .ml-topic-card:first-child{background:#1c2028;border-color:#515b69;border-top:2px solid var(--cc-crimson)}
+html[data-page-view] .ml-topic-card:first-child .ml-topic-icon{background:var(--arena-metal);border-color:#c73850;color:#fff}
+html[data-page-view] .ml-recent-head h2::before{content:"";display:inline-block;width:5px;height:.9em;margin-right:10px;vertical-align:-.02em;background:#9d1c33}
 html[data-page-view] :is(.deck-finder,.search-panel){margin-bottom:24px;padding:20px}
-html[data-page-view] .deck-finder label{font-size:14px;line-height:1.6;font-weight:750;margin-bottom:8px;color:#e8ebef}
-html[data-page-view] :is(.deck-search-row,.search-controls,.card-toolbar,.usage-controls){gap:12px}
+html[data-page-view] .deck-finder label{font-size:14px;line-height:1.6;font-weight:750;margin-bottom:8px;color:#e9edf3}
+html[data-page-view] :is(.deck-search-row,.search-controls,.card-toolbar,.usage-controls){gap:12px;align-items:center}
+html[data-page-view] :is(.card-toolbar,.deck-finder,.search-panel) :is(input,select,button){min-height:44px;font-size:14px;line-height:1.5}
+html[data-page-view] :is(.card-toolbar,.deck-finder,.search-panel) :is(input,select){font-size:16px}
+html[data-page-view] :is(.deck-card,.event-deck-card,.search-result-deck,.deck-choice,.list-pick){overflow:hidden}
+html[data-page-view] :is(.deck-card-copy,.deck-copy,.event-deck-copy){min-width:0}
+html[data-page-view] .event-table-wrap :is(th,td){border-color:var(--cc-border)}
+html[data-page-view] .event-table-wrap th{background:var(--cc-elevated);color:var(--cc-text)}
+html[data-page-view] :is(.deck-card h3,.event-deck-copy h3){color:var(--cc-text);font-size:18px;line-height:1.5}
+html[data-page-view] :is(.deck-card-stats,.deck-stats){border-color:var(--cc-border)}
 html[data-page-view] .deck-finder .source-legend{line-height:1.7}
-html[data-page-view] .ml-active-section>.section-head>p,html[data-page-view] .ml-active-section>.wrap>.section-head>p{font-size:14px;line-height:1.7;color:#b6bdc7}
+html[data-page-view] .ml-active-section>.section-head>p,html[data-page-view] .ml-active-section>.wrap>.section-head>p{font-size:14px;line-height:1.7;color:#adb4c2}
 html[data-page-view] :is(.effect-panel p,.effect-box p,.ua-card-effect-panel p,.prose,.activity-summary){font-size:16px;line-height:1.8}
 html[data-page-view] :is(.source-card p,.source-policy p,.rule-card p,.guide-card p,.update-policy p){font-size:16px;line-height:1.8}
 html[data-page-view] :is(.card-results-head,.card-toolbar label,.card-filter-options label,.composition-head span,.composition-grid article span){font-size:14px;line-height:1.6}
 html[data-page-view] :is(.official-note,.deck-list-picker small,.deck-list-picker button span,.deck-list-picker button small,.card-item small,.ua-list-card small,.card-numbers span){font-size:13px;line-height:1.65}
-html[data-page-view] :is(.deck-modal-head,.deck-modal-header,.deck-modal-hero,.ua-modal-head,.modal-hero){border-left:3px solid #862d38;background:#191d23;background-image:none}
+html[data-page-view] :is(.deck-modal-head,.deck-modal-header,.deck-modal-hero,.ua-modal-head,.modal-hero){border-left:3px solid #9d1c33;background:#15181f;background-image:none}
 html[data-page-view] #deckModal .deck-modal-head{min-height:184px;padding:24px 60px 24px 24px;gap:22px;align-items:center}
 html[data-page-view] #deckModal .deck-modal-head img{width:108px;height:151px;object-fit:contain}
 html[data-page-view] #deckModal .deck-modal-head h2{font-size:30px;line-height:1.25;margin:7px 0 10px}
@@ -254,12 +265,12 @@ html[data-page-view] #deckModal .deck-modal-head span{font-size:13px;line-height
 html[data-page-view] #deckModal .deck-modal-head>div{min-width:0}
 html[data-page-view] #deckModal .deck-modal-body{padding:24px}
 html[data-page-view] #deckModal .deck-list-picker{margin-bottom:16px;gap:8px}
-html[data-page-view] #deckModal .deck-list-picker label{font-size:14px;line-height:1.6;color:#b6bdc7}
+html[data-page-view] #deckModal .deck-list-picker label{font-size:14px;line-height:1.6;color:#adb4c2}
 html[data-page-view] #deckModal .deck-tabs{margin:0 0 20px;gap:8px;background:none}
 html[data-page-view] #deckModal .deck-tabs button{min-height:46px;font-size:14px;padding:11px 14px}
 html[data-page-view] #deckModal .deck-detail-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;margin-bottom:20px;padding:0;background:none}
 html[data-page-view] #deckModal .deck-detail-head h3{font-size:20px;line-height:1.45;margin:0 0 7px}
-html[data-page-view] #deckModal .deck-detail-head p{font-size:13px;line-height:1.75;color:#b6bdc7;margin:4px 0}
+html[data-page-view] #deckModal .deck-detail-head p{font-size:13px;line-height:1.75;color:#adb4c2;margin:4px 0}
 html[data-page-view] #deckModal .deck-view-toggle{display:flex;align-self:start;min-width:130px;gap:6px}
 html[data-page-view] #deckModal .deck-view-toggle button{flex:1;min-height:44px;font-size:14px;padding:10px 14px}
 html[data-page-view] :is(.list-composition,.composition-panel,.deck-composition){margin-bottom:20px}
@@ -267,13 +278,13 @@ html[data-page-view] .composition-grid{display:grid;grid-template-columns:repeat
 html[data-page-view] .composition-grid article{padding:15px 12px;min-width:0}
 html[data-page-view] .composition-grid article b{display:block;font-size:23px;line-height:1.3;font-variant-numeric:tabular-nums;margin-bottom:6px}
 html[data-page-view] #deckModal .list-composition-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
-html[data-page-view] #deckModal .list-composition-summary>span{min-width:0;padding:14px 10px;background:#22272e!important;border-color:#3c424c!important;color:#e8ebef!important}
+html[data-page-view] #deckModal .list-composition-summary>span{min-width:0;padding:14px 10px;background:#1c2028!important;border-color:#343b46!important;color:#e9edf3!important}
 html[data-page-view] #deckModal .list-composition-summary b{display:block;font-size:23px;line-height:1.3;font-variant-numeric:tabular-nums;margin-bottom:6px}
-html[data-page-view] #deckModal .list-composition-summary small{font-size:14px;line-height:1.6;color:#b6bdc7}
+html[data-page-view] #deckModal .list-composition-summary small{font-size:14px;line-height:1.6;color:#adb4c2}
 html[data-page-view] :is(table,.deck-card-stats,.deck-stats,.intel-stats,.composition-grid){font-variant-numeric:tabular-nums}
 html[data-page-view] .deck-name-list td:first-child{text-align:right;padding-right:12px;font-family:var(--arena-body);font-weight:750}
 html[data-page-view] :is(.effect-panel,.effect-box,.ua-card-effect-panel){padding:20px}
-html[data-page-view] #cardModal .card-modal-copy>span{font-size:13px;line-height:1.6;letter-spacing:.025em;color:#b6bdc7}
+html[data-page-view] #cardModal .card-modal-copy>span{font-size:13px;line-height:1.6;letter-spacing:.025em;color:#adb4c2}
 @media(max-width:760px){
  html[data-page-view] .ml-overview-hero p:not(.ml-kicker){font-size:16px!important;line-height:1.75}
  html[data-page-view] .ml-topic-card small{font-size:14px;line-height:1.65}
@@ -297,28 +308,36 @@ html[data-page-view] #cardModal .card-modal-copy>span{font-size:13px;line-height
 }
 @media(max-width:359px){html[data-page-view] .ml-overview-hero{grid-template-columns:minmax(0,1fr) 64px;gap:14px;padding:20px 16px}html[data-page-view] .ml-overview-art{max-width:64px;height:94px}html[data-page-view] .ml-overview-hero::before{right:20px;top:36px;width:51px;height:81px}}
 
-/* Verified legacy palette/type repairs: reading surfaces do not inherit print-era ink or cream. */
+/* Verified reading surfaces and factual notices use explicit dark-theme foregrounds. */
 @media screen{
- html[data-page-view] #cardGrid .card-item>b{color:#e8ebef;font-size:14px;line-height:1.5}
- html[data-page-view] #cardGrid .card-item small,html[data-page-view] #cardGrid .name-effect{color:#b6bdc7;font-size:13px;line-height:1.6}
- html[data-page-view] .rule-grid>article{background:#191d23;color:#e8ebef;border-color:#3c424c}
- html[data-page-view] .rule-grid>article h3{color:#e8ebef}
- html[data-page-view] .rule-grid>article p,html[data-page-view] .rule-video p{font-size:16px;line-height:1.8;color:#b6bdc7}
+ html[data-page-view] .opcg-rule-notice{background:var(--cc-panel);color:var(--cc-text);border-color:var(--cc-border);border-left-color:#6ba4c8;line-height:1.75}
+ html[data-page-view] .opcg-rule-notice :is(h3,h4,.opcg-rule-notice__disclosure>summary){color:var(--cc-text)}
+ html[data-page-view] .opcg-rule-notice :is(.opcg-rule-notice__dates,.opcg-rule-notice__date-label,.opcg-rule-notice__summary-dates){color:var(--cc-muted);font-size:13px;line-height:1.65}
+ html[data-page-view] .opcg-rule-notice .opcg-rule-notice__scope{background:var(--cc-elevated);border-color:var(--cc-border)}
+ html[data-page-view] .opcg-rule-notice .opcg-rule-notice__scope[data-phase="date-reached"]{background:#29251c;border-color:#8a7447}
+ html[data-page-view] .opcg-rule-notice .opcg-rule-notice__content{border-color:var(--cc-border)}
+ html[data-page-view] .opcg-rule-notice a{color:#9ec9e5;font-size:14px}
+ html[data-page-view] .opcg-rule-notice p{font-size:16px;line-height:1.75}
+ html[data-page-view] #cardGrid .card-item>b{color:#e9edf3;font-size:14px;line-height:1.5}
+ html[data-page-view] #cardGrid .card-item small,html[data-page-view] #cardGrid .name-effect{color:#adb4c2;font-size:13px;line-height:1.6}
+ html[data-page-view] .rule-grid>article{background:#15181f;color:#e9edf3;border-color:#343b46}
+ html[data-page-view] .rule-grid>article h3{color:#e9edf3}
+ html[data-page-view] .rule-grid>article p,html[data-page-view] .rule-video p{font-size:16px;line-height:1.8;color:#adb4c2}
  html[data-page-view] .language-note,
  html[data-page-view] .language-image-note,
  html[data-page-view] .ban-panel,
  html[data-page-view] .ban-columns>div,
- html[data-page-view] .source-policy>div{background:#191d23;background-image:none;color:#e8ebef;border-color:#3c424c}
- html[data-page-view] :is(.language-note,.language-image-note)>:is(span,b){color:#b6bdc7;font-size:12px;line-height:1.7;white-space:normal}
+ html[data-page-view] .source-policy>div{background:#15181f;background-image:none;color:#e9edf3;border-color:#343b46}
+ html[data-page-view] :is(.language-note,.language-image-note)>:is(span,b){color:#adb4c2;font-size:12px;line-height:1.7;white-space:normal}
  html[data-page-view] .ban-panel h3,
  html[data-page-view] #bannedCards,
- html[data-page-view] #bannedBattlefields{color:#e8ebef}
+ html[data-page-view] #bannedBattlefields{color:#e9edf3}
  html[data-page-view] .ban-panel p,
  html[data-page-view] #bannedCards,
  html[data-page-view] #bannedBattlefields{font-size:16px;line-height:1.8}
  html[data-page-view] .ban-panel>div>span,
- html[data-page-view] .ban-columns b{color:#b6bdc7;font-size:12px;line-height:1.6}
- html[data-page-game=gcg] :is(.deck-rank,.x-card-top b){background:var(--arena-metal);border:1px solid #bf777c;color:#fff}
+ html[data-page-view] .ban-columns b{color:#adb4c2;font-size:12px;line-height:1.6}
+ html[data-page-game=gcg] :is(.deck-rank,.x-card-top b){background:var(--arena-metal);border:1px solid #c73850;color:#fff}
  html[data-page-game=gcg] .x-card-top b{font-size:12px;line-height:1.5;letter-spacing:.025em}
  html[data-page-game=riftbound] .source-card>span:not(.source-tier){color:#cbd6e2}
  html[data-page-game=riftbound] .source-tier.tier-a{background:#16332a;border-color:#3f7b62;color:#9de5c7}
@@ -334,12 +353,12 @@ html[data-page-view] #cardModal .card-modal-copy>span{font-size:13px;line-height
  html[data-page-view] .source-card>span,
  html[data-page-view] .card-code,
  html[data-page-view] .title-filter-inner>small,
- html[data-page-view] .x-card footer b{color:#b6bdc7}
+ html[data-page-view] .x-card footer b{color:#adb4c2}
  html[data-page-game=ptcg] .tier.s{background:#263c24;color:#d2eeae;border-color:#577448}
- html[data-page-game=ptcg] .rule-num{color:#b6bdc7}
- html[data-page-game=ptcg] .finder-examples>.mono{color:#b6bdc7}
- html[data-page-game=ptcg] .remote-card .card-art>i{background:#22272e;color:#b6bdc7;font-size:12px}
- html[data-page-view] .source-policy>div p{color:#b6bdc7}
+ html[data-page-game=ptcg] .rule-num{color:#adb4c2}
+ html[data-page-game=ptcg] .finder-examples>.mono{color:#adb4c2}
+ html[data-page-game=ptcg] .remote-card .card-art>i{background:#1c2028;color:#adb4c2;font-size:12px}
+ html[data-page-view] .source-policy>div p{color:#adb4c2}
  html[data-page-view] .source-card>span,
  html[data-page-view] .source-tier,
  html[data-page-view] .tier,
@@ -454,32 +473,40 @@ html[data-page-view] #cardModal .card-modal-copy>span{font-size:13px;line-height
  html[data-page-view] .sda-grade span,
  html[data-page-view] .sda-action span,
  html[data-page-view] .audit-note,
- html[data-page-view] .audit-summary{color:#b6bdc7}
- html[data-page-view] body>footer,html[data-page-view] body>footer :is(p,small,span,a,b){font-size:12px;line-height:1.7;color:#b6bdc7}
+ html[data-page-view] .audit-summary{color:#adb4c2}
+ html[data-page-view] body>footer,html[data-page-view] body>footer :is(p,small,span,a,b){font-size:12px;line-height:1.7;color:#adb4c2}
  html[data-page-view] .ml-return a{font-size:14px;line-height:1.5}
  html[data-page-view] #siteNav a{font-size:14px;line-height:1.5}
  html[data-page-view] .auto-toggle>span,
  html[data-page-view] #cardSearchHelp{font-size:12px;line-height:1.65}
  html[data-page-view] #customWeightNotice{font-size:16px;line-height:1.8}
  html[data-page-game=beyblade] :is(.build-field>label,.builder-mode button,#generateSmartBuild>span,#copyBuild,#resetBuild,.smart-system>span,.smart-targets label>span){font-size:14px;line-height:1.6}
- html[data-page-game=beyblade] :is(.smart-system i,.smart-targets i,.build-field>label,.blade-weight-input>span,.system-rule-note,.smart-builder header p,.weight-readout>span,.formula-note p>span,#customWeightNotice,#smartResult>div>span){color:#b6bdc7}
- html[data-page-game=beyblade] #smartBuilder>header>p{font-size:16px;line-height:1.8;color:#b6bdc7}
+ html[data-page-game=beyblade] :is(.smart-system i,.smart-targets i,.build-field>label,.blade-weight-input>span,.system-rule-note,.smart-builder header p,.weight-readout>span,.formula-note p>span,#customWeightNotice,#smartResult>div>span){color:#adb4c2}
+ html[data-page-game=beyblade] #smartBuilder>header>p{font-size:16px;line-height:1.8;color:#adb4c2}
  html[data-page-game=beyblade] #smartBuilder>header>span{font-size:12px;line-height:1.6}
  html[data-page-game=beyblade] .build-field select{font-size:16px}
  :is(html[data-page-view=news],body[data-home-page=news]) .activity-fields label{font-size:14px;line-height:1.6}
  :is(html[data-page-view=news],body[data-home-page=news]) .activity-more{font-size:14px;line-height:1.5}
- :is(html[data-page-view=news],body[data-home-page=news]) .activity-date>span{font-size:12px;line-height:1.6;color:#b6bdc7}
- :is(html[data-page-view=news],body[data-home-page=news]) .activity-coverage>p{font-size:16px;line-height:1.8;color:#b6bdc7}
+ :is(html[data-page-view=news],body[data-home-page=news]) .activity-date>span{font-size:12px;line-height:1.6;color:#adb4c2}
+ :is(html[data-page-view=news],body[data-home-page=news]) .activity-coverage>p{font-size:16px;line-height:1.8;color:#adb4c2}
 }
 
-/* Residual after1: precise source/date contrast and real action/body typography. */
+/* Exact legacy text repairs: accent ink stays separate from crimson action fills. */
 @media screen{
+ html[data-page-game=ptcg] #effectTitle{color:var(--cc-accent-ink)}
+ html[data-page-game=unionarena] #uaDeckComposition>span>b{color:var(--cc-text)}
+ html[data-page-game=unionarena] #uaDeckSource{color:var(--cc-accent-ink);font-size:14px;line-height:1.6;min-height:44px;display:inline-flex;align-items:center}
+ html[data-page-game=beyblade] #modalTier{color:var(--cc-accent-ink);font-size:12px;line-height:1.65}
+ html[data-page-game=beyblade] #modalType{font-size:16px;line-height:1.7}
+ html[data-page-game=beyblade] #modalStats>div>small{color:var(--cc-muted);font-size:12px;line-height:1.65}
+ html[data-page-game=beyblade] #modalCopy>article>b{font-size:14px;line-height:1.6}
+ html[data-page-game=beyblade] #modalCopy>article>p{font-size:16px;line-height:1.8;color:var(--cc-text)}
  html[data-page-game=beyblade] .config-card>span,
  html[data-page-game=beyblade] .config-card>p,
  html[data-page-game=beyblade] .config-card footer small,
  html[data-page-game=beyblade] .data-note,
  html[data-page-game=beyblade] .source-card p>b{font-size:12px;line-height:1.65}
- html[data-page-game=beyblade] .config-card footer small{color:#b6bdc7}
+ html[data-page-game=beyblade] .config-card footer small{color:#adb4c2}
  html[data-page-game=gcg] .ban-notice>span,
  html[data-page-game=gcg] #deckDetail .event-strip>span{font-size:12px;line-height:1.65}
  html[data-page-game=gcg] #deckModal #deckModalSummary{font-size:16px;line-height:1.8}
@@ -487,7 +514,7 @@ html[data-page-view] #cardModal .card-modal-copy>span{font-size:13px;line-height
  html[data-page-game=marvel] .event-card header time,
  html[data-page-game=marvel] .event-card>p,
  html[data-page-game=marvel] .rule-grid article>b{font-size:12px;line-height:1.65}
- html[data-page-game=marvel] .event-card header time{color:#b6bdc7}
+ html[data-page-game=marvel] .event-card header time{color:#adb4c2}
  html[data-page-game=marvel] .event-card>div>button,
  html[data-page-game=marvel] .event-card>div>button>b,
  html[data-page-game=marvel] #ruleVideos article h4{font-size:14px;line-height:1.5}
@@ -497,11 +524,11 @@ html[data-page-view] #cardModal .card-modal-copy>span{font-size:13px;line-height
  html[data-page-game=opcg] .x-card footer>span,
  html[data-page-game=opcg] #deckModal .list-intel-note,
  html[data-page-game=opcg] #deckModal .list-intel-note>a{font-size:12px;line-height:1.65}
- html[data-page-game=opcg] .x-card footer>span{color:#b6bdc7}
+ html[data-page-game=opcg] .x-card footer>span{color:#adb4c2}
  html[data-page-game=ptcg] .dex-status span,
  html[data-page-game=ptcg] .footer-row>div,
- html[data-page-game=ptcg] .footer-row>div>b{font-size:12px;line-height:1.7;color:#b6bdc7}
- html[data-page-game=ptcg] .finder-examples .mono{font-size:12px!important;color:#b6bdc7!important}
+ html[data-page-game=ptcg] .footer-row>div>b{font-size:12px;line-height:1.7;color:#adb4c2}
+ html[data-page-game=ptcg] .finder-examples .mono{font-size:12px!important;color:#adb4c2!important}
  html[data-page-game=ptcg] #dexLangs button,
  html[data-page-game=ptcg] .meta-tools button.pill,
  html[data-page-game=ptcg] .deck-open,
@@ -517,19 +544,19 @@ html[data-page-view] #cardModal .card-modal-copy>span{font-size:13px;line-height
  html[data-page-game=ptcg] #deckModal .deck-modal-kicker,
  html[data-page-game=ptcg] #deckChoiceCount,
  html[data-page-game=ptcg] #cardModal #modalCode{font-size:12px;line-height:1.65}
- html[data-page-game=ptcg] #deckModal .choice-head p{font-size:16px;line-height:1.8;color:#b6bdc7}
+ html[data-page-game=ptcg] #deckModal .choice-head p{font-size:16px;line-height:1.8;color:#adb4c2}
  html[data-page-game=ptcg] #deckModal .choice-main>b{font-size:14px;line-height:1.5}
  html[data-page-game=ptcg] #deckModal .choice-main small,
- html[data-page-game=ptcg] #deckModal .choice-meta small{font-size:12px;line-height:1.65;color:#b6bdc7}
+ html[data-page-game=ptcg] #deckModal .choice-meta small{font-size:12px;line-height:1.65;color:#adb4c2}
  html[data-page-game=ptcg] #deckModal .choice-meta>b{font-size:12px;line-height:1.65}
- html[data-page-game=ptcg] #deckModal .deck-choice .choice-rank{color:#e8ebef;font-size:12px;line-height:1.5}
+ html[data-page-game=ptcg] #deckModal .deck-choice .choice-rank{color:#e9edf3;font-size:12px;line-height:1.5}
  html[data-page-game=riftbound] #deckSearchHints>span,
  html[data-page-game=riftbound] #qualityDecksLabel,
  html[data-page-game=riftbound] #deckModal .composition-head>b{font-size:12px;line-height:1.65}
- html[data-page-game=riftbound] #deckSearchHints>span{color:#b6bdc7}
+ html[data-page-game=riftbound] #deckSearchHints>span{color:#adb4c2}
  html[data-page-game=riftbound] #deckSearchHints>button,
  html[data-page-game=riftbound] #deckListPicker button>span{font-size:14px;line-height:1.5}
- html[data-page-game=riftbound] #deckModal #deckDetail .deck-group{background:#22272e;color:#e8ebef;border-color:#3c424c}
+ html[data-page-game=riftbound] #deckModal #deckDetail .deck-group{background:#1c2028;color:#e9edf3;border-color:#343b46}
  html[data-page-game=unionarena] .search-submit{font-size:14px;line-height:1.5}
  html[data-page-game=unionarena][data-page-view] .ml-active-section .section-head>p{font-size:16px;line-height:1.8}
  html[data-page-game=unionarena] .rule-note,
@@ -549,27 +576,27 @@ html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-grid{dis
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel>article,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid>article,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-panel>article,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-grid>article{min-width:0;padding:22px;background:#191d23;color:#e8ebef;border-radius:5px;box-shadow:none;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-grid>article{min-width:0;padding:22px;background:#15181f;color:#e9edf3;border-radius:var(--cc-radius);box-shadow:none;overflow-wrap:anywhere}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-guide,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-guide-panel,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-panel{background:#191d23;color:#e8ebef;border-color:#3c424c;min-width:0}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-panel{background:#15181f;color:#e9edf3;border-color:#343b46;min-width:0}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel h3,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid h3,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-guide-panel>h3,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-head h3,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-panel>h3,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-related-videos>h3,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-head h3{font-size:20px;line-height:1.45;color:#e8ebef;margin:0 0 12px;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-head h3{font-size:20px;line-height:1.45;color:#e9edf3;margin:0 0 12px;overflow-wrap:anywhere}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel p,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel li,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid p,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid li,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-guide-panel>p,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-timeline p,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-win strong{font-size:16px;line-height:1.8;color:#e8ebef;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-win strong{font-size:16px;line-height:1.8;color:#e9edf3;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel p>b,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel li>b,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid p>b{color:#e8ebef}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid p>b{color:#e9edf3}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel ol,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid ol{margin:12px 0 0;padding-left:24px}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-panel li+li,
@@ -579,29 +606,29 @@ html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-grid>artic
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-head span,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-head small,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-sources,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-head>span{font-size:12px;line-height:1.7;color:#b6bdc7;letter-spacing:.025em;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-head>span{font-size:12px;line-height:1.7;color:#adb4c2;letter-spacing:.025em;overflow-wrap:anywhere}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-win,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-timeline article{min-width:0;background:#22272e;border-color:#3c424c}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-timeline article{min-width:0;background:#1c2028;border-color:#343b46}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-win>span,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-timeline b{font-size:14px;line-height:1.6;color:#e8ebef}
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-timeline i{font-size:12px;line-height:1.7;color:#b6bdc7}
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence.matchup-panel{display:block;min-width:0;background:#191d23;color:#e8ebef;border-color:#3c424c}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-timeline b{font-size:14px;line-height:1.6;color:#e9edf3}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .guide-timeline i{font-size:12px;line-height:1.7;color:#adb4c2}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence.matchup-panel{display:block;min-width:0;background:#15181f;color:#e9edf3;border-color:#343b46}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence>header{position:static;display:block;min-height:0;padding:0;background:none;border:0}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence h3,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-panel>h3,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .ptcg-matchup-simple h3{font-size:20px;line-height:1.45;color:#e8ebef;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .ptcg-matchup-simple h3{font-size:20px;line-height:1.45;color:#e9edf3;overflow-wrap:anywhere}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence>header>p,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence .matchup-empty,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-panel>p,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .ptcg-matchup-simple>p{font-size:16px;line-height:1.8;color:#b6bdc7}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .ptcg-matchup-simple>p{font-size:16px;line-height:1.8;color:#adb4c2}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence-meta,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence-meta>span,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence .matchup-evidence-note,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .ptcg-matchup-simple .ptcg-matchup-coverage{font-size:13px;line-height:1.8;color:#b6bdc7;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .ptcg-matchup-simple .ptcg-matchup-coverage{font-size:13px;line-height:1.8;color:#adb4c2;overflow-wrap:anywhere}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence th,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence td{font-size:14px;line-height:1.7;color:#e8ebef;border-color:#3c424c}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence td{font-size:14px;line-height:1.7;color:#e9edf3;border-color:#343b46}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence th small,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence td small{font-size:12px;line-height:1.65;color:#b6bdc7}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence td small{font-size:12px;line-height:1.65;color:#adb4c2}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence .matchup-more>summary,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .ptcg-matchup-simple summary{min-height:44px;font-size:14px;line-height:1.6;padding-block:12px}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .matchup-evidence a,
@@ -610,31 +637,31 @@ html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .related-video-ac
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-grid,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;min-width:0}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-grid>article,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-video-grid>article{min-width:0;background:#191d23;border-color:#3c424c}
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .related-video .video-meta{padding:18px;min-width:0;background:#191d23}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-video-grid>article{min-width:0;background:#15181f;border-color:#343b46}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .related-video .video-meta{padding:18px;min-width:0;background:#15181f}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-grid h4,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .deck-video-grid h4,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-meta>b{font-size:18px;line-height:1.5;color:#e8ebef;white-space:normal;overflow-wrap:anywhere}
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .related-video .video-meta>p{font-size:16px;line-height:1.8;color:#b6bdc7}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-meta>b{font-size:18px;line-height:1.5;color:#e9edf3;white-space:normal;overflow-wrap:anywhere}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .related-video .video-meta>p{font-size:16px;line-height:1.8;color:#adb4c2}
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-meta>span,
 html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .video-meta>small,
-html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .related-video-actions>span{font-size:12px;line-height:1.7;color:#b6bdc7;overflow-wrap:anywhere}
-html[data-page-game=opcg] #deckModal .list-analysis-more>summary{min-height:44px;padding-block:12px;font-size:14px;line-height:1.6;color:#e8ebef}
+html[data-page-view] :is(#deckModal,#sourceModal,#uaDeckModal) .related-video-actions>span{font-size:12px;line-height:1.7;color:#adb4c2;overflow-wrap:anywhere}
+html[data-page-game=opcg] #deckModal .list-analysis-more>summary{min-height:44px;padding-block:12px;font-size:14px;line-height:1.6;color:#e9edf3}
 html[data-page-game=opcg] #deckModal .list-composition>div,
 html[data-page-game=opcg] #deckModal .list-intel-stats>span,
 html[data-page-game=opcg] #deckModal .list-core button,
-html[data-page-game=opcg] #deckModal .list-intel-advice{background:#22272e;color:#e8ebef;border-color:#3c424c}
-html[data-page-game=opcg] #deckModal .composition-chips>span{background:#191d23;color:#e8ebef;border-color:#3c424c}
+html[data-page-game=opcg] #deckModal .list-intel-advice{background:#1c2028;color:#e9edf3;border-color:#343b46}
+html[data-page-game=opcg] #deckModal .composition-chips>span{background:#15181f;color:#e9edf3;border-color:#343b46}
 html[data-page-game=opcg] #deckModal .list-intel-stats small,
 html[data-page-game=opcg] #deckModal .composition-chips small,
-html[data-page-game=opcg] #deckModal .list-core small{font-size:12px;line-height:1.65;color:#b6bdc7;white-space:normal;overflow-wrap:anywhere}
+html[data-page-game=opcg] #deckModal .list-core small{font-size:12px;line-height:1.65;color:#adb4c2;white-space:normal;overflow-wrap:anywhere}
 html[data-page-game=opcg] #deckModal .list-intel-body h4,
-html[data-page-game=opcg] #deckModal .list-composition h4{font-size:18px;line-height:1.5;color:#e8ebef}
+html[data-page-game=opcg] #deckModal .list-composition h4{font-size:18px;line-height:1.5;color:#e9edf3}
 html[data-page-game=opcg] #deckModal .list-core button{min-height:44px}
-html[data-page-game=opcg] #deckModal .list-core button>b{color:#e8ebef}
+html[data-page-game=opcg] #deckModal .list-core button>b{color:#e9edf3}
 html[data-page-game=opcg] #deckModal .list-core button>span,
 html[data-page-game=opcg] #deckModal .list-curve label,
-html[data-page-game=opcg] #deckModal .list-curve strong{font-size:14px;line-height:1.6;color:#e8ebef;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+html[data-page-game=opcg] #deckModal .list-curve strong{font-size:14px;line-height:1.6;color:#e9edf3;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 html[data-page-game=opcg] #deckModal .list-intel-advice{font-size:16px;line-height:1.8}
 }
 @media screen and (max-width:760px){

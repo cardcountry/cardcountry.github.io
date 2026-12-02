@@ -8,10 +8,10 @@ ja:{title:'カードとベイブレードの情報庫',intro:'ゲームを選ん
 en:{title:'Cards, decks & Beyblade',intro:'Choose a game for decklists, encyclopedias and tools.',games:'Choose a game',navGames:'Games',navNews:'News',navAdmin:'Owner dashboard',navUpdates:'Maintenance log (sign in)',navRecords:'My records (on device)',newsTitle:'All updates',newsIntro:'Find collected public information by game, topic and source language.',recent:'Recent updates',allNews:'View all updates',about:'About META LAB',aboutText:'Card Country KC collects public physical-card and Beyblade information, retaining original sources and dates.',maker:'Made by Card Country KC',language:'Interface language',loading:'Loading recent updates…',failed:'Recent updates are unavailable. Open all updates to continue.',empty:'No dated recent updates are available.',published:'Published',updated:'Updated',event:'Event',open:'Open category',date:'Source date'}
 };
 const visualCopy={
-'zh-cn':{brandModule:'卡牌资料室',eyebrow:'META LAB · 卡牌与陀螺资料',gameTools:'卡表 · 图鉴 · 资讯',beyTools:'配置 · 零件 · 组装器',systems:'个游戏',newsEyebrow:'卡牌 · 新品 · 赛事'},
-zh:{brandModule:'卡牌資料室',eyebrow:'META LAB · 卡牌與陀螺資料',gameTools:'牌組 · 圖鑑 · 資訊',beyTools:'配置 · 零件 · 組裝器',systems:'個遊戲',newsEyebrow:'卡牌 · 新品 · 賽事'},
-ja:{brandModule:'カード情報',eyebrow:'META LAB · カードとベイブレード',gameTools:'デッキ · 図鑑 · 情報',beyTools:'構成 · パーツ · ビルダー',systems:'ゲーム',newsEyebrow:'カード・新商品・大会'},
-en:{brandModule:'TCG DATABASE',eyebrow:'META LAB · CARDS & BEYBLADE',gameTools:'Decks · Cards · Updates',beyTools:'Combos · Parts · Builder',systems:'games',newsEyebrow:'CARDS · PRODUCTS · EVENTS'}
+'zh-cn':{brandModule:'卡牌资料室',eyebrow:'卡牌 · 牌组 · 对战资料',browseLibrary:'浏览游戏资料',openGame:'进入游戏',gameTools:'卡表 · 图鉴 · 资讯',beyTools:'配置 · 零件 · 组装器',systems:'个游戏',newsEyebrow:'卡牌 · 新品 · 赛事'},
+zh:{brandModule:'卡牌資料室',eyebrow:'卡牌 · 牌組 · 對戰資料',browseLibrary:'瀏覽遊戲資料',openGame:'進入遊戲',gameTools:'牌組 · 圖鑑 · 資訊',beyTools:'配置 · 零件 · 組裝器',systems:'個遊戲',newsEyebrow:'卡牌 · 新品 · 賽事'},
+ja:{brandModule:'カード情報',eyebrow:'カード・デッキ・対戦情報',browseLibrary:'ゲームを選ぶ',openGame:'ゲームへ',gameTools:'デッキ · 図鑑 · 情報',beyTools:'構成 · パーツ · ビルダー',systems:'ゲーム',newsEyebrow:'カード・新商品・大会'},
+en:{brandModule:'TCG DATABASE',eyebrow:'CARDS · DECKS · TOURNAMENTS',browseLibrary:'Explore games',openGame:'Explore game',gameTools:'Decks · Cards · Updates',beyTools:'Combos · Parts · Builder',systems:'games',newsEyebrow:'CARDS · PRODUCTS · EVENTS'}
 };
 for(const [key,value]of Object.entries(visualCopy))Object.assign(copy[key],value);
 const arenaCopy={
