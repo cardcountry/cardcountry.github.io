@@ -1,17 +1,18 @@
-/* Original logo film and its own adjacent replay action. */
-body[data-home-page="overview"] .home-brand-film{display:grid;max-width:448px;margin:0 0 18px}
-body[data-home-page="overview"] .brand-logo{position:relative;width:100%;margin:0;aspect-ratio:2.7/1;background:#080608;border-radius:3px;isolation:isolate}
-body[data-home-page="overview"] .brand-logo-window{position:absolute;inset:0;display:block;overflow:hidden;border:1px solid #3a2630;border-radius:inherit;background:#080608}
-body[data-home-page="overview"] :is(.brand-logo-poster,.brand-logo-video){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none}
+/* Keep the original logo film integrated with the hero and its sound control. */
+body[data-home-page="overview"] .home-brand-film{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:12px;width:100%;max-width:392px;margin:0 0 16px}
+body[data-home-page="overview"] .brand-logo{position:relative;min-width:0;width:100%;margin:0;aspect-ratio:2.7/1;background:transparent;border-radius:0}
+body[data-home-page="overview"] .brand-logo-window{position:absolute;inset:0;display:block;overflow:hidden;border:0;border-radius:inherit;background:transparent}
+body[data-home-page="overview"] :is(.brand-logo-poster,.brand-logo-video){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;mix-blend-mode:screen}
 body[data-home-page="overview"] .brand-logo-video{opacity:0}
 body[data-home-page="overview"] .brand-logo:is([data-brand-state="playing"],[data-brand-state="paused"],[data-brand-state="ended"]) .brand-logo-video{opacity:1}
 body[data-home-page="overview"] .brand-logo-window:focus-visible{outline-offset:4px}
 body[data-home-page="overview"] #homeTitle .brand-logo-name{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-body[data-home-page="overview"] .brand-logo-sound{justify-self:end;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 0;color:#b3a3af;font-size:11px;line-height:1.4;font-weight:500}
-body[data-home-page="overview"] .brand-logo-sound svg{display:block;width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-body[data-home-page="overview"] .brand-logo-sound:hover{color:#f1c4d0;text-decoration:underline;text-underline-offset:4px}
+body[data-home-page="overview"] .brand-logo-sound{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:1px solid #3d424d;border-radius:50%;background:#ffffff04;color:#bac2cf;text-decoration:none;transition:border-color .18s,color .18s,background .18s}
+body[data-home-page="overview"] .brand-logo-sound-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+body[data-home-page="overview"] .brand-logo-sound svg{display:block;width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body[data-home-page="overview"] .brand-logo-sound:hover{border-color:#bc4058;background:#bd203d16;color:#f3d4db;text-decoration:none}
 @media(max-width:760px){
- body[data-home-page="overview"] .home-brand-film{max-width:448px;margin-bottom:13px}
+ body[data-home-page="overview"] .home-brand-film{margin-bottom:14px}
  body[data-home-page="overview"] .brand-logo-sound{min-height:44px}
 }
 @media print{
