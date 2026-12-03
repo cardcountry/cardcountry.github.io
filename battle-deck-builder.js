@@ -16,9 +16,49 @@ function clean(rows) {
   });
 }
 const total = rows => rows.reduce((n,c)=>n+c.qty,0);
+function artSources(card, forExport) {
+  const original = new URL(card.image, location.href);
+  if (original.origin === location.origin || !hosts.has(original.hostname)) return [original.href];
+  const thumbnail = new URL('https://wsrv.nl/');
+  thumbnail.searchParams.set('url', original.href);
+  thumbnail.searchParams.set('w', '420');
+  thumbnail.searchParams.set('output', 'webp');
+  const blockedEmbed = ['www.unionarena-tcg.com','en.onepiece-cardgame.com','www.onepiece-cardgame.com'].includes(original.hostname);
+  const preferThumbnail = blockedEmbed || (forExport && original.hostname !== 'assets.tcgdex.net');
+  return preferThumbnail ? [thumbnail.href,original.href] : [original.href,thumbnail.href];
+}
+function cardThumbnail(card) {
+  const img = element('img');
+  const sources = artSources(card, false);
+  img.loading = 'lazy';
+  img.referrerPolicy = 'no-referrer';
+  img.alt = card.name;
+  img.onerror = () => {
+    if (sources.length) img.src = sources.shift();
+    else img.alt = card.name + ' · 图片暂时未载入';
+  };
+  img.src = sources.shift();
+  return img;
+}
+async function exportArt(card) {
+  for (const url of artSources(card, true)) {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.referrerPolicy = 'no-referrer';
+    const ready = await new Promise(resolve => {
+      const finish = ok => { clearTimeout(timer); img.onload = img.onerror = null; resolve(ok); };
+      const timer = setTimeout(() => finish(false), 18000);
+      img.onload = () => finish(true);
+      img.onerror = () => finish(false);
+      img.src = url;
+    });
+    if (ready) return img;
+  }
+  throw Error('未能载入 ' + card.code + ' 的卡图，请稍后重试');
+}
 function tile(card) {
   const figure = element('figure');
-  const img = element('img'); img.alt=card.name; img.loading='lazy'; img.src=card.image;
+  const img = cardThumbnail(card);
   figure.append(img,element('figcaption',card.name),element('small',card.code));
   return figure;
 }
@@ -86,9 +126,9 @@ async function appendPng(base,rows) {
   let next=0;
   async function draw(){while(next<rows.length){
     const i=next++,c=rows[i],x=30+(i%col)*step,y=base.height+66+Math.floor(i/col)*280;
-    const img=new Image();img.crossOrigin='anonymous';
-    const ready=await new Promise(resolve=>{const finish=ok=>{clearTimeout(t);img.onload=img.onerror=null;resolve(ok);};const t=setTimeout(()=>finish(false),3500);img.onload=()=>finish(true);img.onerror=()=>finish(false);img.src=c.image;});
-    if(ready){const scale=Math.min((step-12)/img.width,220/img.height);ctx.drawImage(img,x,y,img.width*scale,img.height*scale);}
+    const img = await exportArt(c);
+    const scale = Math.min((step-12)/img.width,220/img.height);
+    ctx.drawImage(img,x,y,img.width*scale,img.height*scale);
     ctx.fillStyle='white';ctx.font='bold 17px system-ui';ctx.fillText(c.name,x,y+242,step-12);ctx.fillText(c.code+'  ×'+c.qty,x,y+264,step-12);
   }}
   await Promise.all(Array.from({length:Math.min(rows.length,8)},draw));return canvas;
