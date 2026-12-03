@@ -1,0 +1,54 @@
+(() => {
+'use strict';
+const games = {ptcg:'Pokémon TCG',opcg:'ONE PIECE CARD GAME',gcg:'GUNDAM CARD GAME',unionarena:'UNION ARENA',riftbound:'Riftbound',marvel:'MARVEL HERO RUSH'};
+const $ = id => document.getElementById(id);
+const game = new URLSearchParams(location.search).get('game');
+const select = $('studioGame');
+for (const [id,name] of Object.entries(games)) select.add(new Option(name,id));
+select.value = Object.hasOwn(games,game) ? game : 'ptcg';
+const current = select.value;
+const key = 'cardcountry-deck-studio-v1-' + current;
+const name = $('studioName'), edit = $('studioEdit'), download = $('studioDownload'), status = $('studioStatus');
+const builder = window.BattleDeckBuilder;
+let rows = [];
+function storeDraft() {
+  try { localStorage.setItem(key,JSON.stringify({name:name.value,rows})); }
+  catch { status.textContent='本机无法保存草稿，仍可下载卡表。'; }
+}
+function render() {
+  const preview = $('studioPreview'); preview.replaceChildren();
+  builder.display(preview, rows);
+  download.disabled = !rows.length;
+  edit.textContent = rows.length ? '调整卡表' : '选择卡牌';
+  $('studioCount').textContent = rows.length+' 种 · '+builder.total(rows)+' 张';
+}
+try {
+  const draft=JSON.parse(localStorage.getItem(key) || 'null');
+  if (draft) {rows=builder.clean(draft.rows);name.value=String(draft.name || '').slice(0,80);}
+} catch {status.textContent='无法读取本机草稿，可重新选择卡牌。';}
+$('studioBack').href=current+'.html';
+$('studioBack').textContent='返回 '+games[current];
+select.onchange=()=>location.assign('deck-builder.html?game='+select.value);
+edit.onclick=()=>builder.open(current,rows,selection=>{rows=selection;status.textContent='';storeDraft();render();});
+name.oninput=storeDraft;
+download.onclick=async()=>{
+  const cards=builder.clean(rows), title=name.value.trim() || games[current]+' 卡表';
+  download.disabled=true; edit.disabled=true; status.textContent='正在生成卡表图片…';
+  try {
+    const header=document.createElement('canvas');header.width=1080;header.height=134;
+    const ctx=header.getContext('2d');ctx.fillStyle='#15191f';ctx.fillRect(0,0,1080,134);
+    ctx.fillStyle='#c5324c';ctx.fillRect(0,0,12,134);ctx.fillStyle='#d6bfc3';ctx.font='bold 21px system-ui';
+    ctx.fillText('CARD COUNTRY   /   '+games[current],32,40);
+    ctx.fillStyle='white';ctx.font='bold 40px system-ui';ctx.fillText(title,32,102,1016);
+    const canvas=await builder.appendPng(header,cards);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if (!blob) throw Error('图片生成失败，请重试。');
+    const url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download=(title.replace(/[\\/:*?"<>|]/g,'-') || current)+'.png';
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    status.textContent='卡表 PNG 已生成。';
+  } catch(error) {status.textContent=error.message;}
+  finally {download.disabled=!rows.length;edit.disabled=false;}
+};
+render();
+})();

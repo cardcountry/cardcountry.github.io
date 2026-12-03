@@ -5,7 +5,7 @@
       "path": "ptcg.html",
       "game": "ptcg",
       "view": "overview",
-      "bytes": 6472
+      "bytes": 6846
     },
     {
       "path": "ptcg-decks.html",
@@ -47,7 +47,7 @@
       "path": "gcg.html",
       "game": "gcg",
       "view": "overview",
-      "bytes": 7022
+      "bytes": 7395
     },
     {
       "path": "gcg-decks.html",
@@ -95,7 +95,7 @@
       "path": "opcg.html",
       "game": "opcg",
       "view": "overview",
-      "bytes": 6496
+      "bytes": 6870
     },
     {
       "path": "opcg-decks.html",
@@ -137,7 +137,7 @@
       "path": "unionarena.html",
       "game": "unionarena",
       "view": "overview",
-      "bytes": 6572
+      "bytes": 6952
     },
     {
       "path": "unionarena-decks.html",
@@ -179,7 +179,7 @@
       "path": "riftbound.html",
       "game": "riftbound",
       "view": "overview",
-      "bytes": 6552
+      "bytes": 6931
     },
     {
       "path": "riftbound-decks.html",
@@ -221,7 +221,7 @@
       "path": "marvel.html",
       "game": "marvel",
       "view": "overview",
-      "bytes": 7055
+      "bytes": 7431
     },
     {
       "path": "marvel-decks.html",
@@ -287,7 +287,7 @@
       "path": "beyblade-builder.html",
       "game": "beyblade",
       "view": "builder",
-      "bytes": 14439
+      "bytes": 14504
     },
     {
       "path": "beyblade-news.html",
