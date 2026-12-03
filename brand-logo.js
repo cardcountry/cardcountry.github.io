@@ -6,7 +6,7 @@
   var video=host.querySelector('[data-brand-video]'),source=video&&video.querySelector('source[data-brand-src]');
   var replay=host.querySelector('[data-brand-replay]'),sound=document.querySelector('[data-brand-sound]');
   if(!video||!source||!replay||!sound)return;
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),fine=window.matchMedia('(hover: hover) and (pointer: fine)');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   var words={
     'zh-cn':{replay:'静音重播 Card Country 动态标志',sound:'重播并播放音效',original:'打开 Card Country 原始动画',originalSound:'打开原始动画并播放音效'},
     zh:{replay:'靜音重播 Card Country 動態標誌',sound:'重播並播放音效',original:'開啟 Card Country 原始動畫',originalSound:'開啟原始動畫並播放音效'},
@@ -68,16 +68,10 @@
     if(resumePending){startPlayback(false,false,false);return;}
     if(!automaticAttempted)startPlayback(false,true,true);
   }
-  function silentReplay(){
-    if(reduced.matches||playPending||!video.paused||!allowed())return;
-    startPlayback(false,true,false);
-  }
   replay.addEventListener('click',function(event){
     if(mediaError)return;
     if(startPlayback(false,true,false))event.preventDefault();
   });
-  replay.addEventListener('pointerenter',function(event){if(fine.matches&&event.pointerType==='mouse')silentReplay();});
-  replay.addEventListener('focus',silentReplay);
   sound.addEventListener('click',function(event){
     if(mediaError)return;
     if(startPlayback(true,true,false))event.preventDefault();
