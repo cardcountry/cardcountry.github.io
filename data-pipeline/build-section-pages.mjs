@@ -25,7 +25,7 @@ function header(g,t,legacy=''){
 }
 function studioLink(g){
  if(g==='beyblade')return '';
- return `<a class="ml-topic-card" href="deck-builder.html?game=${g}">${icon('cards')}<span class="ml-topic-copy"><strong>制作卡表</strong><small>搜卡、调整张数，下载自己的卡表图。</small></span><span class="ml-arrow" aria-hidden="true">→</span></a>`;
+ return `<a class="ml-topic-card" href="deck-builder.html?game=${g}">${icon('cards')}<span class="ml-topic-copy"><strong>制作卡表</strong><small>搜卡、调整张数，下载自己的卡表图。</small></span><span class="ml-arrow" aria-hidden="true">→</span></a><a class="ml-topic-card" href="https://register.cardcountrymetalab.run.place/rankings?game=${g}">${icon('usage')}<span class="ml-topic-copy"><strong>玩家排行榜</strong><small>查看本季胜率、胜负平与历季名次。</small></span><span class="ml-arrow" aria-hidden="true">→</span></a>`;
 }
 function hub(g,t='overview'){
  const G=games[g],news=t==='news';

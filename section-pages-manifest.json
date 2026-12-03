@@ -5,7 +5,7 @@
       "path": "ptcg.html",
       "game": "ptcg",
       "view": "overview",
-      "bytes": 6846
+      "bytes": 7265
     },
     {
       "path": "ptcg-decks.html",
@@ -47,7 +47,7 @@
       "path": "gcg.html",
       "game": "gcg",
       "view": "overview",
-      "bytes": 7395
+      "bytes": 7813
     },
     {
       "path": "gcg-decks.html",
@@ -95,7 +95,7 @@
       "path": "opcg.html",
       "game": "opcg",
       "view": "overview",
-      "bytes": 6870
+      "bytes": 7289
     },
     {
       "path": "opcg-decks.html",
@@ -137,7 +137,7 @@
       "path": "unionarena.html",
       "game": "unionarena",
       "view": "overview",
-      "bytes": 6952
+      "bytes": 7377
     },
     {
       "path": "unionarena-decks.html",
@@ -179,7 +179,7 @@
       "path": "riftbound.html",
       "game": "riftbound",
       "view": "overview",
-      "bytes": 6931
+      "bytes": 7355
     },
     {
       "path": "riftbound-decks.html",
@@ -221,7 +221,7 @@
       "path": "marvel.html",
       "game": "marvel",
       "view": "overview",
-      "bytes": 7431
+      "bytes": 7852
     },
     {
       "path": "marvel-decks.html",
