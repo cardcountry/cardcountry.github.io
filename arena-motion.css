@@ -1,65 +1,112 @@
-/* CARD COUNTRY motion: slow card movement, restrained metal light and responsive controls. */
-body{isolation:isolate}
-.arena-atmosphere,.arena-hotspot{display:none;pointer-events:none!important}
-.arena-atmosphere{position:fixed;inset:0;z-index:-1;overflow:hidden;contain:strict}
-.arena-atmosphere>span{display:none;position:absolute;pointer-events:none!important}
-/* The existing grid/rings stay retired. Only two edge lines and one low light streak move. */
-.arena-grid,.home-stage-ring,.home-stage-scanline{display:none!important}
-html[data-arena-motion="on"] .arena-atmosphere{display:block}
-html[data-arena-motion="on"] .arena-atmosphere>.arena-beam{display:block;left:1.5%;top:-12vh;width:1px;height:54vh;background:linear-gradient(180deg,transparent,#bf777c80 42%,#862d38b3 58%,transparent);opacity:.38;animation:arena-edge-drift 13s ease-in-out infinite;animation-play-state:var(--arena-play-state,paused)}
-html[data-arena-motion="on"] .arena-atmosphere>.arena-beam--two{left:auto;right:1.5%;top:42vh;height:64vh;animation-duration:16s;animation-delay:-7s;opacity:.28}
-html[data-arena-motion="on"] .arena-atmosphere>.arena-streak:not(.arena-streak--two){display:block;left:14vw;bottom:7vh;width:38vw;height:1px;background:linear-gradient(90deg,transparent,#bf777c80,transparent);opacity:.25;animation:arena-edge-travel 17s ease-in-out infinite;animation-play-state:var(--arena-play-state,paused)}
-@keyframes arena-edge-drift{0%,100%{transform:translate3d(0,-9vh,0);opacity:.18}50%{transform:translate3d(0,18vh,0);opacity:.38}}
-@keyframes arena-edge-travel{0%,100%{transform:translate3d(-10vw,0,0);opacity:.12}50%{transform:translate3d(18vw,0,0);opacity:.3}}
-/* Individual transforms compose with the existing physical sleeve angles. Three cards, never the catalog. */
-html[data-arena-motion="on"] .home-card-sample>.home-card-art{animation:arena-card-float 6.8s ease-in-out infinite!important;animation-play-state:var(--arena-play-state,paused)!important;will-change:translate,rotate}
-html[data-arena-motion="on"] .home-card-sample:nth-child(2)>.home-card-art{animation-duration:7.6s!important;animation-delay:-2.1s!important}
-html[data-arena-motion="on"] .home-card-sample:nth-child(3)>.home-card-art{animation-duration:7.1s!important;animation-delay:-4.4s!important}
-html[data-arena-motion="on"] .ml-overview-art{animation:arena-cover-float 7.4s ease-in-out infinite!important;animation-play-state:var(--arena-play-state,paused)!important;will-change:translate,rotate}
-@keyframes arena-card-float{0%,100%{translate:0 3px;rotate:-.65deg}50%{translate:0 -6px;rotate:.65deg}}
-@keyframes arena-card-float-small{0%,100%{translate:0 2px;rotate:-.45deg}50%{translate:0 -3px;rotate:.45deg}}
-@keyframes arena-cover-float{0%,100%{translate:0 2px;rotate:-.45deg}50%{translate:0 -5px;rotate:.45deg}}
-/* A narrow gloss pass stays in the metallic artwork area, behind text and real card images. */
-html[data-arena-motion="on"] body[data-home-page=overview] .home-hero-poster::after{content:"";position:absolute;inset:-20% auto -20% 78%;width:10%;z-index:-1;background:linear-gradient(90deg,transparent,#f4cdd133 45%,#f5dadd66 50%,#f4cdd126 56%,transparent);pointer-events:none;animation:arena-metal-pass 8.5s ease-in-out infinite;animation-play-state:var(--arena-play-state,paused)}
-@keyframes arena-metal-pass{0%,14%{transform:translate3d(-160%,0,0) skewX(-20deg);opacity:0}25%{opacity:.26}44%{transform:translate3d(140%,0,0) skewX(-20deg);opacity:0}100%{transform:translate3d(140%,0,0) skewX(-20deg);opacity:0}}
-/* The pointer light is a background layer; it cannot take clicks or tint the lettering. */
+/* Card Country: physical cards, brushed steel light and tournament energy. */
+/* Decorative timelines belong to artwork; reading areas and catalog rows stay still. */
+.arena-atmosphere,.arena-grid,.home-stage-ring,.home-stage-scanline{display:none!important}
+.arena-stage,.arena-hotspot,.arena-surface-sheen{display:none;pointer-events:none!important}
+.arena-stage *{pointer-events:none!important}
+.home-card-samples{isolation:isolate;perspective:900px}
+.arena-stage{position:absolute;z-index:0;inset:-20px -18px 20px;overflow:hidden;contain:strict;isolation:isolate}
+html[data-arena-motion="on"] .arena-stage{display:block}
+.arena-stage::before{content:"";position:absolute;inset:16% 1% 0;background:radial-gradient(ellipse at 50% 68%,#e1495e20,transparent 66%);pointer-events:none}
+.arena-orbit{position:absolute;left:2%;top:25%;width:95%;height:60%;border:1px solid #c6d1e352;border-left-color:transparent;border-bottom-color:#e0a7ae70;border-radius:50%;transform:rotate(-18deg);box-shadow:0 1px 0 #0008}
+.arena-orbit--two{left:9%;top:8%;width:83%;height:79%;border-color:#9b294359 transparent #d8e1ef55 #d8e1ef25;transform:rotate(28deg)}
+html[data-arena-motion="on"] .arena-orbit{animation:arena-orbit-drift 9s ease-in-out infinite}
+html[data-arena-motion="on"] .arena-orbit--two{animation-name:arena-orbit-cross;animation-duration:11s;animation-delay:-4s}
+.arena-rail{position:absolute;left:-20%;top:64%;width:140%;height:1px;background:linear-gradient(90deg,transparent 8%,#e4a6b130 28%,#e5ebf4ba 49%,#bd203db3 68%,transparent 91%);transform:rotate(-27deg);transform-origin:50% 50%}
+html[data-arena-motion="on"] .arena-rail{animation:arena-rail-drift 6.5s ease-in-out infinite}
+.arena-spark{position:absolute;left:13%;top:82%;width:3px;height:3px;border-radius:50%;background:#f5c4cc;box-shadow:0 0 6px #e24961a0;opacity:0}
+.arena-spark::before{content:"";position:absolute;right:0;top:1px;width:36px;height:1px;background:linear-gradient(90deg,transparent,#d5dde9a6);transform:rotate(-36deg);transform-origin:right center}
+.arena-spark--two{left:42%;top:90%;background:#e9efff}
+.arena-spark--three{left:66%;top:69%;background:#e85570}
+.arena-spark--four{left:82%;top:87%;width:2px;height:2px;background:#f3eff7}
+.arena-spark--five{left:26%;top:56%;width:2px;height:2px;background:#d74b62}
+html[data-arena-motion="on"] .arena-spark{animation:arena-spark-rise 7.5s ease-out infinite;animation-delay:-1s}
+html[data-arena-motion="on"] .arena-spark--two{animation-duration:8.3s;animation-delay:-4.7s}
+html[data-arena-motion="on"] .arena-spark--three{animation-duration:6.8s;animation-delay:-2.8s}
+html[data-arena-motion="on"] .arena-spark--four{animation-duration:9.2s;animation-delay:-6.1s}
+html[data-arena-motion="on"] .arena-spark--five{animation-duration:8.7s;animation-delay:-3.8s}
+@keyframes arena-orbit-drift{0%,100%{transform:translate3d(-5px,7px,0) rotate(-22deg);opacity:.48}50%{transform:translate3d(7px,-9px,0) rotate(-10deg);opacity:.9}}
+@keyframes arena-orbit-cross{0%,100%{transform:translate3d(4px,-7px,0) rotate(23deg);opacity:.4}50%{transform:translate3d(-7px,8px,0) rotate(35deg);opacity:.75}}
+@keyframes arena-rail-drift{0%,100%{transform:translate3d(-15px,12px,0) rotate(-27deg);opacity:.35}50%{transform:translate3d(17px,-30px,0) rotate(-27deg);opacity:.85}}
+@keyframes arena-spark-rise{0%,8%{transform:translate3d(-8px,14px,0);opacity:0}17%{opacity:.7}47%{transform:translate3d(43px,-74px,0);opacity:0}100%{transform:translate3d(43px,-74px,0);opacity:0}}
+/* Parent pointer tilt and independent child float compose with original sleeve angles. */
+html[data-arena-motion="on"] .home-card-sample{transform:rotateX(var(--arena-tilt-x,0deg)) rotateY(var(--arena-tilt-y,0deg));transform-style:preserve-3d;transition:transform .22s ease,translate .22s ease}
+html[data-arena-motion="on"] .home-card-sample>.home-card-art{position:relative;isolation:isolate;overflow:hidden;animation:arena-card-float 5.4s ease-in-out infinite!important;will-change:translate,rotate}
+html[data-arena-motion="on"] .home-card-sample:nth-child(2)>.home-card-art{animation-duration:6.2s!important;animation-delay:-2.2s!important}
+html[data-arena-motion="on"] .home-card-sample:nth-child(3)>.home-card-art{animation-duration:5.8s!important;animation-delay:-4s!important}
+html[data-arena-motion="on"] .home-card-art::after{content:"";position:absolute;z-index:2;inset:-35% -70%;background:linear-gradient(112deg,transparent 38%,#f5f7ff00 43%,#eaf0ff66 48%,#fff9 50%,#f4bdce2b 53%,transparent 59%);mix-blend-mode:screen;pointer-events:none;animation:arena-foil-pass 7s ease-in-out infinite}
+html[data-arena-motion="on"] .home-card-sample:nth-child(2) .home-card-art::after{animation-delay:-2.4s;animation-duration:8.1s}
+html[data-arena-motion="on"] .home-card-sample:nth-child(3) .home-card-art::after{animation-delay:-4.8s;animation-duration:7.6s}
+@keyframes arena-card-float{0%,100%{translate:0 8px;rotate:-1.5deg}50%{translate:0 -13px;rotate:1.5deg}}
+@keyframes arena-card-float-small{0%,100%{translate:0 5px;rotate:-1.2deg}50%{translate:0 -8px;rotate:1.2deg}}
+@keyframes arena-foil-pass{0%,12%{transform:translate3d(-48%,0,0);opacity:0}18%{opacity:.58}34%{transform:translate3d(48%,0,0);opacity:0}100%{transform:translate3d(48%,0,0);opacity:0}}
+/* Category artwork has a dedicated art well, float and gloss. Text stays outside it. */
+.arena-art-hero{position:relative;isolation:isolate}
+.arena-art-hero>.ml-overview-art{position:relative;z-index:1}
+.arena-stage--category{inset:10px 12px;width:220px;left:auto}
+.arena-stage--category .arena-orbit{top:28%;height:53%}
+.arena-stage--category .arena-orbit--two{top:13%;height:76%}
+.arena-category-glint{position:absolute;z-index:2;overflow:hidden}
+.arena-category-glint::before{content:none}
+.arena-category-glint::after{content:"";position:absolute;inset:-20% -70%;background:linear-gradient(112deg,transparent 43%,#eef3ff66 49%,#f8faff80 50%,#efb9c833 53%,transparent 58%);mix-blend-mode:screen}
+html[data-arena-motion="on"] .ml-overview-art{animation:arena-cover-float 5.8s ease-in-out infinite!important;will-change:translate,rotate}
+html[data-arena-motion="on"] .arena-category-glint::after{animation:arena-foil-pass 7.8s ease-in-out infinite;animation-delay:-2s}
+@keyframes arena-cover-float{0%,100%{translate:0 6px;rotate:-1.5deg}50%{translate:0 -9px;rotate:1.5deg}}
+/* Bounded, once-per-page entrances for sections and navigation tiles. */
+html[data-arena-motion="on"] .arena-enter{animation:arena-enter .68s cubic-bezier(.16,.72,.25,1) backwards!important;animation-delay:var(--arena-enter-delay,0ms)!important}
+.arena-stagger-1{--arena-enter-delay:80ms}.arena-stagger-2{--arena-enter-delay:160ms}.arena-stagger-3{--arena-enter-delay:240ms}.arena-stagger-4{--arena-enter-delay:320ms}
+@keyframes arena-enter{from{opacity:0;transform:translate3d(0,28px,0) scale(.975)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+/* Tile light stays below content; a thin sheen also responds to keyboard focus. */
 html[data-arena-motion="on"] .arena-hover-surface{position:relative;isolation:isolate}
-html[data-arena-motion="on"] .arena-hotspot{display:block;position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(180px circle at var(--arena-x,50%) var(--arena-y,50%),#bf777c20,transparent 75%);opacity:0;transition:opacity .2s ease}
-html[data-arena-motion="on"] [data-arena-hover]>.arena-hotspot{opacity:1}
-html[data-arena-motion="on"] .arena-enter{animation:arena-enter .45s cubic-bezier(.2,.7,.25,1) backwards!important;animation-delay:var(--arena-enter-delay,0ms)!important;animation-play-state:var(--arena-play-state,paused)!important}
-@keyframes arena-enter{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-html[data-arena-motion="on"] :where(button,.button,.btn,.ml-topic-card,.deck-card,.event-deck-card,.config-card,.home-game,.home-card-sample,.home-log-access,.home-action-primary,.home-action-secondary,.home-tool-link){transition:background-color .18s ease,border-color .18s ease,color .18s ease,opacity .18s ease,transform .18s ease,translate .18s ease,scale .18s ease}
-html[data-arena-motion="on"] :where(button,.button,.btn,.home-log-access,.home-action-primary,.home-action-secondary,.home-tool-link):not(:disabled):active{scale:.98;translate:0 1px}
+html[data-arena-motion="on"] .arena-hotspot{display:block;position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(190px circle at var(--arena-x,50%) var(--arena-y,50%),#c7385033,transparent 78%);opacity:0;transition:opacity .2s ease}
+html[data-arena-motion="on"] :is([data-arena-hover],.arena-hover-surface:focus-visible)>.arena-hotspot{opacity:1}
+html[data-arena-motion="on"] .arena-surface-sheen{display:block;position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:inherit}
+.arena-surface-sheen::after{content:"";position:absolute;inset:-60% -80%;background:linear-gradient(112deg,transparent 45%,#e0e8f51c 49%,#e6edf338 50%,transparent 55%);transform:translate3d(-48%,0,0);opacity:0}
+html[data-arena-motion="on"] .arena-hover-surface:focus-visible>.arena-surface-sheen::after{animation:arena-tile-sheen .75s ease both}
+@keyframes arena-tile-sheen{0%{transform:translate3d(-45%,0,0);opacity:0}20%{opacity:.85}100%{transform:translate3d(45%,0,0);opacity:0}}
+html[data-arena-motion="on"] :where(button,.button,.btn,.ml-topic-card,.home-game,.home-log-access,.home-action-primary,.home-action-secondary,.home-tool-link){transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,translate .22s ease,scale .16s ease}
+html[data-arena-motion="on"] :is(.home-game,.ml-topic-card):focus-visible{translate:0 -6px;box-shadow:0 12px 24px #0005,inset 0 1px 0 #d6dfe72b;border-color:#b2495f}
+html[data-arena-motion="on"] .home-card-sample:focus-visible{translate:0 -5px;outline-offset:6px}
+html[data-arena-motion="on"] :where(button,.button,.btn,.home-log-access,.home-action-primary,.home-action-secondary,.home-tool-link):not(:disabled):active{scale:.97;translate:0 2px}
+html[data-arena-motion="on"] .home-action-primary{position:relative;overflow:hidden;isolation:isolate}
+html[data-arena-motion="on"] .home-action-primary::before{content:"";position:absolute;z-index:-1;inset:-60% -80%;background:linear-gradient(112deg,transparent 42%,#ffced433 48%,#fff5 50%,transparent 58%);transform:translate3d(-45%,0,0);pointer-events:none}
+html[data-arena-motion="on"] .home-action-primary:focus-visible::before{animation:arena-tile-sheen .75s ease both}
 @media(hover:hover) and (pointer:fine){
- html[data-arena-motion="on"] :where(.ml-topic-card,.deck-card,.event-deck-card,.config-card,.home-game,.home-card-sample):hover{translate:0 -3px}
- html[data-arena-motion="on"] :where(.home-log-access,.home-action-primary,.home-action-secondary,.home-tool-link):hover{translate:0 -2px}
- html[data-arena-motion="on"] .home-card-sample:hover .home-card-art{border-color:#d4acb1}
+ html[data-arena-motion="on"] :is(.home-game,.ml-topic-card):hover{translate:0 -6px;box-shadow:0 12px 24px #0005,inset 0 1px 0 #d6dfe72b;border-color:#b2495f}
+ html[data-arena-motion="on"] .arena-hover-surface:hover>.arena-surface-sheen::after,html[data-arena-motion="on"] .home-action-primary:hover::before{animation:arena-tile-sheen .75s ease both}
+ html[data-arena-motion="on"] .home-card-sample:hover{translate:0 -5px}
+ html[data-arena-motion="on"] .home-card-sample:hover .home-card-art{border-color:#f0c7cf;box-shadow:0 20px 30px #0009,0 0 0 1px #c7385055}
+ html[data-arena-motion="on"] :is(.home-log-access,.home-action-primary,.home-action-secondary,.home-tool-link):hover{translate:0 -3px}
+ html[data-arena-motion="on"] :is(.home-game:hover,.home-game:focus-visible) .home-game-cta svg,html[data-arena-motion="on"] :is(.ml-topic-card:hover,.ml-topic-card:focus-visible) .ml-arrow{translate:4px 0}
 }
-/* State changes are immediate. Hidden documents pause every timeline through the existing play-state. */
-html[data-arena-running="false"] :is(.arena-enter,.arena-beam,.arena-streak,.home-card-art,.ml-overview-art),html[data-arena-running="false"] .home-hero-poster::after{animation-play-state:paused!important}
-html[data-arena-motion="off"] :is(.arena-atmosphere,.arena-hotspot){display:none!important}
-html[data-arena-motion="off"] :is(.arena-enter,.arena-beam,.arena-streak,.home-card-art,.ml-overview-art){animation:none!important;transition:none!important;translate:none!important;rotate:none!important}
-html[data-arena-motion="off"] .home-hero-poster::after{content:none!important;animation:none!important}
-html[data-arena-motion="off"] :where(button,.button,.btn,.ml-topic-card,.deck-card,.event-deck-card,.config-card,.home-game,.home-card-sample,.home-log-access,.home-action-primary,.home-action-secondary,.home-tool-link){animation:none!important;transition:none!important;translate:none!important;scale:none!important}
-html[data-arena-running="false"][data-arena-motion="on"] .home-card-sample>.home-card-art{animation-play-state:paused!important}
-/* Existing accessible14px label and44px touch control are unchanged. */
-.arena-motion-control{position:fixed;z-index:40;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;height:44px;margin:0;padding:0 12px;box-sizing:border-box;border:1px solid #3c424c;border-radius:5px;background:#22272e;color:#e8ebef;font:650 14px/1.2 system-ui,sans-serif;letter-spacing:0;cursor:pointer;box-shadow:0 3px 10px #0004;touch-action:manipulation}
-.arena-motion-control:hover{border-color:#68717e;background:#2b3038}.arena-motion-control[aria-pressed=true]{border-color:#bf777c}.arena-motion-control:focus-visible{outline:3px solid #bf777c;outline-offset:3px}.arena-motion-control[hidden]{display:none!important}.arena-motion-control svg{display:block;width:17px;height:17px;fill:currentColor;flex:none}.arena-motion-clearance{display:block;height:62px;pointer-events:none}
+html[data-arena-motion="on"] :is(.home-game-cta svg,.ml-arrow){transition:translate .22s ease}
+/* All animation timelines share document visibility pause, including generated sheens. */
+html[data-arena-motion="on"] :is(.arena-stage *,.arena-enter,.home-card-art,.ml-overview-art),html[data-arena-motion="on"] :is(.home-card-art,.arena-category-glint,.arena-surface-sheen)::after,html[data-arena-motion="on"] .home-action-primary::before{animation-play-state:var(--arena-play-state,paused)!important}
+html[data-arena-motion="off"] :is(.arena-stage,.arena-hotspot,.arena-surface-sheen){display:none!important}
+html[data-arena-motion="off"] :is(.arena-enter,.home-card-art,.ml-overview-art){animation:none!important;transition:none!important;translate:none!important;rotate:none!important}
+html[data-arena-motion="off"] .home-card-art::after,html[data-arena-motion="off"] .home-action-primary::before{content:none!important;animation:none!important}
+html[data-arena-motion="off"] :where(button,.button,.btn,.ml-topic-card,.home-game,.home-card-sample,.home-log-access,.home-action-primary,.home-action-secondary,.home-tool-link,.home-game-cta svg,.ml-arrow){transition:none!important;translate:none!important;scale:none!important}
+html[data-arena-motion="off"] .home-card-sample{transform:none!important}
 @media(max-width:760px){
+ .arena-stage{inset:-10px -12px 10px}
+ .arena-stage--category{inset:8px 7px;width:112px;left:auto}
+ .arena-spark::before{width:22px}
  html[data-arena-motion="on"] .home-card-sample>.home-card-art{animation-name:arena-card-float-small!important}
- html[data-arena-motion="on"] body[data-home-page=overview] .home-hero-poster::after{inset:auto auto -12px 78%;height:200px;width:12%}
+ html[data-arena-motion="on"] .ml-overview-art{animation-name:arena-cover-float-small!important}
+ @keyframes arena-cover-float-small{0%,100%{translate:0 4px;rotate:-1.3deg}50%{translate:0 -7px;rotate:1.3deg}}
 }
-@media(max-width:600px){.arena-motion-control{width:44px;padding:0}.arena-motion-label{display:none}}
-/* Reduced motion stays still unless the user deliberately opts in using the existing switch. */
+@media(max-width:359px){.arena-stage--category{width:87px}}
+/* Native reduced motion remains authoritative; no persisted switch or manual override. */
 @media(prefers-reduced-motion:reduce){
- html[data-arena-motion="on"]:not([data-arena-override="true"]) .home-card-sample>.home-card-art{animation:none!important;transition:none!important;translate:none!important;rotate:none!important}
- html:not([data-arena-override="true"]) :is(.arena-atmosphere,.arena-hotspot){display:none!important}
- html:not([data-arena-override="true"]) :is(.arena-enter,.arena-beam,.arena-streak,.home-card-art,.ml-overview-art){animation:none!important;transition:none!important;translate:none!important;rotate:none!important}
- html:not([data-arena-override="true"]) .home-hero-poster::after{content:none!important;animation:none!important}
- html:not([data-arena-override="true"]) :where(button,.button,.btn,.ml-topic-card,.deck-card,.event-deck-card,.config-card,.home-game,.home-card-sample,.home-log-access,.home-action-primary,.home-action-secondary,.home-tool-link){animation:none!important;transition:none!important;translate:none!important;scale:none!important}
+ html[data-arena-motion] :is(.arena-stage,.arena-hotspot,.arena-surface-sheen){display:none!important}
+ html[data-arena-motion] :is(.arena-enter,.home-card-art,.ml-overview-art){animation:none!important;transition:none!important;translate:none!important;rotate:none!important}
+ html[data-arena-motion] .home-card-art::after,html[data-arena-motion] .home-action-primary::before{content:none!important;animation:none!important}
+ html[data-arena-motion] :where(button,.button,.btn,.ml-topic-card,.home-game,.home-card-sample,.home-log-access,.home-action-primary,.home-action-secondary,.home-tool-link,.home-game-cta svg,.ml-arrow){transition:none!important;translate:none!important;scale:none!important}
+ html[data-arena-motion] .home-card-sample{transform:none!important}
 }
 @media print{
- .arena-atmosphere,.arena-hotspot,.arena-motion-control,.arena-motion-clearance{display:none!important}
- html[data-arena-motion] :is(.arena-enter,.arena-beam,.arena-streak,.home-card-art,.ml-overview-art){animation:none!important;transition:none!important;translate:none!important;rotate:none!important}
- html[data-arena-motion] .home-hero-poster::after{content:none!important;animation:none!important}body{isolation:auto}
+ .arena-stage,.arena-hotspot,.arena-surface-sheen{display:none!important}
+ html[data-arena-motion="on"] .home-card-sample>.home-card-art,html[data-arena-motion] :is(.arena-enter,.home-card-art,.ml-overview-art){animation:none!important;transition:none!important;translate:none!important;rotate:none!important}
+ html[data-arena-motion] .home-card-art::after,html[data-arena-motion] .home-action-primary::before{content:none!important;animation:none!important}
+ html[data-arena-motion] :where(button,.button,.btn,.ml-topic-card,.home-game,.home-card-sample,.home-log-access,.home-action-primary,.home-action-secondary,.home-tool-link,.home-game-cta svg,.ml-arrow){transition:none!important;translate:none!important;scale:none!important}
+ html[data-arena-motion] .home-card-sample{transform:none!important}
 }
