@@ -21,6 +21,8 @@ ja:{heroLead:'Card Country',heroStrike:'もっと楽しい対戦を。',intro:'�
 en:{heroLead:'Card Country',heroStrike:'Make every match count.',intro:'Decklists, cards and tournament news, by game.',toolRegister:'Event signup',toolRegisterHint:'Store events',toolRecords:'My records',toolRecordsHint:'On this device',toolsLabel:'Quick links',cardShelf:'Card encyclopedia',cardShelfHint:'Choose a card to browse its game'}
 };
 for(const [key,value]of Object.entries(arenaCopy))Object.assign(copy[key],value);
+const calendarCopy={"zh-cn":{"navCalendar":"活动日历","arenaLife":"赛事生活","arenaLifeIntro":"查活动日期，报名参赛，留下自己的对战记录。","calendarHint":"按游戏与日期查看店家活动","openCalendar":"查看日历"},"zh":{"navCalendar":"活動日曆","arenaLife":"賽事生活","arenaLifeIntro":"查活動日期，報名參賽，留下自己的對戰記錄。","calendarHint":"依遊戲與日期查看店家活動","openCalendar":"查看日曆"},"ja":{"navCalendar":"イベントカレンダー","arenaLife":"イベントと対戦","arenaLifeIntro":"開催日を確認し、参加を申し込み、自分の対戦を記録。","calendarHint":"ゲームと日付で店舗イベントを探す","openCalendar":"カレンダーを見る"},"en":{"navCalendar":"Event calendar","arenaLife":"Events & play","arenaLifeIntro":"Find a date, join an event and keep your match records.","calendarHint":"Find store events by game and date","openCalendar":"View calendar"}};
+for(const [key,value]of Object.entries(calendarCopy))Object.assign(copy[key],value);
 const registrationLabels={'zh-cn':'店家活动报名',zh:'店家活動報名',ja:'店舗イベント参加申込',en:'Store event registration'};
 for(const [lang,label] of Object.entries(registrationLabels))copy[lang].navRegister=label;
 let language='zh-cn',items=null,failed=false;

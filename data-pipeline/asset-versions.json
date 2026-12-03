@@ -1,5 +1,5 @@
 {
-  "home.js": "2026120301",
+  "home.js": "2026120304",
   "section-pages.js": "2026120201",
   "activity-feed.js": "2026112403",
   "multilingual-search.js": "2026111301",
@@ -65,10 +65,11 @@
   "events.js": "2026120102",
   "events.css": "2026120301",
   "unionarena-catalog.js": "2026120106",
-  "arena-home.css": "2026120301",
+  "arena-home.css": "2026120304",
   "arena-motion.js": "2026120302",
   "arena-motion.css": "2026120302",
   "battle-group-share.js": "2026120108",
   "brand-logo.js": "2026120303",
-  "brand-logo.css": "2026120303"
+  "brand-logo.css": "2026120304",
+  "calendar-link.js": "2026120304"
 }
