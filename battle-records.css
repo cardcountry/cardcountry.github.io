@@ -163,3 +163,16 @@ body[data-records-page] :is(button,a,input,select,textarea,summary):focus-visibl
 .deck-photo { display: block; width: 100%; max-width: 100%; height: auto; margin-block: .6rem; }
 .deck-photo[hidden] { display: none; }
 #deckPhotoFile, #deckList { max-width: 100%; box-sizing: border-box; }
+#builtDialog{width:min(48rem,96vw);max-height:88dvh;box-sizing:border-box;overflow:auto;background:#15191f;color:#f6f3f3;border:1px solid #76414a;border-radius:.8rem;padding:1rem}
+#builtDialog::backdrop{background:#000b}
+#builtDialog header,#builtDialog footer,.deck-quantity{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#builtDialog footer{position:sticky;bottom:0;background:#171a20;padding:.7rem;border-top:1px solid #71323c}
+#builtDialog button{cursor:pointer;color:inherit;background-color:#292d35;border:1px solid #555962;border-radius:.4rem;padding:.4rem;min-height:42px}
+#builtSearch{display:block;width:100%;box-sizing:border-box;padding:.7rem;font-size:16px}
+.deck-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,6.3rem),1fr));gap:.5rem;margin-block:.6rem}
+.deck-card-grid figure{margin:0;min-width:0;position:relative;overflow-wrap:anywhere}
+.deck-card-grid img{display:block;width:100%;aspect-ratio:5/7;object-fit:contain}
+.deck-card-grid figcaption,.deck-card-grid small{display:block;font-size:.78rem;line-height:1.3}
+.deck-card-grid figure>b{position:absolute;top:.25rem;right:.25rem;background:#16181def;color:white;padding:.2rem .4rem;border-radius:.3rem}
+.deck-quantity span{flex:1;overflow-wrap:anywhere}.deck-quantity{padding:.25rem 0}.deck-quantity button{min-width:44px}
+#builtStatus{margin:.5rem 0;color:#c8bbc0}.built-deck{min-width:0}
