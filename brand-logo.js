@@ -8,10 +8,10 @@
   if(!video||!source||!replay||!sound)return;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   var words={
-    'zh-cn':{replay:'静音重播 Card Country 动态标志',sound:'重播并播放音效',original:'打开 Card Country 原始动画',originalSound:'打开原始动画并播放音效'},
-    zh:{replay:'靜音重播 Card Country 動態標誌',sound:'重播並播放音效',original:'開啟 Card Country 原始動畫',originalSound:'開啟原始動畫並播放音效'},
-    ja:{replay:'Card Country のロゴを音声なしで再生',sound:'音声付きで再生',original:'Card Country の元の動画を開く',originalSound:'元の動画を音声付きで開く'},
-    en:{replay:'Replay the Card Country logo without sound',sound:'Replay with sound',original:'Open the original Card Country animation',originalSound:'Open original animation with sound'}
+    'zh-cn':{replay:'静音重播 Card Country 动态标志',sound:'重播并播放音效'},
+    zh:{replay:'靜音重播 Card Country 動態標誌',sound:'重播並播放音效'},
+    ja:{replay:'Card Country のロゴを音声なしで再生',sound:'音声付きで再生'},
+    en:{replay:'Replay the Card Country logo without sound',sound:'Replay with sound'}
   };
   var state='poster',mode=null,language='zh-cn',inView=false,printing=false,sourceLoaded=false;
   var automaticAttempted=false,resumePending=false,playPending=false,mediaError=false,playbackError=null,sequence=0;
@@ -21,8 +21,8 @@
   function localize(next){
     var value=next||document.documentElement.lang;
     language=value==='zh-Hant'?'zh':value==='zh-Hans'?'zh-cn':Object.hasOwn(words,value)?value:'zh-cn';
-    var t=words[language],replayLabel=mediaError?t.original:t.replay,soundLabel=mediaError?t.originalSound:t.sound;
-    replay.setAttribute('aria-label',replayLabel);replay.title=replayLabel;
+    var t=words[language],replayLabel=t.replay,soundLabel=t.sound;
+    replay.setAttribute('aria-label',replayLabel);
     sound.setAttribute('aria-label',soundLabel);sound.title=soundLabel;
     var label=sound.querySelector('[data-brand-sound-label]');if(label)label.textContent=soundLabel;
   }
@@ -37,7 +37,7 @@
   }
   function failMedia(){
     mediaError=true;playbackError='MediaError';resumePending=false;sequence++;playPending=false;
-    video.pause();video.muted=true;mode=null;setState('error');localize(language);
+    video.pause();video.muted=true;mode=null;setState('error');replay.disabled=true;sound.disabled=true;
   }
   function startPlayback(withSound,reset,automatic){
     if(mediaError||!allowed())return false;
@@ -68,14 +68,8 @@
     if(resumePending){startPlayback(false,false,false);return;}
     if(!automaticAttempted)startPlayback(false,true,true);
   }
-  replay.addEventListener('click',function(event){
-    if(mediaError)return;
-    if(startPlayback(false,true,false))event.preventDefault();
-  });
-  sound.addEventListener('click',function(event){
-    if(mediaError)return;
-    if(startPlayback(true,true,false))event.preventDefault();
-  });
+  replay.addEventListener('click',function(){startPlayback(false,true,false);});
+  sound.addEventListener('click',function(){startPlayback(true,true,false);});
   video.addEventListener('playing',function(){if(!allowed()){suspend(false);return;}playPending=false;setState('playing');});
   video.addEventListener('ended',function(){sequence++;playPending=false;resumePending=false;video.muted=true;mode=null;setState('ended');});
   video.addEventListener('error',failMedia);source.addEventListener('error',failMedia);
