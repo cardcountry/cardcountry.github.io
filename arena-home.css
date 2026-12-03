@@ -205,3 +205,13 @@ body[data-home-page=news] .activity-controls{padding:23px;background:#15181f;bor
  body[data-home-page=news] .activity-games button{font-size:14px;padding-inline:7px}
 }
 @media(prefers-reduced-motion:reduce){.home-card-art,.home-game,.home-update{animation:none!important;transition:none!important}}
+
+/* Approved centered masthead: brand and slogan aligned over the card display. */
+body[data-home-page=overview] .home-hero-poster{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+body[data-home-page=overview] .home-hero-copy{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0;text-align:center}
+body[data-home-page=overview] .home-hero h1{width:100%;text-align:center}
+body[data-home-page=overview] .home-hero-copy>p.home-arena-intro{margin:10px auto 0;text-align:center}
+body[data-home-page=overview] .home-hero-actions{justify-content:center;width:100%}
+body[data-home-page=overview] .home-card-editorial{width:100%;max-width:520px}
+body[data-home-page=overview] .home-card-editorial-heading{justify-content:center;text-align:center}
+body[data-home-page=overview] .home-card-editorial-heading>span{display:none}
