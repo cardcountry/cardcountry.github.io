@@ -159,3 +159,7 @@ body[data-records-page] :is(button,a,input,select,textarea,summary):focus-visibl
 .report-deck-list { margin-top: .75rem; min-width: 0; }
 .report-deck-list summary { cursor: pointer; padding: .75rem 0; font-weight: 700; }
 .report-deck-list > div { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+
+.deck-photo { display: block; width: 100%; max-width: 100%; height: auto; margin-block: .6rem; }
+.deck-photo[hidden] { display: none; }
+#deckPhotoFile, #deckList { max-width: 100%; box-sizing: border-box; }
