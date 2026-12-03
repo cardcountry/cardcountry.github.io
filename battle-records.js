@@ -51,7 +51,7 @@ async function reportPng(canvas, record) {
     ctx.drawImage(image, (combined.width - imageWidth) / 2, canvas.height + 60, imageWidth, height);
     canvas = combined;
   }
-  canvas = await BattleDeckBuilder.appendPng(canvas, record.deckCards);
+  canvas = await BattleDeckBuilder.appendPng(canvas, record.deckCards, record.game);
   return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }
 function appendDeckList(container, record) {

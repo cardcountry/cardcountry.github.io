@@ -40,7 +40,7 @@ download.onclick=async()=>{
     ctx.fillStyle='#c5324c';ctx.fillRect(0,0,12,134);ctx.fillStyle='#d6bfc3';ctx.font='bold 21px system-ui';
     ctx.fillText('CARD COUNTRY   /   '+games[current],32,40);
     ctx.fillStyle='white';ctx.font='bold 40px system-ui';ctx.fillText(title,32,102,1016);
-    const canvas=await builder.appendPng(header,cards);
+    const canvas=await builder.appendPng(header,cards,current);
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
     if (!blob) throw Error('图片生成失败，请重试。');
     const url=URL.createObjectURL(blob),link=document.createElement('a');
@@ -51,4 +51,9 @@ download.onclick=async()=>{
   finally {download.disabled=!rows.length;edit.disabled=false;}
 };
 render();
+const loaded=rows;
+if(loaded.some(card=>!card.type)) builder.restoreTypes(current,loaded).then(updated=>{
+  if(rows!==loaded)return;
+  rows=updated;storeDraft();render();
+}).catch(()=>{status.textContent='暂时无法补全旧卡表的类别，可稍后重试。';});
 })();
