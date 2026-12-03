@@ -1,0 +1,42 @@
+/* Original Card Country logo film, framed inside the homepage copy column. */
+body[data-home-page="overview"] .brand-logo{position:relative;width:min(100%,390px);margin:0 0 4px;aspect-ratio:2.7/1;background:#080608;border-radius:3px;isolation:isolate}
+body[data-home-page="overview"] .brand-logo-window{position:absolute;inset:0;display:block;overflow:hidden;border:1px solid #3a2630;border-radius:inherit;background:#080608}
+body[data-home-page="overview"] :is(.brand-logo-poster,.brand-logo-video){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none}
+body[data-home-page="overview"] .brand-logo-video{opacity:0}
+body[data-home-page="overview"] .brand-logo:is([data-brand-state="playing"],[data-brand-state="paused"],[data-brand-state="ended"]) .brand-logo-video{opacity:1}
+body[data-home-page="overview"] .brand-logo-window:focus-visible{outline-offset:4px}
+body[data-home-page="overview"] #homeTitle .brand-logo-name{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+body[data-home-page="overview"] .home-hero-copy--brand>.home-eyebrow{margin-bottom:6px}
+body[data-home-page="overview"] .home-hero-copy--brand #homeTitle .home-title-strike{margin-top:0;font-size:clamp(25px,2.7vw,35px);line-height:1.3;max-width:none}
+body[data-home-page="overview"] .home-hero-copy--brand>p.home-arena-intro{margin-top:10px;font-size:15px;line-height:1.65}
+body[data-home-page="overview"] .home-hero-copy--brand .home-hero-actions{gap:10px;margin-top:14px}
+body[data-home-page="overview"] .home-hero-copy--brand .home-hero-actions a{min-height:46px;padding:10px 15px;font-size:13px;gap:12px}
+body[data-home-page="overview"] .home-hero-copy--brand .home-arena-tools{margin-top:2px}
+body[data-home-page="overview"] .home-hero-copy--brand .home-hero-actions a.brand-logo-sound{min-width:44px;min-height:46px;padding:10px;border-color:#4b3a44;background:#151218;color:#e4c4cc;gap:7px;white-space:nowrap}
+body[data-home-page="overview"] .brand-logo-sound svg{display:block;width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body[data-home-page="overview"] .brand-logo-sound:hover{border-color:#c73850;background:#28151e;color:#fff}
+@media(max-width:1060px){
+ body[data-home-page="overview"] .brand-logo-sound-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+}
+@media(max-width:760px){
+ body[data-home-page="overview"] .brand-logo{width:min(100%,360px);margin-bottom:5px}
+ body[data-home-page="overview"] .home-hero-copy--brand #homeTitle .home-title-strike{font-size:25px;line-height:1.3}
+ html[lang="en"] body[data-home-page="overview"] .home-hero-copy--brand #homeTitle .home-title-strike{font-size:25px;line-height:1.18;max-width:none}
+ html[lang="ja"] body[data-home-page="overview"] .home-hero-copy--brand #homeTitle .home-title-strike{font-size:25px;line-height:1.3}
+ body[data-home-page="overview"] .home-hero-copy--brand .home-hero-actions{gap:8px;margin-top:12px}
+ body[data-home-page="overview"] .home-hero-copy--brand .home-hero-actions a{padding-inline:11px;gap:10px}
+ body[data-home-page="overview"] .home-hero-copy--brand .home-hero-actions .brand-logo-sound{width:44px;min-width:44px;padding:10px;flex:none}
+}
+@media(max-width:360px){
+ body[data-home-page="overview"] .home-hero-copy--brand #homeTitle .home-title-strike,
+ html[lang="ja"] body[data-home-page="overview"] .home-hero-copy--brand #homeTitle .home-title-strike{font-size:23px}
+ html[lang="en"] body[data-home-page="overview"] .home-hero-copy--brand #homeTitle .home-title-strike{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-home-page="overview"] .brand-logo-window{scroll-behavior:auto}
+}
+@media print{
+ body[data-home-page="overview"] .brand-logo .brand-logo-video,
+ body[data-home-page="overview"] .home-hero-actions .brand-logo-sound{display:none!important}
+ body[data-home-page="overview"] .brand-logo-poster{display:block!important;opacity:1!important}
+}
