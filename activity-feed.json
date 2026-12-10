@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "builtOn": "2026-12-07",
+  "builtOn": "2026-12-10",
   "games": [
     {
       "id": "ptcg",
@@ -18,13 +18,13 @@
       "id": "gcg",
       "name": "GUNDAM CARD GAME",
       "page": "gcg.html",
-      "reviewedOn": "2026-12-03",
+      "reviewedOn": "2026-12-10",
       "latestSourceDate": "2026-12-02",
-      "latestEventDate": "2026-11-30",
+      "latestEventDate": "2026-12-06",
       "upcomingEventDate": "2027-01-16",
       "sourceDateKnown": 62,
       "sourceCount": 3,
-      "recordCount": 325
+      "recordCount": 326
     },
     {
       "id": "opcg",
@@ -88,6 +88,31 @@
     }
   ],
   "items": [
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · トレカショップKCC",
+      "summary": "8 份完整 50 张赛事卡表；トレカショップKCC。",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01M955D8MAJY0ETE8C8MV6WCK7.html",
+      "sourceName": "GCG STATS",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "eventOn": "2026-12-06",
+      "publishedOn": null,
+      "verifiedOn": "2026-12-10",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html#meta",
+      "format": "unknown",
+      "region": "Japan",
+      "listCount": 8,
+      "aliases": [
+        "トレカショップKCC"
+      ],
+      "id": "gcg-09033a43372fdaf3",
+      "sourceUpdatedOn": null,
+      "availableOn": null,
+      "firstCollectedOn": "2026-12-10"
+    },
     {
       "game": "unionarena",
       "type": "product",
