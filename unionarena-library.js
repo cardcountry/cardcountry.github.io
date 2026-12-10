@@ -3,7 +3,7 @@
  const pageView=document.documentElement?.dataset?.pageView||'';
  if(pageView&&!['cards','decks'].includes(pageView))return;
  const data=window.UNION_ARENA_DATA,recipes=window.UNION_ARENA_RECIPES||[],en=window.UNION_ARENA_CATALOG,jpRaw=window.UNION_ARENA_CATALOG_JP;
- const jp=jpRaw?{...jpRaw,cards:jpRaw.cards.map(c=>({number:c[0],name:c[1],image:'https://www.unionarena-tcg.com'+c[2],series:jpRaw.titles[c[3]],set:c[4],colors:c[5],types:c[6],rarities:c[7],source:'https://www.unionarena-tcg.com/jp/cardlist/detail_iframe.php?card_no='+encodeURIComponent(c[0])}))}:null;
+ const jp=jpRaw?{...jpRaw,cards:jpRaw.cards.map(c=>({number:c[0],name:c[1],image:jpRaw.localImages?.[c[0]] || 'https://www.unionarena-tcg.com'+c[2],series:jpRaw.titles[c[3]],set:c[4],colors:c[5],types:c[6],rarities:c[7],source:'https://www.unionarena-tcg.com/jp/cardlist/detail_iframe.php?card_no='+encodeURIComponent(c[0])}))}:null;
  const catalogs={all:{cards:[...(jp?.cards||[]),...(en?.cards||[])],coverage:[...(jp?.coverage||[]),...(en?.coverage||[])],checked:'2026-11-07'},jp,na:en};
  const aliasGroups=new Map();for(const c of [...catalogs.all.cards,...(window.UA_CARD_DETAILS?.cards||[])]){const key=c.number.split('/').at(-1).replace(/_p\d+$/,'');if(!aliasGroups.has(key))aliasGroups.set(key,[]);aliasGroups.get(key).push(c.name);}// Link title labels through existing official franchise codes; printed/source language is untouched.
  for(const card of catalogs.all.cards){const franchise=card.number.split('/').at(-1).match(/^([A-Z]+)-(?:\d+|P)-\d+(?:_p\d+)?$/)?.[1];if(!franchise||!card.series)continue;const key='title:'+franchise;if(!aliasGroups.has(key))aliasGroups.set(key,[]);aliasGroups.get(key).push(card.series);}

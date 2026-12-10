@@ -47,7 +47,7 @@ function indexGame(game) {
     for (const c of GCG_DATA.cards) add(c.code,c.name,c.code,/^https:\/\//.test(c.image)?c.image:'https://img.egmanevents.com/gundam/'+encodeURIComponent(c.image),[c.name_ja],{type:c.category,set:c.code.split('-')[0]});
   } else if (game === 'unionarena') {
     for (const c of UNION_ARENA_CATALOG.cards) add(c.number,c.name,c.number,c.image,[c.series],{type:c.types?.[0],set:c.set,family:c.number.replace(/_p\d+$/i,''),alt:/_p\d+$/i.test(c.number),edition:c.number.match(/_p(\d+)$/i)?.[1]});
-    for (const [id,name,path,series,set,,cardTypes] of UNION_ARENA_CATALOG_JP.cards) add(id,name,id,new URL(path,'https://www.unionarena-tcg.com').href,[UNION_ARENA_CATALOG_JP.titles[series]],{set,type:cardTypes?.[0],family:id.replace(/_p\d+$/i,''),alt:/_p\d+$/i.test(id),edition:id.match(/_p(\d+)$/i)?.[1]});
+    for (const [id,name,path,series,set,,cardTypes] of UNION_ARENA_CATALOG_JP.cards) add(id,name,id,UNION_ARENA_CATALOG_JP.localImages?.[id] || new URL(path,'https://www.unionarena-tcg.com').href,[UNION_ARENA_CATALOG_JP.titles[series]],{set,type:cardTypes?.[0],family:id.replace(/_p\d+$/i,''),alt:/_p\d+$/i.test(id),edition:id.match(/_p(\d+)$/i)?.[1]});
   } else if (game === 'riftbound') {
     for (const c of RIFTBOUND_CARDS) add(c.id,c.l?.['zh-cn']?.[0] || c.name,c.code,c.image,[c.name,c.subtitle,...Object.values(c.l||{}).map(v=>v[0])],{set:c.set?.[0],type:c.type==='Unit'&&c.super?.includes('Champion')?'英雄单位':c.type,family:JSON.stringify([c.name,c.subtitle,c.type,c.text,c.energy,c.might]),alt:c.rarity==='Showcase',edition:c.rarity});
   } else {

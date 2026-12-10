@@ -111,7 +111,7 @@ function open(game, rows, save) {
   selected=clean(rows); commit=save; resetFilters(); needFacets=true;
   if(workerGame!==game || !worker) {
     worker?.terminate(); workerGame=game;
-    worker=new Worker('battle-deck-catalog.js?v=2026120406');
+    worker=new Worker('battle-deck-catalog.js?v=2026121001');
     worker.onmessage=({data})=>{
       if(data.seq!==seq)return;
       const results=$('builtResults');results.replaceChildren();
@@ -152,7 +152,7 @@ $('builtCancel').onclick=()=>$('builtDialog').close();
 $('builtApply').onclick=()=>{commit(clean(selected));$('builtDialog').close();};
 async function restoreTypes(game,rows) {
   if(!game || !rows?.some(c=>!c.type)) return rows;
-  const index=new Worker('battle-deck-catalog.js?v=2026120406');
+  const index=new Worker('battle-deck-catalog.js?v=2026121001');
   try{
     const metadata=await new Promise((resolve,reject)=>{
       const timeout=setTimeout(()=>reject(Error('图鉴读取超时，请重试')),15000);
