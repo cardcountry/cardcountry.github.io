@@ -8910,7 +8910,50 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
+      "title": "AcenLuffy · 1st (6-0) · Taiki",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=AcenLuffy&date=11/23/2026&cn=JP&au=Taiki&pl=1st%20(6-0)&tn=ShopEvent&hs=HobbyShop_Kamui&dg=1nST30-001a4nOP01-016a4nEB04-002a4nOP12-015a4nST21-014a4nST31-001a4nEB02-017a4nST30-012a1nOP15-032a4nOP04-016a4nST31-005a4nOP17-017a2nOP12-037a2nOP13-040a4nOP18-038a1nEB02-021&cs=213",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-11-23",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-c19b5fc0aec6c309797c2ee6",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "AcenLuffy",
+        "Taiki",
+        "ST30-001",
+        "ShopEvent",
+        "HobbyShop_Kamui",
+        "JP OP18",
+        "AcenLuffy"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=AcenLuffy&date=11/23/2026&cn=JP&au=Taiki&pl=1st%20(6-0)&tn=ShopEvent&hs=HobbyShop_Kamui&dg=1nST30-001a4nOP01-016a4nEB04-002a4nOP12-015a4nST21-014a4nST31-001a4nEB02-017a4nST30-012a1nOP15-032a4nOP04-016a4nST31-005a4nOP17-017a2nOP12-037a2nOP13-040a4nOP18-038a1nEB02-021&cs=213",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "1a3edaaf421844397fd8ac599c5ca9a7c9263aa66277f8957068b3e97e3add24",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
       "title": "Black Imu · 1st (4-0) · Iyagi",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Black%20Imu&date=11/21/2026&cn=Korea&au=Iyagi&pl=1st%20(4-0)&tn=OP18Release&hs=Cardshop&dg=1nOP13-079a4nOP18-084a3nOP13-083a3nOP13-089a4nOP18-083a3nOP13-080a3nOP13-091a4nOP18-088a3nOP13-084a1nOP18-093a4nOP18-093a4nOP13-082a4nOP13-098a4nOP18-095a4nOP18-096a1nOP05-097a1nOP13-099&cs=222",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -8922,15 +8965,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-a06f875aa3e9e640a7775a31",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Black Imu",
         "Iyagi",
         "OP13-079",
         "OP18Release",
         "Cardshop",
-        "EB05 / OP18 · Korea",
-        "Black Imu"
+        "EB05 / OP18 · Korea"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -8941,13 +8983,62 @@
         "verification": "complete-deck",
         "detailContentSha256": "ad5d6be68d5b7ec4690eb6c777f58b353bf607e2543db494ef5754d58737e0ee",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.874Z"
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "Black Teach · 2nd (6-2) · Hakuo",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Black%20Teach&date=11/23/2026&cn=JP&au=Hakuo&pl=2nd%20(6-2)&tn=3v3&hs=Cardshop&dg=1nOP09-081a4nOP09-089a4nOP09-095a4nOP11-083a1nOP09-091a2nOP09-088a4nOP09-086a2nPRB02-015a4nOP18-080a1nOP09-084a4nOP10-082a4nST27-003a4nOP15-092a4nOP09-093a4nOP09-096a4nOP09-099&cs=203",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-11-23",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-bc776d70814c29e626854d8f",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "Black Teach",
+        "Hakuo",
+        "OP09-081",
+        "3v3",
+        "Cardshop",
+        "JP OP18",
+        "Black Teach"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Black%20Teach&date=11/23/2026&cn=JP&au=Hakuo&pl=2nd%20(6-2)&tn=3v3&hs=Cardshop&dg=1nOP09-081a4nOP09-089a4nOP09-095a4nOP11-083a1nOP09-091a2nOP09-088a4nOP09-086a2nPRB02-015a4nOP18-080a1nOP09-084a4nOP10-082a4nST27-003a4nOP15-092a4nOP09-093a4nOP09-096a4nOP09-099&cs=203",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "b2e7b981ce9808ad8596b88bec4665bc6a173842f869891f7d59e5c38013b7bb",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
       }
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Black Teach · 2nd (9-2) · Tien Khai",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Black%20Teach&date=11/8/2026&cn=SG&au=Tien%20Khai&pl=2nd%20(9-2)&tn=EGB%20CS&hs=bandai&dg=1nOP09-081a2nST27-002a4nOP09-089a4nOP09-095a2nOP11-083a4nOP09-090a4nOP09-086a2nEB05-046a4nOP09-083a4nOP10-082a2nST27-003a2nST27-005a4nOP09-093a4nST06-015a2nOP09-096a4nOP09-099a2nOP09-098&cs=218",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -8959,15 +9050,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-369ca055dfa73d469255659b",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Black Teach",
         "Tien Khai",
         "OP09-081",
         "EGB CS",
         "bandai",
-        "EB05 / OP18 · Singapore",
-        "Black Teach"
+        "EB05 / OP18 · Singapore"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -8978,9 +9068,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "f1bad20f2389a1324f6b0e6a15d177b42477df7e79d51c8153b503ceb75356b5",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -9026,7 +9122,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Black Yamato · 1st (4-0) · story45_W",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Black%20Yamato&date=11/8/2026&cn=Korea&au=story45_W&pl=1st%20(4-0)&tn=ShopEvent&hs=Cardshop&dg=1nOP16-079a2nOP16-092a4nOP16-087a1nOP16-088a4nOP17-080a4nOP17-082a4nOP17-087a3nOP17-095a2nEB05-046a4nEB05-047a2nOP17-089a3nOP16-084a4nOP16-098a3nOP16-096a3nOP16-097a3nOP16-085a4nOP16-099&cs=227",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -9038,15 +9134,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-4975f0a6a5343be8657630b5",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Black Yamato",
         "story45_W",
         "OP16-079",
         "ShopEvent",
         "Cardshop",
-        "EB05 / OP18 · Korea",
-        "Black Yamato"
+        "EB05 / OP18 · Korea"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -9057,13 +9152,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "19175f0627161d612a1cd6add78df36b1dd5b1a61b86a0712b39c7ebd4ab7f37",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Blue Buggy · 1st Place · ITUN",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Buggy&date=11/28/2026&cn=China&au=ITUN&pl=1st%20Place&tn=Regional&hs=Bandai(450)&dg=1nOP09-042a4nOP09-056a2nOP18-047a2nOP18-053a2nST25-001a4nST25-002a3nST25-004a4nST25-005a1nEB05-028a4nOP16-056a4nOP09-048a1nOP16-051a2nST33-004a4nST25-003a4nEB05-021a3nOP09-051a4nOP09-057a2nOP06-058&cs=233",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -9075,15 +9176,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-7822a77a19d535ae15858194",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Blue Buggy",
         "ITUN",
         "OP09-042",
         "Regional",
         "Bandai(450)",
-        "EB05 / OP18 · China",
-        "Blue Buggy"
+        "EB05 / OP18 · China"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -9094,9 +9194,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "3930ce01f37f8c272d3030999912ab3e5bb86c5cf49c3b4a8029a2754137b86d",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -9142,7 +9248,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Blue Buggy · T8 · Knu",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Buggy&date=11/29/2026&cn=HK&au=Knu&pl=T8&tn=FlameFlame&hs=Bandai&dg=1nOP09-042a4nOP09-056a4nOP18-047a2nOP18-051a3nST25-001a4nST25-002a4nST25-005a1nEB05-028a4nOP16-056a4nOP09-048a1nP-084a4nST25-003a4nEB05-021a1nOP18-046a4nOP09-051a1nOP18-059a4nOP09-057a1nOP16-058&cs=216",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -9154,15 +9260,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-f410bfba224ac56543575e69",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Blue Buggy",
         "Knu",
         "OP09-042",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Hong Kong",
-        "Blue Buggy"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -9173,9 +9278,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "e90bad28b446146d996031a441323ac2b61e1dab603ec2f2b3ae894c66a1031e",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -9389,7 +9500,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Blue Buggy · NA (7-1) · Azizi",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Buggy&date=11/29/2026&cn=Malaysia&au=Azizi&pl=NA%20(7-1)&tn=EGB&hs=Bandai&dg=1nOP09-042a4nOP09-056a2nOP15-052a2nOP18-047a2nOP18-051a4nST25-002a2nST25-004a4nST25-005a4nOP16-056a4nOP09-048a2nOP16-051a4nST25-003a4nEB05-021a4nOP09-051a2nOP18-059a4nOP09-057a2nOP16-058&cs=215",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -9401,15 +9512,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-e91fcabed5f0e905d72538fe",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Blue Buggy",
         "Azizi",
         "OP09-042",
         "EGB",
         "Bandai",
-        "EB05 / OP18 · Malaysia",
-        "Blue Buggy"
+        "EB05 / OP18 · Malaysia"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -9420,13 +9530,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "c02db06035243c8309816f83a78e82af51f72b4a7cc51921dfb645a4f782bdba",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Blue Buggy · T8 (11-2) · JackleMeh",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Buggy&date=11/29/2026&cn=Malaysia&au=JackleMeh&pl=T8%20(11-2)&tn=FlameFlame&hs=Bandai&dg=1nOP09-042a4nOP09-056a3nOP18-047a2nOP18-051a4nST25-002a4nST25-004a4nST25-005a4nOP16-056a4nOP09-048a4nOP16-051a4nST25-003a4nEB05-021a3nOP09-051a2nOP18-059a4nOP09-057&cs=205",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -9438,15 +9554,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-3394e4931cad33d0071cb810",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Blue Buggy",
         "JackleMeh",
         "OP09-042",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Malaysia",
-        "Blue Buggy"
+        "EB05 / OP18 · Malaysia"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -9457,13 +9572,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "a54f85ef4c67493266cd674eaa309a99e31b35ae9b04754c6b3ff4cbcc267b56",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Blue Buggy · T16 · Ray winnesa",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Buggy&date=11/29/2026&cn=Malaysia&au=Ray%20winnesa&pl=T16&tn=FlameFlame&hs=Bandai&dg=1nOP09-042a4nOP09-056a4nOP18-047a3nOP18-051a2nST25-001a4nST25-002a4nST25-005a4nOP16-056a4nOP09-048a4nST25-003a4nEB05-021a4nOP09-051a2nOP18-059a4nOP09-057a2nOP16-058a1nOP06-058&cs=212",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -9475,15 +9596,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-6f59be9af45a470dd2cdc865",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Blue Buggy",
         "Ray winnesa",
         "OP09-042",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Malaysia",
-        "Blue Buggy"
+        "EB05 / OP18 · Malaysia"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -9494,9 +9614,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "b33f94a81bef7a0e92b4c8fdad7102812b85a3cd844474a523408c065af8c868",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -9522,8 +9648,7 @@
         "OP09-042",
         "Regional",
         "Bandai(Tokyo)",
-        "JP OP18",
-        "Blue Buggy"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -9565,8 +9690,7 @@
         "OP09-042",
         "Regional",
         "Bandai(Tokyo)",
-        "JP OP18",
-        "Blue Buggy"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -9670,7 +9794,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Blue Buggy · T16 · gabriel",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Buggy&date=12/6/2026&cn=Singapore&au=gabriel&pl=T16&tn=BCF%201v1&hs=Bandai&dg=1nOP09-042a4nOP09-056a2nOP18-051a4nST25-002a4nST25-004a4nST25-005a4nOP16-056a4nOP09-048a2nOP16-051a4nST33-004a4nST25-003a4nEB05-021a3nOP09-051a2nOP18-059a4nOP09-057a1nOP06-058&cs=206",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -9682,15 +9806,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-bd7ce080cbfcb3394e6098e3",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Blue Buggy",
         "gabriel",
         "OP09-042",
         "BCF 1v1",
         "Bandai",
-        "EB05 / OP18 · Singapore",
-        "Blue Buggy"
+        "EB05 / OP18 · Singapore"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -9701,9 +9824,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "3260e2c8824d32073ba59c1847b7fd1740c8c5ceca2d64728f64d8f4f6b2debb",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -9917,7 +10046,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Blue Rocks · 3rd Place · ATM",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Rocks&date=11/28/2026&cn=China&au=ATM&pl=3rd%20Place&tn=Regional&hs=Bandai(450)&dg=1nOP17-039a4nOP08-051a2nOP17-050a4nOP17-045a4nOP17-052a4nOP17-054a2nOP17-042a2nOP17-044a4nOP17-046a4nOP17-049a4nOP17-040a4nOP17-048a4nOP17-118a4nOP17-055a4nOP17-056&cs=199",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -9929,15 +10058,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-f430f737e01e36bf53206b1c",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Blue Rocks",
         "ATM",
         "OP17-039",
         "Regional",
         "Bandai(450)",
-        "EB05 / OP18 · China",
-        "Blue Rocks"
+        "EB05 / OP18 · China"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -9948,13 +10076,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "6d9d848d70ec58f861c8759b6583a30fca87a4c3a0e0d9ee3fbbb478ac0c76fd",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Blue Rocks · 2nd Place · NA",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Rocks&date=11/28/2026&cn=China&au=NA&pl=2nd%20Place&tn=Regional&hs=Bandai(450)&dg=1nOP17-039a4nOP08-051a4nOP17-045a4nOP17-052a4nOP17-054a4nOP17-042a2nOP17-044a4nOP17-046a4nOP17-049a4nOP17-040a4nOP17-048a4nOP17-118a4nOP17-055a4nOP17-056&cs=187",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -9966,15 +10100,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-e90f8fd8a9acd43e8a14b3ab",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Blue Rocks",
         "NA",
         "OP17-039",
         "Regional",
         "Bandai(450)",
-        "EB05 / OP18 · China",
-        "Blue Rocks"
+        "EB05 / OP18 · China"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -9985,9 +10118,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "26516d130ddc1a77a9b934f9163e029b6142798dcc12c45344ef07851fd089d3",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -10075,7 +10214,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Blue Rocks · T16 (11-3) · Icezzey",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Rocks&date=11/29/2026&cn=HK&au=Icezzey&pl=T16%20(11-3)&tn=FlameFlame&hs=Bandai(1118)&dg=1nOP17-039a4nOP08-051a4nOP17-045a4nOP17-052a4nOP17-054a2nOP17-042a3nOP17-044a4nOP17-046a4nOP17-049a4nOP17-040a4nOP17-048a4nOP17-118a4nOP17-055a4nOP17-056a1nEB02-030&cs=204",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -10087,15 +10226,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-1d1e11a29185d236075ea22c",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Blue Rocks",
         "Icezzey",
         "OP17-039",
         "FlameFlame",
         "Bandai(1118)",
-        "EB05 / OP18 · Hong Kong",
-        "Blue Rocks"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -10106,13 +10244,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "45c362050683e5745b2a9b7d0a1486c809e05f03e320aab517f83c92140eba98",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Blue Rocks · T32 (9-3) · LL",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Rocks&date=11/29/2026&cn=HK&au=LL&pl=T32%20(9-3)&tn=FlameFlame&hs=Bandai&dg=1nOP17-039a4nOP08-051a3nOP17-050a4nOP17-045a4nOP17-052a4nOP17-054a3nOP17-042a4nOP17-046a4nOP17-049a4nOP17-040a4nOP17-048a4nOP17-118a4nOP17-055a4nOP17-056&cs=181",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -10124,15 +10268,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-f9b453c738960c0753d10daf",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Blue Rocks",
         "LL",
         "OP17-039",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Hong Kong",
-        "Blue Rocks"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -10143,9 +10286,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "e77bc65f39a0e73244b708c1100af90b1f8e9d11d8f3fde7616c5fc2f830d675",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -10192,6 +10341,92 @@
     {
       "game": "opcg",
       "type": "deck",
+      "title": "Blue Rocks · 1st Place · Aqua",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Rocks&date=12/2/2026&cn=JP&au=Aqua&pl=1st%20Place&tn=FS&hs=Girafull(42)&dg=1nOP17-039a4nOP08-051a4nOP17-045a4nOP17-052a4nOP17-054a2nOP17-041a2nOP17-042a2nOP17-044a4nOP17-046a4nOP17-049a4nOP17-040a4nOP17-048a4nOP17-118a4nOP17-055a4nOP17-056&cs=192",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-02",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-7d435dac1c8ad940dedbc8f3",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "Blue Rocks",
+        "Aqua",
+        "OP17-039",
+        "FS",
+        "Girafull(42)",
+        "JP OP18",
+        "Blue Rocks"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Rocks&date=12/2/2026&cn=JP&au=Aqua&pl=1st%20Place&tn=FS&hs=Girafull(42)&dg=1nOP17-039a4nOP08-051a4nOP17-045a4nOP17-052a4nOP17-054a2nOP17-041a2nOP17-042a2nOP17-044a4nOP17-046a4nOP17-049a4nOP17-040a4nOP17-048a4nOP17-118a4nOP17-055a4nOP17-056&cs=192",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "7e6689b0548dbb7d7d1de9b1001f49caed022c37990625d2efb3fda000dc33e6",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "Blue Rocks · 1st (5-0) · Shishi",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Rocks&date=12/2/2026&cn=JP&au=Shishi&pl=1st%20(5-0)&tn=FS&hs=Cardshop&dg=1nOP17-039a4nOP08-051a4nOP17-045a4nOP17-052a4nOP17-054a3nOP17-042a3nOP17-044a4nOP17-046a4nOP17-049a4nOP17-040a4nOP17-048a4nOP17-118a4nOP17-055a4nOP17-056&cs=179",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-02",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-fba8bb60959fdb1de2922d55",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "Blue Rocks",
+        "Shishi",
+        "OP17-039",
+        "FS",
+        "Cardshop",
+        "JP OP18",
+        "Blue Rocks"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Rocks&date=12/2/2026&cn=JP&au=Shishi&pl=1st%20(5-0)&tn=FS&hs=Cardshop&dg=1nOP17-039a4nOP08-051a4nOP17-045a4nOP17-052a4nOP17-054a3nOP17-042a3nOP17-044a4nOP17-046a4nOP17-049a4nOP17-040a4nOP17-048a4nOP17-118a4nOP17-055a4nOP17-056&cs=179",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "877cf7a9e1083fa8a42e4a3fd7b1446579427d21a99589546edd86273f0914a8",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
       "title": "Blue Rocks · T8 · ojaru",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Rocks&date=12/5/2026&cn=JP&au=ojaru&pl=T8&tn=Regional&hs=Bandai(Tokyo)&dg=1nOP17-039a4nOP08-051a4nOP17-045a4nOP17-052a4nOP17-054a1nEB05-028a3nOP17-042a2nOP17-044a4nOP17-046a4nOP17-049a4nOP17-040a4nOP17-048a4nOP17-118a4nOP17-055a4nOP17-056&cs=193",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -10213,8 +10448,7 @@
         "OP17-039",
         "Regional",
         "Bandai(Tokyo)",
-        "JP OP18",
-        "Blue Rocks"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -10313,6 +10547,92 @@
         "indexFetchedAt": "2026-12-11T04:46:55.720Z",
         "indexSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
         "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "BR Sabo · 1st Place · Kobayaho",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=BR%20Sabo&date=11/23/2026&cn=JP&au=Kobayaho&pl=1st%20Place&tn=SB&hs=TorecaBinks&dg=1nOP13-004a2nOP17-084a4nOP17-080a1nOP17-081a4nOP17-082a2nOP17-083a4nOP17-087a4nOP17-095a4nOP18-092a3nEB05-047a4nOP17-089a2nOP15-088a3nOP17-119a3nOP17-093a2nOP01-016a2nST01-011a1nOP07-002a1nOP04-016a4nEB05-009&cs=236",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-11-23",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-be8cae1d243d49b50f714b03",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "BR Sabo",
+        "Kobayaho",
+        "OP13-004",
+        "SB",
+        "TorecaBinks",
+        "JP OP18",
+        "BR Sabo"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=BR%20Sabo&date=11/23/2026&cn=JP&au=Kobayaho&pl=1st%20Place&tn=SB&hs=TorecaBinks&dg=1nOP13-004a2nOP17-084a4nOP17-080a1nOP17-081a4nOP17-082a2nOP17-083a4nOP17-087a4nOP17-095a4nOP18-092a3nEB05-047a4nOP17-089a2nOP15-088a3nOP17-119a3nOP17-093a2nOP01-016a2nST01-011a1nOP07-002a1nOP04-016a4nEB05-009&cs=236",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "cfa88d0905322c5966f0a50834350e14422608ae2fb9a5c89a4e3fdd95cb0ab2",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "BR Sabo · 1st (4-0) · Kotarou",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=BR%20Sabo&date=11/23/2026&cn=JP&au=Kotarou&pl=1st%20(4-0)&tn=SB&hs=Tsutaya&dg=1nOP13-004a2nOP17-084a4nOP17-080a1nOP17-081a4nOP17-082a4nOP17-087a4nOP17-095a4nOP18-092a1nEB05-046a4nEB05-047a4nOP17-089a2nOP15-088a4nOP17-119a3nOP17-093a2nOP01-016a2nST01-011a1nOP04-016a4nEB05-009&cs=220",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-11-23",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-4975a92cc9efd62ecfee89d2",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "BR Sabo",
+        "Kotarou",
+        "OP13-004",
+        "SB",
+        "Tsutaya",
+        "JP OP18",
+        "BR Sabo"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=BR%20Sabo&date=11/23/2026&cn=JP&au=Kotarou&pl=1st%20(4-0)&tn=SB&hs=Tsutaya&dg=1nOP13-004a2nOP17-084a4nOP17-080a1nOP17-081a4nOP17-082a4nOP17-087a4nOP17-095a4nOP18-092a1nEB05-046a4nEB05-047a4nOP17-089a2nOP15-088a4nOP17-119a3nOP17-093a2nOP01-016a2nST01-011a1nOP04-016a4nEB05-009&cs=220",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "5b689c241146a037dd4e4c60c62f8bf21fd2372f92612e52b6ab1a7713d361e0",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
         "deckRole": "source-reported-event"
       }
     },
@@ -10486,7 +10806,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Franky · T8 · Alfred Goh",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Franky&date=11/29/2026&cn=Malaysia&au=Alfred%20Goh&pl=T8&tn=FlameFlame&hs=Bandai&dg=1nOP18-021a3nOP09-069a4nOP18-061a3nST18-004a4nOP18-066a3nOP18-072a1nEB02-061a4nEB02-017a1nOP18-027a4nOP18-034a3nOP18-118a4nOP09-078a4nOP18-075a4nOP18-076a4nOP18-077a4nOP18-078&cs=206",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -10498,15 +10818,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-257405f848b36d9914d1a8b8",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Franky",
         "Alfred Goh",
         "OP18-021",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Malaysia",
-        "Franky"
+        "EB05 / OP18 · Malaysia"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -10517,8 +10836,57 @@
         "verification": "complete-deck",
         "detailContentSha256": "24b43ded66d2c585a3d155c807d1ffab2942601e76fbbf41ab3e68fcc6eb53c6",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "Franky · 1st (7-0) · Hane",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Franky&date=12/2/2026&cn=JP&au=Hane&pl=1st%20(7-0)&tn=ShopEvent&hs=ShumaiCup&dg=1nOP18-021a4nOP18-061a3nEB02-035a4nOP18-072a1nEB02-061a4nEB02-017a3nPRB02-005a4nOP18-027a4nOP18-034a4nOP15-078a3nOP09-078a4nOP18-075a4nOP18-076a3nOP18-077a3nOP18-078a2nOP18-038&cs=204",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-02",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-590a2c60a7bcf26dccf847a3",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "Franky",
+        "Hane",
+        "OP18-021",
+        "ShopEvent",
+        "ShumaiCup",
+        "JP OP18",
+        "Franky"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Franky&date=12/2/2026&cn=JP&au=Hane&pl=1st%20(7-0)&tn=ShopEvent&hs=ShumaiCup&dg=1nOP18-021a4nOP18-061a3nEB02-035a4nOP18-072a1nEB02-061a4nEB02-017a3nPRB02-005a4nOP18-027a4nOP18-034a4nOP15-078a3nOP09-078a4nOP18-075a4nOP18-076a3nOP18-077a3nOP18-078a2nOP18-038&cs=204",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "4e20c35413e9642404ca5ee6b359b5daaec7473f25d4bd82292a07157cfa481c",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
       }
     },
     {
@@ -10545,8 +10913,7 @@
         "OP18-021",
         "EGB",
         "Card_oroku",
-        "JP OP18",
-        "Franky"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -10588,8 +10955,7 @@
         "OP18-021",
         "FS",
         "Gameshoparashi",
-        "JP OP18",
-        "Franky"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -10631,8 +10997,7 @@
         "OP18-021",
         "ShopEvent",
         "ShippohaiCup",
-        "JP OP18",
-        "Franky"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -10674,8 +11039,7 @@
         "OP18-021",
         "FS",
         "DragonStar",
-        "JP OP18",
-        "Franky"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -10717,8 +11081,7 @@
         "OP18-021",
         "FS",
         "cardshopmana",
-        "JP OP18",
-        "Franky"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -10760,8 +11123,7 @@
         "OP18-021",
         "Regional",
         "Bandai(Tokyo)",
-        "JP OP18",
-        "Franky"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -10803,8 +11165,7 @@
         "OP18-021",
         "FS",
         "Tomakomai",
-        "JP OP18",
-        "Franky"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -10866,7 +11227,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Franky · T4 · Alfred",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Franky&date=12/6/2026&cn=Singapore&au=Alfred&pl=T4&tn=BCF%201v1&hs=Bandai&dg=1nOP18-021a3nOP09-069a4nOP18-061a1nST18-004a2nOP18-066a4nOP18-072a1nEB02-061a4nEB02-017a3nOP13-037a2nOP18-027a4nOP18-034a3nOP18-118a4nOP09-078a4nOP18-075a4nOP18-076a4nOP18-077a3nOP18-078&cs=211",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -10878,15 +11239,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-b07931aeba7e4fd53e274849",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Franky",
         "Alfred",
         "OP18-021",
         "BCF 1v1",
         "Bandai",
-        "EB05 / OP18 · Singapore",
-        "Franky"
+        "EB05 / OP18 · Singapore"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -10897,9 +11257,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "7a2ed7eac7f013aaaef0c02c6acc7d3fdb2b0a7ea35ffe81007d72a72e858dac",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -10988,6 +11354,49 @@
     {
       "game": "opcg",
       "type": "deck",
+      "title": "G Jinbe · 1st (6-0) · zorro_wanpi",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=G%20Jinbe&date=12/2/2026&cn=JP&au=zorro_wanpi&pl=1st%20(6-0)&tn=PirateParty&hs=Cardshop&dg=1nOP11-021a4nOP06-025a4nOP11-030a1nST32-001a4nOP06-033a4nOP16-027a4nEB04-018a4nOP15-023a4nOP15-030a4nOP11-031a1nOP15-032a4nEB04-015a4nOP17-022a4nOP11-039a4nEB04-020&cs=201",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-02",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-181a88321c922d9ea5d665bb",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "G Jinbe",
+        "zorro_wanpi",
+        "OP11-021",
+        "PirateParty",
+        "Cardshop",
+        "JP OP18",
+        "G Jinbe"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=G%20Jinbe&date=12/2/2026&cn=JP&au=zorro_wanpi&pl=1st%20(6-0)&tn=PirateParty&hs=Cardshop&dg=1nOP11-021a4nOP06-025a4nOP11-030a1nST32-001a4nOP06-033a4nOP16-027a4nEB04-018a4nOP15-023a4nOP15-030a4nOP11-031a1nOP15-032a4nEB04-015a4nOP17-022a4nOP11-039a4nEB04-020&cs=201",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "7c29d2c2fb88967bf7a18d340d6015cd6c2ca2993f223be2c90f9d8c0db7d67b",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
       "title": "G Shanks · 1st (5-0) · Riotarou",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=G%20Shanks&date=11/30/2026&cn=JP&au=Riotarou&pl=1st%20(5-0)&tn=FS&hs=Cardshop&dg=1nOP17-020a4nST32-001a2nEB05-018a4nOP17-021a4nOP17-032a3nOP17-029a4nOP17-033a4nST32-002a4nOP17-031a1nOP13-031a4nOP17-027a3nOP18-118a4nOP17-022a1nOP14-037a4nOP17-036a4nOP17-037&cs=201",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -11029,7 +11438,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "G Zoro · 1st Place · ShadowDBlack",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=G%20Zoro&date=11/15/2026&cn=Thailand&au=ShadowDBlack&pl=1st%20Place&tn=SB&hs=Function%20cards&dg=1nOP12-020a2nOP12-028a4nOP12-034a2nOP15-035a4nST32-005a4nEB05-018a1nOP12-027a4nST12-003a2nEB05-012a2nOP12-026a1nPRB02-006a4nOP13-037a1nEB01-012a1nOP10-030a4nOP12-031a3nOP13-031a2nST32-003a2nOP12-037a1nOP12-038a2nOP08-036a4nOP12-039&cs=271",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -11041,15 +11450,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-4edd67e8d365b1cd18a1ce46",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "G Zoro",
         "ShadowDBlack",
         "OP12-020",
         "SB",
         "Function cards",
-        "EB05 / OP18 · Thailand",
-        "G Zoro"
+        "EB05 / OP18 · Thailand"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -11060,9 +11468,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "1f1a6c9f050b654ec51899321308b8196b988d1f9cd4e7b53c2746ed7b65fe08",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -11117,7 +11531,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "GB Luffy · 1st Place · NaYhok",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=GB%20Luffy&date=11/14/2026&cn=Thailand&au=NaYhok&pl=1st%20Place&tn=Meetup%20Battle&hs=Function%20cards&dg=1nOP16-022a4nOP16-034a3nST30-014a1nOP15-032a2nOP16-032a4nOP16-054a4nOP16-055a4nEB05-025a4nOP16-045a4nOP16-056a2nEB05-028a4nOP16-048a4nOP16-042a4nOP16-042a3nOP16-038a1nOP16-039a2nOP06-058&cs=233",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -11129,7 +11543,7 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-e6c1dd36df5ddd72bf6a7d57",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "GB Luffy",
         "NaYhok",
@@ -11137,8 +11551,6 @@
         "Meetup Battle",
         "Function cards",
         "EB05 / OP18 · Thailand",
-        "GB Luffy",
-        "GB Luffy",
         "Green Blue Luffy",
         "Green/Blue Luffy",
         "绿蓝路飞",
@@ -11158,9 +11570,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "25a643db9d4dda69993c27dd9f09b3f0c1880c15cfabec288011792116c29b5f",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -11257,7 +11675,50 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
+      "title": "Green Luffy · 2nd (5-0) · Oro",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Green%20Luffy&date=12/2/2026&cn=JP&au=Oro&pl=2nd%20(5-0)&tn=FS&hs=Girafull(42)&dg=1nOP18-022a4nEB02-017a4nOP18-025a4nOP18-028a4nOP18-036a4nEB05-012a4nOP18-031a4nOP18-027a3nOP17-038a3nOP12-037a4nOP16-039a4nOP18-038a4nOP18-039a4nOP07-036&cs=181",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-02",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-827900fcbb854a82e1d681b9",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "Green Luffy",
+        "Oro",
+        "OP18-022",
+        "FS",
+        "Girafull(42)",
+        "JP OP18",
+        "Green Luffy"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Green%20Luffy&date=12/2/2026&cn=JP&au=Oro&pl=2nd%20(5-0)&tn=FS&hs=Girafull(42)&dg=1nOP18-022a4nEB02-017a4nOP18-025a4nOP18-028a4nOP18-036a4nEB05-012a4nOP18-031a4nOP18-027a3nOP17-038a3nOP12-037a4nOP16-039a4nOP18-038a4nOP18-039a4nOP07-036&cs=181",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "ac08f7a41fbb3afaea31479906e1dd97a2c6bd59fd51e5b300c96386c3c5a0d1",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
       "title": "Linlin · T8 (8-3) · mayaluka",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Linlin&date=12/6/2026&cn=Singapore&au=mayaluka&pl=T8%20(8-3)&tn=BCF%201v1&hs=Bandai&dg=1nOP17-099a2nOP13-113a4nOP17-113a4nOP06-101a4nOP11-106a4nEB05-051a4nOP17-109a4nOP17-103a4nOP17-114a4nOP17-110a4nOP14-104a4nOP17-112a4nEB05-059a4nOP17-117&cs=186",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -11269,15 +11730,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-46d4a608395a8bf2e5b28e28",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Linlin",
         "mayaluka",
         "OP17-099",
         "BCF 1v1",
         "Bandai",
-        "EB05 / OP18 · Singapore",
-        "Linlin"
+        "EB05 / OP18 · Singapore"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -11288,8 +11748,100 @@
         "verification": "complete-deck",
         "detailContentSha256": "533e83baa647eeff6d378674db3e3e4c15f1df6c542a99189d80ec6f7a7c6889",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "Ms All Sunday · 1st Place · Yuuke",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Ms%20All%20Sunday&date=11/23/2026&cn=JP&au=Yuuke&pl=1st%20Place&tn=ShopEvent&hs=Cardshop&dg=1nOP18-041a4nOP09-056a4nOP16-054a4nOP16-055a2nOP18-047a3nOP18-051a2nOP18-053a4nOP18-054a4nOP16-045a4nOP16-056a2nOP18-049a4nOP18-052a4nOP18-048a4nOP18-046a3nOP18-059a2nOP07-056&cs=210",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-11-23",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-8ed8a74a7119188239b445c9",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "Ms All Sunday",
+        "Yuuke",
+        "OP18-041",
+        "ShopEvent",
+        "Cardshop",
+        "JP OP18",
+        "Ms All Sunday"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Ms%20All%20Sunday&date=11/23/2026&cn=JP&au=Yuuke&pl=1st%20Place&tn=ShopEvent&hs=Cardshop&dg=1nOP18-041a4nOP09-056a4nOP16-054a4nOP16-055a2nOP18-047a3nOP18-051a2nOP18-053a4nOP18-054a4nOP16-045a4nOP16-056a2nOP18-049a4nOP18-052a4nOP18-048a4nOP18-046a3nOP18-059a2nOP07-056&cs=210",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "d3f329624c3dffee8ff442e3a704cfc119bf3f03c5ae07cc8ce15e370f37a2df",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "P Enel · T4 (6-2) · falfal",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=P%20Enel&date=11/23/2026&cn=JP&au=falfal&pl=T4%20(6-2)&tn=ShopEvent&hs=ShumaiCup&dg=1nOP15-058a4nOP12-071a4nOP15-061a4nOP15-066a4nOP15-067a4nOP12-063a1nOP10-067a1nOP15-060a4nOP15-118a1nOP13-076a4nOP15-074a4nOP15-075a4nOP15-076a4nOP15-077a4nOP15-078a3nOP05-077&cs=204",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-11-23",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-4e75fc1409bbea387359a5b3",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "P Enel",
+        "falfal",
+        "OP15-058",
+        "ShopEvent",
+        "ShumaiCup",
+        "JP OP18",
+        "P Enel"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=P%20Enel&date=11/23/2026&cn=JP&au=falfal&pl=T4%20(6-2)&tn=ShopEvent&hs=ShumaiCup&dg=1nOP15-058a4nOP12-071a4nOP15-061a4nOP15-066a4nOP15-067a4nOP12-063a1nOP10-067a1nOP15-060a4nOP15-118a1nOP13-076a4nOP15-074a4nOP15-075a4nOP15-076a4nOP15-077a4nOP15-078a3nOP05-077&cs=204",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "5c158bb5fdf08e6ea62592c2f6e6df2b12c9be44b99607b4dc063a98ac4bce9c",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
       }
     },
     {
@@ -11336,7 +11888,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "P Enel · 2nd (12-3) · Jet Sheng",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=P%20Enel&date=11/29/2026&cn=HK&au=Jet%20Sheng&pl=2nd%20(12-3)&tn=FlameFlame&hs=Bandai(1118)&dg=1nOP15-058a4nOP12-071a4nOP15-061a4nOP15-066a4nOP15-067a3nST10-010a1nOP09-072a1nOP10-067a1nOP15-060a4nOP15-118a1nOP13-076a4nOP15-074a4nOP15-075a4nOP15-076a4nOP15-077a4nOP15-078a3nOP05-077&cs=224",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -11348,15 +11900,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-ba4b740c6b2d16d3728950ce",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "P Enel",
         "Jet Sheng",
         "OP15-058",
         "FlameFlame",
         "Bandai(1118)",
-        "EB05 / OP18 · Hong Kong",
-        "P Enel"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -11367,13 +11918,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "549df2392b14e4b194971091dc0c82f634007195039bf4c28d022dd4a28491db",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "P Enel · 1st (14-2) · Ohm",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=P%20Enel&date=11/29/2026&cn=HK&au=Ohm&pl=1st%20(14-2)&tn=FlameFlame&hs=Bandai&dg=1nOP15-058a4nOP12-071a4nOP15-061a3nOP15-066a4nOP15-067a2nST10-010a2nOP12-063a2nOP10-067a1nOP15-060a4nOP15-118a1nOP13-076a4nOP15-074a4nOP15-075a4nOP15-076a4nOP15-077a4nOP15-078a3nOP05-077&cs=212",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -11385,15 +11942,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-5b4c64febd1bc9434b9660e5",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "P Enel",
         "Ohm",
         "OP15-058",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Hong Kong",
-        "P Enel"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -11404,13 +11960,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "c1a47157636a254fd5c5a7fc5c140d85ba461dfe68889930f6accb962c286159",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "P Enel · T16 (10-4) · Yin",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=P%20Enel&date=11/29/2026&cn=HK&au=Yin&pl=T16%20(10-4)&tn=FlameFlame&hs=Bandai(1118)&dg=1nOP15-058a4nOP12-071a4nOP15-061a3nOP15-066a4nOP15-067a2nST10-010a1nOP09-072a2nOP12-063a2nOP10-067a1nOP15-060a4nOP15-118a4nOP15-074a4nOP15-075a4nOP15-076a4nOP15-077a4nOP15-078a3nOP05-077&cs=218",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -11422,15 +11984,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-ea8ed254dff4c51df4623608",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "P Enel",
         "Yin",
         "OP15-058",
         "FlameFlame",
         "Bandai(1118)",
-        "EB05 / OP18 · Hong Kong",
-        "P Enel"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -11441,9 +12002,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "cfd0b4c8bba41e93038725e3076eb4cf1e6a34df21de917f272bf43104c9f236",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -11573,7 +12140,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "P Enel · T16 (9-3) · PBJOnePi",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=P%20Enel&date=11/29/2026&cn=Malaysia&au=PBJOnePi&pl=T16%20(9-3)&tn=FlameFlame&hs=Bandai&dg=1nOP15-058a4nOP12-071a4nOP15-061a3nOP15-066a4nOP15-067a3nST10-010a2nOP09-072a2nOP10-067a4nOP15-118a1nOP13-076a3nOP15-074a4nOP15-075a4nOP15-076a4nOP15-077a4nOP15-078a3nOP05-077a1nOP09-077&cs=222",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -11585,15 +12152,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-9c7a3f176caee3ee79c46f8a",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "P Enel",
         "PBJOnePi",
         "OP15-058",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Malaysia",
-        "P Enel"
+        "EB05 / OP18 · Malaysia"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -11604,13 +12170,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "742010efd9e77fc8b7ec87d3dfdd9674add7179b0b4fe2edc1e42efad8c98deb",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "P Enel · T16 (8-3) · Tien Khai",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=P%20Enel&date=11/29/2026&cn=Malaysia&au=Tien%20Khai&pl=T16%20(8-3)&tn=FlameFlame&hs=Bandai&dg=1nOP15-058a4nOP12-071a4nOP15-061a4nOP15-066a4nOP15-067a4nOP12-063a2nOP10-067a1nOP15-060a4nOP15-118a1nOP13-076a3nOP15-074a4nOP15-075a4nOP15-076a4nOP15-077a4nOP15-078a3nOP05-077&cs=212",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -11622,15 +12194,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-b4bfb0d75bf97075510f0b22",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "P Enel",
         "Tien Khai",
         "OP15-058",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Malaysia",
-        "P Enel"
+        "EB05 / OP18 · Malaysia"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -11641,8 +12212,57 @@
         "verification": "complete-deck",
         "detailContentSha256": "ad16d19877f05276172a06c649762eb711976e6374b009a2e8328914bb5c6b41",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "P Enel · 1st (5-0) · Momocha",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=P%20Enel&date=12/2/2026&cn=JP&au=Momocha&pl=1st%20(5-0)&tn=FS&hs=Cardshop&dg=1nOP15-058a4nOP12-071a4nOP15-061a3nOP15-066a4nOP15-067a2nST10-010a1nOP09-072a2nOP12-063a2nOP10-067a4nOP15-118a1nOP13-076a4nOP15-074a4nOP15-075a4nOP15-076a4nOP15-077a4nOP15-078a3nOP05-077&cs=209",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-02",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-432dc9a78f45d4edf8742df7",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "P Enel",
+        "Momocha",
+        "OP15-058",
+        "FS",
+        "Cardshop",
+        "JP OP18",
+        "P Enel"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=P%20Enel&date=12/2/2026&cn=JP&au=Momocha&pl=1st%20(5-0)&tn=FS&hs=Cardshop&dg=1nOP15-058a4nOP12-071a4nOP15-061a3nOP15-066a4nOP15-067a2nST10-010a1nOP09-072a2nOP12-063a2nOP10-067a4nOP15-118a1nOP13-076a4nOP15-074a4nOP15-075a4nOP15-076a4nOP15-077a4nOP15-078a3nOP05-077&cs=209",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "62b6ced1dab4b44ddf3f9e74edc802009aed2de26202f4d09d4a771182c0f0f3",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
       }
     },
     {
@@ -11669,8 +12289,7 @@
         "OP15-058",
         "Regional",
         "Bandai(Tokyo)",
-        "JP OP18",
-        "P Enel"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -11712,8 +12331,7 @@
         "OP15-058",
         "FS",
         "Cardshop",
-        "JP OP18",
-        "P Enel"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -11797,8 +12415,7 @@
         "OP13-004",
         "Regional",
         "Bandai(Tokyo)",
-        "JP OP18",
-        "RB Sabo"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -11813,6 +12430,49 @@
         "indexFetchedAt": "2026-12-11T04:52:00.547Z",
         "indexSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
         "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "Red Law · 2nd (7-1) · Nakare",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Red%20Law&date=11/23/2026&cn=JP&au=Nakare&pl=2nd%20(7-1)&tn=ShopEvent&hs=ShumaiCup&dg=1nOP14-001a2nOP05-010a4nOP13-007a4nOP14-013a4nOP15-009a4nOP14-004a4nOP18-011a4nOP14-002a4nPRB02-003a4nEB05-001a4nOP14-007a2nOP14-015a2nOP14-009a4nOP17-005a4nOP14-019&cs=196",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-11-23",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-594cda8947119a9e78348769",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "Red Law",
+        "Nakare",
+        "OP14-001",
+        "ShopEvent",
+        "ShumaiCup",
+        "JP OP18",
+        "Red Law"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Red%20Law&date=11/23/2026&cn=JP&au=Nakare&pl=2nd%20(7-1)&tn=ShopEvent&hs=ShumaiCup&dg=1nOP14-001a2nOP05-010a4nOP13-007a4nOP14-013a4nOP15-009a4nOP14-004a4nOP18-011a4nOP14-002a4nPRB02-003a4nEB05-001a4nOP14-007a2nOP14-015a2nOP14-009a4nOP17-005a4nOP14-019&cs=196",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "444474c3679592f3001a58399416113540095497f6ad5fd519a3617cbce9db59",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
         "deckRole": "source-reported-event"
       }
     },
@@ -11902,7 +12562,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Red Law · T8 (10-4) · KingsleyL",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Red%20Law&date=11/29/2026&cn=HK&au=KingsleyL&pl=T8%20(10-4)&tn=FlameFlame&hs=Bandai(1118)&dg=1nOP14-001a2nOP13-007a4nOP14-010a4nOP14-013a4nOP15-009a4nOP14-004a3nOP18-011a4nOP14-002a2nOP17-016a4nPRB02-003a4nEB05-001a3nOP14-007a1nOP14-015a1nEB04-007a3nOP14-009a3nOP17-005a4nOP14-019&cs=225",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -11914,15 +12574,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-68a2cead1d89fad6784de6e4",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Red Law",
         "KingsleyL",
         "OP14-001",
         "FlameFlame",
         "Bandai(1118)",
-        "EB05 / OP18 · Hong Kong",
-        "Red Law"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -11933,9 +12592,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "76e0a2bc1436712860aaf4501b3dad0af4433912be6aa6401a556a20af35ce4d",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -12023,7 +12688,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Red Law · 1st (14-1) · Edvan Teh",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Red%20Law&date=11/29/2026&cn=Malaysia&au=Edvan%20Teh&pl=1st%20(14-1)&tn=FlameFlame&hs=Bandai&dg=1nOP14-001a2nOP14-010a4nOP14-013a4nOP15-009a4nOP14-004a4nOP14-011a2nOP07-005a4nOP14-002a4nOP17-016a4nPRB02-003a4nEB05-001a3nOP14-015a3nOP14-009a1nOP09-118a3nOP17-005a4nOP14-019&cs=215",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -12035,15 +12700,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-9933f65d6f224e7dbc3ac9d8",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Red Law",
         "Edvan Teh",
         "OP14-001",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Malaysia",
-        "Red Law"
+        "EB05 / OP18 · Malaysia"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12054,9 +12718,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "5fcb25239c887b94a8fa688eac3fe430c5a1cd860585e345ee30ab868b6431f5",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -12082,8 +12752,7 @@
         "OP14-001",
         "EGB",
         "BigHornTCG",
-        "JP OP18",
-        "Red Law"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12271,7 +12940,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "RG Luffy · T32 (11-1) · Atlas",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RG%20Luffy&date=11/29/2026&cn=HK&au=Atlas&pl=T32%20(11-1)&tn=FlameFlame&hs=Bandai(1118)&dg=1nOP13-001a4nOP01-016a2nEB04-002a4nST21-003a4nEB04-007a4nEB02-017a4nOP14-031a4nOP18-031a4nOP13-027a1nOP15-032a4nOP18-034a4nOP18-118a1nOP04-016a4nST31-005a2nOP12-037a4nOP05-038&cs=211",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -12283,15 +12952,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-70e3f6e4293e3eb4ed42905c",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "RG Luffy",
         "Atlas",
         "OP13-001",
         "FlameFlame",
         "Bandai(1118)",
-        "EB05 / OP18 · Hong Kong",
-        "RG Luffy"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12302,13 +12970,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "9f817a59ec51c74664aa7bde156c6e1ebf201a53567cd47065dd4cee16db1a20",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "RG Luffy · 3rd (14-2) · Kong_RedRabbit",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RG%20Luffy&date=11/29/2026&cn=HK&au=Kong_RedRabbit&pl=3rd%20(14-2)&tn=FlameFlame&hs=Bandai&dg=1nOP13-001a2nOP01-016a4nEB04-002a4nEB04-007a4nEB02-017a4nOP18-026a2nOP14-022a2nOP14-031a4nOP18-031a4nOP13-027a2nOP15-032a3nOP18-034a3nOP18-118a2nOP17-022a1nOP04-016a4nST31-005a1nOP13-040a4nOP05-038&cs=236",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -12320,15 +12994,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-120078033543258b3acff8a1",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "RG Luffy",
         "Kong_RedRabbit",
         "OP13-001",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Hong Kong",
-        "RG Luffy"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12339,9 +13012,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "8c15bb6ce8c37385d6927560f766f5c76e3f8afc6936d9f07ade4c657a6d904d",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -12387,7 +13066,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "RG Luffy · T8 (10-3) · Ng Zi Yuan",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RG%20Luffy&date=11/29/2026&cn=Malaysia&au=Ng%20Zi%20Yuan&pl=T8%20(10-3)&tn=FlameFlame&hs=Bandai&dg=1nOP13-001a4nOP01-016a4nEB04-002a4nEB04-007a4nEB02-017a4nOP18-026a4nOP14-031a4nOP18-031a4nOP13-027a1nOP15-032a2nOP18-034a4nOP18-118a1nOP04-016a4nST31-005a2nOP12-037a4nOP05-038&cs=215",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -12399,15 +13078,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-712745de5e69b918574007c7",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "RG Luffy",
         "Ng Zi Yuan",
         "OP13-001",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Malaysia",
-        "RG Luffy"
+        "EB05 / OP18 · Malaysia"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12418,13 +13096,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "155b5ecaf09c38c09c453841ed85a443015aefa4ebcc435d123b5a1c3a5808ba",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "RG Luffy · 1st (5-0) · ajie",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RG%20Luffy&date=11/29/2026&cn=PH&au=ajie&pl=1st%20(5-0)&tn=EGB&hs=Block101&dg=1nOP01-003a4nOP13-016a3nST30-004a4nEB05-001a4nOP07-022a1nST32-001a4nOP06-033a4nOP14-022a4nOP14-031a3nEB01-012a4nOP12-023a4nST32-002a4nOP13-031a4nOP17-022a2nOP01-055a1nOP08-036&cs=198",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -12436,15 +13120,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-3b32d853e3ac147dae8ed12b",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "RG Luffy",
         "ajie",
         "OP01-003",
         "EGB",
         "Block101",
-        "EB05 / OP18 · Philippines",
-        "RG Luffy"
+        "EB05 / OP18 · Philippines"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12455,13 +13138,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "969e635ecc325f58d190ac55c85f74363be15bfd9c70b34dff63942697029e4d",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "RG Luffy · 1st (5-0) · Moises Ong",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RG%20Luffy&date=12/4/2026&cn=PH&au=Moises%20Ong&pl=1st%20(5-0)&tn=EGB&hs=Anime%20Point&dg=1nOP13-001a4nOP01-016a2nEB04-002a4nST21-003a4nEB04-007a4nEB02-017a4nOP14-031a4nOP18-031a4nOP13-027a2nOP15-032a4nOP18-034a4nOP18-118a2nOP04-016a4nST31-005a4nOP05-038&cs=196",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -12473,15 +13162,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-82272b6fa8e7cabf7322b331",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "RG Luffy",
         "Moises Ong",
         "OP13-001",
         "EGB",
         "Anime Point",
-        "EB05 / OP18 · Philippines",
-        "RG Luffy"
+        "EB05 / OP18 · Philippines"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12492,9 +13180,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "3468041273c53bebcc6e467a91d198342d31265988746ac1ffc04a19b3eca45e",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -12540,7 +13234,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "RG Luffy · T8 (8-1) · Kenneth",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RG%20Luffy&date=12/6/2026&cn=Singapore&au=Kenneth&pl=T8%20(8-1)&tn=BCF%201v1&hs=Bandai&dg=1nOP13-001a4nOP01-016a1nEB04-002a4nST21-003a4nEB04-007a4nEB02-017a4nOP14-031a4nOP18-031a4nOP13-027a1nOP18-027a1nOP15-032a4nOP18-034a4nOP18-118a1nOP04-016a4nST31-005a2nOP12-037a4nOP05-038&cs=220",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -12552,15 +13246,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-2d1f122451dfe4ef85ac6176",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "RG Luffy",
         "Kenneth",
         "OP13-001",
         "BCF 1v1",
         "Bandai",
-        "EB05 / OP18 · Singapore",
-        "RG Luffy"
+        "EB05 / OP18 · Singapore"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12571,13 +13264,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "123f623f896f02e30f336bea7e8d52227fdb7fade64a99e01219937087619631",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Robin · 1st (4-0) · adam_zdl",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Robin&date=11/14/2026&cn=Singapore&au=adam_zdl&pl=1st%20(4-0)&tn=FS&hs=Monster%20Collectible&dg=1nEB05-010a4nOP09-106a4nOP13-113a4nEB05-050a4nOP17-109a4nEB02-055a4nEB05-052a4nEB05-055a4nOP17-114a2nOP17-112a4nOP06-033a3nEB04-018a2nOP13-031a4nEB05-016a3nOP17-022&cs=205",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -12589,15 +13288,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-2cf208d33fbbf57e2a5badce",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Robin",
         "adam_zdl",
         "EB05-010",
         "FS",
         "Monster Collectible",
-        "EB05 / OP18 · Singapore",
-        "Robin"
+        "EB05 / OP18 · Singapore"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12608,13 +13306,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "ce16954be0544eeb0d4e4593cef55ac1ff73273e3419ce5f2a230f3c866eb3ce",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.877Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Robin · T4 (10-2) · J999",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Robin&date=12/6/2026&cn=Singapore&au=J999&pl=T4%20(10-2)&tn=BCF%201v1&hs=Bandai&dg=1nEB05-010a4nOP09-102a4nOP13-113a3nEB05-050a4nEB05-057a4nOP17-109a3nEB05-052a4nEB04-058a4nEB05-055a4nOP17-114a1nOP17-112a4nEB04-018a4nEB05-016a3nOP17-022a4nOP14-118&cs=193",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -12626,15 +13330,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-c7f7cd22c8553d56c8bb9e6b",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Robin",
         "J999",
         "EB05-010",
         "BCF 1v1",
         "Bandai",
-        "EB05 / OP18 · Singapore",
-        "Robin"
+        "EB05 / OP18 · Singapore"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12645,9 +13348,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "bafe2a0b303b6e1882346609bf3aa72a39c28a731db05b7b912403c6c1f1513a",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.878Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -12730,6 +13439,92 @@
         "indexFetchedAt": "2026-12-02T21:30:08.845Z",
         "indexSha256": "3e605f0543aaebe09881778a06f3004cc01e1f0dee4b936be207acc8ef758c67",
         "contentSha256": "3e605f0543aaebe09881778a06f3004cc01e1f0dee4b936be207acc8ef758c67",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "RP Luffy · 1st Place · Saku",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RP%20Luffy&date=11/23/2026&cn=JP&au=Saku&pl=1st%20Place&tn=SB&hs=Corgi&dg=1nST10-002a4nEB05-033a4nOP05-067a4nOP17-074a4nEB01-061a2nP-107a4nOP05-119a4nOP01-016a4nEB04-002a4nST21-003a4nEB04-007a4nOP15-078a4nOP09-078a4nST31-005&cs=169",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-11-23",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-4a840a96790bd00fa9a972c0",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "RP Luffy",
+        "Saku",
+        "ST10-002",
+        "SB",
+        "Corgi",
+        "JP OP18",
+        "RP Luffy"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RP%20Luffy&date=11/23/2026&cn=JP&au=Saku&pl=1st%20Place&tn=SB&hs=Corgi&dg=1nST10-002a4nEB05-033a4nOP05-067a4nOP17-074a4nEB01-061a2nP-107a4nOP05-119a4nOP01-016a4nEB04-002a4nST21-003a4nEB04-007a4nOP15-078a4nOP09-078a4nST31-005&cs=169",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "ab6c0b5e90f83955a73cdcf903bb7242783c2220536625ce601c83e6c79fb966",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "RP Luffy · 1st Place · Zero",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RP%20Luffy&date=11/23/2026&cn=JP&au=Zero&pl=1st%20Place&tn=SB&hs=BigHornTCG&dg=1nST10-002a4nEB05-033a4nST18-001a4nOP17-074a4nEB01-061a4nP-107a4nOP05-119a4nOP01-016a4nEB04-002a2nST21-003a4nEB04-007a4nOP15-078a4nOP09-078a4nST31-005&cs=174",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-11-23",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-d720507dfc030f9edc374c74",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "RP Luffy",
+        "Zero",
+        "ST10-002",
+        "SB",
+        "BigHornTCG",
+        "JP OP18",
+        "RP Luffy"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RP%20Luffy&date=11/23/2026&cn=JP&au=Zero&pl=1st%20Place&tn=SB&hs=BigHornTCG&dg=1nST10-002a4nEB05-033a4nST18-001a4nOP17-074a4nEB01-061a4nP-107a4nOP05-119a4nOP01-016a4nEB04-002a2nST21-003a4nEB04-007a4nOP15-078a4nOP09-078a4nST31-005&cs=174",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "53df2c3099d85bae4b0f48fd083db4b08398a36b911b22608645ae855c925768",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
         "deckRole": "source-reported-event"
       }
     },
@@ -12819,7 +13614,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "RP Luffy · T16 (8-4) · Mond",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RP%20Luffy&date=11/29/2026&cn=HK&au=Mond&pl=T16%20(8-4)&tn=FlameFlame&hs=Bandai(1118)&dg=1nST10-002a4nEB05-033a2nST18-001a4nOP17-074a4nEB01-061a2nP-107a4nOP05-119a4nOP01-016a4nEB04-002a4nST21-003a4nEB04-007a2nOP13-076a4nOP15-078a4nOP09-078a4nST31-005&cs=195",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -12831,15 +13626,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-d1a27f93f2fb35b3a5e17276",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "RP Luffy",
         "Mond",
         "ST10-002",
         "FlameFlame",
         "Bandai(1118)",
-        "EB05 / OP18 · Hong Kong",
-        "RP Luffy"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12850,13 +13644,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "bad5341c91aeb9ecd6f3e7973c75085bb7f5c05230e80921bde97f28ee7eb75f",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.878Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "RP Luffy · 2nd (13-2) · TeeHanYong",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RP%20Luffy&date=11/29/2026&cn=Malaysia&au=TeeHanYong&pl=2nd%20(13-2)&tn=FlameFlame&hs=Bandai&dg=1nST10-002a4nEB05-033a3nOP05-067a3nST18-001a4nOP17-074a4nEB01-061a3nP-107a4nOP05-119a3nOP01-016a3nOP13-007a3nST21-003a4nEB04-007a4nOP15-078a4nOP09-078a4nST31-005&cs=202",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -12868,15 +13668,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-3f4ee6483bedfa30a9466cf1",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "RP Luffy",
         "TeeHanYong",
         "ST10-002",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Malaysia",
-        "RP Luffy"
+        "EB05 / OP18 · Malaysia"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12887,13 +13686,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "38d8f64c4b30397b14cd60a3140f3e4ea9f82ed5beefd84c8f7630a63d97ff14",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.878Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "RP Luffy · T16 (9-2) · Zhiyang Lim",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RP%20Luffy&date=11/29/2026&cn=Malaysia&au=Zhiyang%20Lim&pl=T16%20(9-2)&tn=FlameFlame&hs=Bandai&dg=1nST10-002a4nEB05-033a3nOP05-067a4nST18-001a4nOP17-074a4nEB01-061a3nP-107a4nOP05-119a4nOP01-016a4nEB04-002a4nEB04-007a4nOP15-078a4nOP09-078a4nST31-005&cs=191",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -12905,15 +13710,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-fb369bde0796a762ee4d2550",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "RP Luffy",
         "Zhiyang Lim",
         "ST10-002",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Malaysia",
-        "RP Luffy"
+        "EB05 / OP18 · Malaysia"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -12924,8 +13728,100 @@
         "verification": "complete-deck",
         "detailContentSha256": "b4bb7cdb956528b09e3b15c9b792d4d9ca493f476dee15547e92d23e7c24b9f1",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.878Z"
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "RP Luffy · 1st Place · NA",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RP%20Luffy&date=12/2/2026&cn=JP&au=NA&pl=1st%20Place&tn=ShopEvent&hs=Batoloco&dg=1nST10-002a4nEB05-033a2nOP05-067a3nST18-001a4nOP17-074a4nEB01-061a3nP-107a4nOP05-119a4nOP01-016a1nOP13-016a3nEB04-002a2nST21-003a4nEB04-007a4nOP15-078a4nOP09-078a4nST31-005&cs=199",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-02",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-f23c9d2ffaeb53dc691ca3d3",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "RP Luffy",
+        "NA",
+        "ST10-002",
+        "ShopEvent",
+        "Batoloco",
+        "JP OP18",
+        "RP Luffy"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RP%20Luffy&date=12/2/2026&cn=JP&au=NA&pl=1st%20Place&tn=ShopEvent&hs=Batoloco&dg=1nST10-002a4nEB05-033a2nOP05-067a3nST18-001a4nOP17-074a4nEB01-061a3nP-107a4nOP05-119a4nOP01-016a1nOP13-016a3nEB04-002a2nST21-003a4nEB04-007a4nOP15-078a4nOP09-078a4nST31-005&cs=199",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "1c37631507421ec30597c0f1c06a3d690c14a7b947828f1fcc0da717df659752",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "RP Luffy · 1st Place · Kirakuna",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RP%20Luffy&date=12/3/2026&cn=JP&au=Kirakuna&pl=1st%20Place&tn=EGB&hs=Corgi&dg=1nST10-002a4nEB05-033a2nOP05-067a2nST18-001a4nOP17-074a4nEB01-061a2nP-107a4nOP05-119a4nOP01-016a4nEB04-002a4nST21-003a4nEB04-007a4nOP15-078a4nOP09-078a4nST31-005&cs=185",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-03",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-9b44b4e04d681ef1facdb055",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "RP Luffy",
+        "Kirakuna",
+        "ST10-002",
+        "EGB",
+        "Corgi",
+        "JP OP18",
+        "RP Luffy"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RP%20Luffy&date=12/3/2026&cn=JP&au=Kirakuna&pl=1st%20Place&tn=EGB&hs=Corgi&dg=1nST10-002a4nEB05-033a2nOP05-067a2nST18-001a4nOP17-074a4nEB01-061a2nP-107a4nOP05-119a4nOP01-016a4nEB04-002a4nST21-003a4nEB04-007a4nOP15-078a4nOP09-078a4nST31-005&cs=185",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "dd286b8adf9d52cb84d639a208aa2700e12152b256b9241e3b648bd1506810c1",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
       }
     },
     {
@@ -12952,8 +13848,7 @@
         "ST10-002",
         "EGB",
         "Tsutaya",
-        "JP OP18",
-        "RP Luffy"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -13057,7 +13952,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Saint Gunko · T16 · Arlen",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Saint%20Gunko&date=11/29/2026&cn=HK&au=Arlen&pl=T16%20&tn=FlameFlame&hs=Bandai(1118)&dg=1nOP18-060a4nOP18-084a4nOP18-085a1nOP13-089a4nOP18-083a3nOP18-088a4nOP18-119a4nOP18-093a2nOP18-093a4nOP17-074a4nOP18-064a1nST34-004a2nOP18-065a1nOP13-096a4nOP18-095a4nOP18-096a4nOP18-097&cs=219",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -13069,15 +13964,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-4392e659cfb8d65691481eaa",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Saint Gunko",
         "Arlen",
         "OP18-060",
         "FlameFlame",
         "Bandai(1118)",
-        "EB05 / OP18 · Hong Kong",
-        "Saint Gunko"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -13088,13 +13982,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "4b446e1d22d201f0c64e4e526dc32f2a21ed1f1e52bc370d707334104866f67c",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.878Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Saint Gunko · T8 (12-2) · Brian Law",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Saint%20Gunko&date=11/29/2026&cn=HK&au=Brian%20Law&pl=T8%20(12-2)&tn=FlameFlame&hs=Bandai(1118)&dg=1nOP18-060a4nOP18-084a4nOP18-085a4nOP18-083a1nOP13-091a3nOP18-088a4nOP18-119a4nOP18-093a2nOP18-093a4nOP17-074a4nOP18-064a1nST34-004a2nOP18-065a1nOP13-096a4nOP18-095a4nOP18-096a4nOP18-097&cs=228",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -13106,15 +14006,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-04f1f043d1c4e099bfd17f3f",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Saint Gunko",
         "Brian Law",
         "OP18-060",
         "FlameFlame",
         "Bandai(1118)",
-        "EB05 / OP18 · Hong Kong",
-        "Saint Gunko"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -13125,8 +14024,100 @@
         "verification": "complete-deck",
         "detailContentSha256": "ade10181e3b9c7f7b7824b60e9ad29a161232548991a4e760d98c6a4f77c2fea",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.878Z"
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "Saint Gunko · 1st (4-0) · Reika",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Saint%20Gunko&date=12/2/2026&cn=JP&au=Reika&pl=1st%20(4-0)&tn=SB&hs=Cardshop&dg=1nOP18-060a4nOP18-084a4nOP18-085a1nOP13-089a4nOP18-083a4nOP18-088a4nOP18-119a4nOP18-093a4nOP18-064a1nOP05-119a1nST34-004a1nOP18-065a4nOP13-098a4nOP18-095a4nOP18-096a2nOP07-076a4nOP18-097&cs=212",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-02",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-2b1f8832e856fae4eb76bfec",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "Saint Gunko",
+        "Reika",
+        "OP18-060",
+        "SB",
+        "Cardshop",
+        "JP OP18",
+        "Saint Gunko"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Saint%20Gunko&date=12/2/2026&cn=JP&au=Reika&pl=1st%20(4-0)&tn=SB&hs=Cardshop&dg=1nOP18-060a4nOP18-084a4nOP18-085a1nOP13-089a4nOP18-083a4nOP18-088a4nOP18-119a4nOP18-093a4nOP18-064a1nOP05-119a1nST34-004a1nOP18-065a4nOP13-098a4nOP18-095a4nOP18-096a2nOP07-076a4nOP18-097&cs=212",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "fa1dc88bca08c5b5cacd662a88de420a0a69fd5e73c334b5f3cb5778b06092f3",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "Saint Gunko · 1st Place · Sho",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Saint%20Gunko&date=12/2/2026&cn=JP&au=Sho&pl=1st%20Place&tn=SB&hs=Toreca_Binks&dg=1nOP18-060a4nOP18-084a4nOP18-085a4nOP18-083a2nOP18-088a4nOP18-119a4nOP18-093a2nOP18-093a2nEB05-034a4nOP18-064a2nOP18-065a4nOP18-095a3nOP18-096a4nOP15-078a3nOP05-077a4nOP18-097&cs=203",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-02",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-314666f426137813ecf7b7a0",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "Saint Gunko",
+        "Sho",
+        "OP18-060",
+        "SB",
+        "Toreca_Binks",
+        "JP OP18",
+        "Saint Gunko"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Saint%20Gunko&date=12/2/2026&cn=JP&au=Sho&pl=1st%20Place&tn=SB&hs=Toreca_Binks&dg=1nOP18-060a4nOP18-084a4nOP18-085a4nOP18-083a2nOP18-088a4nOP18-119a4nOP18-093a2nOP18-093a2nEB05-034a4nOP18-064a2nOP18-065a4nOP18-095a3nOP18-096a4nOP15-078a3nOP05-077a4nOP18-097&cs=203",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "f0ccf23854731d0fd5a6b458a68d12e905d7ab52425ad708754ed120557cc075",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
       }
     },
     {
@@ -13153,8 +14144,7 @@
         "OP18-060",
         "Regional",
         "Bandai(Tokyo)",
-        "JP OP18",
-        "Saint Gunko"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -13322,8 +14312,7 @@
         "OP11-022",
         "ShopEvent",
         "NoriCup",
-        "JP OP18",
-        "Shirahoshi"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -13338,6 +14327,49 @@
         "indexFetchedAt": "2026-12-11T04:52:00.547Z",
         "indexSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
         "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
+        "deckRole": "source-reported-event"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "deck",
+      "title": "Spandam · 1st Place · Oyashirazu",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Spandam&date=11/23/2026&cn=JP&au=Oyashirazu&pl=1st%20Place&tn=ShopEvent&hs=ShumaiCup&dg=1nOP18-079a4nOP13-113a4nOP18-105a4nOP18-110a4nOP17-107a4nOP17-109a2nOP18-109a4nOP17-114a4nOP18-100a4nOP18-103a1nOP18-098a3nOP18-099a1nOP18-104a1nOP18-106a1nOP18-111a1nOP18-112a4nOP18-113a3nOP17-112a1nOP18-117&cs=243",
+      "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-11-23",
+      "sourceUpdatedOn": null,
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "sourceScope": "complete-deck",
+      "usageEligible": true,
+      "internalUrl": "opcg-decks.html",
+      "semanticKey": "opcg-auto-31cd00e94786198534663076",
+      "firstCollectedOn": "2026-12-11",
+      "aliases": [
+        "Spandam",
+        "Oyashirazu",
+        "OP18-079",
+        "ShopEvent",
+        "ShumaiCup",
+        "JP OP18",
+        "Spandam"
+      ],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-jp-complete",
+        "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Spandam&date=11/23/2026&cn=JP&au=Oyashirazu&pl=1st%20Place&tn=ShopEvent&hs=ShumaiCup&dg=1nOP18-079a4nOP13-113a4nOP18-105a4nOP18-110a4nOP17-107a4nOP17-109a2nOP18-109a4nOP17-114a4nOP18-100a4nOP18-103a1nOP18-098a3nOP18-099a1nOP18-104a1nOP18-106a1nOP18-111a1nOP18-112a4nOP18-113a3nOP17-112a1nOP18-117&cs=243",
+        "evidenceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+        "adapter": "opcg-topdecks",
+        "verification": "complete-deck",
+        "detailContentSha256": "a6ed088eebc14633a64f8c3f6748e250848e730dfd77fd8b2430df7d9d2a51b8",
+        "detailCheckedOn": "2026-12-11",
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
         "deckRole": "source-reported-event"
       }
     },
@@ -13533,8 +14565,7 @@
         "OP18-079",
         "FS",
         "Cardshop",
-        "JP OP18",
-        "Spandam"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -13576,8 +14607,7 @@
         "OP18-079",
         "TeamBattle",
         "Cardshop",
-        "JP OP18",
-        "Spandam"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -13639,7 +14669,7 @@
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Sugar · T64 (8-3) · Mokuzon",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Sugar&date=11/29/2026&cn=HK&au=Mokuzon&pl=T64%20(8-3)&tn=FlameFlame&hs=Bandai&dg=1nOP10-003a4nOP10-065a4nOP10-072a4nOP18-066a3nP-107a4nEB05-004a1nEB04-007a4nOP09-004a3nOP13-076a4nOP15-078a4nEB05-040a4nOP07-076a4nOP14-078a3nOP12-018a4nOP10-018&cs=189",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -13651,15 +14681,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-175ed5dfe2c44e699efbd825",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Sugar",
         "Mokuzon",
         "OP10-003",
         "FlameFlame",
         "Bandai",
-        "EB05 / OP18 · Hong Kong",
-        "Sugar"
+        "EB05 / OP18 · Hong Kong"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -13670,13 +14699,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "3f2f61f9184dd9c4b1d717f0800baf35ad26244d332c679af991538233d09eb2",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.878Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Sugar · 1st (5-0) · Mozuzon",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Sugar&date=11/9/2026&cn=Malaysia&au=Mozuzon&pl=1st%20(5-0)&tn=FS&hs=Toysbar&dg=1nOP10-003a4nOP10-065a2nST18-001a4nOP10-072a1nOP14-061a2nOP14-074a4nOP10-071a4nEB05-004a2nEB04-007a3nOP09-004a3nOP13-076a4nOP15-078a4nEB05-040a2nOP10-078a3nOP07-076a4nOP14-078a1nST10-015a3nOP10-018&cs=224",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -13688,15 +14723,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-656b64a9165aae13b52fdd1d",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Sugar",
         "Mozuzon",
         "OP10-003",
         "FS",
         "Toysbar",
-        "EB05 / OP18 · Malaysia",
-        "Sugar"
+        "EB05 / OP18 · Malaysia"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -13707,13 +14741,19 @@
         "verification": "complete-deck",
         "detailContentSha256": "ca721e44a646492c2cc785ff0e299082709e2e5cb52b8431055626b7136dd607",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.878Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
-      "type": "event",
+      "type": "deck",
       "title": "Y Enel · 14th (7-2) · Knu",
       "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Y%20Enel&date=11/8/2026&cn=Singapore&au=Knu&pl=14th%20(7-2)&tn=EGB%20CS&hs=Bandai&dg=1nOP05-098a3nOP06-101a2nOP11-106a4nOP04-100a4nOP15-103a4nOP17-107a4nOP17-109a1nOP15-113a4nEB04-058a3nOP17-114a4nOP14-104a4nOP16-119a4nOP17-112a4nOP06-115a1nEB01-059a4nEB04-059&cs=204",
       "sourceName": "ONE PIECE TOP DECKS 日本公开完整赛事表",
@@ -13725,15 +14765,14 @@
       "status": "verified",
       "internalUrl": "opcg-decks.html",
       "semanticKey": "opcg-auto-7a9a41dc29144d9d9612db1b",
-      "sourceScope": "linked-complete-deck",
+      "sourceScope": "complete-deck",
       "aliases": [
         "Y Enel",
         "Knu",
         "OP05-098",
         "EGB CS",
         "Bandai",
-        "EB05 / OP18 · Singapore",
-        "Y Enel"
+        "EB05 / OP18 · Singapore"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -13744,9 +14783,15 @@
         "verification": "complete-deck",
         "detailContentSha256": "8b7672c265990a1d91e400c1cb25dfce3483eab9f1e68c6d7c290aaf2d3693f4",
         "detailCheckedOn": "2026-12-11",
-        "contentSha256": "64aea65b7d45f7d3216c6ca45397934cce68f9f66758fdd0db1ff69a4c75ffba",
-        "fetchedAt": "2026-12-11T06:03:57.878Z"
-      }
+        "fetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexFetchedAt": "2026-12-11T14:57:54.805Z",
+        "indexSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "contentSha256": "ecf3ded8d92934bca098d255e6b31fb92dff73368898f657905cecb8bc86e5cc",
+        "deckRole": "source-reported-event"
+      },
+      "sourceUpdatedOn": null,
+      "usageEligible": true,
+      "previousPublications": []
     },
     {
       "game": "opcg",
@@ -13772,8 +14817,7 @@
         "OP05-098",
         "ShopEvent",
         "ShumaiCup",
-        "JP OP18",
-        "Y Enel"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
