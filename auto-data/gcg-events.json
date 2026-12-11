@@ -108745,6 +108745,2296 @@
       "sourceSeriesName": "ニュータイプチャレンジ 2026 MISSION5（12月開催）",
       "sourceSnapshotRecordedAt": "2026-12-06T17:13:17.302+09:00",
       "sourceSnapshotRecordedAtMeaning": "database collection timestamp, not publication time"
+    },
+    {
+      "id": "8fe44c10-0f42-477e-b917-de003b2a367f",
+      "name": "New Type Challenge in BANDAI CARD GAMES Fest 26-27 in Singapore ",
+      "date": "2026-12-06",
+      "players": null,
+      "region": "International",
+      "language": "Unspecified",
+      "printLanguage": "Not individually verified",
+      "sourceLanguage": "English",
+      "format": "GD06",
+      "setGroup": "GD06",
+      "sourceUrl": "https://deckbuilder.egmanevents.com/gundam/tournaments/8fe44c10-0f42-477e-b917-de003b2a367f",
+      "publishedOn": null,
+      "checked": "2026-12-11",
+      "results": [
+        {
+          "id": "156b2e5c-6ddb-44fe-ac78-0236ec6bbb7f",
+          "place": 1,
+          "placementLabel": "1",
+          "player": "R.P.N - Cheezeboi",
+          "primary": "GD05-066",
+          "secondary": [
+            "GD05-033"
+          ],
+          "main": [
+            [
+              "GD05-069",
+              4
+            ],
+            [
+              "GD06-064",
+              1
+            ],
+            [
+              "GD05-066",
+              4
+            ],
+            [
+              "GD05-072",
+              4
+            ],
+            [
+              "GD04-068",
+              2
+            ],
+            [
+              "GD05-036",
+              1
+            ],
+            [
+              "GD05-033",
+              4
+            ],
+            [
+              "GD06-033",
+              2
+            ],
+            [
+              "GD05-097",
+              4
+            ],
+            [
+              "GD05-089",
+              3
+            ],
+            [
+              "GD05-111",
+              4
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD05-121",
+              4
+            ],
+            [
+              "GD05-110",
+              4
+            ],
+            [
+              "GD05-120",
+              2
+            ],
+            [
+              "GD01-128",
+              2
+            ],
+            [
+              "GD05-128",
+              1
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD05-069:4,GD06-064:1,GD05-066:4,GD05-072:4,GD04-068:2,GD05-036:1,GD05-033:4,GD06-033:2,GD05-097:4,GD05-089:3,GD05-111:4,GD01-118:4,GD05-121:4,GD05-110:4,GD05-120:2,GD01-128:2,GD05-128:1&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "6c2c021a49cb8c337c2e06c438c46b6580adb8e046b0ad370583e68c2c1a1871",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "6adb990f-6b46-4627-812c-6ca0c6700ffc",
+          "place": 2,
+          "placementLabel": "2",
+          "player": "Mirage Mirror",
+          "primary": "GD05-049",
+          "secondary": [
+            "ST13-001"
+          ],
+          "main": [
+            [
+              "ST03-008",
+              3
+            ],
+            [
+              "GD06-062",
+              4
+            ],
+            [
+              "ST03-006",
+              4
+            ],
+            [
+              "GD03-056",
+              4
+            ],
+            [
+              "GD06-053",
+              3
+            ],
+            [
+              "GD02-055",
+              4
+            ],
+            [
+              "GD04-017",
+              1
+            ],
+            [
+              "GD06-050",
+              2
+            ],
+            [
+              "GD05-049",
+              4
+            ],
+            [
+              "ST13-001",
+              4
+            ],
+            [
+              "ST05-010",
+              4
+            ],
+            [
+              "GD05-093",
+              4
+            ],
+            [
+              "ST13-011",
+              3
+            ],
+            [
+              "GD05-114",
+              2
+            ],
+            [
+              "GD05-129",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=ST03-008:3,GD06-062:4,ST03-006:4,GD03-056:4,GD06-053:3,GD02-055:4,GD04-017:1,GD06-050:2,GD05-049:4,ST13-001:4,ST05-010:4,GD05-093:4,ST13-011:3,GD05-114:2,GD05-129:4&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "3c035daa1699377ec473553f931afae764d30ac8330fde0b32aa8e7b5a916050",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "5e0560d8-a819-4022-aacf-ec8e3d1b8ef2",
+          "place": 3,
+          "placementLabel": "3",
+          "player": "JasperL",
+          "primary": "GD05-066",
+          "secondary": [
+            "GD05-033"
+          ],
+          "main": [
+            [
+              "GD05-069",
+              4
+            ],
+            [
+              "GD06-064",
+              2
+            ],
+            [
+              "GD05-066",
+              4
+            ],
+            [
+              "GD05-072",
+              4
+            ],
+            [
+              "GD04-068",
+              2
+            ],
+            [
+              "GD05-036",
+              1
+            ],
+            [
+              "GD05-033",
+              4
+            ],
+            [
+              "GD06-033",
+              2
+            ],
+            [
+              "GD05-097",
+              4
+            ],
+            [
+              "GD05-089",
+              3
+            ],
+            [
+              "GD05-111",
+              2
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD05-121",
+              3
+            ],
+            [
+              "ST01-014",
+              1
+            ],
+            [
+              "GD05-110",
+              4
+            ],
+            [
+              "GD05-120",
+              3
+            ],
+            [
+              "GD01-128",
+              1
+            ],
+            [
+              "GD02-129",
+              2
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD05-069:4,GD06-064:2,GD05-066:4,GD05-072:4,GD04-068:2,GD05-036:1,GD05-033:4,GD06-033:2,GD05-097:4,GD05-089:3,GD05-111:2,GD01-118:4,GD05-121:3,ST01-014:1,GD05-110:4,GD05-120:3,GD01-128:1,GD02-129:2&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "adfbc4cc5baf0357a70f3cea26ffba7ec9d221d73b869372a4a5ec80685d173d",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "5a4b9d07-377b-4dc7-8395-446c820358f8",
+          "place": 4,
+          "placementLabel": "4",
+          "player": "June",
+          "primary": "GD05-066",
+          "secondary": [
+            "GD05-033"
+          ],
+          "main": [
+            [
+              "GD05-069",
+              4
+            ],
+            [
+              "GD06-064",
+              2
+            ],
+            [
+              "GD05-066",
+              4
+            ],
+            [
+              "GD05-072",
+              4
+            ],
+            [
+              "GD04-068",
+              2
+            ],
+            [
+              "GD05-036",
+              1
+            ],
+            [
+              "GD05-033",
+              4
+            ],
+            [
+              "GD06-033",
+              2
+            ],
+            [
+              "GD05-097",
+              4
+            ],
+            [
+              "GD05-089",
+              3
+            ],
+            [
+              "GD05-111",
+              3
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD05-121",
+              4
+            ],
+            [
+              "GD05-110",
+              4
+            ],
+            [
+              "GD05-120",
+              2
+            ],
+            [
+              "GD01-128",
+              2
+            ],
+            [
+              "GD05-128",
+              1
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD05-069:4,GD06-064:2,GD05-066:4,GD05-072:4,GD04-068:2,GD05-036:1,GD05-033:4,GD06-033:2,GD05-097:4,GD05-089:3,GD05-111:3,GD01-118:4,GD05-121:4,GD05-110:4,GD05-120:2,GD01-128:2,GD05-128:1&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "2bc6bdc4113374a2f492c12db5fd8277d9c87ee4a6b09e922d471c10dca88b25",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "2cf1879f-0def-49e3-884b-d71e802914c2",
+          "place": 5,
+          "placementLabel": "5",
+          "player": "Nanigoreng",
+          "primary": "GD05-017",
+          "secondary": [
+            "ST01-001"
+          ],
+          "main": [
+            [
+              "GD01-008",
+              4
+            ],
+            [
+              "GD05-027",
+              4
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "GD01-030",
+              3
+            ],
+            [
+              "GD05-029",
+              4
+            ],
+            [
+              "GD06-025",
+              2
+            ],
+            [
+              "GD05-019",
+              3
+            ],
+            [
+              "ST01-001",
+              4
+            ],
+            [
+              "GD03-001",
+              1
+            ],
+            [
+              "GD05-020",
+              1
+            ],
+            [
+              "GD05-017",
+              4
+            ],
+            [
+              "ST01-010",
+              4
+            ],
+            [
+              "GD05-085",
+              4
+            ],
+            [
+              "GD05-105",
+              2
+            ],
+            [
+              "GD01-100",
+              2
+            ],
+            [
+              "GD05-125",
+              2
+            ],
+            [
+              "ST02-016",
+              2
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD01-008:4,GD05-027:4,ST03-008:4,GD01-030:3,GD05-029:4,GD06-025:2,GD05-019:3,ST01-001:4,GD03-001:1,GD05-020:1,GD05-017:4,ST01-010:4,GD05-085:4,GD05-105:2,GD01-100:2,GD05-125:2,ST02-016:2&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "1c76d7b2463dba3584dd7fe297b978f24c7ffac063dc9f3bfe6f7c5ab2b52eb4",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "ca349053-a0bc-4ec9-9347-2aa9afae9a93",
+          "place": 6,
+          "placementLabel": "6",
+          "player": "nanigoreng(J)",
+          "primary": "GD05-002",
+          "secondary": [
+            "GD06-002"
+          ],
+          "main": [
+            [
+              "GD01-086",
+              4
+            ],
+            [
+              "GD06-064",
+              4
+            ],
+            [
+              "GD05-010",
+              3
+            ],
+            [
+              "GD01-068",
+              1
+            ],
+            [
+              "GD04-068",
+              4
+            ],
+            [
+              "ST04-001",
+              3
+            ],
+            [
+              "ST09-004",
+              2
+            ],
+            [
+              "GD01-066",
+              2
+            ],
+            [
+              "GD06-002",
+              2
+            ],
+            [
+              "GD05-002",
+              4
+            ],
+            [
+              "ST04-010",
+              4
+            ],
+            [
+              "GD05-081",
+              4
+            ],
+            [
+              "GD06-082",
+              3
+            ],
+            [
+              "GD01-118",
+              2
+            ],
+            [
+              "ST01-014",
+              2
+            ],
+            [
+              "GD01-100",
+              2
+            ],
+            [
+              "GD02-129",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD01-086:4,GD06-064:4,GD05-010:3,GD01-068:1,GD04-068:4,ST04-001:3,ST09-004:2,GD01-066:2,GD06-002:2,GD05-002:4,ST04-010:4,GD05-081:4,GD06-082:3,GD01-118:2,ST01-014:2,GD01-100:2,GD02-129:4&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "524159cd6a7ebb51142fe1495577ae999d3f86f173b6fb4ef3920c85a934fbe5",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "35b462b1-92d3-4a99-9ee9-4d4137b27465",
+          "place": 7,
+          "placementLabel": "7",
+          "player": "xdash123",
+          "primary": "GD05-049",
+          "secondary": [
+            "ST13-001"
+          ],
+          "main": [
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "GD01-030",
+              3
+            ],
+            [
+              "GD06-062",
+              3
+            ],
+            [
+              "ST03-006",
+              4
+            ],
+            [
+              "GD03-056",
+              4
+            ],
+            [
+              "GD02-055",
+              4
+            ],
+            [
+              "GD05-060",
+              1
+            ],
+            [
+              "GD04-017",
+              2
+            ],
+            [
+              "GD06-050",
+              2
+            ],
+            [
+              "GD05-049",
+              3
+            ],
+            [
+              "ST13-001",
+              3
+            ],
+            [
+              "ST05-010",
+              3
+            ],
+            [
+              "GD05-093",
+              4
+            ],
+            [
+              "ST13-011",
+              3
+            ],
+            [
+              "GD06-115",
+              1
+            ],
+            [
+              "GD05-114",
+              2
+            ],
+            [
+              "GD05-129",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=ST03-008:4,GD01-030:3,GD06-062:3,ST03-006:4,GD03-056:4,GD02-055:4,GD05-060:1,GD04-017:2,GD06-050:2,GD05-049:3,ST13-001:3,ST05-010:3,GD05-093:4,ST13-011:3,GD06-115:1,GD05-114:2,GD05-129:4&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "abe5e3e7bc534f31adf0487ca4301d16006716df789668edc6d2743767834c59",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "7035e3c2-78a7-4d67-87d4-5b2d5f82131f",
+          "place": 8,
+          "placementLabel": "8",
+          "player": "LuiEi",
+          "primary": "GD05-066",
+          "secondary": [
+            "GD05-033"
+          ],
+          "main": [
+            [
+              "GD05-069",
+              4
+            ],
+            [
+              "GD06-064",
+              4
+            ],
+            [
+              "GD05-066",
+              4
+            ],
+            [
+              "GD05-072",
+              4
+            ],
+            [
+              "GD04-068",
+              3
+            ],
+            [
+              "GD05-033",
+              4
+            ],
+            [
+              "GD06-033",
+              1
+            ],
+            [
+              "GD05-097",
+              4
+            ],
+            [
+              "GD05-089",
+              3
+            ],
+            [
+              "GD05-111",
+              3
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD05-121",
+              4
+            ],
+            [
+              "GD05-110",
+              4
+            ],
+            [
+              "GD05-120",
+              2
+            ],
+            [
+              "GD01-128",
+              2
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD05-069:4,GD06-064:4,GD05-066:4,GD05-072:4,GD04-068:3,GD05-033:4,GD06-033:1,GD05-097:4,GD05-089:3,GD05-111:3,GD01-118:4,GD05-121:4,GD05-110:4,GD05-120:2,GD01-128:2&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "77901edb8a8653bbce07230541e6c3365e3c2d4b1b736fd985f934fbf90b08b3",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        }
+      ],
+      "mergeMode": "append-event",
+      "eventType": "Large Official Event",
+      "originalSourceUrl": "https://d.bandai-tcg-plus.com/gcgja/tournament/single/01M9B27Z86NB62HFR7MTGSJ7XX",
+      "sourceRecordCreatedAt": "2026-12-09T16:15:44.967502+00:00",
+      "sourceRecordCreatedAtMeaning": "database record creation, not publication time"
+    },
+    {
+      "id": "e8703bdd-b2c9-4957-ab81-a35ecb712af8",
+      "name": "Play!TCG's Ohio Gundam Regionals",
+      "date": "2026-12-06",
+      "players": 381,
+      "region": "International",
+      "language": "Unspecified",
+      "printLanguage": "Not individually verified",
+      "sourceLanguage": "English",
+      "format": "GD06",
+      "setGroup": "GD06",
+      "sourceUrl": "https://deckbuilder.egmanevents.com/gundam/tournaments/e8703bdd-b2c9-4957-ab81-a35ecb712af8",
+      "publishedOn": null,
+      "checked": "2026-12-11",
+      "results": [
+        {
+          "id": "a4562b11-f178-4043-9cb3-4d35598c1aac",
+          "place": 1,
+          "placementLabel": "1",
+          "player": "ABF",
+          "primary": "GD05-002",
+          "secondary": [
+            "GD06-002"
+          ],
+          "main": [
+            [
+              "GD04-077",
+              4
+            ],
+            [
+              "GD06-077",
+              3
+            ],
+            [
+              "GD06-064",
+              3
+            ],
+            [
+              "GD05-010",
+              3
+            ],
+            [
+              "ST04-001",
+              3
+            ],
+            [
+              "GD04-068",
+              4
+            ],
+            [
+              "GD01-066",
+              4
+            ],
+            [
+              "GD06-002",
+              1
+            ],
+            [
+              "GD05-002",
+              4
+            ],
+            [
+              "ST04-010",
+              3
+            ],
+            [
+              "GD05-081",
+              4
+            ],
+            [
+              "GD06-082",
+              4
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD01-100",
+              2
+            ],
+            [
+              "GD06-130",
+              1
+            ],
+            [
+              "GD02-129",
+              2
+            ],
+            [
+              "GD06-120",
+              1
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD04-077:4,GD06-077:3,GD06-064:3,GD05-010:3,ST04-001:3,GD04-068:4,GD01-066:4,GD06-002:1,GD05-002:4,ST04-010:3,GD05-081:4,GD06-082:4,GD01-118:4,GD01-100:2,GD06-130:1,GD02-129:2,GD06-120:1&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "a745e026ff4b602ae6fd9d9e4fc4dfb302a09e4c988d50c86d324025af692ffc",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "40ead286-74e3-429b-857d-81d6615b7185",
+          "place": 2,
+          "placementLabel": "2",
+          "player": "Taidana",
+          "primary": "GD05-017",
+          "secondary": [
+            "ST01-001"
+          ],
+          "main": [
+            [
+              "GD05-085",
+              4
+            ],
+            [
+              "ST01-010",
+              4
+            ],
+            [
+              "GD05-017",
+              4
+            ],
+            [
+              "GD05-125",
+              1
+            ],
+            [
+              "GD05-019",
+              4
+            ],
+            [
+              "GD05-027",
+              4
+            ],
+            [
+              "ST02-016",
+              2
+            ],
+            [
+              "GD01-100",
+              2
+            ],
+            [
+              "GD05-105",
+              2
+            ],
+            [
+              "GD05-029",
+              4
+            ],
+            [
+              "GD05-086",
+              1
+            ],
+            [
+              "GD01-030",
+              4
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "GD06-025",
+              2
+            ],
+            [
+              "ST01-001",
+              4
+            ],
+            [
+              "GD01-008",
+              3
+            ],
+            [
+              "GD01-018",
+              1
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD05-085:4,ST01-010:4,GD05-017:4,GD05-125:1,GD05-019:4,GD05-027:4,ST02-016:2,GD01-100:2,GD05-105:2,GD05-029:4,GD05-086:1,GD01-030:4,ST03-008:4,GD06-025:2,ST01-001:4,GD01-008:3,GD01-018:1&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "a62bd39a4bdeaabb5cca878abd8adf242ae857b8cb51a421047affdd80407f69",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "68cde813-f712-479f-8746-550922394feb",
+          "place": 3,
+          "placementLabel": "3",
+          "player": "2Prim8",
+          "primary": "GD05-066",
+          "secondary": [
+            "GD05-033"
+          ],
+          "main": [
+            [
+              "GD05-069",
+              4
+            ],
+            [
+              "GD06-064",
+              4
+            ],
+            [
+              "GD05-068",
+              1
+            ],
+            [
+              "GD05-066",
+              4
+            ],
+            [
+              "GD05-072",
+              4
+            ],
+            [
+              "GD05-033",
+              4
+            ],
+            [
+              "GD05-036",
+              1
+            ],
+            [
+              "GD05-121",
+              4
+            ],
+            [
+              "GD05-120",
+              3
+            ],
+            [
+              "GD05-110",
+              4
+            ],
+            [
+              "GD05-089",
+              3
+            ],
+            [
+              "GD05-097",
+              4
+            ],
+            [
+              "GD05-111",
+              4
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD02-129",
+              1
+            ],
+            [
+              "GD01-128",
+              1
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD05-069:4,GD06-064:4,GD05-068:1,GD05-066:4,GD05-072:4,GD05-033:4,GD05-036:1,GD05-121:4,GD05-120:3,GD05-110:4,GD05-089:3,GD05-097:4,GD05-111:4,GD01-118:4,GD02-129:1,GD01-128:1&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "3df121b9b6568b6d899e4cac4012845c6460ef34e0c82d765c220384e140693b",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "fb64d627-d7b1-49af-8ec7-94215c37e146",
+          "place": 4,
+          "placementLabel": "4",
+          "player": "Unimon2",
+          "primary": "GD05-017",
+          "secondary": [
+            "ST01-001"
+          ],
+          "main": [
+            [
+              "GD01-008",
+              3
+            ],
+            [
+              "GD05-027",
+              4
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "GD06-025",
+              2
+            ],
+            [
+              "GD05-029",
+              4
+            ],
+            [
+              "GD01-030",
+              4
+            ],
+            [
+              "ST01-001",
+              4
+            ],
+            [
+              "GD05-019",
+              4
+            ],
+            [
+              "GD05-020",
+              3
+            ],
+            [
+              "GD05-017",
+              4
+            ],
+            [
+              "GD05-085",
+              4
+            ],
+            [
+              "ST01-010",
+              4
+            ],
+            [
+              "GD01-100",
+              2
+            ],
+            [
+              "GD05-125",
+              2
+            ],
+            [
+              "ST02-016",
+              2
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD01-008:3,GD05-027:4,ST03-008:4,GD06-025:2,GD05-029:4,GD01-030:4,ST01-001:4,GD05-019:4,GD05-020:3,GD05-017:4,GD05-085:4,ST01-010:4,GD01-100:2,GD05-125:2,ST02-016:2&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "0f158509b6ead0ccfa0a40508a6076aa39ef5fb8489adacc4f9fdcb233db5808",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "c2456799-4f9f-413d-a6b0-6b412668d27b",
+          "place": 5,
+          "placementLabel": "5",
+          "player": "WyattU",
+          "primary": "GD05-002",
+          "secondary": [
+            "GD06-002"
+          ],
+          "main": [
+            [
+              "GD05-081",
+              4
+            ],
+            [
+              "ST04-010",
+              4
+            ],
+            [
+              "GD05-010",
+              3
+            ],
+            [
+              "GD05-002",
+              4
+            ],
+            [
+              "GD01-066",
+              3
+            ],
+            [
+              "GD04-068",
+              3
+            ],
+            [
+              "ST04-001",
+              4
+            ],
+            [
+              "GD02-129",
+              2
+            ],
+            [
+              "ST01-014",
+              1
+            ],
+            [
+              "GD01-100",
+              2
+            ],
+            [
+              "GD04-077",
+              4
+            ],
+            [
+              "GD06-077",
+              3
+            ],
+            [
+              "GD06-064",
+              2
+            ],
+            [
+              "GD06-082",
+              3
+            ],
+            [
+              "GD06-002",
+              2
+            ],
+            [
+              "GD06-130",
+              1
+            ],
+            [
+              "GD06-120",
+              1
+            ],
+            [
+              "GD01-118",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD05-081:4,ST04-010:4,GD05-010:3,GD05-002:4,GD01-066:3,GD04-068:3,ST04-001:4,GD02-129:2,ST01-014:1,GD01-100:2,GD04-077:4,GD06-077:3,GD06-064:2,GD06-082:3,GD06-002:2,GD06-130:1,GD06-120:1,GD01-118:4&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "16533d15e8cb617db4e7a8e2c77facf5f982e2a62ae21ed55fd53f92c2bf7652",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "ec0dd7b3-6595-4295-bcdb-8071ebae056b",
+          "place": 6,
+          "placementLabel": "6",
+          "player": "Kin",
+          "primary": "GD05-002",
+          "secondary": [
+            "GD06-003"
+          ],
+          "main": [
+            [
+              "GD05-002",
+              4
+            ],
+            [
+              "GD05-081",
+              4
+            ],
+            [
+              "ST04-010",
+              3
+            ],
+            [
+              "GD04-077",
+              1
+            ],
+            [
+              "GD04-068",
+              3
+            ],
+            [
+              "ST04-001",
+              4
+            ],
+            [
+              "GD01-100",
+              1
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD06-077",
+              2
+            ],
+            [
+              "GD05-010",
+              3
+            ],
+            [
+              "GD06-120",
+              1
+            ],
+            [
+              "GD06-064",
+              3
+            ],
+            [
+              "ST01-010",
+              2
+            ],
+            [
+              "ST01-014",
+              1
+            ],
+            [
+              "ST14-001",
+              1
+            ],
+            [
+              "GD06-003",
+              4
+            ],
+            [
+              "GD06-017",
+              4
+            ],
+            [
+              "GD06-081",
+              2
+            ],
+            [
+              "GD02-129",
+              1
+            ],
+            [
+              "GD06-130",
+              2
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD05-002:4,GD05-081:4,ST04-010:3,GD04-077:1,GD04-068:3,ST04-001:4,GD01-100:1,GD01-118:4,GD06-077:2,GD05-010:3,GD06-120:1,GD06-064:3,ST01-010:2,ST01-014:1,ST14-001:1,GD06-003:4,GD06-017:4,GD06-081:2,GD02-129:1,GD06-130:2&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "39efdbddd66762dc4ebef7c0caabab72987ed347d67796daa4e51fa4038d72c7",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "60bd4498-60e7-49fc-aa4f-fc1d7ca9247f",
+          "place": 7,
+          "placementLabel": "7",
+          "player": "Terrence",
+          "primary": "GD05-002",
+          "secondary": [
+            "GD06-002"
+          ],
+          "main": [
+            [
+              "GD06-064",
+              4
+            ],
+            [
+              "GD06-077",
+              3
+            ],
+            [
+              "GD04-077",
+              4
+            ],
+            [
+              "GD05-010",
+              2
+            ],
+            [
+              "ST04-001",
+              4
+            ],
+            [
+              "GD04-068",
+              4
+            ],
+            [
+              "GD06-002",
+              1
+            ],
+            [
+              "GD01-066",
+              2
+            ],
+            [
+              "GD05-002",
+              4
+            ],
+            [
+              "ST01-010",
+              1
+            ],
+            [
+              "ST04-010",
+              4
+            ],
+            [
+              "GD06-097",
+              1
+            ],
+            [
+              "GD06-082",
+              2
+            ],
+            [
+              "GD05-081",
+              3
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "ST01-014",
+              1
+            ],
+            [
+              "GD01-100",
+              2
+            ],
+            [
+              "GD04-117",
+              1
+            ],
+            [
+              "GD06-130",
+              3
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD06-064:4,GD06-077:3,GD04-077:4,GD05-010:2,ST04-001:4,GD04-068:4,GD06-002:1,GD01-066:2,GD05-002:4,ST01-010:1,ST04-010:4,GD06-097:1,GD06-082:2,GD05-081:3,GD01-118:4,ST01-014:1,GD01-100:2,GD04-117:1,GD06-130:3&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "46925d50cf63b1cfce9f6827e237722f9382ed4b409632281dbc6a7651058e5c",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "03cdccbd-a9ee-45d6-ba77-9c74bb7c2f5e",
+          "place": 8,
+          "placementLabel": "8",
+          "player": "Snakechristor1",
+          "primary": "GD05-002",
+          "secondary": [
+            "GD01-066"
+          ],
+          "main": [
+            [
+              "GD06-130",
+              2
+            ],
+            [
+              "GD06-120",
+              2
+            ],
+            [
+              "GD01-100",
+              2
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD05-081",
+              4
+            ],
+            [
+              "GD06-082",
+              3
+            ],
+            [
+              "ST04-010",
+              3
+            ],
+            [
+              "GD05-002",
+              4
+            ],
+            [
+              "GD01-066",
+              3
+            ],
+            [
+              "ST04-001",
+              3
+            ],
+            [
+              "GD05-010",
+              4
+            ],
+            [
+              "GD06-077",
+              4
+            ],
+            [
+              "GD06-064",
+              3
+            ],
+            [
+              "GD04-077",
+              4
+            ],
+            [
+              "GD04-068",
+              3
+            ],
+            [
+              "ST01-010",
+              1
+            ],
+            [
+              "GD02-129",
+              1
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD06-130:2,GD06-120:2,GD01-100:2,GD01-118:4,GD05-081:4,GD06-082:3,ST04-010:3,GD05-002:4,GD01-066:3,ST04-001:3,GD05-010:4,GD06-077:4,GD06-064:3,GD04-077:4,GD04-068:3,ST01-010:1,GD02-129:1&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "b7a5abf298097c6840670cc5ff16b14d974799b6dceedcda9f98ed5c4a4a2707",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        }
+      ],
+      "mergeMode": "append-event",
+      "eventType": "Large Official Event",
+      "originalSourceUrl": null,
+      "sourceRecordCreatedAt": "2026-12-06T22:54:34.157624+00:00",
+      "sourceRecordCreatedAtMeaning": "database record creation, not publication time"
+    },
+    {
+      "id": "427eff33-e2eb-4241-9701-ec09dcb4c041",
+      "name": "BCG Fest Special Tournament in Singapore ",
+      "date": "2026-12-05",
+      "players": null,
+      "region": "International",
+      "language": "Unspecified",
+      "printLanguage": "Not individually verified",
+      "sourceLanguage": "English",
+      "format": "GD06",
+      "setGroup": "GD06",
+      "sourceUrl": "https://deckbuilder.egmanevents.com/gundam/tournaments/427eff33-e2eb-4241-9701-ec09dcb4c041",
+      "publishedOn": null,
+      "checked": "2026-12-11",
+      "results": [
+        {
+          "id": "13d30d5a-9526-4c93-9261-49b43c14a084",
+          "place": 1,
+          "placementLabel": "1",
+          "player": "Ptolemy V - Flarrow",
+          "primary": "GD05-049",
+          "secondary": [
+            "ST13-001"
+          ],
+          "main": [
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "GD06-062",
+              4
+            ],
+            [
+              "ST03-006",
+              4
+            ],
+            [
+              "GD03-056",
+              4
+            ],
+            [
+              "GD06-053",
+              2
+            ],
+            [
+              "GD02-055",
+              4
+            ],
+            [
+              "GD04-017",
+              3
+            ],
+            [
+              "GD06-050",
+              1
+            ],
+            [
+              "GD05-049",
+              4
+            ],
+            [
+              "ST13-001",
+              4
+            ],
+            [
+              "ST03-011",
+              1
+            ],
+            [
+              "ST05-010",
+              3
+            ],
+            [
+              "GD05-093",
+              4
+            ],
+            [
+              "ST13-011",
+              4
+            ],
+            [
+              "GD05-114",
+              1
+            ],
+            [
+              "GD05-129",
+              3
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=ST03-008:4,GD06-062:4,ST03-006:4,GD03-056:4,GD06-053:2,GD02-055:4,GD04-017:3,GD06-050:1,GD05-049:4,ST13-001:4,ST03-011:1,ST05-010:3,GD05-093:4,ST13-011:4,GD05-114:1,GD05-129:3&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "2ed42c1ef9311edb7687bcee1cdd120bfff98a8afb513639b995be9af13adb8b",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "23f68840-f427-4be5-8584-c41c636ea262",
+          "place": 2,
+          "placementLabel": "2",
+          "player": "YY",
+          "primary": "GD05-017",
+          "secondary": [
+            "ST01-001"
+          ],
+          "main": [
+            [
+              "GD01-008",
+              3
+            ],
+            [
+              "GD05-027",
+              4
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "GD01-030",
+              4
+            ],
+            [
+              "GD05-029",
+              4
+            ],
+            [
+              "GD06-025",
+              2
+            ],
+            [
+              "GD05-019",
+              4
+            ],
+            [
+              "ST01-001",
+              3
+            ],
+            [
+              "GD04-008",
+              1
+            ],
+            [
+              "GD05-020",
+              2
+            ],
+            [
+              "GD05-017",
+              4
+            ],
+            [
+              "GD05-086",
+              2
+            ],
+            [
+              "ST01-010",
+              4
+            ],
+            [
+              "GD05-085",
+              4
+            ],
+            [
+              "GD05-105",
+              2
+            ],
+            [
+              "GD05-125",
+              3
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD01-008:3,GD05-027:4,ST03-008:4,GD01-030:4,GD05-029:4,GD06-025:2,GD05-019:4,ST01-001:3,GD04-008:1,GD05-020:2,GD05-017:4,GD05-086:2,ST01-010:4,GD05-085:4,GD05-105:2,GD05-125:3&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "47ec40fc721f50167ea50570a657c0926388bc8783a80c5885ec3be3bce38226",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "76c88aec-fca6-4358-a97b-55ceab3a541a",
+          "place": 3,
+          "placementLabel": "3",
+          "player": "{KKB} Daik0n",
+          "primary": "GD05-049",
+          "secondary": [
+            "ST13-001"
+          ],
+          "main": [
+            [
+              "ST03-008",
+              3
+            ],
+            [
+              "GD06-062",
+              4
+            ],
+            [
+              "ST03-006",
+              4
+            ],
+            [
+              "GD03-056",
+              4
+            ],
+            [
+              "GD06-053",
+              3
+            ],
+            [
+              "GD02-055",
+              4
+            ],
+            [
+              "GD04-017",
+              1
+            ],
+            [
+              "GD06-050",
+              2
+            ],
+            [
+              "GD05-049",
+              4
+            ],
+            [
+              "ST13-001",
+              4
+            ],
+            [
+              "ST05-010",
+              4
+            ],
+            [
+              "GD05-093",
+              4
+            ],
+            [
+              "ST13-011",
+              3
+            ],
+            [
+              "GD04-113",
+              1
+            ],
+            [
+              "GD05-114",
+              1
+            ],
+            [
+              "GD05-129",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=ST03-008:3,GD06-062:4,ST03-006:4,GD03-056:4,GD06-053:3,GD02-055:4,GD04-017:1,GD06-050:2,GD05-049:4,ST13-001:4,ST05-010:4,GD05-093:4,ST13-011:3,GD04-113:1,GD05-114:1,GD05-129:4&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "7396c35c9754e99f8d00de175bf9285ce60aaf46fd82c3899098e4b6c0f8891e",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "7a922ab1-6837-4d5b-80b1-6f2f5dae37df",
+          "place": 3,
+          "placementLabel": "3",
+          "player": "Ryukit",
+          "primary": "GD05-017",
+          "secondary": [
+            "ST01-001"
+          ],
+          "main": [
+            [
+              "GD01-008",
+              4
+            ],
+            [
+              "GD05-027",
+              4
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "GD01-018",
+              2
+            ],
+            [
+              "GD01-030",
+              2
+            ],
+            [
+              "GD05-029",
+              4
+            ],
+            [
+              "GD06-025",
+              3
+            ],
+            [
+              "GD05-019",
+              4
+            ],
+            [
+              "ST01-001",
+              4
+            ],
+            [
+              "GD05-017",
+              4
+            ],
+            [
+              "ST01-010",
+              4
+            ],
+            [
+              "GD05-085",
+              4
+            ],
+            [
+              "ST13-011",
+              1
+            ],
+            [
+              "GD01-100",
+              2
+            ],
+            [
+              "GD05-125",
+              2
+            ],
+            [
+              "ST02-016",
+              2
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD01-008:4,GD05-027:4,ST03-008:4,GD01-018:2,GD01-030:2,GD05-029:4,GD06-025:3,GD05-019:4,ST01-001:4,GD05-017:4,ST01-010:4,GD05-085:4,ST13-011:1,GD01-100:2,GD05-125:2,ST02-016:2&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "38a443e1a15d83bb81bcdec0a492d951376537ae403e6a611dec3017586f43a8",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "dd8a6110-c18b-4990-9175-f5ef3414cc4c",
+          "place": 5,
+          "placementLabel": "5",
+          "player": "Ptolemy V - Vaccaria",
+          "primary": "GD05-066",
+          "secondary": [
+            "GD05-033"
+          ],
+          "main": [
+            [
+              "GD05-069",
+              4
+            ],
+            [
+              "GD06-064",
+              3
+            ],
+            [
+              "GD05-066",
+              4
+            ],
+            [
+              "GD05-072",
+              4
+            ],
+            [
+              "GD04-068",
+              2
+            ],
+            [
+              "GD05-033",
+              4
+            ],
+            [
+              "GD06-033",
+              4
+            ],
+            [
+              "GD05-097",
+              4
+            ],
+            [
+              "GD05-089",
+              3
+            ],
+            [
+              "GD05-111",
+              2
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD05-121",
+              4
+            ],
+            [
+              "GD05-110",
+              4
+            ],
+            [
+              "GD05-120",
+              2
+            ],
+            [
+              "GD01-128",
+              1
+            ],
+            [
+              "GD05-128",
+              1
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD05-069:4,GD06-064:3,GD05-066:4,GD05-072:4,GD04-068:2,GD05-033:4,GD06-033:4,GD05-097:4,GD05-089:3,GD05-111:2,GD01-118:4,GD05-121:4,GD05-110:4,GD05-120:2,GD01-128:1,GD05-128:1&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "93c5d5b6dab2bc41db79b01de06c82bde29a431ec85168d05c70caa1fa0603ef",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "f90376b6-facd-4065-9978-6ece4c87cf5e",
+          "place": 5,
+          "placementLabel": "5",
+          "player": "zgmf99",
+          "primary": "GD01-003",
+          "secondary": [
+            "GD05-002"
+          ],
+          "main": [
+            [
+              "GD01-044",
+              3
+            ],
+            [
+              "GD01-003",
+              3
+            ],
+            [
+              "GD05-002",
+              3
+            ],
+            [
+              "GD01-093",
+              4
+            ],
+            [
+              "GD05-081",
+              3
+            ],
+            [
+              "GD05-111",
+              4
+            ],
+            [
+              "ST03-013",
+              4
+            ],
+            [
+              "GD04-101",
+              4
+            ],
+            [
+              "GD01-111",
+              4
+            ],
+            [
+              "GD03-109",
+              4
+            ],
+            [
+              "GD05-110",
+              4
+            ],
+            [
+              "GD01-100",
+              3
+            ],
+            [
+              "GD04-109",
+              3
+            ],
+            [
+              "GD01-128",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD01-044:3,GD01-003:3,GD05-002:3,GD01-093:4,GD05-081:3,GD05-111:4,ST03-013:4,GD04-101:4,GD01-111:4,GD03-109:4,GD05-110:4,GD01-100:3,GD04-109:3,GD01-128:4&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "ca90a02790b1b0a08a20938efff3a4d75a3c22d66f0b659688fd07413d3ec2ed",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "98e5bdf5-eaf8-472a-ae66-185ed34e9ce8",
+          "place": 5,
+          "placementLabel": "5",
+          "player": "Fi",
+          "primary": "GD05-002",
+          "secondary": [
+            "GD06-002"
+          ],
+          "main": [
+            [
+              "GD01-086",
+              3
+            ],
+            [
+              "GD02-079",
+              4
+            ],
+            [
+              "GD05-010",
+              4
+            ],
+            [
+              "GD05-005",
+              4
+            ],
+            [
+              "GD04-068",
+              4
+            ],
+            [
+              "ST04-001",
+              3
+            ],
+            [
+              "GD01-066",
+              3
+            ],
+            [
+              "GD06-002",
+              2
+            ],
+            [
+              "GD05-002",
+              4
+            ],
+            [
+              "ST04-010",
+              3
+            ],
+            [
+              "GD05-081",
+              4
+            ],
+            [
+              "GD06-082",
+              4
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD02-129",
+              1
+            ],
+            [
+              "GD06-130",
+              3
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD01-086:3,GD02-079:4,GD05-010:4,GD05-005:4,GD04-068:4,ST04-001:3,GD01-066:3,GD06-002:2,GD05-002:4,ST04-010:3,GD05-081:4,GD06-082:4,GD01-118:4,GD02-129:1,GD06-130:3&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "ac2fffb3ab3f5ea3ac1aad85d7a28eab5868ccbbbacb9d490074a08b67a94c25",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        },
+        {
+          "id": "d90877ba-8e73-40d0-ae3f-aa0414bfbcf2",
+          "place": 5,
+          "placementLabel": "5",
+          "player": "BryanChinZW",
+          "primary": "GD05-002",
+          "secondary": [
+            "GD06-002"
+          ],
+          "main": [
+            [
+              "GD01-086",
+              1
+            ],
+            [
+              "GD04-077",
+              4
+            ],
+            [
+              "GD06-077",
+              3
+            ],
+            [
+              "GD06-064",
+              3
+            ],
+            [
+              "GD05-010",
+              2
+            ],
+            [
+              "GD01-073",
+              2
+            ],
+            [
+              "GD01-068",
+              2
+            ],
+            [
+              "GD04-068",
+              4
+            ],
+            [
+              "ST04-001",
+              3
+            ],
+            [
+              "GD01-066",
+              2
+            ],
+            [
+              "GD06-002",
+              2
+            ],
+            [
+              "GD05-002",
+              4
+            ],
+            [
+              "ST04-010",
+              4
+            ],
+            [
+              "GD05-081",
+              4
+            ],
+            [
+              "GD06-082",
+              3
+            ],
+            [
+              "GD01-118",
+              3
+            ],
+            [
+              "GD04-117",
+              1
+            ],
+            [
+              "GD02-129",
+              2
+            ],
+            [
+              "GD06-130",
+              1
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://deckbuilder.egmanevents.com/?deck=GD01-086:1,GD04-077:4,GD06-077:3,GD06-064:3,GD05-010:2,GD01-073:2,GD01-068:2,GD04-068:4,ST04-001:3,GD01-066:2,GD06-002:2,GD05-002:4,ST04-010:4,GD05-081:4,GD06-082:3,GD01-118:3,GD04-117:1,GD02-129:2,GD06-130:1&type=gundam",
+          "region": "International",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "English",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-11",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;region-legality-not-asserted",
+          "deckFingerprint": "e3887ac0a738cbda9802973e5a311552d6969658ab8073d8211e209f84069581",
+          "sourceResultNumber": null,
+          "wins": null,
+          "losses": null,
+          "ties": null
+        }
+      ],
+      "mergeMode": "append-event",
+      "eventType": "Large Official Event",
+      "originalSourceUrl": "https://d.bandai-tcg-plus.com/gcgja/tournament/single/01M97GY2440ZDH55SZ8HRX6EEZ",
+      "sourceRecordCreatedAt": "2026-12-07T22:28:50.833765+00:00",
+      "sourceRecordCreatedAtMeaning": "database record creation, not publication time"
     }
   ]
 }
