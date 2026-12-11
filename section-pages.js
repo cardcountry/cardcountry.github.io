@@ -110,3 +110,6 @@ if(view==='overview'){const host=document.querySelector('[data-hub-updates]');if
  }
  if(document.readyState==='complete')install();else document.addEventListener('DOMContentLoaded',install,{once:true});
 })();
+
+// Keep the chosen interface language across site and registration links.
+if (!document.querySelector("script[data-locale-links]")) { const script=document.createElement("script"); script.dataset.localeLinks=""; script.src="locale-links.js?v=2026120501"; document.head.append(script); }

@@ -1,16 +1,17 @@
 (() => {
 'use strict';
+const uiText = value => globalThis.MetaLabToolsLocale?.t(value) ?? value;
 const $ = id => document.getElementById(id);
 const element = (tag, text) => { const el = document.createElement(tag); if (text != null) el.textContent = text; return el; };
 const hosts = new Set(['www.pokemon-card.com','asia.pokemon-card.com','assets.tcgdex.net','images.pokemontcg.io','limitlesstcg.nyc3.cdn.digitaloceanspaces.com','en.onepiece-cardgame.com','www.onepiece-cardgame.com','img.egmanevents.com','www.gundam-gcg.com','www.unionarena-tcg.com','cmsassets.rgpub.io','marvel-tcg.janime.cn']);
 function clean(rows) {
   if (rows == null) return [];
-  if (!Array.isArray(rows) || rows.length > 200) throw Error('卡表最多支持 200 种卡');
+  if (!Array.isArray(rows) || rows.length > 200) throw Error(uiText('卡表最多支持 200 种卡'));
   const ids = new Set();
   return rows.map(row => {
-    if (!row || !['id','name','code','image'].every(k=>typeof row[k]==='string' && row[k].length>0 && row[k].length<=1500) || !Number.isInteger(row.qty) || row.qty<1 || row.qty>999 || ids.has(row.id)) throw Error('卡表条目无效');
+    if (!row || !['id','name','code','image'].every(k=>typeof row[k]==='string' && row[k].length>0 && row[k].length<=1500) || !Number.isInteger(row.qty) || row.qty<1 || row.qty>999 || ids.has(row.id)) throw Error(uiText('卡表条目无效'));
     const url = new URL(row.image, location.href);
-    if (!(url.origin===location.origin && /^\/(marvel-cards|opcg-card-images)\/[\w.-]+$/.test(url.pathname)) && !(url.protocol==='https:' && hosts.has(url.hostname))) throw Error('无法识别卡图来源');
+    if (!(url.origin===location.origin && /^\/(marvel-cards|opcg-card-images)\/[\w.-]+$/.test(url.pathname)) && !(url.protocol==='https:' && hosts.has(url.hostname))) throw Error(uiText('无法识别卡图来源'));
     ids.add(row.id);
     return {id:row.id,name:row.name,code:row.code,image:row.image,qty:row.qty,type:String(row.type||'').slice(0,100),edition:String(row.edition||'').slice(0,100)};
   });
@@ -35,7 +36,7 @@ function cardThumbnail(card) {
   img.alt = card.name;
   img.onerror = () => {
     if (sources.length) img.src = sources.shift();
-    else img.alt = card.name + ' · 图片暂时未载入';
+    else img.alt = card.name + uiText(' · 图片暂时未载入');
   };
   img.src = sources.shift();
   return img;
@@ -54,7 +55,7 @@ async function exportArt(card) {
     });
     if (ready) return img;
   }
-  throw Error('未能载入 ' + card.code + ' 的卡图，请稍后重试');
+  throw Error(uiText('未能载入 ') + card.code + uiText(' 的卡图，请稍后重试'));
 }
 function tile(card) {
   const figure = element('figure');
@@ -66,7 +67,7 @@ function tile(card) {
 function composition(rows) {
   const groups = new Map();
   for(const card of rows) {
-    const type=card.type||'未分类';
+    const type=card.type||uiText('未分类');
     groups.set(type,(groups.get(type)||0)+card.qty);
   }
   return [...groups].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
@@ -74,9 +75,9 @@ function composition(rows) {
 function display(host, rows) {
   if (!rows?.length) return;
   const area=element('section'); area.className='built-deck';
-  area.append(element('h3','本场卡表 · '+total(rows)+' 张'));
+  area.append(element('h3',uiText('本场卡表 · ')+total(rows)+uiText(' 张')));
   const counts=composition(rows);
-  const caption=element('p',counts.length+' 类 · '+counts.map(([type,n])=>type+' '+n+' 张').join(' / '));
+  const caption=element('p',counts.length+uiText(' 类 · ')+counts.map(([type,n])=>type+' '+n+uiText(' 张')).join(' / '));
   caption.className='deck-composition';area.append(caption);
   const grid=element('div'); grid.className='deck-card-grid';
   for (const card of rows) {const f=tile(card); f.append(element('b','×'+card.qty)); grid.append(f);}
@@ -86,12 +87,12 @@ let family='', needFacets=true;
 let worker, workerGame, seq=0, limit=24, selected=[], commit, timer;
 function button(label, action) {const b=element('button',label); b.type='button'; b.addEventListener('click',action); return b;}
 function tally() {
-  $('builtCount').textContent=selected.length+' 种 · '+total(selected)+' 张';
+  $('builtCount').textContent=selected.length+uiText(' 种 · ')+total(selected)+uiText(' 张');
   const list=$('builtSelection'); list.replaceChildren();
   for(const card of selected) {
     const row=element('div'); row.className='deck-quantity';
-    const minus=button('−',()=>change(card,-1)); minus.ariaLabel='减少 '+card.name;
-    const plus=button('＋',()=>change(card,1)); plus.ariaLabel='增加 '+card.name;
+    const minus=button('−',()=>change(card,-1)); minus.ariaLabel=uiText('减少 ')+card.name;
+    const plus=button('＋',()=>change(card,1)); plus.ariaLabel=uiText('增加 ')+card.name;
     row.append(element('span',card.name+' · '+card.code+(card.edition?' · '+card.edition:'')),minus,element('b',card.qty),plus);
     list.append(row);
   }
@@ -116,7 +117,7 @@ function open(game, rows, save) {
       if(data.seq!==seq)return;
       const results=$('builtResults');results.replaceChildren();
       $('builtMore').hidden=data.error || data.rows.length>=data.total;
-      $('builtStatus').textContent=data.error?'图鉴读取失败，请重新打开制作卡表。':data.total?'找到 '+data.total+' 张卡':'没有匹配卡牌，可换卡名或卡号搜索。';
+      $('builtStatus').textContent=data.error?uiText('图鉴读取失败，请重新打开制作卡表。'):data.total?uiText('找到 ')+data.total+uiText(' 张卡'):uiText('没有匹配卡牌，可换卡名或卡号搜索。');
       if(data.error){worker.terminate();worker=null;return;}
       if(data.facets){
         $('deckArt').options[1].hidden=!data.facets.hasAlt;
@@ -127,17 +128,17 @@ function open(game, rows, save) {
         }
         needFacets=false;
       }
-      for(const c of data.rows){const wrap=element('div');wrap.className='deck-pick';const b=button('',()=>change(c,1));b.ariaLabel='加入 '+c.name+' '+c.code;b.append(tile(c));wrap.append(b);
+      for(const c of data.rows){const wrap=element('div');wrap.className='deck-pick';const b=button('',()=>change(c,1));b.ariaLabel=uiText('加入 ')+c.name+' '+c.code;b.append(tile(c));wrap.append(b);
         if(c.versions>1&&!family){
-          const variants=button('选版本 · '+c.versions,()=>{resetFilters();family=c.family;$('deckFamily').hidden=false;search();});
+          const variants=button(uiText('选版本 · ')+c.versions,()=>{resetFilters();family=c.family;$('deckFamily').hidden=false;search();});
           wrap.append(variants);
         }
         results.append(wrap);
       }
     };
-    worker.onerror=()=>{$('builtStatus').textContent='图鉴读取失败，请重新打开制作卡表。';worker?.terminate();worker=null;};
+    worker.onerror=()=>{$('builtStatus').textContent=uiText('图鉴读取失败，请重新打开制作卡表。');worker?.terminate();worker=null;};
   }
-  $('builtResults').replaceChildren();$('builtStatus').textContent='正在读取图鉴…';$('builtMore').hidden=true;
+  $('builtResults').replaceChildren();$('builtStatus').textContent=uiText('正在读取图鉴…');$('builtMore').hidden=true;
   $('builtSearch').value=''; tally(); $('builtDialog').showModal();search();
 }
 function resetFilters(){
@@ -155,13 +156,13 @@ async function restoreTypes(game,rows) {
   const index=new Worker('battle-deck-catalog.js?v=2026121001');
   try{
     const metadata=await new Promise((resolve,reject)=>{
-      const timeout=setTimeout(()=>reject(Error('图鉴读取超时，请重试')),15000);
-      index.onmessage=({data})=>{clearTimeout(timeout);data.metadata?resolve(data.metadata):reject(Error('图鉴读取失败，请重试'));};
-      index.onerror=()=>{clearTimeout(timeout);reject(Error('图鉴读取失败，请重试'));};
+      const timeout=setTimeout(()=>reject(Error(uiText('图鉴读取超时，请重试'))),15000);
+      index.onmessage=({data})=>{clearTimeout(timeout);data.metadata?resolve(data.metadata):reject(Error(uiText('图鉴读取失败，请重试')));};
+      index.onerror=()=>{clearTimeout(timeout);reject(Error(uiText('图鉴读取失败，请重试')));};
       index.postMessage({game,ids:rows.filter(c=>!c.type).map(c=>c.id)});
     });
     const byId=new Map(metadata.map(c=>[c.id,c]));
-    return rows.map(c=>c.type?c:{...c,...byId.get(c.id),type:byId.get(c.id)?.type||'未分类'});
+    return rows.map(c=>c.type?c:{...c,...byId.get(c.id),type:byId.get(c.id)?.type||uiText('未分类')});
   }finally{index.terminate();}
 }
 async function appendPng(base,rows,game) {
@@ -169,12 +170,12 @@ async function appendPng(base,rows,game) {
   rows=await restoreTypes(game,rows);
   const counts=composition(rows), summaryRows=Math.ceil(counts.length/3);
   const width=base.width, col=5, step=(width-60)/col, height=Math.ceil(rows.length/col)*280+100+summaryRows*34;
-  if(base.height+height>32000)throw Error('战报过长，请使用打印 / PDF');
+  if(base.height+height>32000)throw Error(uiText('战报过长，请使用打印 / PDF'));
   const canvas=element('canvas');canvas.width=width;canvas.height=base.height+height;
   const ctx=canvas.getContext('2d');ctx.fillStyle='#12161d';ctx.fillRect(0,0,width,canvas.height);ctx.drawImage(base,0,0);
-  ctx.fillStyle='white';ctx.font='bold 28px system-ui';ctx.fillText('卡表 · '+total(rows)+' 张 · '+counts.length+' 类',30,base.height+44);
+  ctx.fillStyle='white';ctx.font='bold 28px system-ui';ctx.fillText(uiText('卡表 · ')+total(rows)+uiText(' 张 · ')+counts.length+uiText(' 类'),30,base.height+44);
   ctx.font='22px system-ui';
-  counts.forEach(([type,n],i)=>ctx.fillText(type+' · '+n+' 张',30+i%3*340,base.height+80+Math.floor(i/3)*34,325));
+  counts.forEach(([type,n],i)=>ctx.fillText(type+' · '+n+uiText(' 张'),30+i%3*340,base.height+80+Math.floor(i/3)*34,325));
   let next=0;
   async function draw(){while(next<rows.length){
     const i=next++,c=rows[i],x=30+(i%col)*step,y=base.height+66+summaryRows*34+Math.floor(i/col)*280;

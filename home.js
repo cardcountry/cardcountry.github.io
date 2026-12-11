@@ -44,3 +44,6 @@ window.MetaLabHome={selectRecent,categoryNews,dated,setLanguage};
 
 
 
+
+// Keep the chosen interface language across site and registration links.
+if (!document.querySelector("script[data-locale-links]")) { const script=document.createElement("script"); script.dataset.localeLinks=""; script.src="locale-links.js?v=2026120501"; document.head.append(script); }
