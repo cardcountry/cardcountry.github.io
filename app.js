@@ -429,7 +429,7 @@ const mainMatchupLocales={
                     namedImageSetCache.set(setId,await result.json());
                   }
                   const set=namedImageSetCache.get(setId);
-                  if(set?.id!==setId||![set.id,set.tcgOnline].some(value=>normalizeCardPrintSet(value)===normalizeCardPrintSet(printMatch[1])))continue;
+                  if(set?.id!==setId||![set.id,set.tcgOnline,set.abbreviation?.official].some(value=>normalizeCardPrintSet(value)===normalizeCardPrintSet(printMatch[1])))continue;
                   picked=candidate;break;
                 }
                 return picked?.image?picked.image+'/low.webp':'';
@@ -599,7 +599,10 @@ const mainMatchupLocales={
       let status=$('#cardLanguageStatus');if(!status){status=document.createElement('p');status.id='cardLanguageStatus';status.className='card-language-status';status.setAttribute('role','status');status.style.cssText='margin:.6rem 0 0;font-size:.8rem;line-height:1.5;color:var(--muted,#a9bbc1)';$('#modalSub')?.after(status)}
       status.textContent=kind?cardLanguageMessage(kind):'';
     }
-    function cardDetailImage(card){return isPhysicalTcgdexImage(card?.image)?card.image+'/high.webp':card?.physicalOfficial&&/^https:\/\/(www\.pokemon-card\.com\/assets\/images\/card_images\/large\/|asia\.pokemon-card\.com\/tw\/card-img\/)/.test(card.image)?card.image:card?.verifiedReference&&/^https:\/\/limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com\/tpci\//.test(card.image)?card.image:''}
+    function cachedOfficialImage(card){
+      return card?.physicalOfficial&&/^JP-\d+$/.test(card.id)&&card.image===`ptcg-card-images/${card.id}.jpg`?card.image:'';
+    }
+    function cardDetailImage(card){if(cachedOfficialImage(card))return card.image;return isPhysicalTcgdexImage(card?.image)?card.image+'/high.webp':card?.physicalOfficial&&/^https:\/\/(www\.pokemon-card\.com\/assets\/images\/card_images\/large\/|asia\.pokemon-card\.com\/tw\/card-img\/)/.test(card.image)?card.image:card?.verifiedReference&&/^https:\/\/limitlesstcg\.nyc3\.cdn\.digitaloceanspaces\.com\/tpci\//.test(card.image)?card.image:''}
     function sameJapaneseCatalogNumber(detail,print){
       if(!isPhysicalTcgdexImage(detail?.image)||print?.language!=='ja')return false;
       const api=String(detail.id||'').match(/^([A-Z0-9.-]+)-(\d+)$/i),known=String(print.code||print.sourceCode||'').match(/^([A-Z0-9.-]+)-(\d+)$/i),number=value=>String(value).replace(/^0+/,'');
@@ -609,6 +612,13 @@ const mainMatchupLocales={
       if(!image||image[1].toUpperCase()!==api[1].toUpperCase()||number(image[2])!==number(api[2]))return false;
       const name=value=>String(value||'').normalize('NFKC').replace(/\s+/g,'').replace(/\(ACESPEC\)/gi,'');
       return name(detail.name)===name(print.name);
+    }
+    function sameEnglishCatalogPrint(detail,print){
+      if(print?.language!=='en'||!print.verifiedReference||!detail.set?.id||detail.name!==print.name||detail.category!==print.category||detail.set.name!==print.set?.name)return false;
+      const number=String(print.code||'').match(/-(\d+)$/)?.[1];
+      return !!number&&/^\d+$/.test(detail.localId)&&Number(number)===Number(detail.localId)
+        &&detail.id===detail.set.id+'-'+detail.localId&&isPhysicalTcgdexImage(detail.image)
+        &&detail.image.startsWith('https://assets.tcgdex.net/en/')&&detail.image.endsWith('/'+detail.set.id+'/'+detail.localId);
     }
     function sameVerifiedCatalogPrint(detail,print,lang){
       if(lang!=='ja'||!detail.set?.id||!sameJapaneseCatalogNumber(detail,print)||detail.category!==print.category)return false;
@@ -624,7 +634,12 @@ const mainMatchupLocales={
     function bindCardImageRecovery(img,card,lang,{fullDetail=false,active=()=>true}={}){
       if(!img)return;const binding={},original=officialCatalogImageRecord(card,lang,fullDetail),attempts=[img.src];
       if(/\/low\.webp$/.test(img.src))attempts.push(img.src.replace(/\/low\.webp$/,'/high.webp'));
-      if(original?.image&&!attempts.includes(original.image))attempts.push(original.image);
+      if(original?.image){
+        for(const path of [original.image,original.sourceImageUrl].filter(Boolean)){
+          const url=new URL(path,document.baseURI).href;
+          if(!attempts.includes(url))attempts.push(url);
+        }
+      }
       let index=0;img._metalabImageBinding=binding;delete img.dataset.retry;img.dataset.imageSource=img.src===original?.image?'official-exact':'original';img.dataset.imageState='loading';
       const current=()=>img._metalabImageBinding===binding&&img.isConnected!==false&&active()&&img.src===attempts[index],art=()=>img.closest?.('.card-art');
       img.onload=()=>{if(!current())return;img.dataset.imageState='ready';art()?.classList.remove('image-missing');if(img.style)img.style.opacity=''};
@@ -632,13 +647,22 @@ const mainMatchupLocales={
     }
     function verifiedCardLanguageRecord(source){
       const lang=source?.remote?source.lang:'en',detail=source?.detail||source;if(!detail)return null;
-      return (window.PTCG_LANGUAGE_LINKS?.records||[]).find(record=>record.verified===true&&record.sources?.length>=2&&(
-        (record.prints?.[lang]||[]).some(print=>print.id===detail.id||print.image===detail.image||sameVerifiedCatalogPrint(detail,print,lang))||
+      const records=(window.PTCG_LANGUAGE_LINKS?.records||[]).filter(record=>record.verified===true&&record.sources?.length>=2);
+      const direct=records.find(record=>(
+        (record.prints?.[lang]||[]).some(print=>print.id===detail.id||print.image===detail.image||(lang==='en'&&sameEnglishCatalogPrint(detail,print))||sameVerifiedCatalogPrint(detail,print,lang))||
         (record.imageAliases?.[lang]||[]).includes(detail.image)
-      ))||null;
+      ));
+      if(direct)return direct;
+      // Official reprints can use different artwork and collector numbers for the same card.
+      const original=detail.physicalOfficial?detail:officialCatalogImageRecord(detail,lang,true);
+      if(!original?.physicalOfficial||!original.effect||!original.name||!original.category)return null;
+      const text=value=>String(value||'').normalize('NFC').replace(/\s+/gu,' ').trim();
+      const identical=records.filter(record=>(record.prints?.[lang]||[]).some(print=>
+        print.physicalOfficial&&print.name===original.name&&print.category===original.category&&text(print.effect)===text(original.effect)));
+      return identical.length===1?identical[0]:null;
     }
     function hasCardEffectText(card){const attacks=card?.attacks||[],abilities=card?.abilities||[];return !!(String(card?.effect||'').trim()||(attacks.length+abilities.length>0&&attacks.every(a=>a.name&&(a.effect||a.damage!==undefined))&&abilities.every(a=>a.name&&a.effect)))}
-    function verifiedCardLanguagePrint(source,target){const record=verifiedCardLanguageRecord(source);return (source.imageLang===target&&(record?.prints?.[target]||[]).find(card=>card.id===source.imageDetail?.id))||record?.prints?.[target]?.[0]||null}
+    function verifiedCardLanguagePrint(source,target){if(source.imageLang===target&&typeof source.imageDetail?.name==='string'&&hasCardEffectText(source.imageDetail))return source.imageDetail;const record=verifiedCardLanguageRecord(source);return (source.imageLang===target&&(record?.prints?.[target]||[]).find(card=>card.id===source.imageDetail?.id))||record?.prints?.[target]?.[0]||null}
     async function switchRemoteCardLanguage(targetLang){
       const target=effectToDexLang(targetLang),source=currentCard,request=++cardLanguageRequest;if(!source?.remote)return;
       const active=()=>request===cardLanguageRequest&&currentCard===source&&$('#cardModal').classList.contains('open');
@@ -678,7 +702,7 @@ const mainMatchupLocales={
           if(request!==cardDetailRequest)return;
           const setId=candidate.id.slice(0,candidate.id.lastIndexOf('-')),key=lang+':'+setId;
           if(!deckCardSetCache.has(key)){const result=await fetch(`https://api.tcgdex.net/v2/${lang}/sets/${encodeURIComponent(setId)}`);if(!result.ok)continue;deckCardSetCache.set(key,await result.json())}
-          const set=deckCardSetCache.get(key);if(set?.id!==setId||![set.id,set.tcgOnline].some(value=>value&&normalizeCardPrintSet(value)===normalizeCardPrintSet(setCode)))continue;
+          const set=deckCardSetCache.get(key);if(set?.id!==setId||![set.id,set.tcgOnline,set.abbreviation?.official].some(value=>value&&normalizeCardPrintSet(value)===normalizeCardPrintSet(setCode)))continue;
           picked=candidate;break;
         }
         if(!picked)throw Error('EXACT PRINT NOT VERIFIED');

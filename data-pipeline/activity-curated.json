@@ -4037,6 +4037,60 @@
         "SD03-001"
       ],
       "sourceRecordId": "c2ce365d-21a9-4f68-aa83-c5ebcce46c8c"
+    },
+    {
+      "game": "opcg",
+      "type": "news",
+      "title": "BANDAI CARD GAMES CARAVAN · ONE PIECE CARD GAME 体験会",
+      "sourceUrl": "https://www.carddass.com/bcg/jp/caravan/",
+      "sourceName": "BANDAI CARD GAMES",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-26",
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "internalUrl": "opcg-news.html",
+      "semanticKey": "reviewed-official-486f6bdf7b81afdcb2aaef8a",
+      "sourceScope": "official-event-schedule",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-home",
+        "sourceUrl": "https://www.carddass.com/bcg/jp/caravan/",
+        "evidenceUrl": "https://www.carddass.com/bcg/jp/caravan/",
+        "contentSha256": "b34db88a5c8330b46eb548ce16dbb7f37ad495d7e4e5d27d8a53fe90c405669c",
+        "adapter": "manual-public-event-schedule",
+        "verification": "official-schedule-confirmed-not-tournament-result"
+      },
+      "summary": "日本全国店铺免费体验会，12 月 26 日开始，包含 ONE PIECE CARD GAME。",
+      "evidence": "b34db88a5c8330b46eb548ce16dbb7f37ad495d7e4e5d27d8a53fe90c405669c"
+    },
+    {
+      "game": "riftbound",
+      "type": "news",
+      "title": "Convergence Fest · Riftbound design panels and North American Regional Championship broadcast",
+      "sourceUrl": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/convergence-fest-everything-you-need-to-know",
+      "sourceName": "Riot Games",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-03",
+      "eventOn": "2026-12-11",
+      "verifiedOn": "2026-12-11",
+      "status": "verified",
+      "internalUrl": "riftbound-news.html",
+      "semanticKey": "reviewed-official-6894cde571e66687af151680",
+      "sourceScope": "official-event-schedule",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "rift-en",
+        "sourceUrl": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/convergence-fest-everything-you-need-to-know",
+        "evidenceUrl": "https://teamfighttactics.leagueoflegends.com/en-us/news/esports/convergence-fest-everything-you-need-to-know",
+        "contentSha256": "8d4e1f422315e7962b861f8992d769829504431c2e72cd28301a7bfe9c91c56e",
+        "adapter": "manual-public-event-schedule",
+        "verification": "official-schedule-confirmed-not-tournament-result"
+      },
+      "summary": "12 月 11 日卡牌设计座谈；12 月 13 日北美地区锦标赛转播。",
+      "evidence": "8d4e1f422315e7962b861f8992d769829504431c2e72cd28301a7bfe9c91c56e"
     }
   ],
   "updatedOn": "2026-11-30"

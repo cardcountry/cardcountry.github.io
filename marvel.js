@@ -221,7 +221,7 @@
     const badges=[colorLabel(card.color),`LV ${card.level}`,card.power&&`POWER ${card.power}`,card.range&&`R ${card.range}`,card.type].filter(Boolean);$('#cardModalBadges').innerHTML=badges.map(value=>`<span>${esc(value)}</span>`).join('');
     renderModalCardText(card);if(open)openModal('cardModal');
   }
-  function renderModalCardText(card){if(currentCard!==card)return;const available=['en','ja','zh-cn','zh'].filter(locale=>!isCopiedLocale(card,locale)&&[card.effects?.[locale],card.traits?.[locale]].some(value=>typeof value==='string'&&value.trim())),selected=cardTextLocale(card,'effects',cardTextLanguage);$('#cardModalEffect').textContent=cardEffect(card,cardTextLanguage);$('#cardModalTrait').textContent=cardTrait(card,cardTextLanguage);$('#cardModalName').textContent=card.names?.[selected]||cardName(card);$('#cardModalCode').textContent=`${card.code} · ${card.series} · ${card.rarity} · ART ${cardLocale(card).toUpperCase()} · TEXT ${selected.toUpperCase()} · TRAITS ${cardTextLocale(card,'traits',cardTextLanguage).toUpperCase()}${unverifiedLocaleNote(card)}`;renderCardTextSelector(available,selected,value=>{if(currentCard!==card||!$('#cardModal').classList.contains('open'))return;cardTextLanguage=value;renderModalCardText(card);});}
+  function renderModalCardText(card){if(currentCard!==card)return;const available=['en','ja','zh-cn','zh'].filter(locale=>!isCopiedLocale(card,locale)&&[card.effects?.[locale],card.traits?.[locale]].some(value=>typeof value==='string'&&value.trim())),selected=available.includes(cardTextLanguage)?cardTextLanguage:available.includes(langKey())?langKey():available[0]||cardLocale(card);$('#cardModalEffect').textContent=card.effects?.[selected]?.trim()||'—';$('#cardModalTrait').textContent=card.traits?.[selected]?.trim()||'—';$('#cardModalName').textContent=card.names?.[selected]||cardName(card);$('#cardModalCode').textContent=`${card.code} · ${card.series} · ${card.rarity} · ART ${cardLocale(card).toUpperCase()} · TEXT ${selected.toUpperCase()} · TRAITS ${selected.toUpperCase()}${unverifiedLocaleNote(card)}`;renderCardTextSelector(available,selected,value=>{if(currentCard!==card||!$('#cardModal').classList.contains('open'))return;cardTextLanguage=value;renderModalCardText(card);});}
 
   // AUXILIARY SECTIONS
   function renderRuleVideos(){if(!pageAllows('rules'))return;$('#ruleVideos').innerHTML=(D.videos.rules||[]).map(video=>`<article><iframe src="https://www.youtube-nocookie.com/embed/${esc(video.id)}" title="${esc(video.title)}" loading="lazy" allowfullscreen></iframe><h4>${esc(video.title)}</h4></article>`).join('')}
@@ -252,7 +252,6 @@
   const apiLanguage={"zh-cn":'zh-CN',zh:'zh-TW',ja:'en',en:'en'};
   const dataLanguage={'zh-CN':'zh-cn','zh-TW':'zh',en:'en'};
   async function fetchOfficialLanguage(language){
-    if(!pageAllows('cards'))return null;
     const response=await fetch(`https://server.marvelherorush.com/marvel/card/list?language=${encodeURIComponent(language)}&page=1&page_size=1000`,{cache:'no-store'});if(!response.ok)throw new Error(`official api ${response.status}`);const payload=await response.json();if(!Array.isArray(payload.list))throw new Error('invalid official payload');return payload;
   }
   function mergeOfficial(payload,language){

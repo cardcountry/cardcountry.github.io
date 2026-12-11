@@ -194,6 +194,35 @@
     let host=$('#cardTextControl');if(!host){host=document.createElement('div');host.id='cardTextControl';host.style.cssText='margin:16px 0;min-width:0';const label=document.createElement('label');label.htmlFor='cardTextLanguage';label.style.cssText='display:block;margin-bottom:7px;font-size:13px';label.dataset.cardTextLabel='';const select=document.createElement('select');select.id='cardTextLanguage';select.style.cssText='display:block;width:100%;max-width:100%;min-height:44px;padding:9px 12px;background:#17131a;color:#f4f0f5;border:1px solid #62515f;border-radius:7px;font:inherit;font-size:14px';const note=document.createElement('p');note.id='cardTextLanguageStatus';note.setAttribute('role','status');note.style.cssText='margin:7px 0 0;color:#bcb3c0;font-size:12px;line-height:1.6;overflow-wrap:anywhere';select.setAttribute('aria-describedby',note.id);host.append(label,select,note);$('#cardModal .effect-panel').before(host);}
     const lang=document.documentElement.lang||'',copy=lang.startsWith('en')?{label:'Card text language',missing:'not collected',none:'Original text not collected',note:'Only collected original text can be selected. Artwork and interface language stay unchanged.'}:lang.startsWith('ja')?{label:'カード本文の言語',missing:'未収録',none:'原文未収録',note:'収録済みの原文のみ選択できます。画像と画面の言語は変更しません。'}:lang==='zh-Hant'?{label:'卡文語言',missing:'尚未收錄',none:'原文尚未收錄',note:'只切換此卡已收錄的原文；卡圖與介面語言保持不變。未收錄的語言暫不可選。'}:{label:'卡文语言',missing:'尚未收录',none:'原文尚未收录',note:'只切换此卡已收录的原文；卡图与界面语言保持不变。未收录的语言暂不可选。'},select=host.querySelector('select');host.querySelector('[data-card-text-label]').textContent=copy.label;select.setAttribute('aria-label',copy.label);select.replaceChildren();for(const [value,name]of[['en','English'],['ja','日本語'],['zh-cn','简体中文'],['zh','繁體中文']]){const option=document.createElement('option');option.value=value;option.disabled=!available.includes(value);option.textContent=name+(option.disabled?' · '+copy.missing:'');select.append(option);}select.disabled=!available.length;if(!available.length){const option=document.createElement('option');option.value='';option.textContent=copy.none;select.prepend(option);}select.value=available.includes(selected)?selected:available[0]||'';host.querySelector('p').textContent=copy.note;select.onchange=()=>{if(available.includes(select.value))onChange(select.value);};
   }
+  let gcgTextPromise=null,officialText={},preferredCardText='';
+  function loadOfficialText(){
+    if(!gcgTextPromise) gcgTextPromise=fetch('gcg-official-text.json?v=20261211').then(r=>{
+      if(!r.ok)throw Error(r.status);
+      return r.json();
+    }).then(data=>{officialText=data.cards;}).catch(()=>{gcgTextPromise=null;});
+    return gcgTextPromise;
+  }
+  function renderLocalizedCard(card){
+    const local=officialText[card.code]||{}, available=['en','ja','zh'].filter(k=>k==='en'?Boolean(card.effect||card.burst):Boolean(local[k]));
+    const lang=[preferredCardText,uiLang,uiLang==='zh-cn'?'zh':'','en',...available].find(k=>available.includes(k))||'';
+    const record=local[lang],art=/\/jp\//.test(currentCardImage)?'JA':/\/zh-tw\//.test(currentCardImage)?'ZH-HANT':'EN';
+    $('#cardModalName').textContent=record?.name||card.name;
+    $('#cardModalCode').textContent=[card.code,card.set,card.preview?'PREVIEW':'', 'ART '+art,'TEXT '+(lang==='zh'?'ZH-HANT':lang.toUpperCase()||'—')].filter(Boolean).join(' · ');
+    $('#cardModalEffect').textContent=(record?record.effect:card.effect)||'—';
+    $('#cardModalBurst').textContent=record?'—':card.burst||'—';
+    const panel=$('#cardModal .effect-panel'); if(panel)panel.lang=lang==='zh'?'zh-Hant':lang;
+    const title=$('#cardModal [data-i18n="effectTitle"]'),note=$('#cardModal [data-i18n="effectNote"]');
+    if(title)title.textContent=({en:'Card text',ja:'カードテキスト',zh:'卡片效果','zh-cn':'卡片效果'})[uiLang];
+    if(note){
+      note.replaceChildren();
+      if(record||card.preview){
+        const link=document.createElement('a');link.target='_blank';link.rel='noopener';
+        link.href=record?'https://www.gundam-gcg.com/'+(lang==='zh'?'zh-tw':'jp')+'/cards/detail.php?detailSearch='+encodeURIComponent(card.code):'https://deckbuilder.egmanevents.com/api/cards/gundam';
+        link.textContent=record?'GUNDAM CARD GAME ↗':'Preview · The Egman ↗';note.append(link);
+      }else note.textContent=t('effectNote');
+    }
+    renderCardTextSelector(available,lang,value=>{preferredCardText=value;renderLocalizedCard(card);});
+  }
   function openCard(code,preferredImage=''){
     const card=cardMap.get(code);if(!card){toast(uiLang==='en'?'No verified record for this card code.':'此卡号暂缺核验资料，不会替换成其他卡片。');return}
     currentCard=card;
@@ -211,10 +240,8 @@
     $('#cardModalBadges').innerHTML=[...(card.colors||[]),card.category,card.rarity,card.level!=null?'LV '+card.level:'',card.cost!=null?'COST '+card.cost:'',card.ap!=null?'AP '+card.ap:'',card.hp!=null?'HP '+card.hp:''].filter(Boolean).map(x=>'<i>'+esc(x)+'</i>').join('');
     $('#cardModalEffect').textContent=card.effect||(uiLang==='en'?'No additional effect text is provided by this source; the original card image remains available.':uiLang==='ja'?'この情報源に追加の効果文はありません。元のカード画像は確認できます。':uiLang==='zh'?'此來源未提供額外效果文字；原卡圖仍可查看。':'此来源未提供额外效果文字；原卡图仍可查看。');
     $('#cardModalBurst').textContent=card.burst||'—';
-    renderCardTextSelector(['en'],'en',()=>{});
-    const title=$('#cardModal [data-i18n="effectTitle"]'),note=$('#cardModal [data-i18n="effectNote"]');
-    if(title)title.textContent=card.preview?copy.title:t('effectTitle');
-    if(note){note.textContent=card.preview?copy.note+' ':t('effectNote');if(card.preview){const link=document.createElement('a');link.href='https://deckbuilder.egmanevents.com/api/cards/gundam';link.target='_blank';link.rel='noopener';link.textContent='The Egman ↗';note.append(link);}}
+    renderLocalizedCard(card);
+    loadOfficialText().then(()=>{if(currentCard===card && $('#cardModal').classList.contains('open'))renderLocalizedCard(card);});
     openModal('cardModal');
   }
   function renderSources(){if(!pageAllows('sources'))return;$('#sourceGrid').innerHTML=(D.meta?.sources||[]).map((source,index)=>`<article class="source-card"><span>0${index+1} · ${d('verified')}</span><h3>${esc(source.name)}</h3><p>${esc(source.role)}</p></article>`).join('')}
@@ -283,7 +310,20 @@
     bindCardSearchInput();['setFilter','colorFilter','typeFilter','rarityFilter','levelFilter'].forEach(id=>$(`#${id}`).addEventListener('change',applyCardSearch));$('#clearCardFilters').addEventListener('click',()=>{cardSearchComposing=false;$('#cardSearch').value='';['setFilter','colorFilter','typeFilter','rarityFilter','levelFilter'].forEach(id=>$(`#${id}`).value='');applyCardSearch()});$('#loadMoreCards').addEventListener('click',()=>{if(!syncCardSearch())cardPage++;renderCards()});
     $$('.view-toggle button').forEach(button=>button.addEventListener('click',()=>{syncCardSearch();cardView=button.dataset.view;$$('.view-toggle button').forEach(x=>x.classList.toggle('active',x===button));renderCards()}));
     $$('[data-close]').forEach(button=>button.addEventListener('click',()=>closeModal(button.dataset.close)));$$('.modal').forEach(modal=>modal.addEventListener('click',event=>{if(event.target===event.currentTarget)closeModal(modal.id)}));document.addEventListener('keydown',event=>{if(event.key==='Escape')$$('.modal.open').forEach(modal=>closeModal(modal.id))});
-    document.addEventListener('error',event=>{const img=event.target;if(img?.tagName==='IMG'&&img.dataset.fallback&&img.src!==img.dataset.fallback){img.src=img.dataset.fallback;img.dataset.fallback='';if(img.id==='cardModalImage'&&currentCard){currentCardImage=img.src;$('#cardModalCode').textContent=`${currentCard.code} · ${currentCard.set||''} · ART EN · TEXT EN`;$('#cardModalName').textContent=currentCard.name;}}},true);
+    document.addEventListener('error',async event=>{
+      const img=event.target;
+      if(img?.tagName!=='IMG'||!img.hasAttribute('data-fallback'))return;
+      const failed=img.currentSrc||img.src,code=img.id==='cardModalImage'?currentCard?.code:img.closest('[data-card]')?.dataset.card;
+      if(img.dataset.fallback && img.src!==img.dataset.fallback){img.src=img.dataset.fallback;img.dataset.fallback='';}
+      else{
+        if(!code)return;
+        await loadOfficialText();
+        const alternative=officialText[code]?.ja?.art||officialText[code]?.zh?.art;
+        if(!alternative || img.src!==failed || alternative===failed)return;
+        img.src=alternative;img.dataset.fallback='';
+      }
+      if(img.id==='cardModalImage'&&currentCard?.code===code){currentCardImage=img.src;renderLocalizedCard(currentCard);}
+    },true);
     $$('.game-switcher .disabled').forEach(link=>link.addEventListener('click',event=>event.preventDefault()));
   }
   init();applyAutoUpdate(readAutoUpdate(),false);
