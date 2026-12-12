@@ -7,29 +7,44 @@
  // Join official localizations only for unique printed numbers with matching game attributes.
  const oldCardText=window.MetaLabUACardText;
  if(oldCardText){
-  const details=new Map([...(window.UA_CARD_DETAILS?.cards||[]),...(window.UA_OFFICIAL_RECOMMENDED?.nativeDetails||[])].map(row=>[row.number,row]));
-  const pairs=new Map(),bySuffix=new Map();
-  for(const record of details.values()){
-   const suffix=record.number.split('/')[1];if(!suffix||!['en','ja'].includes(record.language))continue;
-   if(!bySuffix.has(suffix))bySuffix.set(suffix,{en:[],ja:[]});
-   bySuffix.get(suffix)[record.language].push(record);
+  const details=new Map(),bySuffix=new Map(),requests=new Map();
+  const sets=new Set(["AND","AOT","ARK","BCV","BLC","BLK","BTR","CGD","CGH","CSM","DGM","DST","EVA","FMA","GIM","GMR","GNT","HIQ","HTR","IMC","IMS","IYS","JJK","KGD","KGR","KIN","KJ8","KJN","KMR","KMY","MCR","MGS","MHA","MMM","MSS","MST","NGR","NIK","OPM","REZ","RLY","RNK","SAO","SHY","SLG","SMD","SNF","STG","SYN","TKG","TKN","TLR","TOA","TRK","TSK","TTG","WBK","YYH"]);
+  function add(row){
+   const suffix=row.number.split('/')[1];
+   if(!suffix||!['ja','en'].includes(row.language)||details.has(row.number))return;
+   details.set(row.number,row);
+   if(!bySuffix.has(suffix))bySuffix.set(suffix,{ja:[],en:[]});
+   bySuffix.get(suffix)[row.language].push(row);
   }
-  const signature=row=>{
-   const stats=row.identity;
-   if(!stats?.type||!stats.ap||!Array.isArray(stats.required)||!Array.isArray(stats.generated)||!Array.isArray(stats.trigger))return null;
-   return JSON.stringify([stats.type,stats.ap,stats.bp||'',stats.required,stats.generated,stats.trigger]);
-  };
-  for(const group of bySuffix.values()){
-   if(group.en.length!==1||group.ja.length!==1)continue;
-   const [english]=group.en,[japanese]=group.ja,id=signature(english);if(!id||id!==signature(japanese))continue;
-   pairs.set(english.number,japanese);pairs.set(japanese.number,english);
+  for(const row of [...(window.UA_CARD_DETAILS?.cards||[]),...(window.UA_OFFICIAL_RECOMMENDED?.nativeDetails||[])])add(row);
+  function signature(row){
+   const s=row?.identity;
+   if(!s?.type||!s.ap||![s.required,s.generated,s.trigger].every(Array.isArray))return null;
+   return JSON.stringify([s.type,s.ap,s.bp||'',s.required,s.generated,s.trigger]);
   }
-  const resolve=(card,lang)=>{
+  function resolve(card,lang){
    const existing=oldCardText.resolve(card,lang);if(existing)return existing;
-   const target=pairs.get((card.number||'').replace(/_p\d+$/,''));
-   return target?.language===lang?target:null;
-  };
-  window.MetaLabUACardText={...oldCardText,resolve,available:card=>['en','ja'].filter(lang=>resolve(card,lang))};
+   const number=(card.number||'').replace(/_p\d+$/,''),native=details.get(number);
+   if(native?.language===lang)return native;
+   const group=bySuffix.get(number.split('/')[1]);
+   if(!native||group?.en.length!==1||group.ja.length!==1)return null;
+   const candidate=group[lang]?.[0],s=signature(native);
+   return candidate&&s&&s===signature(candidate)?candidate:null;
+  }
+  async function loadSeries(card){
+   const key=card.number?.split('/')[1]?.split('-')[0];
+   if(!sets.has(key))return false;
+   if(!requests.has(key)){
+    const request=fetch('ua-card-text/'+key+'.json?v=2026121113').then(async response=>{
+     if(!response.ok)throw Error('Card text HTTP '+response.status);
+     const rows=await response.json();for(const row of rows)add(row);
+     return true;
+    }).catch(()=>{requests.delete(key);return false;});
+    requests.set(key,request);
+   }
+   return requests.get(key);
+  }
+  window.MetaLabUACardText={...oldCardText,resolve,loadSeries,available:card=>['en','ja'].filter(lang=>resolve(card,lang))};
  }
  const officialArtByNumber=new Map((jpRaw?.cards||[]).map(row=>[row[0],'https://www.unionarena-tcg.com'+row[2]]));
  for(const card of en?.cards||[])officialArtByNumber.set(card.number,card.image);
@@ -81,7 +96,7 @@
  if(!pageView||pageView==='decks'){document.querySelector('#uiLang')?.addEventListener('change',()=>{recommendedPage=1;renderDecks();if(!modal.classList.contains('hidden')&&modal.dataset.recommendedCode){const deck=window.UA_OFFICIAL_RECOMMENDED?.records.find(d=>d.deckCode===modal.dataset.recommendedCode);if(deck){document.querySelector('#uaDeckMeta').textContent=recommendedCopy().badge+' · '+(recommendedCopy().region[deck.region]||deck.region)+' · '+deck.colour;document.querySelector('#uaDeckEvent').textContent=recommendedCopy().notEvent+' · '+recommendedDates(deck);}}});}
  const cardDialog=el('dialog',null,'ua-card-dialog'),dialogClose=button('关闭 ×',()=>cardDialog.close(),'ua-card-dialog-close'),dialogContent=el('div');cardDialog.append(dialogClose,dialogContent);document.body.append(cardDialog);cardDialog.addEventListener('click',e=>{if(e.target===cardDialog)cardDialog.close();});
  let cardRequest=0,preferredTextLanguage='';cardDialog.addEventListener('close',()=>{cardRequest++;});
- function openCard(card){
+ function openCard(card,loaded=false){
   const token=++cardRequest,api=window.MetaLabUACardText,available=api?.available(card)||[],artLanguage=api?.artLanguage(card)||(/\/jp\//.test(card.image||'')?'ja':/\/na\//.test(card.image||'')?'en':''),languageName=language=>language==='ja'?'日文':language==='en'?'英文':'未标注';
   const text=el('div',null,'ua-card-copy'),art=el('div',null,'ua-card-art'),img=el('img'),imageStatus=el('p',null,'ua-card-image-status');img.alt=card.name||card.number;img.loading='eager';attachPrint(img,card,()=>{if(token!==cardRequest)return;img.hidden=true;imageStatus.textContent='卡图暂时无法载入，仍可阅读下方原文。';});art.append(img,el('small','卡图：'+languageName(artLanguage)),imageStatus);
   text.append(el('small',card.number),el('h2',card.name),el('p',(card.series||'')+' · '+(card.set||'')));
@@ -100,6 +115,7 @@
   }
   switcher.onchange=()=>{if(token!==cardRequest)return;preferredTextLanguage=switcher.value;renderText();};renderText();
   const original=el('a','查看原卡官方来源 ↗');original.href=card.source;original.target='_blank';original.rel='noopener';text.append(original);dialogContent.replaceChildren(art,text);if(!cardDialog.open)cardDialog.showModal();
+  if(!loaded&&available.length<2)api?.loadSeries?.(card).then(ok=>{if(ok&&token===cardRequest&&cardDialog.open)openCard(card,true);});
  }
  const panel=el('div',null,'ua-local-library');panel.append(el('h2','站内卡牌图鉴'));const intro=el('p');panel.append(intro);const keyword=el('input');keyword.type='search';keyword.placeholder='输入卡名 / 卡号，例如 ニコ、BLC-4-025';keyword.setAttribute('aria-label','搜索站内 UA 卡牌');
  const controls=el('div',null,'usage-controls'),region=select('卡牌地区'),series=select('作品'),set=select('系列'),color=select('颜色'),type=select('类型'),rarity=select('稀有度');
