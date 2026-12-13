@@ -112,7 +112,7 @@ function open(game, rows, save) {
   selected=clean(rows); commit=save; resetFilters(); needFacets=true;
   if(workerGame!==game || !worker) {
     worker?.terminate(); workerGame=game;
-    worker=new Worker('battle-deck-catalog.js?v=2026121001');
+    worker=new Worker('battle-deck-catalog.js?v=2026121401');
     worker.onmessage=({data})=>{
       if(data.seq!==seq)return;
       const results=$('builtResults');results.replaceChildren();
@@ -128,7 +128,14 @@ function open(game, rows, save) {
         }
         needFacets=false;
       }
-      for(const c of data.rows){const wrap=element('div');wrap.className='deck-pick';const b=button('',()=>change(c,1));b.ariaLabel=uiText('加入 ')+c.name+' '+c.code;b.append(tile(c));wrap.append(b);
+      if(data.rows.some(x=>x.translation)&&document.documentElement.lang.startsWith('zh')){
+        const by=element('a','路基亞 · rugiacreation.com');by.href='https://rugiacreation.com/ua/search?Name=HK';by.target='_blank';by.rel='noopener';
+        $('builtStatus').append(' · ',by);
+      }
+      for(const {translation,...c} of data.rows){
+        const locale=document.documentElement.lang;
+        const translated=translation&&locale.startsWith('zh')?(locale==='zh-Hant'||locale==='zh'?translation[0]:translation[1]||translation[0]):null;
+        const wrap=element('div');wrap.className='deck-pick';const b=button('',()=>change(c,1));b.ariaLabel=uiText('加入 ')+c.name+' '+c.code;b.append(tile(translated?{...c,name:translated}:c));if(translated)b.ariaLabel=uiText('加入 ')+translated+' '+c.code;wrap.append(b);
         if(c.versions>1&&!family){
           const variants=button(uiText('选版本 · ')+c.versions,()=>{resetFilters();family=c.family;$('deckFamily').hidden=false;search();});
           wrap.append(variants);
@@ -153,7 +160,7 @@ $('builtCancel').onclick=()=>$('builtDialog').close();
 $('builtApply').onclick=()=>{commit(clean(selected));$('builtDialog').close();};
 async function restoreTypes(game,rows) {
   if(!game || !rows?.some(c=>!c.type)) return rows;
-  const index=new Worker('battle-deck-catalog.js?v=2026121001');
+  const index=new Worker('battle-deck-catalog.js?v=2026121401');
   try{
     const metadata=await new Promise((resolve,reject)=>{
       const timeout=setTimeout(()=>reject(Error(uiText('图鉴读取超时，请重试'))),15000);

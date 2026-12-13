@@ -15,3 +15,5 @@
 .event-deck-card>img,#uaDeckImage{object-fit:contain}
 .event-deck-card:has(>img[hidden]) .event-deck-copy{grid-column:1/-1}
 .ua-list-card img[hidden]+small{display:grid;place-items:center;aspect-ratio:5/7;background:#181b24;color:#e6dce0;border:1px solid #393d4b;border-radius:5px}
+
+.ua-card-effect-panel .ua-card-rules{white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}.ua-text-source{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.ua-card-copy,.ua-card-facts dd,.ua-card-text-language select{min-width:0;max-width:100%;overflow-wrap:anywhere}.ua-list-card b{overflow-wrap:anywhere}.ua-card-effect-panel .ua-text-source{display:inline-block;margin-bottom:8px;font-size:.88rem}

@@ -26,9 +26,11 @@ function indexGame(game) {
   function add(id, name, code, image, aliases = [], meta = {}) {
     if (!id || !name || !image) return;
     const prev=index.get(id);
+    const cnKey=game==='unionarena'?id.replace(/_p\d+$/i,''):null;
+    const translation=cnKey&&self.UA_ZH?.labels[self.UA_ZH.bridge[cnKey]||cnKey];
     const rawType=meta.type || prev?.type || '未分类';
     const type=types[normalize(rawType)] || String(rawType);
-    index.set(id, {id, name:name.trim(), code, image, type, set:String(meta.set || prev?.set || ''),family:meta.family || id,edition:meta.edition || '',alt:Boolean(meta.alt), search:normalize([id,name,code,...aliases].join(' '))});
+    index.set(id, {id,...(translation?{translation}:{}), name:name.trim(), code, image, type, set:String(meta.set || prev?.set || ''),family:meta.family || id,edition:meta.edition || '',alt:Boolean(meta.alt), search:normalize([id,name,code,...aliases].join(' '))});
   }
   if (game === 'ptcg') {
     for (const c of PTCG_OFFICIAL_DETAILS.cards) add(c.id,c.name,c.code || c.id,c.image,[c.printedNo,c.set?.name],{type:pokemonType(c),set:c.set?.name});
@@ -46,8 +48,13 @@ function indexGame(game) {
   } else if (game === 'gcg') {
     for (const c of GCG_DATA.cards) add(c.code,c.name,c.code,/^https:\/\//.test(c.image)?c.image:'https://img.egmanevents.com/gundam/'+encodeURIComponent(c.image),[c.name_ja],{type:c.category,set:c.code.split('-')[0]});
   } else if (game === 'unionarena') {
-    for (const c of UNION_ARENA_CATALOG.cards) add(c.number,c.name,c.number,c.image,[c.series],{type:c.types?.[0],set:c.set,family:c.number.replace(/_p\d+$/i,''),alt:/_p\d+$/i.test(c.number),edition:c.number.match(/_p(\d+)$/i)?.[1]});
-    for (const [id,name,path,series,set,,cardTypes] of UNION_ARENA_CATALOG_JP.cards) add(id,name,id,UNION_ARENA_CATALOG_JP.localImages?.[id] || new URL(path,'https://www.unionarena-tcg.com').href,[UNION_ARENA_CATALOG_JP.titles[series]],{set,type:cardTypes?.[0],family:id.replace(/_p\d+$/i,''),alt:/_p\d+$/i.test(id),edition:id.match(/_p(\d+)$/i)?.[1]});
+    try { importScripts('ua-zh/names.js?v=2026121401'); } catch { /* Base catalog remains usable offline. */ }
+    function aliasesFor(id){
+      const n=id.replace(/_p\d+$/i,''), zh=self.UA_ZH, k=zh?.bridge[n]||n;
+      return [...(zh?.labels[k]||[]),...(zh?.series[k.split('/').at(-1).split('-')[0]]||[])];
+    }
+    for (const c of UNION_ARENA_CATALOG.cards) add(c.number,c.name,c.number,c.image,[c.series,...aliasesFor(c.number)],{type:c.types?.[0],set:c.set,family:c.number.replace(/_p\d+$/i,''),alt:/_p\d+$/i.test(c.number),edition:c.number.match(/_p(\d+)$/i)?.[1]});
+    for (const [id,name,path,series,set,,cardTypes] of UNION_ARENA_CATALOG_JP.cards) add(id,name,id,UNION_ARENA_CATALOG_JP.localImages?.[id] || new URL(path,'https://www.unionarena-tcg.com').href,[UNION_ARENA_CATALOG_JP.titles[series],...aliasesFor(id)],{set,type:cardTypes?.[0],family:id.replace(/_p\d+$/i,''),alt:/_p\d+$/i.test(id),edition:id.match(/_p(\d+)$/i)?.[1]});
   } else if (game === 'riftbound') {
     for (const c of RIFTBOUND_CARDS) add(c.id,c.l?.['zh-cn']?.[0] || c.name,c.code,c.image,[c.name,c.subtitle,...Object.values(c.l||{}).map(v=>v[0])],{set:c.set?.[0],type:c.type==='Unit'&&c.super?.includes('Champion')?'英雄单位':c.type,family:JSON.stringify([c.name,c.subtitle,c.type,c.text,c.energy,c.might]),alt:c.rarity==='Showcase',edition:c.rarity});
   } else {

@@ -19,6 +19,55 @@ const personalRecordsUrl='battle-records.html?game='+encodeURIComponent(gameId);
 if(primaryNav){const personalNav=document.createElement('a');personalNav.href=personalRecordsUrl;personalNav.target='_top';personalNav.dataset.personalRecordsLabel='';primaryNav.append(personalNav);}
 const personalGrid=view==='overview'?document.querySelector('.ml-topic-grid'):null;if(personalGrid){const a=document.createElement('a');a.className='ml-topic-card';a.href=personalRecordsUrl;a.target='_top';a.innerHTML='<span class="ml-topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4H4v17h16V4h-3M8 2h8v5H8zM8 11h8M8 15h5"/></svg></span><span class="ml-topic-copy"><strong data-personal-records-label></strong><small data-personal-records-desc></small></span>';personalGrid.append(a);}
 
+// The builder and the store rankings are external to the generated section map.
+const toolCopy={
+ 'zh-cn':{
+  builder:['制作卡表','搜卡、调整张数，下载自己的卡表图。'],
+  rankings:['玩家排行榜','查看本季胜率、胜负平与历季名次。'],
+  beyRankings:['玩家排行榜','查看陀螺得分榜和胜场榜。']
+ },
+ zh:{
+  builder:['製作牌組','搜尋卡牌、調整張數，下載牌組圖片。'],
+  rankings:['玩家排行榜','查看本季勝率、勝負和與歷季名次。'],
+  beyRankings:['玩家排行榜','查看陀螺得分榜與勝場榜。']
+ },
+ en:{
+  builder:['Deck builder','Find cards, adjust quantities and download your deck image.'],
+  rankings:['Player rankings','See win rates, wins, losses, draws and past standings.'],
+  beyRankings:['Player rankings','Compare players by total points or wins.']
+ },
+ ja:{
+  builder:['デッキ作成','カードを検索し、枚数を調整してデッキ画像を保存。'],
+  rankings:['プレイヤーランキング','今季の勝率・勝敗・引き分けと過去の順位を確認。'],
+  beyRankings:['プレイヤーランキング','獲得ポイントと勝利数のランキングを確認。']
+ }
+};
+if(personalGrid){
+ const cards=[...personalGrid.querySelectorAll('a.ml-topic-card[href]')];
+ const builder=cards.find(a=>a.pathname.endsWith('/deck-builder.html'));
+ let rankings=cards.find(a=>a.hostname==='register.cardcountrymetalab.run.place'&&a.pathname==='/rankings');
+ if(!rankings&&gameId==='beyblade'){
+  rankings=document.createElement('a');
+  rankings.className='ml-topic-card';
+  rankings.href='https://register.cardcountrymetalab.run.place/rankings?game=beyblade';
+  rankings.innerHTML='<span class="ml-topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7"/></svg></span><span class="ml-topic-copy"><strong></strong><small></small></span><span class="ml-arrow" aria-hidden="true">→</span>';
+  const assembly=cards.find(a=>a.pathname.endsWith('/beyblade-builder.html'));
+  if(assembly)assembly.after(rankings);else personalGrid.append(rankings);
+ }
+ const tools=[[builder,'builder'],[rankings,gameId==='beyblade'?'beyRankings':'rankings']];
+ document.addEventListener('metalab:section-language',event=>{
+  const lang=Object.hasOwn(toolCopy,event.detail?.language)?event.detail.language:pick();
+  for(const [card,key] of tools){
+   if(!card)continue;
+   const [title,desc]=toolCopy[lang][key];
+   card.querySelector('.ml-topic-copy strong').textContent=title;
+   card.querySelector('.ml-topic-copy small').textContent=desc;
+   const url=new URL(card.href);
+   url.searchParams.set('lang',lang);
+   card.href=url.href;
+  }
+ });
+}
 const registrationUrl='events.html?game='+encodeURIComponent(gameId);
 const registrationCopy={'zh-cn':['活动报名','店家活动报名','查看活动详情并填写报名表。'],zh:['活動報名','店家活動報名','查看活動詳情並填寫報名表。'],ja:['イベント申込','店舗イベント参加申込','イベント詳細を確認して、参加フォームへ。'],en:['Event signup','Store event registration','View event details and open the registration form.']};
 if(primaryNav&&!primaryNav.querySelector('[data-event-registration-nav]')){const a=document.createElement('a');a.href=registrationUrl;a.target='_top';a.dataset.eventRegistrationNav='';primaryNav.append(a);}
@@ -31,7 +80,23 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&primaryNav?
 window.matchMedia?.('(min-width:1181px)').addEventListener?.('change',event=>{if(event.matches)menuState(false);});
 function update(){const lang=pick(),W=M.words[lang],C=copy(view,lang);if(menuButton)menuButton.setAttribute('aria-label',chromeWords[lang][primaryNav.classList.contains('open')?1:0]);primaryNav?.setAttribute('aria-label',W.choose);select?.setAttribute?.('aria-label',W.choose);document.querySelector('[data-game-picker]')?.setAttribute?.('aria-label',W.switch);for(const node of document.querySelectorAll('[data-section-topic]')){const text=copy(node.dataset.sectionTopic,lang);node.textContent=text[Number(node.dataset.sectionCopy||0)];}for(const node of document.querySelectorAll('[data-section-word]'))node.textContent=W[node.dataset.sectionWord];for(const node of document.querySelectorAll('[data-game-home]'))node.textContent=G.code;const title=`${C[0]} · ${G.name} — META LAB`;if(document.title!==title)document.title=title;for(const element of document.querySelectorAll('[data-section-language]'))element.setAttribute('aria-label',W.language);if(view==='overview'){html.lang=lang==='zh'?'zh-Hant':lang==='zh-cn'?'zh-Hans':lang;try{localStorage.setItem('metalab-section-language',lang);}catch{}}for(const link of document.querySelectorAll('[data-admin-link]'))link.textContent=adminLabels[lang];for(const link of document.querySelectorAll('[data-updates-link]'))link.textContent=updateLabels[lang];for(const node of document.querySelectorAll('[data-personal-records-label]'))node.textContent=personalRecordsCopy[lang][0];for(const node of document.querySelectorAll('[data-personal-records-desc]'))node.textContent=personalRecordsCopy[lang][1];for(const node of document.querySelectorAll('[data-event-registration-nav]')){node.textContent=registrationCopy[lang][0];node.href=registrationUrl+'&lang='+encodeURIComponent(lang);}for(const node of document.querySelectorAll('[data-event-registration-title]'))node.textContent=registrationCopy[lang][1];for(const node of document.querySelectorAll('[data-event-registration-card]'))node.href=registrationUrl+'&lang='+encodeURIComponent(lang);for(const node of document.querySelectorAll('[data-event-registration-desc]'))node.textContent=registrationCopy[lang][2];document.dispatchEvent(new CustomEvent('metalab:section-language',{detail:{language:lang}}));}
 const languageSelect=document.getElementById('uiLang')||document.getElementById('homeLang');
-try{const requested=new URLSearchParams(location.search).get('lang');const saved=M.words[requested]?requested:localStorage.getItem('metalab-section-language');if(languageSelect&&M.words[saved]&&languageSelect.value!==saved){languageSelect.value=saved;if(!['overview','news'].includes(view))languageSelect.dispatchEvent(new Event('change',{bubbles:true}));}}catch{}
+function initialLanguage(){
+ const requested=new URLSearchParams(location.search).get('lang');
+ if(Object.hasOwn(M.words,requested))return requested;
+ try{return ['metalab-section-language','metalab-home-language'].map(key=>localStorage.getItem(key)).find(key=>Object.hasOwn(M.words,key));}catch{return null}
+}
+const saved=initialLanguage();
+if(languageSelect&&saved&&languageSelect.value!==saved){
+ languageSelect.value=saved;
+ if(!['overview','news'].includes(view))languageSelect.dispatchEvent(new Event('change',{bubbles:true}));
+}
+if(personalGrid)languageSelect?.addEventListener('change',()=>{
+ const url=new URL(location.href);
+ if(url.searchParams.has('lang')){
+  url.searchParams.set('lang',languageSelect.value);
+  history.replaceState(history.state,'',url);
+ }
+});
 if(['overview','news'].includes(view)&&languageSelect)html.lang=languageSelect.value==='zh'?'zh-Hant':languageSelect.value==='zh-cn'?'zh-Hans':languageSelect.value;
 languageSelect?.addEventListener('change',()=>{try{localStorage.setItem('metalab-section-language',languageSelect.value);}catch{}if(['overview','news'].includes(view))html.lang=languageSelect.value==='zh'?'zh-Hant':languageSelect.value==='zh-cn'?'zh-Hans':languageSelect.value;queueMicrotask(update);});update();
 new MutationObserver(()=>{const lang=pick(),title=`${copy(view,lang)[0]} · ${G.name} — META LAB`;if(document.title!==title)document.title=title;}).observe(document.querySelector('title'),{childList:true,subtree:true,characterData:true});
