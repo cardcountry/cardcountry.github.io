@@ -11,6 +11,12 @@ const cards=parsePtcgOfficialRecipe(recipe,{url});
 const detailHtml=(stage='たね')=>`<h1>ピカチュウ</h1><img src="/assets/images/card_images/large/TEST/010000_P_TEST.jpg"><div class="subtext">001/100</div><div class="RightBox-inner">${stage}<br>HP<br>60<br>ワザ<br>テスト 20</section>`;
 const detail=parsePtcgOfficialDetail(detailHtml(),cards[0],{checkedOn:'2026-11-25'}).detail;
 const city=`<h1>【シティリーグ】2026年11月15日優勝・入賞デッキまとめ</h1><script>{"datePublished":"2026-11-16T02:00:00+0900"}</script><h3>ドラパルトex</h3><summary>準優勝</summary><p class="wp-block-paragraph">東京 / 店：64名<br>テストさん</p><a href="${url}">デッキ</a>`;
+test('Short energy IDs still require a positive ID and identical picture number',()=>{
+ const short=recipe.replaceAll('10001','2');
+ assert.equal(parsePtcgOfficialRecipe(short,{url})[1].officialCardId,'2');
+ assert.throws(()=>parsePtcgOfficialRecipe(short.replace('02_E_TEST','03_E_TEST'),{url}),/identity-mismatch/);
+ assert.throws(()=>parsePtcgOfficialRecipe(short.replace('2_56_1','0_56_1'),{url}),/count-token/);
+});
 test('Official 60-card recipe requires real IDs, exact image identity and valid total',()=>{assert.equal(cards.reduce((n,c)=>n+c.qty,0),60);assert.equal(cards[0].officialCardId,'10000');assert.throws(()=>parsePtcgOfficialRecipe(recipe.replace('10000_4_1','10000_3_1'),{url}),/total-not-60/);assert.throws(()=>parsePtcgOfficialRecipe(recipe.replace('010000_P_','010999_P_'),{url}),/identity-mismatch/);assert.throws(()=>parsePtcgOfficialRecipe(recipe.replace('10000_4_1','10000_4_2'),{url}),/count-token/);});
 test('Untrusted official markup and wrong source hosts are rejected',()=>{assert.throws(()=>parsePtcgOfficialRecipe(recipe,{url:url.replace('www.pokemon-card.com','example.com')}),/unapproved/);assert.throws(()=>parsePtcgOfficialRecipe(recipe.replace("Alt[10000]='ピカチュウ'","Alt[10000]='&lt;img src=x&gt;'"),{url}),/markup/);});
 test('Effect details require exact printed identity and never guess missing effects',()=>{assert.equal(parsePtcgOfficialDetail(detailHtml('1 進化'),cards[0],{checkedOn:'2026-11-25'}).kind,'stage1');assert.equal(parsePtcgOfficialDetail(detailHtml('2 進化'),cards[0],{checkedOn:'2026-11-25'}).kind,'stage2');assert.throws(()=>parsePtcgOfficialDetail(detailHtml().replace('<h1>ピカチュウ','<h1>ニャース'),cards[0]),/name-mismatch/);assert.throws(()=>parsePtcgOfficialDetail('<h1>ピカチュウ</h1><img src="/assets/images/card_images/large/TEST/010000_P_TEST.jpg">',cards[0]),/effect/);assert.throws(()=>parsePtcgOfficialDetail(detailHtml('未知の段階'),cards[0]),/unverified-card-kind/);});

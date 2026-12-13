@@ -18946,6 +18946,135 @@
         "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
       },
       "deckFingerprint": "69bc9b80d4e384fa6eb14aa087a807c4a6e0e7794b215242eaa55b177d310d9b"
+    },
+    {
+      "id": "opcg-auto-7ec67831335e4decf617166d",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Buggy&date=11/29/2026&cn=JP&au=Abee&pl=1st%20(12-2)&tn=FS%20EX+Regional&hs=BCGFest&dg=1nOP09-042a4nOP09-056a2nOP18-047a1nOP18-051a3nOP18-053a2nST25-002a4nST25-004a4nST25-005a4nOP16-056a4nOP09-048a3nOP16-051a4nST25-003a4nEB05-021a4nOP09-051a3nOP18-059a4nOP09-057&cs=211",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-11-29",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "Blue Buggy",
+      "player": "Abee",
+      "placement": "1st (12-2)",
+      "event": "FS EX+Regional",
+      "host": "BCGFest",
+      "leader": "OP09-042",
+      "color": "Blue",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "Blue Buggy"
+      ],
+      "cards": [
+        {
+          "code": "OP09-056",
+          "qty": 4,
+          "name": "Mr.3(Galdino)",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-047",
+          "qty": 2,
+          "name": "Mr.1(Daz.Bonez)",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-051",
+          "qty": 1,
+          "name": "Mr.4 & Miss.MerryChristmas",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-053",
+          "qty": 3,
+          "name": "Mr.7 & Miss.Father'sDay",
+          "category": "Character"
+        },
+        {
+          "code": "ST25-002",
+          "qty": 2,
+          "name": "Cabaji",
+          "category": "Character"
+        },
+        {
+          "code": "ST25-004",
+          "qty": 4,
+          "name": "Buggy",
+          "category": "Character"
+        },
+        {
+          "code": "ST25-005",
+          "qty": 4,
+          "name": "Mohji",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-056",
+          "qty": 4,
+          "name": "Mr.3(Galdino)",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-048",
+          "qty": 4,
+          "name": "Dracule Mihawk",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-051",
+          "qty": 3,
+          "name": "Mohji & Cabaji",
+          "category": "Character"
+        },
+        {
+          "code": "ST25-003",
+          "qty": 4,
+          "name": "Crocodile & Mihawk",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-021",
+          "qty": 4,
+          "name": "Alvida",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-051",
+          "qty": 4,
+          "name": "Buggy",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-059",
+          "qty": 3,
+          "name": "I Pray For Your Success.",
+          "category": "Event"
+        },
+        {
+          "code": "OP09-057",
+          "qty": 4,
+          "name": "Cross Guild",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-13",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "dc3ecb7c591c707228610b3657d10da894f9573b95b80dae0f6deb54e4106671",
+        "checkedOn": "2026-12-13",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "e69e215d1d0a722d41286a53afc140c0eea31cfaeaf2eeebac6eb5a8d723ed7a"
     }
   ]
 }

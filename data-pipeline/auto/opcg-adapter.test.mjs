@@ -4,6 +4,14 @@ const base=load(),cards=base.window.OPCG_CARDS,oldLists=Object.values(base.windo
 const results=[],test=(name,fn)=>{try{fn();results.push({name,passed:true});}catch(e){results.push({name,passed:false,error:e.message});}},sha=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');const parsed=parseOpcgTopdecksIndex(html,opts),candidate=parsed.candidates.find(x=>x.player==='Ry'),row=verifyOpcgDetail(candidate,detail,{knownCards:cards});
 test('Authentic scoped fixture identifies one omitted historical Japanese list without duplicating manual results',()=>{assert.equal(parsed.candidates.length,1);assert.equal(candidate.date,'2026-11-11');assert.equal(candidate.formatKey,'EB05JP');assert.equal(candidate.printLanguage,'Unspecified');assert.equal(candidate.publishedOn,null);assert(parsed.duplicates.length>=2);});
 test('Linked detail must exactly match leader, fifty main cards and stated source result fields',()=>{assert.equal(row.cards.reduce((n,c)=>n+c.qty,0),50);assert.equal(row.player,'Ry');assert.equal(row.placement,'1st Place');assert.equal(row.cards.find(c=>c.code==='OP16-042').qty,8);assert.deepEqual(row.copyLimitException.cardCodes,['OP16-042']);assert(row.detailEvidence.htmlSha256);});
+test('Tournament labels preserve literal plus only when present in the index URL',()=>{
+ const plus=html.replace('au=Ry&amp;pl=1st Place&amp;tn=EGB','au=Ry&amp;pl=1st Place&amp;tn=FS EX+Regional')
+  .replace('>Ry</td><td class="column-9">1st Place</td><td class="column-10">EGB<','>Ry</td><td class="column-9">1st Place</td><td class="column-10">FS EX+Regional<');
+ const parsed=parseOpcgTopdecksIndex(plus,opts);
+ assert.equal(parsed.candidates.find(x=>x.player==='Ry')?.event,'FS EX+Regional');
+ const different=plus.replace('tn=FS EX+Regional','tn=FS EX Regional');
+ assert(parseOpcgTopdecksIndex(different,opts).pending.some(x=>x.player==='Ry'&&x.reason.includes('metadata-mismatch:tn')));
+});
 test('Similar author prefix is not accepted as the stated player',()=>{assert.throws(()=>verifyOpcgDetail(candidate,detail.replace('Author: Ry<br>','Author: Ry2<br>'),{knownCards:cards}),/metadata-mismatch:au/);});
 test('Changed card grid count is rejected rather than guessing a missing card',()=>{assert.throws(()=>verifyOpcgDetail(candidate,detail.replace(/x4\s*<\/figcaption>/,'x3</figcaption>'),{knownCards:cards}),/grid-does-not-match/);});
 test('Future events and changed source schema never enter approved cards',()=>{const p=parseOpcgTopdecksIndex(html.replaceAll('11/11/2026','11/30/2026'),opts);assert(!p.candidates.some(r=>r.player==='Ry'));assert(p.pending.some(r=>r.player==='Ry'&&r.reason.includes('future-event-date')));assert.throws(()=>parseOpcgTopdecksIndex('<html>No table</html>',opts),/schema-changed/);});

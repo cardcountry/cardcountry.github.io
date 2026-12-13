@@ -31,3 +31,6 @@ body>footer{min-height:125px;padding:28px 4vw;display:grid;grid-template-columns
 @media(max-width:1100px){.smart-result{grid-template-columns:76px minmax(0,1fr) 110px}.smart-actual{grid-column:1/-1}}
 @media(max-width:760px){.smart-result{grid-template-columns:62px minmax(0,1fr) 82px}.smart-result-art{width:54px;height:54px}.smart-result-art+div>b{font-size:14px}}
 @media(max-width:420px){.smart-result{grid-template-columns:54px minmax(0,1fr) 72px}.smart-result-art{width:48px;height:48px}.smart-result>strong{padding:0 7px}.smart-result>strong b{font-size:21px}}
+
+/* Rotating decorative rings must not expand the mobile page width. */
+.assembly-stage{min-width:0;overflow:clip}

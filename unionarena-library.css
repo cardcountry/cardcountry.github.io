@@ -10,3 +10,8 @@
 #uaOfficialRecommended .event-deck-copy p{overflow-wrap:anywhere}
 #uaOfficialRecommended .ua-recommended-empty{grid-column:1/-1;margin:.5rem 0}
 @media(max-width:640px){#uaOfficialRecommended{margin-top:1.5rem;padding-top:1.25rem}#uaOfficialRecommended .event-deck-grid{grid-template-columns:minmax(0,1fr)}}
+
+.ua-list-card img[hidden],.ua-card-art img[hidden],.event-deck-card>img[hidden]{display:none}
+.event-deck-card>img,#uaDeckImage{object-fit:contain}
+.event-deck-card:has(>img[hidden]) .event-deck-copy{grid-column:1/-1}
+.ua-list-card img[hidden]+small{display:grid;place-items:center;aspect-ratio:5/7;background:#181b24;color:#e6dce0;border:1px solid #393d4b;border-radius:5px}
