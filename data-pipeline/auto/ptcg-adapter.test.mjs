@@ -32,3 +32,19 @@ test('Existing groups receive aliases once without replacing metadata or lists',
 test('Feed aliases retain the original checked date',()=>{const row={...parsePtcgCity(city,{url:cityUrl,today:'2026-11-25'}).rows[0],checked:'2026-11-24',searchAliases:['Beedrill','大針蜂','大针蜂','スピアー']},feed=toPtcgFeedItems([row],{source:{language:'ja'}})[0];assert.equal(feed.verifiedOn,'2026-11-24');assert.equal(feed.sourceLanguage,'ja');assert.deepEqual(feed.aliases,row.searchAliases);assert.equal(feed.printEdition,'unknown');});
 
 test('Baseline includes community-dependent visual lists without running the app',()=>{const temp=fs.mkdtempSync(path.join(os.tmpdir(),'metalab-ptcg-test-'));try{fs.writeFileSync(path.join(temp,'decks-data.js'),'const decklists=[{key:"old",name:"old",lists:[{listId:"baseline"}]}];');fs.writeFileSync(path.join(temp,'app.js'),'const communityEvents=[{name:"source"}];\n/* META LAB application */\nthrow Error("DOM application must not run");');fs.writeFileSync(path.join(temp,'ptcg-visual-data.js'),'if(typeof communityEvents!=="undefined")decklists[0].lists.push({listId:"visual"});');assert.deepEqual(Array.from(loadPtcgBaseline(temp).decks,row=>row.listId),['baseline','visual']);fs.writeFileSync(path.join(temp,'app.js'),'throw Error("unsafe unbounded script");');assert.throws(()=>loadPtcgBaseline(temp),/community-data-boundary/);}finally{const root=path.resolve(os.tmpdir()),target=path.resolve(temp);if(target.startsWith(root+path.sep)&&path.basename(target).startsWith('metalab-ptcg-test-'))fs.rmSync(target,{recursive:true,force:true});}});
+
+test('A local print is reusable only when the original recipe, ID, name and official detail match',async t=>{
+  const site=fs.mkdtempSync(path.join(os.tmpdir(),'metalab-mirror-'));
+  t.after(()=>fs.rmSync(site,{recursive:true,force:true}));
+  fs.writeFileSync(path.join(site,'decks-data.js'),'const decklists=[];');
+  const mirror={...detail,image:'ptcg-card-images/JP-10000.jpg',sourceImageUrl:cards[0].image};
+  const energy={id:'JP-10001',image:cards[1].image,effect:'基本雷エネルギー',sourceUrl:'https://www.pokemon-card.com/card-search/details.php/card/10001'};
+  const collect=override=>collectPtcgDelta({site,body:{text:'<a href="'+cityUrl+'">'},now:new Date('2026-12-01T00:00Z'),
+    existingDecks:[{id:'fixture',details:[{...mirror,...override},energy]}],
+    fetchPage:async link=>({text:link===cityUrl?city:recipe})});
+  const valid=await collect({});assert.equal(valid.decks[0]?.cards[0].image,mirror.image);
+  for(const invalid of [{sourceImageUrl:null},{sourceImageUrl:energy.image},{sourceUrl:energy.sourceUrl},{image:'ptcg-card-images/JP-10001.jpg'},{name:'ニャース'},{physicalOfficial:false}]){
+    const result=await collect(invalid);assert.equal(result.decks.length,0);
+    assert(result.pending.some(p=>p.reason==='existing-official-id-image-conflict'));
+  }
+});

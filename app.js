@@ -476,7 +476,7 @@ const mainMatchupLocales={
       renderDeckComposition({categories:[{name:'',cards:recipe.cards}]},'sourceComposition');
       const back=`<button class="back-to-choices source-back">${uiLang==='en'?`← Back to ${recipes.length} lists`:uiLang==='ja'?`← 同タイプ${recipes.length}件へ戻る`:uiLang==='zh'?`← 返回 ${recipes.length} 份同類型牌組`:`← 返回 ${recipes.length} 份同类型卡表`}</button>`;
       const names=`<div class="recipe-grid">${recipe.cards.map(card=>`<div class="recipe-card"><b>${card.qty}</b><span>${card.name}<small>${card.code}</small></span></div>`).join('')}</div>`;
-      const images=`<div class="deck-image-grid">${recipe.cards.map(card=>{const official=/^https:\/\/(www\.pokemon-card\.com\/assets\/images\/card_images\/large\/|asia\.pokemon-card\.com\/tw\/card-img\/)/.test(String(card.image||''));return `<div class="deck-image-card"><button type="button" class="deck-effect-trigger" data-effect-name="${encodeURIComponent(card.name)}" data-effect-code="${encodeURIComponent(card.code||'')}" aria-label="查看 ${card.name} 卡片效果"><img ${official?`src="${card.image}" class="official-card-image"`:`data-card-name="${encodeURIComponent(card.name)}" data-card-code="${encodeURIComponent(card.code||'')}"`} alt="${card.name} physical TCG card" loading="lazy"></button><b>${card.qty}</b><span>${card.name}</span><small>${card.code||''}</small></div>`}).join('')}</div>`;
+      const images=`<div class="deck-image-grid">${recipe.cards.map(card=>{const official=officialDeckImage(card);return `<div class="deck-image-card"><button type="button" class="deck-effect-trigger" data-effect-name="${encodeURIComponent(card.name)}" data-effect-code="${encodeURIComponent(card.code||'')}" aria-label="查看 ${card.name} 卡片效果"><img ${official?`src="${card.image}" class="official-card-image"`:`data-card-name="${encodeURIComponent(card.name)}" data-card-code="${encodeURIComponent(card.code||'')}"`} alt="${card.name} physical TCG card" loading="lazy"></button><b>${card.qty}</b><span>${card.name}</span><small>${card.code||''}</small></div>`}).join('')}</div>`;
       $('#sourceDeckChoices').innerHTML=back+(sourceViewMode==='image'?images:names);
       $('#sourceDeckChoices .source-back').addEventListener('click',()=>openSourceDeck(currentSourceIndex));
       if(sourceViewMode==='image'){hydrateRecipeImages();bindDeckEffectTriggers('#sourceDeckChoices')}
@@ -509,6 +509,18 @@ const mainMatchupLocales={
       $$('#rogueDeckGrid [data-source-index]').forEach(el=>el.addEventListener('click',()=>openSourceDeck(Number(el.dataset.sourceIndex))));
     }
     const DECK_SEARCH_PAGE_SIZE=30;
+    const deckSearchFields=new WeakMap();
+    function listSearchFields(list){
+      // Published lists are immutable. Attach aliases only to their own variant.
+      let entry=deckSearchFields.get(list);
+      if(!entry||entry.categories!==list.categories||entry.aliases!==list.searchAliases){
+        const names=list.categories.flatMap(c=>c.cards.map(card=>card.name)).join(' ');
+        const aliases=Array.isArray(list.searchAliases)?list.searchAliases.join(' '):'';
+        entry={categories:list.categories,aliases:list.searchAliases,names:names.toLowerCase(),terms:aliases.toLowerCase()};
+        deckSearchFields.set(list,entry);
+      }
+      return entry;
+    }
     let deckSearchQuery='',deckSearchLimit=DECK_SEARCH_PAGE_SIZE;
     function deckSearchEventDate(value){
       const match=String(value||'').trim().match(/^(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})$/);if(!match)return'';
@@ -519,7 +531,11 @@ const mainMatchupLocales={
       query=String(query??'');const q=query.trim().toLowerCase(),results=[],external=[],community=[],xMatches=[];
       if(q!==deckSearchQuery){deckSearchQuery=q;deckSearchLimit=DECK_SEARCH_PAGE_SIZE;}
       if(!q){$('#deckSearchResults').innerHTML='';$('#deckSearchResults').classList.add('hidden');$('#metaDeckGrid').classList.remove('hidden');return}
-      decklists.forEach(deck=>standardDeckLists(deck).forEach(list=>{const cardNames=list.categories.flatMap(c=>c.cards.map(card=>card.name)).join(' ');const hay=`${deck.name} ${list.player} ${list.variant} ${list.event} ${list.region||''} ${list.language||''} ${cardNames}`.toLowerCase();if(window.MetaSearch?window.MetaSearch.matches(q,[hay]):hay.includes(q))results.push({deck,list})}));
+      decklists.forEach(deck=>standardDeckLists(deck).forEach(list=>{
+        const fields=listSearchFields(list);
+        const hay=[deck.name,list.player,list.variant,list.event,list.region,list.language,fields.names].join(' ').toLowerCase();
+        if(fields.terms.includes(q)||(window.MetaSearch?window.MetaSearch.matches(q,[hay]):hay.includes(q)))results.push({deck,list});
+      }));
       externalDeckSources.filter(isStandard).forEach(item=>{if(window.MetaSearch?window.MetaSearch.matches(q,[item.name,item.aliases,item.meta]):`${item.name} ${item.aliases} ${item.meta}`.toLowerCase().includes(q))external.push(item)});
       communityEvents.forEach(event=>event.lists.forEach(list=>{const cardNames=list.cards.map(card=>card.name).join(' '),hay=`${list.name} ${list.jpName} ${list.player} ${list.place} ${event.name} ${cardNames}`.toLowerCase();if(window.MetaSearch?window.MetaSearch.matches(q,[hay]):hay.includes(q))community.push({event,list})}));
       Object.entries(xDeckSources).forEach(([key,source])=>{const hay=`${source.deckName} ${source.handle} ${source.players.join(' ')} regional puebla twitter x`.toLowerCase();if(window.MetaSearch?window.MetaSearch.matches(q,[hay]):hay.includes(q))xMatches.push({key,source})});
@@ -598,6 +614,12 @@ const mainMatchupLocales={
     function setCardLanguageStatus(kind=''){
       let status=$('#cardLanguageStatus');if(!status){status=document.createElement('p');status.id='cardLanguageStatus';status.className='card-language-status';status.setAttribute('role','status');status.style.cssText='margin:.6rem 0 0;font-size:.8rem;line-height:1.5;color:var(--muted,#a9bbc1)';$('#modalSub')?.after(status)}
       status.textContent=kind?cardLanguageMessage(kind):'';
+    }
+    function officialDeckImage(card){
+      if(/^https:\/\/(www\.pokemon-card\.com\/assets\/images\/card_images\/large\/|asia\.pokemon-card\.com\/tw\/card-img\/)/.test(String(card.image||'')))return true;
+      if(!/^ptcg-card-images\/JP-\d+\.jpg$/.test(card.image||''))return false;
+      const print=window.PTCG_OFFICIAL_DETAILS?.cards?.find(row=>row.image===card.image);
+      return !!cachedOfficialImage(print)&&(!card.officialCardId||print.id==='JP-'+card.officialCardId);
     }
     function cachedOfficialImage(card){
       return card?.physicalOfficial&&/^JP-\d+$/.test(card.id)&&card.image===`ptcg-card-images/${card.id}.jpg`?card.image:'';
@@ -732,7 +754,7 @@ const mainMatchupLocales={
       $$('#deckViewToggle button').forEach(b=>b.classList.toggle('active',b.dataset.view===deckViewMode));
       if(deckViewMode==='image'){
         const cards=list.categories.flatMap(cat=>cat.cards.map(card=>({...card,category:cat.name})));
-        $('#deckCategories').innerHTML=`<div class="deck-image-grid">${cards.map(card=>{const official=/^https:\/\/(www\.pokemon-card\.com\/assets\/images\/card_images\/large\/|asia\.pokemon-card\.com\/tw\/card-img\/)/.test(String(card.image||'')),src=official?card.image:physicalCardImage(card),code=`${card.set||''}-${String(card.no||'').split('/')[0]}`;return `<div class="deck-image-card"><button type="button" class="deck-effect-trigger" data-effect-name="${encodeURIComponent(card.name)}" data-effect-code="${encodeURIComponent(code)}" aria-label="查看 ${card.name} 卡片效果"><img src="${src}" class="${official?'official-card-image':''}" alt="${card.name} physical Pokémon TCG card" loading="lazy"></button><b>${card.qty}</b><span>${card.name}</span><small>${card.set||''} ${card.no||''} · ${card.category}</small></div>`}).join('')}</div>`;
+        $('#deckCategories').innerHTML=`<div class="deck-image-grid">${cards.map(card=>{const official=officialDeckImage(card),src=official?card.image:physicalCardImage(card),code=`${card.set||''}-${String(card.no||'').split('/')[0]}`;return `<div class="deck-image-card"><button type="button" class="deck-effect-trigger" data-effect-name="${encodeURIComponent(card.name)}" data-effect-code="${encodeURIComponent(code)}" aria-label="查看 ${card.name} 卡片效果"><img src="${src}" class="${official?'official-card-image':''}" alt="${card.name} physical Pokémon TCG card" loading="lazy"></button><b>${card.qty}</b><span>${card.name}</span><small>${card.set||''} ${card.no||''} · ${card.category}</small></div>`}).join('')}</div>`;
         $$('#deckCategories img').forEach(img=>img.addEventListener('error',()=>{img.style.opacity='.12'}));
         bindDeckEffectTriggers('#deckCategories');
       }else $('#deckCategories').innerHTML=list.categories.map(cat=>`<section class="deck-category"><div class="category-head"><span>${cat.name.toUpperCase()}</span><b>${cat.count}</b></div>${cat.cards.map(card=>`<div class="deck-line"><span class="card-qty">${card.qty}</span><span>${card.name}</span><span class="card-set">${card.set} ${card.no}</span></div>`).join('')}</section>`).join('');

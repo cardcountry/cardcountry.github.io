@@ -27,7 +27,7 @@
     en:{title:'DECK COMPOSITION',note:'40-CARD MAIN DECK',action:'ACTION',reaction:'REACTION',unit:'UNIT',champion:'CHAMPION UNIT'},
     ja:{title:'デッキ構成',note:'メインデッキ40枚',action:'アクション',reaction:'リアクション',unit:'ユニット',champion:'チャンピオンユニット'}
   };
-  const archetypeAliases={
+  const archetypeAliases={fiora:['菲奥娜','菲歐拉','剑姬','剑姫','无双剑姬','孤高劍客','フィオラ'],
     evelynn:['伊芙琳','痛苦之拥','痛苦之擁','イブリン'],poppy:['波比','ポッピー','圣锤之毅','聖槌毅力'],diana:['黛安娜','ダイアナ','皎月女神'],ornn:['奥恩','奧恩','オーン'],lillia:['莉莉娅','莉莉亞','リリア'],khazix:['卡兹克','卡茲克','卡力斯','カジックス'],orianna:['奥莉安娜','奧莉安娜','オリアナ'],nasus:['内瑟斯','納瑟斯','ナサス'],leblanc:['乐芙兰','勒布朗','ルブラン'],jayce:['杰斯','傑西','ジェイス'],
     riven:['锐雯','銳雯','リヴェン','放逐之刃','broken blade'],kennen:['凯南','凱南','ケネン','狂暴之心'],kaisa:['卡莎','カイサ','虚空之女','虛空之女','daughter void'],rengar:['雷恩加尔','雷恩加爾','レンガー','傲之追猎者','獅子狗'],akali:['阿卡丽','阿卡麗','アカリ','离群之刺'],vex:['薇古丝','薇古絲','ヴェックス','愁云使者'],irelia:['艾瑞莉娅','艾瑞莉婭','イレリア','刀锋舞者'],azir:['阿兹尔','阿茲爾','アジール','沙漠皇帝'],body:['体魄','體魄','ボディ'],fury:['狂怒','フューリー'],calm:['平静','平靜','カーム'],chaos:['混沌','カオス'],mind:['心灵','心靈','マインド'],order:['秩序','オーダー']
   };
@@ -72,7 +72,7 @@
     for(const needle of needles){let best=0;for(const [value,weight] of weightedFields){const field=normalize(value);if(!field)continue;if(field===needle)best=Math.max(best,weight*5);else if(field.startsWith(needle))best=Math.max(best,weight*3);else if(field.includes(needle))best=Math.max(best,weight*2);else if(tokenMatches(needle,field))best=Math.max(best,weight)}if(!best)return 0;score+=best}
     return score;
   }
-  function trustedDeckSource(value){try{const u=new URL(value);return u.protocol==='https:'&&(u.hostname==='riftdecks.com'||u.hostname==='playriftbound.com'&&u.pathname==='/en-us/news/organizedplay/best-ofs-for-the-european-championship/')}catch(error){return false}}
+  function trustedDeckSource(value){try{const u=new URL(value);return u.protocol==='https:'&&(u.href==='https://runesandrift.com/qingdao-riftbound-regional-top-8-decklists/'||u.hostname==='riftdecks.com'||u.hostname==='playriftbound.com'&&u.pathname==='/en-us/news/organizedplay/best-ofs-for-the-european-championship/')}catch(error){return false}}
   function deckAttendanceValid(deck){return Number(deck.players)>0||deck.players===null&&typeof deck.playersNote==='string'&&deck.playersNote.trim()&&/^https:\/\/playriftbound\.com\//.test(deck.source||'')}
   function deckAttendanceLabel(deck){return deck.players===null?(language==='en'?'Attendance not published':language==='ja'?'参加人数未公表':'人数未公布'):`${deck.players} PLAYERS`}
   function statLabel(value,suffix=''){return typeof value==='number'&&Number.isFinite(value)?`${value}${suffix}`:'—'}
@@ -98,6 +98,8 @@
   function cardByName(name){const target=normalize(name),parts=String(name).split(',').map(value=>value.trim());return VERIFIED_CARDS.find(card=>normalize([card.name,card.subtitle].filter(Boolean).join(', '))===target)||VERIFIED_CARDS.find(card=>normalize(card.name)===target)||(parts.length>1?VERIFIED_CARDS.find(card=>card.type==='Legend'&&normalize(card.name)===normalize(parts.slice(1).join(','))&&card.tags.some(tag=>normalize(tag)===normalize(parts[0]))):null)||null}
   function archetypeImage(archetype){return localizedCard(cardById(archetype.imageId)||VERIFIED_CARDS[0]).displayImage}
   function advice(archetype,index){
+    if(archetype.key==='fiora'&&language==='ja')return index===0?'自分のユニットが強力になった時、フィオラを休息させると休息状態のルーンを1枚出せます。':'パワーが5に達するタイミングを確認しましょう。';
+    if(archetype.key==='fiora'&&language==='en')return index===0?'When one of your units becomes Mighty, exhaust Fiora to channel a rune exhausted.':'Watch for the moment your unit reaches 5 Might.';
     if(language==='en'||language==='ja')return adviceLocales[language]?.[archetype.key]?.[index]||'';
     const values=[archetype.guide,archetype.matchup.favored,archetype.matchup.unfavored,archetype.matchup.plan];
     return language==='zh'?traditionalize(values[index]):values[index];
@@ -175,7 +177,7 @@
       const card=cardForEntry(entry),local=card?localizedCard(card):null;
       return`<button class="deck-card-item" data-card-id="${card?.id||''}"><div class="qty-badge" data-qty="${entry.count}">${local?.displayImage?`<img src="${local.displayImage}" alt="${escapeHtml(local.displayName)}" loading="lazy">`:'<span class="no-art">NO ART</span>'}</div><b>${escapeHtml(local?.displayName||entry.name)}</b><small>${escapeHtml(card?.code||entry.group)}</small></button>`;
     }).join('')).join('');
-    return`<div class="deck-detail-head"><div><h3>${escapeHtml(deck.placement)} · ${escapeHtml(deck.player)}</h3><p>${escapeHtml(deck.event)} · ${deck.date} · ${escapeHtml(deckAttendanceLabel(deck))} · ${deck.total} TOTAL CARDS</p></div></div>${renderDeckComposition(deck)}<div class="deck-cards">${cards}</div>`+relatedDeckVideosPanel(deck);
+    return`<div class="deck-detail-head"><div><h3>${escapeHtml(deck.placement)} · ${escapeHtml(deck.player)}</h3><p>${escapeHtml(deck.event)} · ${deck.date} · ${escapeHtml(deckAttendanceLabel(deck))} · ${deck.total} TOTAL CARDS</p>${deck.id==="qingdao-regional-20261206-5"?'<p><a href="https://yestcg.com/decks/riftbound/constructed/event/759687900247?d=142659716380" target="_blank" rel="noopener noreferrer">YesTCG ↗</a> · <a href="https://riftboundfrance.fr/en/tournois/s5-qingdao-regional-open-2026-12-05" target="_blank" rel="noopener noreferrer">Riftbound France ↗</a></p>':""}</div></div>${renderDeckComposition(deck)}<div class="deck-cards">${cards}</div>`+relatedDeckVideosPanel(deck);
   }
   function renderDeckTab(lists){
     const deck=lists[activeDeckIndex],item=activeArchetype;
@@ -186,7 +188,7 @@
   }
   function renderDeckModal(){
     const item=activeArchetype;if(!item)return;const lists=VERIFIED_DECKS.filter(deck=>deck.legend===item.legend);activeDeckIndex=Math.min(activeDeckIndex,Math.max(0,lists.length-1));
-    $('#deckModalImage').src=archetypeImage(item);$('#deckModalTitle').textContent=item.legend;$('#deckModalRank').textContent=`TIER ${item.tier} · ${item.share}% META · ${item.win}% WIN`;$('#deckModalSummary').textContent=`${item.domains.join(' / ')} · ${lists.length} VERIFIED LIST${lists.length===1?'':'S'} · ${item.decks} DECK SAMPLE`;
+    $('#deckModalImage').src=archetypeImage(item);$('#deckModalTitle').textContent=item.legend;$('#deckModalRank').textContent=`TIER ${item.tier} · ${statLabel(item.share,'%')} META · ${statLabel(item.win,'%')} WIN`;$('#deckModalSummary').textContent=`${item.domains.join(' / ')} · ${lists.length} VERIFIED LIST${lists.length===1?'':'S'} · ${statLabel(item.decks)} DECK SAMPLE`;
     renderDeckPicker(lists);$$('.deck-tabs button').forEach(button=>button.classList.toggle('active',button.dataset.deckTab===activeDeckTab));$('#deckDetail').innerHTML=renderDeckTab(lists);
     $$('#deckDetail [data-card-id]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.cardId)openCard(button.dataset.cardId)}));
   }

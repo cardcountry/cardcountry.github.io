@@ -19,7 +19,7 @@ function hostOf(value) {
   try { return new URL(value).hostname; } catch { return ''; }
 }
 function trustedDeckSource(value) {
-  try { const u=new URL(value);return u.protocol==='https:'&&(u.hostname==='riftdecks.com'||u.hostname==='playriftbound.com'&&u.pathname==='/en-us/news/organizedplay/best-ofs-for-the-european-championship/'); } catch { return false; }
+  try { const u=new URL(value);return u.protocol==='https:'&&(u.href==='https://runesandrift.com/qingdao-riftbound-regional-top-8-decklists/'||u.hostname==='riftdecks.com'||u.hostname==='playriftbound.com'&&u.pathname==='/en-us/news/organizedplay/best-ofs-for-the-european-championship/'); } catch { return false; }
 }
 
 function duplicateValues(items) {
