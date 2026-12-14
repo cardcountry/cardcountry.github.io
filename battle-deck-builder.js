@@ -11,7 +11,7 @@ function clean(rows) {
   return rows.map(row => {
     if (!row || !['id','name','code','image'].every(k=>typeof row[k]==='string' && row[k].length>0 && row[k].length<=1500) || !Number.isInteger(row.qty) || row.qty<1 || row.qty>999 || ids.has(row.id)) throw Error(uiText('卡表条目无效'));
     const url = new URL(row.image, location.href);
-    if (!(url.origin===location.origin && /^\/(marvel-cards|opcg-card-images)\/[\w.-]+$/.test(url.pathname)) && !(url.protocol==='https:' && hosts.has(url.hostname))) throw Error(uiText('无法识别卡图来源'));
+    if (!(url.origin===location.origin && (/^\/(marvel-cards|opcg-card-images)\/[\w.-]+$/.test(url.pathname)||(/^\/ua-card-images\/jp\/[A-Z0-9]+_[A-Z0-9-]+(?:_p\d+)?\.png$/.test(url.pathname)&&url.pathname==='/ua-card-images/jp/'+row.id.replace('/','_')+'.png'))) && !(url.protocol==='https:' && hosts.has(url.hostname))) throw Error(uiText('无法识别卡图来源'));
     ids.add(row.id);
     return {id:row.id,name:row.name,code:row.code,image:row.image,qty:row.qty,type:String(row.type||'').slice(0,100),edition:String(row.edition||'').slice(0,100)};
   });
@@ -28,21 +28,38 @@ function artSources(card, forExport) {
   const preferThumbnail = blockedEmbed || (forExport && original.hostname !== 'assets.tcgdex.net');
   return preferThumbnail ? [thumbnail.href,original.href] : [original.href,thumbnail.href];
 }
+let lookup;
+function uaPreview(card){
+ const url=new URL(card.image,location.href);
+ if(url.hostname!=='www.unionarena-tcg.com')return null;
+ if(!lookup)lookup=new Promise(resolve=>{
+   const tag=document.createElement('script');
+   tag.src='ua-zh/prints.js?v=2026121402';
+   tag.onload=()=>resolve(self.UA_PRINT_PREVIEWS);
+   tag.onerror=()=>{lookup=null;resolve(null)};
+   document.head.append(tag);
+ });
+ return lookup.then(lib=>lib?.preview(card.id)||'');
+}
 function cardThumbnail(card) {
   const img = element('img');
-  const sources = artSources(card, false);
-  img.loading = 'lazy';
-  img.referrerPolicy = 'no-referrer';
-  img.alt = card.name;
-  img.onerror = () => {
-    if (sources.length) img.src = sources.shift();
-    else img.alt = card.name + uiText(' · 图片暂时未载入');
-  };
-  img.src = sources.shift();
+  img.loading='lazy';img.referrerPolicy='no-referrer';img.alt=card.name;
+  function render(preview){
+   const sources=preview?[preview,card.image]:artSources(card,false);
+   img.onerror=()=>{
+    if(sources.length)img.src=sources.shift();
+    else img.alt=card.name+uiText(' · 图片暂时未载入');
+   };
+   img.src=sources.shift();
+  }
+  const loading=uaPreview(card);
+  if(loading)loading.then(render);else render('');
   return img;
 }
 async function exportArt(card) {
-  for (const url of artSources(card, true)) {
+  const preview=await uaPreview(card);
+  const urls=preview?[preview]:artSources(card,true);
+  for(const url of urls){
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.referrerPolicy = 'no-referrer';
@@ -112,7 +129,7 @@ function open(game, rows, save) {
   selected=clean(rows); commit=save; resetFilters(); needFacets=true;
   if(workerGame!==game || !worker) {
     worker?.terminate(); workerGame=game;
-    worker=new Worker('battle-deck-catalog.js?v=2026121401');
+    worker=new Worker('battle-deck-catalog.js?v=2026121402');
     worker.onmessage=({data})=>{
       if(data.seq!==seq)return;
       const results=$('builtResults');results.replaceChildren();
@@ -160,7 +177,7 @@ $('builtCancel').onclick=()=>$('builtDialog').close();
 $('builtApply').onclick=()=>{commit(clean(selected));$('builtDialog').close();};
 async function restoreTypes(game,rows) {
   if(!game || !rows?.some(c=>!c.type)) return rows;
-  const index=new Worker('battle-deck-catalog.js?v=2026121401');
+  const index=new Worker('battle-deck-catalog.js?v=2026121402');
   try{
     const metadata=await new Promise((resolve,reject)=>{
       const timeout=setTimeout(()=>reject(Error(uiText('图鉴读取超时，请重试'))),15000);
@@ -186,9 +203,18 @@ async function appendPng(base,rows,game) {
   let next=0;
   async function draw(){while(next<rows.length){
     const i=next++,c=rows[i],x=30+(i%col)*step,y=base.height+66+summaryRows*34+Math.floor(i/col)*280;
-    const img = await exportArt(c);
+    let img;
+    try{img=await exportArt(c)}catch(error){
+      if(game!=='unionarena')throw error;
+      const label=({ja:'画像なし',en:'Text only','zh-Hant':'僅卡文'})[document.documentElement.lang]||'仅文字';
+      ctx.save();ctx.fillStyle='#222831';ctx.fillRect(x,y,step-12,220);ctx.fillStyle='#d94355';ctx.fillRect(x,y,step-12,5);
+      ctx.fillStyle='#ddd';ctx.font='bold 15px system-ui';ctx.fillText('UNION ARENA',x+8,y+30,step-28);
+      ctx.fillStyle='white';ctx.font='bold 18px system-ui';ctx.fillText(c.name,x+8,y+95,step-28);ctx.font='14px system-ui';ctx.fillText(c.code,x+8,y+124,step-28);
+      ctx.fillStyle='#ffbdc5';ctx.fillText(label,x+8,y+198,step-28);ctx.restore();canvas.dataset.textOnly=String(Number(canvas.dataset.textOnly||0)+1);
+    }
+    if(img){
     const scale = Math.min((step-12)/img.width,220/img.height);
-    ctx.drawImage(img,x,y,img.width*scale,img.height*scale);
+    ctx.drawImage(img,x,y,img.width*scale,img.height*scale);}
     ctx.fillStyle='white';ctx.font='bold 17px system-ui';ctx.fillText(c.name,x,y+242,step-12);ctx.fillText(c.code+'  ×'+c.qty,x,y+264,step-12);
   }}
   await Promise.all(Array.from({length:Math.min(rows.length,8)},draw));return canvas;

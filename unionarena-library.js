@@ -8,7 +8,7 @@
  const oldCardText=window.MetaLabUACardText;
  if(oldCardText){
   const details=new Map(),bySuffix=new Map(),requests=new Map();
-  const sets=new Set(["AND","AOT","ARK","BCV","BLC","BLK","BTR","CGD","CGH","CSM","DGM","DST","EVA","FMA","GIM","GMR","GNT","HIQ","HTR","IMC","IMS","IYS","JJK","KGD","KGR","KIN","KJ8","KJN","KMR","KMY","MCR","MGS","MHA","MMM","MSS","MST","NGR","NIK","OPM","REZ","RLY","RNK","SAO","SHY","SLG","SMD","SNF","STG","SYN","TKG","TKN","TLR","TOA","TRK","TSK","TTG","WBK","YYH"]);
+  const sets=new Set(["AND","AOT","ARK","BCV","BLC","BLK","BTR","CGD","CGH","CSM","DGM","DST","EVA","FMA","GIM","GMR","GNT","HIQ","HTR","IMC","IMS","IYS","JJK","KGD","KGR","KIN","KJ8","KJN","KMR","KMY","MCR","MGS","MHA","MMM","MSS","MST","NGR","NIK","OPM","REZ","RLY","RNK","SAO","SHY","SLG","SMD","SNF","STG","SYN","TKG","TKN","TLR","TOA","TRK","TSK","TTG","UPD","WBK","YYH"]);
   function add(row){
    const suffix=row.number.split('/')[1];
    if(!suffix||!['ja','en'].includes(row.language)||details.has(row.number))return;
@@ -36,7 +36,7 @@
    const key=card.number?.split('/')[1]?.split('-')[0];
    if(!sets.has(key))return false;
    if(!requests.has(key)){
-    const request=fetch('ua-card-text/'+key+'.json?v='+(key==='SLG'?'2026121301':'2026121113')).then(async response=>{
+    const request=fetch('ua-card-text/'+key+'.json?v='+(['BLC','HTR','MGS','DGM','UPD'].includes(key)?'2026121402':key==='SLG'?'2026121301':'2026121113')).then(async response=>{
      if(!response.ok)throw Error('Card text HTTP '+response.status);
      const rows=await response.json();for(const row of rows)add(row);
      return true;
@@ -67,10 +67,10 @@
    if(lang!=='zh'&&lang!=='zh-cn')return original.resolve(card,lang);
    const n=zhNumber(card),k=seriesCode(n),v=cache.get(k)?.items?.[n];
    if(!v||!zh.labels[n])return null;
-   const native=original.resolve({number:n},'ja')||original.getNative?.(card);
+   const fromEnglish=zh.enSources?.[n],native=original.resolve({number:n},fromEnglish?'en':'ja')||original.getNative?.(card);
    const field=i=>(lang==='zh-cn'&&v[i+3])||v[i]||'';
    const kinds={Character:lang==='zh'?'角色卡':'角色卡',Event:'事件卡',Site:lang==='zh'?'場域卡':'场域卡'};
-   return {number:n,language:lang,name:nameFor(card,lang),source:zh.source+'&Version='+encodeURIComponent(k)+'&Find1='+encodeURIComponent(n.split('/')[1]),translated:true,
+   return {proofread:!!fromEnglish||zh.proofread?.includes(n),number:n,language:lang,name:nameFor(card,lang),source:zh.source+'&Version='+encodeURIComponent(k)+'&Find1='+encodeURIComponent(n.split('/')[1]),translated:true,
     checked:zh.checked,affinity:field(0),effect:field(1),trigger:field(2),ap:native?.ap,bp:native?.bp,
     requiredEnergy:zhColor(native?.requiredEnergy,lang),generatedEnergy:zhColor(native?.generatedEnergy,lang),category:kinds[native?.identity?.type]};
   }
@@ -99,10 +99,11 @@
  const recipeArt=card=>{const asset=recipeArtById[card.id]||recipeArtByNumber[card.officialPrintNumber||card.number];return asset?'https://files.bandai-tcg-plus.com/card_image/'+asset:null;};
  function attachPrint(img,card,onFailure){
   const alt=recipeArt(card);
-  const sources=[jpRaw?.localImages?.[card.number],alt,card.image,officialArtByNumber.get(card.number)]
+  const id=card.officialPrintNumber||card.number,preview=window.UA_PRINT_PREVIEWS?.preview(id);
+  const sources=[jpRaw?.localImages?.[id],alt,preview,card.image,officialArtByNumber.get(id)]
    .filter((src,i,a)=>src&&a.indexOf(src)===i);
   let index=0;
-  const use=()=>{img.dataset.recipeArt=String(sources[index]===alt);if(sources[index]===alt)img.title=artCopy()[0];else img.removeAttribute('title');img.src=sources[index];};
+  const use=()=>{img.dataset.preview=sources[index]===preview?id:'';img.dataset.recipeArt=String(sources[index]===alt);if(sources[index]===alt)img.title=artCopy()[0];else img.removeAttribute('title');img.src=sources[index];};
   img.onerror=()=>{if(++index<sources.length)use();else{img.hidden=true;onFailure?.();}};
   if(sources.length)use();else{img.hidden=true;onFailure?.();}
  }
@@ -113,7 +114,7 @@
   if(!catalog)continue;
   const illustrated=[],others=[];
   for(const card of catalog.cards){
-   const hasArt=jpRaw?.localImages?.[card.number]||recipeArtByNumber[card.number];
+   const hasArt=jpRaw?.localImages?.[card.number]||recipeArtByNumber[card.number]||window.UA_PRINT_PREVIEWS?.preview(card.number);
    (hasArt?illustrated:others).push(card);
   }
   catalogs[key]={...catalog,cards:illustrated.concat(others)};
@@ -187,7 +188,12 @@ function openCard(card){
   const text=el('div',null,'ua-card-copy'),art=el('div',null,'ua-card-art'),img=el('img'),imageStatus=el('p',null,'ua-card-image-status');
   img.alt=card.name||card.number;img.loading='eager';
   attachPrint(img,card,()=>{if(token!==cardRequest)return;img.hidden=true;imageStatus.textContent=local('卡图暂时无法载入。','卡圖暫時無法載入。','Artwork unavailable.','画像を読み込めません。');});
-  img.onload=()=>{if(token===cardRequest&&img.dataset.recipeArt==='true')imageStatus.textContent=artCopy()[0];};
+  img.onload=()=>{
+   if(token!==cardRequest)return;
+   const info=img.dataset.preview&&window.UA_PRINT_PREVIEWS?.attribution(img.dataset.preview);
+   if(info){const a=el('a',info[0]+' ↗');a.href=info[1];a.target='_blank';a.rel='noopener';imageStatus.replaceChildren(a);}
+   else if(img.dataset.recipeArt==='true')imageStatus.textContent=artCopy()[0];
+  };
   art.append(img,el('small',local('卡图','卡圖','Artwork','カード画像')+' · '+(languageNames[artLanguage]||'—')),imageStatus);
   const originalArt=officialArtByNumber.get(card.number)||card.image;
   if(originalArt){const link=el('a',artCopy()[1]);link.href=originalArt;link.target='_blank';link.rel='noopener';art.append(link);}
@@ -213,8 +219,9 @@ function openCard(card){
    if(ready&&language!==requested()){
     body.append(el('p',languageNames[requested()]+' · '+local('暂无对应卡文，显示现有版本。','暫無對應卡文，顯示現有版本。','Unavailable for this print. Showing available text.','未収録のため別の言語を表示しています。'),'ua-card-text-note'));
    }
-   const attribution=detail.translated?credit()+(language==='zh-cn'?' · 繁转简':''):local('官方原文','官方原文','Official text','公式テキスト');
-   const ref=el('a',attribution+' ↗');ref.href=detail.source;ref.target='_blank';ref.rel='noopener';ref.className='ua-text-source';body.append(ref);
+   const note=detail.proofread||detail.correctedFromPrint?' · '+local('Card Country 校订','Card Country 校訂','Checked by Card Country','Card Country 校訂'):'';
+   const attribution=detail.translated?credit()+(language==='zh-cn'?' · '+local('繁转简','繁轉簡','Converted to simplified Chinese','簡体字変換'):''):local('官方原文','官方原文','Official text','公式テキスト');
+   const ref=el('a',attribution+note+' ↗');ref.href=detail.source;ref.target='_blank';ref.rel='noopener';ref.className='ua-text-source';body.append(ref);
    const attrs=el('dl',null,'ua-card-facts');
    const labels=local(['卡号','需要能量','AP','BP','产生能量','类型','特征'],['卡號','需要能量','AP','BP','產生能量','類型','特徵'],['Card no.','Energy cost','AP','BP','Energy generated','Type','Traits'],['カード番号','必要エナジー','AP','BP','発生エナジー','種類','特徴']);
    [detail.number,detail.requiredEnergy,detail.ap,detail.bp,detail.generatedEnergy,detail.category,detail.affinity].forEach((v,i)=>{if(v&&v!=='-')attrs.append(el('dt',labels[i]),el('dd',v));});
@@ -257,6 +264,21 @@ const cardFilterNames=[
   const [c,e]=pair.split(' · ');
   return local(c,({红:'紅',蓝:'藍',绿:'綠',场所:'場域'})[c]||c,e,({Red:'赤',Blue:'青',Green:'緑',Yellow:'黄',Purple:'紫',Character:'キャラクター',Event:'イベント',Site:'フィールド'})[e]||e);
  };
+ const upcoming=el('details',null,'ua-upcoming');
+ function updateUpcoming(){
+  upcoming.hidden=region.value==='na'||!zh?.previews?.length;
+  if(upcoming.hidden)return;
+  const header=el('summary',local('日本赠卡预告','日本贈卡預告','Upcoming promos in Japan','日本の配布予定')+' · '+zh.previews.length);
+  const hint=el('small',local('以下为活动或发放日期，未计入可用卡池。','以下為活動或發放日期，未計入可用卡池。','Event or distribution dates. Excluded from the card pool.','開催日または配布日です。収録枚数には含みません。'));
+  const list=el('ul');
+  for(const p of zh.previews){
+   const li=el('li'),a=el('a',local(p.sc,p.tc,p.name,p.name)+' · '+p.number+' ↗');
+   a.href=p.source;a.target='_blank';a.rel='noopener';
+   li.append(el('time',p.on),a);list.append(li);
+  }
+  upcoming.replaceChildren(header,hint,list);
+ }
+ intro.after(upcoming);
  function localizeFilters(){
   const allTitles=local(...cardFilterNames[0]);
   if(pageView==='decks'||!pageView){
@@ -279,9 +301,9 @@ const cardFilterNames=[
     node.setAttribute('aria-label',local(...cardFilterNames[i]));
     if(i===2||i===3)for(const opt of [...node.options].slice(1))opt.textContent=translatedOption(opt.value);
    });
-   intro.replaceChildren(active.cards.length.toLocaleString()+' '+local('张印刷卡图','張印刷卡圖','prints','件のカード')+' · ');
+   updateUpcoming();intro.replaceChildren(active.cards.length.toLocaleString()+' '+local('张印刷卡图','張印刷卡圖','prints','件のカード')+' · ');
    if(zh){
-    const a=el('a',credit());a.href=zh.source;a.target='_blank';a.rel='noopener';a.className='ua-text-source';intro.append(a);
+    const a=el('a',credit());a.href=zh.source;a.target='_blank';a.rel='noopener';a.className='ua-text-source';intro.append(a);const photos=el('a','BindersQuest');photos.href='https://www.bindersquest.com/sets/union-arena';photos.target='_blank';photos.rel='noopener';photos.className='ua-text-source';intro.append(' · ',photos);
    }
   }
  }

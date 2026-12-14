@@ -47,7 +47,7 @@ download.onclick=async()=>{
     const url=URL.createObjectURL(blob),link=document.createElement('a');
     link.href=url;link.download=(title.replace(/[\\/:*?"<>|]/g,'-') || current)+'.png';
     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-    status.textContent=uiText('卡表 PNG 已生成。');
+    status.textContent=uiText('卡表 PNG 已生成。')+(canvas.dataset.textOnly?' · '+canvas.dataset.textOnly+' '+(({en:'cards shown as text because artwork was unavailable',ja:'件は画像を取得できず文字で表示','zh-Hant':'種卡圖無法匯出，已保留名稱及卡號'})[document.documentElement.lang]||'种卡图无法导出，已保留名称及卡号'):'');
   } catch(error) {status.textContent=error.message;}
   finally {download.disabled=!rows.length;edit.disabled=false;}
 };
