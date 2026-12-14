@@ -19075,6 +19075,2682 @@
         "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
       },
       "deckFingerprint": "e69e215d1d0a722d41286a53afc140c0eea31cfaeaf2eeebac6eb5a8d723ed7a"
+    },
+    {
+      "id": "opcg-auto-0586f6299adbc4b7626d5b9d",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=P%20Enel&date=12/13/2026&cn=Malaysia&au=Leka&pl=1st%20(7-0)&tn=FS%20EX&hs=BCGFest(171)&dg=1nOP15-058a4nOP12-071a4nOP15-061a4nOP15-066a4nOP15-067a4nST10-010a1nOP09-072a2nOP10-067a4nOP15-118a1nOP13-076a3nOP15-074a4nOP15-075a4nOP15-076a4nOP15-077a4nOP15-078a3nOP05-077&cs=208",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-13",
+      "country": "Malaysia",
+      "region": "Malaysia",
+      "sourceLanguage": "English",
+      "language": "Unspecified",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Event country is stated by the source; printing and playing language are not specified.",
+      "name": "P Enel",
+      "player": "Leka",
+      "placement": "1st (7-0)",
+      "event": "FS EX",
+      "host": "BCGFest(171)",
+      "leader": "OP15-058",
+      "color": "Purple",
+      "format": "EB05 / OP18 · Malaysia",
+      "formatKey": "ASIA",
+      "searchAliases": [
+        "P Enel"
+      ],
+      "cards": [
+        {
+          "code": "OP12-071",
+          "qty": 4,
+          "name": "Charlotte Pudding",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-061",
+          "qty": 4,
+          "name": "Ohm",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-066",
+          "qty": 4,
+          "name": "Satori",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-067",
+          "qty": 4,
+          "name": "Shura",
+          "category": "Character"
+        },
+        {
+          "code": "ST10-010",
+          "qty": 4,
+          "name": "Trafalgar Law",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-072",
+          "qty": 1,
+          "name": "Franky",
+          "category": "Character"
+        },
+        {
+          "code": "OP10-067",
+          "qty": 2,
+          "name": "Senor Pink",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-118",
+          "qty": 4,
+          "name": "Enel",
+          "category": "Character"
+        },
+        {
+          "code": "OP13-076",
+          "qty": 1,
+          "name": "Divine Departure",
+          "category": "Event"
+        },
+        {
+          "code": "OP15-074",
+          "qty": 3,
+          "name": "Varie",
+          "category": "Event"
+        },
+        {
+          "code": "OP15-075",
+          "qty": 4,
+          "name": "El Thor",
+          "category": "Event"
+        },
+        {
+          "code": "OP15-076",
+          "qty": 4,
+          "name": "Lightning Beast Kiten",
+          "category": "Event"
+        },
+        {
+          "code": "OP15-077",
+          "qty": 4,
+          "name": "Lightning Dragon",
+          "category": "Event"
+        },
+        {
+          "code": "OP15-078",
+          "qty": 4,
+          "name": "Mamaragan",
+          "category": "Event"
+        },
+        {
+          "code": "OP05-077",
+          "qty": 3,
+          "name": "Gamma Knife",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Malaysia",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": false,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "3901ffafcf374544a2f7620f39f0cbdf1d2d240f8fafe323b49f4b7320e23626",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "879ff4983ba049e2fd5932f561a35c7c0cf3cf1670c4ea5deab32872c75d903f"
+    },
+    {
+      "id": "opcg-auto-1701c0e358cde1b50609ea73",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Buggy&date=12/13/2026&cn=JP&au=CALPIS&pl=2nd%20Place&tn=Regional&hs=Bandai(Hiroshima)&dg=1nOP09-042a4nOP09-056a2nOP18-047a2nOP18-051a4nOP18-053a1nOP17-054a4nOP10-045a4nST25-005a4nOP16-056a4nOP09-048a4nST25-003a4nEB05-021a3nOP09-051a4nOP18-059a4nOP09-057a2nOP09-060&cs=216",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-13",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "Blue Buggy",
+      "player": "CALPIS",
+      "placement": "2nd Place",
+      "event": "Regional",
+      "host": "Bandai(Hiroshima)",
+      "leader": "OP09-042",
+      "color": "Blue",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "Blue Buggy"
+      ],
+      "cards": [
+        {
+          "code": "OP09-056",
+          "qty": 4,
+          "name": "Mr.3(Galdino)",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-047",
+          "qty": 2,
+          "name": "Mr.1(Daz.Bonez)",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-051",
+          "qty": 2,
+          "name": "Mr.4 & Miss.MerryChristmas",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-053",
+          "qty": 4,
+          "name": "Mr.7 & Miss.Father'sDay",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-054",
+          "qty": 1,
+          "name": "Miss Buckingham Stussy",
+          "category": "Character"
+        },
+        {
+          "code": "OP10-045",
+          "qty": 4,
+          "name": "Cavendish",
+          "category": "Character"
+        },
+        {
+          "code": "ST25-005",
+          "qty": 4,
+          "name": "Mohji",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-056",
+          "qty": 4,
+          "name": "Mr.3(Galdino)",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-048",
+          "qty": 4,
+          "name": "Dracule Mihawk",
+          "category": "Character"
+        },
+        {
+          "code": "ST25-003",
+          "qty": 4,
+          "name": "Crocodile & Mihawk",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-021",
+          "qty": 4,
+          "name": "Alvida",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-051",
+          "qty": 3,
+          "name": "Buggy",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-059",
+          "qty": 4,
+          "name": "I Pray For Your Success.",
+          "category": "Event"
+        },
+        {
+          "code": "OP09-057",
+          "qty": 4,
+          "name": "Cross Guild",
+          "category": "Event"
+        },
+        {
+          "code": "OP09-060",
+          "qty": 2,
+          "name": "Emptee Bluffs Island",
+          "category": "Stage"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "0677c1c0bc89f2d0de94c8f0292da5bd91786d3bdda28e055afed83182e37552",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "c2e64ea8c70ae39d27d1d867292e79dcf3b1787d38ee068ee6c1862414da91cc"
+    },
+    {
+      "id": "opcg-auto-248c9d10afba97565a47cd0f",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=LuffynAce&date=12/13/2026&cn=JP&au=Mano&pl=NA(7-2)&tn=Regional&hs=Bandai(Hiroshima)&dg=1nST30-001a4nOP01-016a2nEB04-002a4nOP12-015a4nST21-014a4nST31-001a4nEB02-017a3nPRB02-005a3nST30-012a3nOP04-016a2nOP12-018a4nST31-005a4nOP17-017a2nOP12-037a4nOP18-038a3nEB02-021&cs=212",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-13",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "LuffynAce",
+      "player": "Mano",
+      "placement": "NA(7-2)",
+      "event": "Regional",
+      "host": "Bandai(Hiroshima)",
+      "leader": "ST30-001",
+      "color": "Red/Green",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "LuffynAce"
+      ],
+      "cards": [
+        {
+          "code": "OP01-016",
+          "qty": 4,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "EB04-002",
+          "qty": 2,
+          "name": "Jewelry Bonney",
+          "category": "Character"
+        },
+        {
+          "code": "OP12-015",
+          "qty": 4,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "ST21-014",
+          "qty": 4,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "ST31-001",
+          "qty": 4,
+          "name": "Sanji",
+          "category": "Character"
+        },
+        {
+          "code": "EB02-017",
+          "qty": 4,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "PRB02-005",
+          "qty": 3,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "ST30-012",
+          "qty": 3,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "OP04-016",
+          "qty": 3,
+          "name": "Bad Manners Kick Course",
+          "category": "Event"
+        },
+        {
+          "code": "OP12-018",
+          "qty": 2,
+          "name": "Color of the Supreme King Haki",
+          "category": "Event"
+        },
+        {
+          "code": "ST31-005",
+          "qty": 4,
+          "name": "Thousand Sunny",
+          "category": "Stage"
+        },
+        {
+          "code": "OP17-017",
+          "qty": 4,
+          "name": "Ga Ha Ha Ha!!",
+          "category": "Event"
+        },
+        {
+          "code": "OP12-037",
+          "qty": 2,
+          "name": "Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game",
+          "category": "Event"
+        },
+        {
+          "code": "OP18-038",
+          "qty": 4,
+          "name": "Shoot Down That Flag.",
+          "category": "Event"
+        },
+        {
+          "code": "EB02-021",
+          "qty": 3,
+          "name": "Gum-Gum Giant Pistol",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "b1b18d7ad8ab5adf40a1835da025b6ba8e4b9f89116391e771b8be938a7e0341",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "d1b9ab91dad54b5839772605430c16f90476151ab7c6bdbed59ad2ac2b0e2f85"
+    },
+    {
+      "id": "opcg-auto-2e97251afca4dbcc0231d356",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Teach&date=12/13/2026&cn=JP&au=Nashiki&pl=T8%20(8-2)&tn=Regional&hs=Bandai(Hiroshima)&dg=1nOP09-081a4nOP09-089a4nOP09-095a4nOP11-083a1nOP09-091a2nOP17-095a4nOP09-086a1nPRB02-015a4nEB05-046a4nOP18-080a4nOP09-083a1nOP09-084a2nOP18-082a2nST27-003a4nOP09-093a4nOP09-096a4nOP09-099a1nOP09-098&cs=234",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-13",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "Teach",
+      "player": "Nashiki",
+      "placement": "T8 (8-2)",
+      "event": "Regional",
+      "host": "Bandai(Hiroshima)",
+      "leader": "OP09-081",
+      "color": "Black",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "Teach"
+      ],
+      "cards": [
+        {
+          "code": "OP09-089",
+          "qty": 4,
+          "name": "Stronger",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-095",
+          "qty": 4,
+          "name": "Laffitte",
+          "category": "Character"
+        },
+        {
+          "code": "OP11-083",
+          "qty": 4,
+          "name": "Caribou",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-091",
+          "qty": 1,
+          "name": "Vasco Shot",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-095",
+          "qty": 2,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-086",
+          "qty": 4,
+          "name": "Jesus Burgess",
+          "category": "Character"
+        },
+        {
+          "code": "PRB02-015",
+          "qty": 1,
+          "name": "Shiryu",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-046",
+          "qty": 4,
+          "name": "Yamato",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-080",
+          "qty": 4,
+          "name": "Van Augur",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-083",
+          "qty": 4,
+          "name": "Van Augur",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-084",
+          "qty": 1,
+          "name": "Catarina Devon",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-082",
+          "qty": 2,
+          "name": "Catarina Devon",
+          "category": "Character"
+        },
+        {
+          "code": "ST27-003",
+          "qty": 2,
+          "name": "Kuzan",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-093",
+          "qty": 4,
+          "name": "Marshall.D.Teach",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-096",
+          "qty": 4,
+          "name": "My Era...Begins!!",
+          "category": "Event"
+        },
+        {
+          "code": "OP09-099",
+          "qty": 4,
+          "name": "Fullalead",
+          "category": "Stage"
+        },
+        {
+          "code": "OP09-098",
+          "qty": 1,
+          "name": "Black Hole",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "6de2604af71ab760b28f476c7a99ab87c945ccf33ef306f045e9503ae92dcce5",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "ec4ffc71ab707038bc822beb6d4626d00ccb58f1d68465efbeb885cbecb42e7e"
+    },
+    {
+      "id": "opcg-auto-3ddfd2ed6248c15a7288854b",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RG%20Luffy&date=12/13/2026&cn=Malaysia&au=Jeremy&pl=T4%20(10-2)&tn=1v1%20CS&hs=BCGFest&dg=1nOP13-001a4nOP01-016a2nEB04-002a4nEB04-007a2nST31-004a4nEB02-017a4nOP18-026a3nOP14-031a4nOP18-031a4nOP13-027a2nOP15-032a3nOP18-034a3nOP18-118a2nOP17-022a1nOP04-016a4nST31-005a4nOP05-038&cs=219",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-13",
+      "country": "Malaysia",
+      "region": "Malaysia",
+      "sourceLanguage": "English",
+      "language": "Unspecified",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Event country is stated by the source; printing and playing language are not specified.",
+      "name": "RG Luffy",
+      "player": "Jeremy",
+      "placement": "T4 (10-2)",
+      "event": "1v1 CS",
+      "host": "BCGFest",
+      "leader": "OP13-001",
+      "color": "Red/Green",
+      "format": "EB05 / OP18 · Malaysia",
+      "formatKey": "ASIA",
+      "searchAliases": [
+        "RG Luffy"
+      ],
+      "cards": [
+        {
+          "code": "OP01-016",
+          "qty": 4,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "EB04-002",
+          "qty": 2,
+          "name": "Jewelry Bonney",
+          "category": "Character"
+        },
+        {
+          "code": "EB04-007",
+          "qty": 4,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "ST31-004",
+          "qty": 2,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "EB02-017",
+          "qty": 4,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-026",
+          "qty": 4,
+          "name": "Sanji",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-031",
+          "qty": 3,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-031",
+          "qty": 4,
+          "name": "Nico Robin",
+          "category": "Character"
+        },
+        {
+          "code": "OP13-027",
+          "qty": 4,
+          "name": "Sanji",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-032",
+          "qty": 2,
+          "name": "Brook",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-034",
+          "qty": 3,
+          "name": "Franky",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-118",
+          "qty": 3,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-022",
+          "qty": 2,
+          "name": "Shanks",
+          "category": "Character"
+        },
+        {
+          "code": "OP04-016",
+          "qty": 1,
+          "name": "Bad Manners Kick Course",
+          "category": "Event"
+        },
+        {
+          "code": "ST31-005",
+          "qty": 4,
+          "name": "Thousand Sunny",
+          "category": "Stage"
+        },
+        {
+          "code": "OP05-038",
+          "qty": 4,
+          "name": "Charlestone",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Malaysia",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "ab15b83027fd4d604595c532704def99f1bcf116ba603c325a5b6e4446008c59",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "e1b1c8be09c5f15500fffa70555909c1f7ff8783a20f1c229fedebac69bac53b"
+    },
+    {
+      "id": "opcg-auto-726ec4749bba791976630c95",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=GeckoMoria&date=12/13/2026&cn=JP&au=Kou&pl=1st%20(5-0)&tn=EGB&hs=Tomakomai&dg=1nOP14-080a4nOP06-091a1nOP14-089a1nOP06-090a4nEB05-043a4nPRB02-013a4nOP14-102a4nOP14-100a1nOP14-109a4nOP17-109a4nOP14-110a4nOP14-111a1nOP15-113a1nEB05-052a1nEB04-058a4nOP14-104a4nOP14-112a3nEB05-049a1nOP14-118&cs=234",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-13",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "GeckoMoria",
+      "player": "Kou",
+      "placement": "1st (5-0)",
+      "event": "EGB",
+      "host": "Tomakomai",
+      "leader": "OP14-080",
+      "color": "Black/Yellow",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "GeckoMoria"
+      ],
+      "cards": [
+        {
+          "code": "OP06-091",
+          "qty": 4,
+          "name": "Victoria Cindry",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-089",
+          "qty": 1,
+          "name": "Ryuma",
+          "category": "Character"
+        },
+        {
+          "code": "OP06-090",
+          "qty": 1,
+          "name": "Dr. Hogback",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-043",
+          "qty": 4,
+          "name": "Perona",
+          "category": "Character"
+        },
+        {
+          "code": "PRB02-013",
+          "qty": 4,
+          "name": "Gecko Moria",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-102",
+          "qty": 4,
+          "name": "Kumacy",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-100",
+          "qty": 4,
+          "name": "Absalom",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-109",
+          "qty": 1,
+          "name": "Victoria Cindry",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-109",
+          "qty": 4,
+          "name": "Charlotte Pudding",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-110",
+          "qty": 4,
+          "name": "Dr. Hogback",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-111",
+          "qty": 4,
+          "name": "Perona",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-113",
+          "qty": 1,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-052",
+          "qty": 1,
+          "name": "Gloriosa",
+          "category": "Character"
+        },
+        {
+          "code": "EB04-058",
+          "qty": 1,
+          "name": "Borsalino",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-104",
+          "qty": 4,
+          "name": "Gecko Moria",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-112",
+          "qty": 4,
+          "name": "Boa Hancock",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-049",
+          "qty": 3,
+          "name": "Special Hollow",
+          "category": "Event"
+        },
+        {
+          "code": "OP14-118",
+          "qty": 1,
+          "name": "You'll Frighten Me... ♡",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": false,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "6f5970dd15207ace6e7581efba29e3d5acb462c800cc41499480d0e1d098d7d2",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "49a3c0df5c00af706be1903e229301dc8238c0baac2509012815963945c1beee"
+    },
+    {
+      "id": "opcg-auto-8838f7e6f7d5ab4315fd1a74",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RG%20Luffy&date=12/13/2026&cn=JP&au=Y0%20x&pl=1st%20(11-1)&tn=Regional&hs=Bandai(Hiroshima)&dg=1nOP13-001a4nOP01-016a4nEB04-002a4nOP15-009a3nEB04-007a2nOP18-026a2nOP14-022a3nOP14-031a4nOP18-031a4nOP13-027a3nOP18-027a3nOP18-034a4nOP18-118a2nOP17-022a4nST31-005a4nOP05-038&cs=213",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-13",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "RG Luffy",
+      "player": "Y0 x",
+      "placement": "1st (11-1)",
+      "event": "Regional",
+      "host": "Bandai(Hiroshima)",
+      "leader": "OP13-001",
+      "color": "Red/Green",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "RG Luffy"
+      ],
+      "cards": [
+        {
+          "code": "OP01-016",
+          "qty": 4,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "EB04-002",
+          "qty": 4,
+          "name": "Jewelry Bonney",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-009",
+          "qty": 4,
+          "name": "Koby",
+          "category": "Character"
+        },
+        {
+          "code": "EB04-007",
+          "qty": 3,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-026",
+          "qty": 2,
+          "name": "Sanji",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-022",
+          "qty": 2,
+          "name": "Usopp",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-031",
+          "qty": 3,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-031",
+          "qty": 4,
+          "name": "Nico Robin",
+          "category": "Character"
+        },
+        {
+          "code": "OP13-027",
+          "qty": 4,
+          "name": "Sanji",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-027",
+          "qty": 3,
+          "name": "Zoro & Sogeking",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-034",
+          "qty": 3,
+          "name": "Franky",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-118",
+          "qty": 4,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-022",
+          "qty": 2,
+          "name": "Shanks",
+          "category": "Character"
+        },
+        {
+          "code": "ST31-005",
+          "qty": 4,
+          "name": "Thousand Sunny",
+          "category": "Stage"
+        },
+        {
+          "code": "OP05-038",
+          "qty": 4,
+          "name": "Charlestone",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "07194de7efc4645239ae93ba8772c07b3ef5ecbd72739fb51b3cee02645b3652",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "6a24f10e35523a21218439df57fbbdb98fd26c69abc206f0270a3dcaeaf4e789"
+    },
+    {
+      "id": "opcg-auto-8925906d90cbb555eef53fa5",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RG%20Luffy&date=12/13/2026&cn=Thailand&au=KongRedrabbit&pl=1st%20(5-0)&tn=Thailand%20Final&hs=Bandai&dg=1nOP13-001a4nOP01-016a2nEB04-002a4nEB04-007a2nST31-004a4nEB02-017a4nOP18-026a3nOP14-031a4nOP18-031a4nOP13-027a2nOP15-032a3nOP18-034a3nOP18-118a2nOP17-022a1nOP04-016a4nST31-005a4nOP05-038&cs=233",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-13",
+      "country": "Thailand",
+      "region": "Thailand",
+      "sourceLanguage": "English",
+      "language": "Unspecified",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Event country is stated by the source; printing and playing language are not specified.",
+      "name": "RG Luffy",
+      "player": "KongRedrabbit",
+      "placement": "1st (5-0)",
+      "event": "Thailand Final",
+      "host": "Bandai",
+      "leader": "OP13-001",
+      "color": "Red/Green",
+      "format": "EB05 / OP18 · Thailand",
+      "formatKey": "ASIA",
+      "searchAliases": [
+        "RG Luffy"
+      ],
+      "cards": [
+        {
+          "code": "OP01-016",
+          "qty": 4,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "EB04-002",
+          "qty": 2,
+          "name": "Jewelry Bonney",
+          "category": "Character"
+        },
+        {
+          "code": "EB04-007",
+          "qty": 4,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "ST31-004",
+          "qty": 2,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "EB02-017",
+          "qty": 4,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-026",
+          "qty": 4,
+          "name": "Sanji",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-031",
+          "qty": 3,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-031",
+          "qty": 4,
+          "name": "Nico Robin",
+          "category": "Character"
+        },
+        {
+          "code": "OP13-027",
+          "qty": 4,
+          "name": "Sanji",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-032",
+          "qty": 2,
+          "name": "Brook",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-034",
+          "qty": 3,
+          "name": "Franky",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-118",
+          "qty": 3,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-022",
+          "qty": 2,
+          "name": "Shanks",
+          "category": "Character"
+        },
+        {
+          "code": "OP04-016",
+          "qty": 1,
+          "name": "Bad Manners Kick Course",
+          "category": "Event"
+        },
+        {
+          "code": "ST31-005",
+          "qty": 4,
+          "name": "Thousand Sunny",
+          "category": "Stage"
+        },
+        {
+          "code": "OP05-038",
+          "qty": 4,
+          "name": "Charlestone",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Thailand",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "b4d636d9fce399b794723be8f6dc8c3d3bdcaf5045a01618dc1b796d35fc8381",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "e1b1c8be09c5f15500fffa70555909c1f7ff8783a20f1c229fedebac69bac53b"
+    },
+    {
+      "id": "opcg-auto-a412ec9680bcc4cc54b1a079",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Red%20Law&date=12/13/2026&cn=JP&au=Jiei&pl=1st%20(5-0)&tn=ShopEvent&hs=Johnny%20Cup(27)&dg=1nOP14-001a3nOP13-007a3nOP14-005a4nOP14-013a4nOP15-009a4nOP14-004a4nOP18-011a4nOP14-002a4nPRB02-003a1nOP14-016a4nEB05-001a3nOP14-007a1nOP14-015a3nOP14-009a3nOP17-005a4nOP14-019a1nST21-017&cs=221",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-13",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "Red Law",
+      "player": "Jiei",
+      "placement": "1st (5-0)",
+      "event": "ShopEvent",
+      "host": "Johnny Cup(27)",
+      "leader": "OP14-001",
+      "color": "Red",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "Red Law"
+      ],
+      "cards": [
+        {
+          "code": "OP13-007",
+          "qty": 3,
+          "name": "Ace & Sabo & Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-005",
+          "qty": 3,
+          "name": "Killer",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-013",
+          "qty": 4,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-009",
+          "qty": 4,
+          "name": "Koby",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-004",
+          "qty": 4,
+          "name": "Cavendish",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-011",
+          "qty": 4,
+          "name": "Nefeltari Vivi",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-002",
+          "qty": 4,
+          "name": "Urouge",
+          "category": "Character"
+        },
+        {
+          "code": "PRB02-003",
+          "qty": 4,
+          "name": "Lucky.Roux",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-016",
+          "qty": 1,
+          "name": "X.Drake",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-001",
+          "qty": 4,
+          "name": "Jewelry Bonney",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-007",
+          "qty": 3,
+          "name": "Jewelry Bonney",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-015",
+          "qty": 1,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-009",
+          "qty": 3,
+          "name": "Trafalgar Law",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-005",
+          "qty": 3,
+          "name": "Edward.Newgate",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-019",
+          "qty": 4,
+          "name": "I Have a Plan to Take Down One of the Four Emperors!!",
+          "category": "Event"
+        },
+        {
+          "code": "ST21-017",
+          "qty": 1,
+          "name": "Gum-Gum Mole Pistol",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "f0498dc96b24db75774fc277f911342129ecda76bc929ac1986774a5b9225a9a",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "372d57a01c7f57b8446841b2652aba87e93864a9d17a34774bae235552bc024a"
+    },
+    {
+      "id": "opcg-auto-baf7d3b892de114645194724",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=RB%20Sabo&date=12/13/2026&cn=PH&au=xlem&pl=1st%20(4-0)&tn=EGB&hs=Aqua%20Card%20Games&dg=1nOP13-004a2nOP17-084a4nOP17-080a1nOP17-081a4nOP17-082a1nOP17-083a4nOP17-087a4nOP17-095a3nOP18-092a2nEB05-046a4nEB05-047a4nOP17-089a3nOP15-088a3nOP17-119a3nOP17-093a2nST01-011a2nEB04-007a4nEB05-009&cs=226",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-13",
+      "country": "PH",
+      "region": "Philippines",
+      "sourceLanguage": "English",
+      "language": "Unspecified",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Event country is stated by the source; printing and playing language are not specified.",
+      "name": "RB Sabo",
+      "player": "xlem",
+      "placement": "1st (4-0)",
+      "event": "EGB",
+      "host": "Aqua Card Games",
+      "leader": "OP13-004",
+      "color": "Red/Black",
+      "format": "EB05 / OP18 · Philippines",
+      "formatKey": "ASIA",
+      "searchAliases": [
+        "RB Sabo"
+      ],
+      "cards": [
+        {
+          "code": "OP17-084",
+          "qty": 2,
+          "name": "Tony Tony.Chopper",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-080",
+          "qty": 4,
+          "name": "Usopp",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-081",
+          "qty": 1,
+          "name": "Gerd",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-082",
+          "qty": 4,
+          "name": "Sanji",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-083",
+          "qty": 1,
+          "name": "Jinbe",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-087",
+          "qty": 4,
+          "name": "Nico Robin",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-095",
+          "qty": 4,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-092",
+          "qty": 3,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-046",
+          "qty": 2,
+          "name": "Yamato",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-047",
+          "qty": 4,
+          "name": "Ripley",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-089",
+          "qty": 4,
+          "name": "Jaguar.D.Saul",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-088",
+          "qty": 3,
+          "name": "Pirates Docking Six",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-119",
+          "qty": 3,
+          "name": "Loki",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-093",
+          "qty": 3,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "ST01-011",
+          "qty": 2,
+          "name": "Brook",
+          "category": "Character"
+        },
+        {
+          "code": "EB04-007",
+          "qty": 2,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-009",
+          "qty": 4,
+          "name": "Fight and Die with Me!!!",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Philippines",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "a9d7e586b343185954bd9befbc1b7460f5942fc4573f51bb3dea37cce4687210",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "79e5a980cc8c2259c1acd1761d7b7d6114d1fc1fe48567ac3b73f6735c082528"
+    },
+    {
+      "id": "opcg-auto-d067cf2a3a9c267e69e7025a",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Spandam&date=12/13/2026&cn=Malaysia&au=GoddogTH&pl=1st%20(12-1)&tn=1v1%20CS&hs=BCGFest&dg=1nOP18-079a4nOP18-105a4nEB05-051a4nOP17-109a4nOP17-114a4nOP18-100a4nOP18-103a1nOP18-098a4nOP18-099a1nOP18-104a1nOP18-106a1nOP18-111a1nOP18-112a4nOP16-119a4nOP18-113a3nOP17-112a4nOP18-116a2nOP18-117&cs=232",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-13",
+      "country": "Malaysia",
+      "region": "Malaysia",
+      "sourceLanguage": "English",
+      "language": "Unspecified",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Event country is stated by the source; printing and playing language are not specified.",
+      "name": "Spandam",
+      "player": "GoddogTH",
+      "placement": "1st (12-1)",
+      "event": "1v1 CS",
+      "host": "BCGFest",
+      "leader": "OP18-079",
+      "color": "Black/Yellow",
+      "format": "EB05 / OP18 · Malaysia",
+      "formatKey": "ASIA",
+      "searchAliases": [
+        "Spandam"
+      ],
+      "cards": [
+        {
+          "code": "OP18-105",
+          "qty": 4,
+          "name": "Spandam",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-051",
+          "qty": 4,
+          "name": "Ahiru",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-109",
+          "qty": 4,
+          "name": "Charlotte Pudding",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-114",
+          "qty": 4,
+          "name": "Sweet 3 Generals",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-100",
+          "qty": 4,
+          "name": "Kalifa",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-103",
+          "qty": 4,
+          "name": "Jabra",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-098",
+          "qty": 1,
+          "name": "Onigumo",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-099",
+          "qty": 4,
+          "name": "Kaku",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-104",
+          "qty": 1,
+          "name": "Strawberry",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-106",
+          "qty": 1,
+          "name": "Doberman",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-111",
+          "qty": 1,
+          "name": "Momonga",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-112",
+          "qty": 1,
+          "name": "Yamakaji",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-119",
+          "qty": 4,
+          "name": "Marshall.D.Teach",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-113",
+          "qty": 4,
+          "name": "Rob Lucci",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-112",
+          "qty": 3,
+          "name": "Charlotte Linlin",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-116",
+          "qty": 4,
+          "name": "Iron Body Empty Tree",
+          "category": "Event"
+        },
+        {
+          "code": "OP18-117",
+          "qty": 2,
+          "name": "Buster Call",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Malaysia",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "6ab514ad1db03baa8c010b3f76a97a77cfc8f85c200f2870b8432beac4fb933b",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "c78a03b13d0b2b279db1b162b3d178f98a7b72c2bdd47f60f1253feceaafb5f3"
+    },
+    {
+      "id": "opcg-auto-fd3de57a99ba1263f6fdf803",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Sugar&date=12/13/2026&cn=Malaysia&au=Mokuzon&pl=T16(7-3)&tn=1v1%20CS&hs=BCGFest&dg=1nOP10-003a4nOP10-065a4nOP10-072a4nOP18-071a3nOP10-071a4nEB05-004a4nOP09-004a2nOP13-076a4nOP15-078a4nEB05-040a4nOP07-076a4nOP14-078a1nOP18-076a2nST10-015a2nOP12-018a4nOP10-018&cs=205",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-13",
+      "country": "Malaysia",
+      "region": "Malaysia",
+      "sourceLanguage": "English",
+      "language": "Unspecified",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Event country is stated by the source; printing and playing language are not specified.",
+      "name": "Sugar",
+      "player": "Mokuzon",
+      "placement": "T16(7-3)",
+      "event": "1v1 CS",
+      "host": "BCGFest",
+      "leader": "OP10-003",
+      "color": "Red/Purple",
+      "format": "EB05 / OP18 · Malaysia",
+      "formatKey": "ASIA",
+      "searchAliases": [
+        "Sugar"
+      ],
+      "cards": [
+        {
+          "code": "OP10-065",
+          "qty": 4,
+          "name": "Sugar",
+          "category": "Character"
+        },
+        {
+          "code": "OP10-072",
+          "qty": 4,
+          "name": "Donquixote Rosinante",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-071",
+          "qty": 4,
+          "name": "Trebol",
+          "category": "Character"
+        },
+        {
+          "code": "OP10-071",
+          "qty": 3,
+          "name": "Donquixote Doflamingo",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-004",
+          "qty": 4,
+          "name": "Baby 5",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-004",
+          "qty": 4,
+          "name": "Shanks",
+          "category": "Character"
+        },
+        {
+          "code": "OP13-076",
+          "qty": 2,
+          "name": "Divine Departure",
+          "category": "Event"
+        },
+        {
+          "code": "OP15-078",
+          "qty": 4,
+          "name": "Mamaragan",
+          "category": "Event"
+        },
+        {
+          "code": "EB05-040",
+          "qty": 4,
+          "name": "You Need Me, Don't You?!!♡",
+          "category": "Event"
+        },
+        {
+          "code": "OP07-076",
+          "qty": 4,
+          "name": "Slow-Slow Beam Sword",
+          "category": "Event"
+        },
+        {
+          "code": "OP14-078",
+          "qty": 4,
+          "name": "Bullet String",
+          "category": "Event"
+        },
+        {
+          "code": "OP18-076",
+          "qty": 1,
+          "name": "Shark Submerge 3",
+          "category": "Stage"
+        },
+        {
+          "code": "ST10-015",
+          "qty": 2,
+          "name": "Gum-Gum Giant Sumo Slap",
+          "category": "Event"
+        },
+        {
+          "code": "OP12-018",
+          "qty": 2,
+          "name": "Color of the Supreme King Haki",
+          "category": "Event"
+        },
+        {
+          "code": "OP10-018",
+          "qty": 4,
+          "name": "Ten-Layer Igloo",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Malaysia",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "a1ca0a85184dae4f4702ecbdbb9378357de1b8d154f1b16a30e26fb28018b6e2",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "501c6cbcc61e4ec43b4fa08a869eaa70e61d3bb2fd39bdfdbbbb55729d64b1e9"
+    },
+    {
+      "id": "opcg-auto-2e7ea8ece655387d36bd4dba",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Black%20Luffy&date=12/12/2026&cn=JP&au=Kokotarou&pl=1st%20(8-0)&tn=PiratesParty&hs=Cardshop&dg=1nST14-001a4nOP17-084a4nOP15-085a4nOP17-080a4nOP17-082a1nOP17-083a1nOP17-090a4nOP17-095a2nOP18-092a4nEB05-047a4nOP15-088a4nOP17-119a3nOP15-092a3nOP17-093a2nOP15-096a4nOP02-117a1nOP17-096a1nOP17-098&cs=237",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-12",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "Black Luffy",
+      "player": "Kokotarou",
+      "placement": "1st (8-0)",
+      "event": "PiratesParty",
+      "host": "Cardshop",
+      "leader": "ST14-001",
+      "color": "Black",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "Black Luffy"
+      ],
+      "cards": [
+        {
+          "code": "OP17-084",
+          "qty": 4,
+          "name": "Tony Tony.Chopper",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-085",
+          "qty": 4,
+          "name": "Tony Tony.Chopper",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-080",
+          "qty": 4,
+          "name": "Usopp",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-082",
+          "qty": 4,
+          "name": "Sanji",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-083",
+          "qty": 1,
+          "name": "Jinbe",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-090",
+          "qty": 1,
+          "name": "Franky",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-095",
+          "qty": 4,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-092",
+          "qty": 2,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-047",
+          "qty": 4,
+          "name": "Ripley",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-088",
+          "qty": 4,
+          "name": "Pirates Docking Six",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-119",
+          "qty": 4,
+          "name": "Loki",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-092",
+          "qty": 3,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-093",
+          "qty": 3,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-096",
+          "qty": 2,
+          "name": "Swallow Bond en Avant",
+          "category": "Event"
+        },
+        {
+          "code": "OP02-117",
+          "qty": 4,
+          "name": "Ice Age",
+          "category": "Event"
+        },
+        {
+          "code": "OP17-096",
+          "qty": 1,
+          "name": "I'm Luffy!! The Man Who Will Be King of the Pirates!!",
+          "category": "Event"
+        },
+        {
+          "code": "OP17-098",
+          "qty": 1,
+          "name": "Gum-Gum Kong Gun",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "eba1d99c5a7573d9f06d7597e13bfd76947ce120822326a4c79c387fd5eb8352",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "1729cc1ddfeb78e0b7acdc927cf89830dbe5771d39f25f298e1074082f4289bf"
+    },
+    {
+      "id": "opcg-auto-488bf6981f5e583dbf64d872",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Y%20Enel&date=12/12/2026&cn=JP&au=wnwn_sp&pl=1st%20(4-0)&tn=EGB&hs=Big%20Horn&dg=1nOP05-098a2nOP13-113a2nOP11-106a4nOP15-103a4nOP17-107a4nOP17-109a4nOP07-107a1nOP15-113a4nEB04-058a4nOP17-114a4nOP14-104a3nOP16-119a4nOP17-112a4nOP06-115a3nOP14-118a3nEB04-059&cs=199",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-12",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "Y Enel",
+      "player": "wnwn_sp",
+      "placement": "1st (4-0)",
+      "event": "EGB",
+      "host": "Big Horn",
+      "leader": "OP05-098",
+      "color": "Yellow",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "Y Enel"
+      ],
+      "cards": [
+        {
+          "code": "OP13-113",
+          "qty": 2,
+          "name": "Lilith",
+          "category": "Character"
+        },
+        {
+          "code": "OP11-106",
+          "qty": 2,
+          "name": "Zeus",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-103",
+          "qty": 4,
+          "name": "Genbo",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-107",
+          "qty": 4,
+          "name": "Charlotte Daifuku",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-109",
+          "qty": 4,
+          "name": "Charlotte Pudding",
+          "category": "Character"
+        },
+        {
+          "code": "OP07-107",
+          "qty": 4,
+          "name": "Franky",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-113",
+          "qty": 1,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "EB04-058",
+          "qty": 4,
+          "name": "Borsalino",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-114",
+          "qty": 4,
+          "name": "Sweet 3 Generals",
+          "category": "Character"
+        },
+        {
+          "code": "OP14-104",
+          "qty": 4,
+          "name": "Gecko Moria",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-119",
+          "qty": 3,
+          "name": "Marshall.D.Teach",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-112",
+          "qty": 4,
+          "name": "Charlotte Linlin",
+          "category": "Character"
+        },
+        {
+          "code": "OP06-115",
+          "qty": 4,
+          "name": "You're the One Who Should Disappear.",
+          "category": "Event"
+        },
+        {
+          "code": "OP14-118",
+          "qty": 3,
+          "name": "You'll Frighten Me... ♡",
+          "category": "Event"
+        },
+        {
+          "code": "EB04-059",
+          "qty": 3,
+          "name": "Black Rope Dragon Twister",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": false,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "8913e532a957c4e76ebfa6877b8eb64241c041857f79958e4baa0e7f710ab09d",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "dfc3d887dd3b71f8a4e803fdbdfeef0a95a27515fd293f1eadfae516a1f36706"
+    },
+    {
+      "id": "opcg-auto-516298fbfd44b9763112290c",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Franky&date=12/12/2026&cn=JP&au=Kame&pl=1st%20Place&tn=FS&hs=HobbyShop&dg=1nOP18-021a2nOP15-069a4nOP18-061a2nST18-004a4nEB02-035a2nEB02-061a4nEB02-017a4nOP18-027a4nOP18-034a4nOP15-078a4nEB02-041a4nOP18-075a4nOP18-076a4nOP18-077a4nOP18-078&cs=185",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-12",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "Franky",
+      "player": "Kame",
+      "placement": "1st Place",
+      "event": "FS",
+      "host": "HobbyShop",
+      "leader": "OP18-021",
+      "color": "Green/Purple",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "Franky"
+      ],
+      "cards": [
+        {
+          "code": "OP15-069",
+          "qty": 2,
+          "name": "Nola",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-061",
+          "qty": 4,
+          "name": "Iceburg",
+          "category": "Character"
+        },
+        {
+          "code": "ST18-004",
+          "qty": 2,
+          "name": "Zoro-Juurou",
+          "category": "Character"
+        },
+        {
+          "code": "EB02-035",
+          "qty": 4,
+          "name": "Sanji & Pudding",
+          "category": "Character"
+        },
+        {
+          "code": "EB02-061",
+          "qty": 2,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "EB02-017",
+          "qty": 4,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-027",
+          "qty": 4,
+          "name": "Zoro & Sogeking",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-034",
+          "qty": 4,
+          "name": "Franky",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-078",
+          "qty": 4,
+          "name": "Mamaragan",
+          "category": "Event"
+        },
+        {
+          "code": "EB02-041",
+          "qty": 4,
+          "name": "Merry Go",
+          "category": "Stage"
+        },
+        {
+          "code": "OP18-075",
+          "qty": 4,
+          "name": "Thousand Sunny",
+          "category": "Stage"
+        },
+        {
+          "code": "OP18-076",
+          "qty": 4,
+          "name": "Shark Submerge 3",
+          "category": "Stage"
+        },
+        {
+          "code": "OP18-077",
+          "qty": 4,
+          "name": "White Hobby Horse 1",
+          "category": "Stage"
+        },
+        {
+          "code": "OP18-078",
+          "qty": 4,
+          "name": "Mini-Merry",
+          "category": "Stage"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "57ad071b1d61ea671c8ce9ea44caec8ce7e1218dc20fbf10cbb5c4ff682fa930",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "ec8e8d4283e7c0cd3fda8a892464ea4de585b5044c711598a2979d5d14062c1f"
+    },
+    {
+      "id": "opcg-auto-6786d6d891809ff7057a4081",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Teach&date=12/12/2026&cn=PH&au=Dinorobong%20Tubo&pl=1st%20(5-0)&tn=FS&hs=Forge%20Northpoint&dg=1nOP09-081a4nOP09-089a4nOP09-095a3nOP11-083a1nOP09-091a3nOP17-095a4nOP09-086a2nOP10-086a2nEB05-046a4nOP18-080a4nOP09-083a1nOP09-084a4nST27-003a4nOP09-093a4nOP09-096a4nOP09-099a2nOP09-098&cs=224",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-12",
+      "country": "PH",
+      "region": "Philippines",
+      "sourceLanguage": "English",
+      "language": "Unspecified",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Event country is stated by the source; printing and playing language are not specified.",
+      "name": "Teach",
+      "player": "Dinorobong Tubo",
+      "placement": "1st (5-0)",
+      "event": "FS",
+      "host": "Forge Northpoint",
+      "leader": "OP09-081",
+      "color": "Black",
+      "format": "EB05 / OP18 · Philippines",
+      "formatKey": "ASIA",
+      "searchAliases": [
+        "Teach"
+      ],
+      "cards": [
+        {
+          "code": "OP09-089",
+          "qty": 4,
+          "name": "Stronger",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-095",
+          "qty": 4,
+          "name": "Laffitte",
+          "category": "Character"
+        },
+        {
+          "code": "OP11-083",
+          "qty": 3,
+          "name": "Caribou",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-091",
+          "qty": 1,
+          "name": "Vasco Shot",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-095",
+          "qty": 3,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-086",
+          "qty": 4,
+          "name": "Jesus Burgess",
+          "category": "Character"
+        },
+        {
+          "code": "OP10-086",
+          "qty": 2,
+          "name": "Shiryu",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-046",
+          "qty": 2,
+          "name": "Yamato",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-080",
+          "qty": 4,
+          "name": "Van Augur",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-083",
+          "qty": 4,
+          "name": "Van Augur",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-084",
+          "qty": 1,
+          "name": "Catarina Devon",
+          "category": "Character"
+        },
+        {
+          "code": "ST27-003",
+          "qty": 4,
+          "name": "Kuzan",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-093",
+          "qty": 4,
+          "name": "Marshall.D.Teach",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-096",
+          "qty": 4,
+          "name": "My Era...Begins!!",
+          "category": "Event"
+        },
+        {
+          "code": "OP09-099",
+          "qty": 4,
+          "name": "Fullalead",
+          "category": "Stage"
+        },
+        {
+          "code": "OP09-098",
+          "qty": 2,
+          "name": "Black Hole",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Philippines",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "3c4cad4ba2814f709a09cef0c215e01b7ec313f9dadb99a75ab8661551f23a3b",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "8b656c244fb3ad6d442e5f40ced5f0282827bfe7684734ee55319c7940bb1661"
+    },
+    {
+      "id": "opcg-auto-72882b0dda363d1a527b8e2d",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Spandam&date=12/12/2026&cn=JP&au=saijyaku&pl=1st%20(4-0)&tn=FS&hs=Seagull&dg=1nOP18-079a4nOP18-105a4nEB05-051a4nOP17-109a4nOP17-114a4nOP18-100a4nOP18-103a1nOP18-098a4nOP18-099a1nOP18-104a1nOP18-106a1nOP18-111a1nOP18-112a4nOP16-119a4nOP18-113a3nOP17-112a4nOP18-116a2nOP18-117&cs=221",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-12",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "Spandam",
+      "player": "saijyaku",
+      "placement": "1st (4-0)",
+      "event": "FS",
+      "host": "Seagull",
+      "leader": "OP18-079",
+      "color": "Black/Yellow",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "Spandam"
+      ],
+      "cards": [
+        {
+          "code": "OP18-105",
+          "qty": 4,
+          "name": "Spandam",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-051",
+          "qty": 4,
+          "name": "Ahiru",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-109",
+          "qty": 4,
+          "name": "Charlotte Pudding",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-114",
+          "qty": 4,
+          "name": "Sweet 3 Generals",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-100",
+          "qty": 4,
+          "name": "Kalifa",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-103",
+          "qty": 4,
+          "name": "Jabra",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-098",
+          "qty": 1,
+          "name": "Onigumo",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-099",
+          "qty": 4,
+          "name": "Kaku",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-104",
+          "qty": 1,
+          "name": "Strawberry",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-106",
+          "qty": 1,
+          "name": "Doberman",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-111",
+          "qty": 1,
+          "name": "Momonga",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-112",
+          "qty": 1,
+          "name": "Yamakaji",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-119",
+          "qty": 4,
+          "name": "Marshall.D.Teach",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-113",
+          "qty": 4,
+          "name": "Rob Lucci",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-112",
+          "qty": 3,
+          "name": "Charlotte Linlin",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-116",
+          "qty": 4,
+          "name": "Iron Body Empty Tree",
+          "category": "Event"
+        },
+        {
+          "code": "OP18-117",
+          "qty": 2,
+          "name": "Buster Call",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "2dc9c2bdb0731d91034469866456b8d0b0be7c387203542c90dd3eb09303ab68",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "c78a03b13d0b2b279db1b162b3d178f98a7b72c2bdd47f60f1253feceaafb5f3"
+    },
+    {
+      "id": "opcg-auto-93c3f0c0dbcc9c0272e4e711",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Blue%20Rocks&date=12/12/2026&cn=Thailand&au=Puttichai&pl=1st%20(10-0)&tn=FS%20+%20EGB&hs=TCG%20Nexus&dg=1nOP17-039a3nOP08-051a4nOP17-045a4nOP17-052a4nOP17-054a1nOP16-056a3nOP17-042a3nOP17-044a4nOP17-046a4nOP17-049a4nOP17-040a4nOP17-048a4nOP17-118a4nOP17-055a4nOP17-056&cs=207",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-12",
+      "country": "Thailand",
+      "region": "Thailand",
+      "sourceLanguage": "English",
+      "language": "Unspecified",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Event country is stated by the source; printing and playing language are not specified.",
+      "name": "Blue Rocks",
+      "player": "Puttichai",
+      "placement": "1st (10-0)",
+      "event": "FS + EGB",
+      "host": "TCG Nexus",
+      "leader": "OP17-039",
+      "color": "Blue",
+      "format": "EB05 / OP18 · Thailand",
+      "formatKey": "ASIA",
+      "searchAliases": [
+        "Blue Rocks"
+      ],
+      "cards": [
+        {
+          "code": "OP08-051",
+          "qty": 3,
+          "name": "Buckin",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-045",
+          "qty": 4,
+          "name": "Kyo",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-052",
+          "qty": 4,
+          "name": "Don Marlon",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-054",
+          "qty": 4,
+          "name": "Miss Buckingham Stussy",
+          "category": "Character"
+        },
+        {
+          "code": "OP16-056",
+          "qty": 1,
+          "name": "Mr.3(Galdino)",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-042",
+          "qty": 3,
+          "name": "Kaido",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-044",
+          "qty": 3,
+          "name": "Captain John",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-046",
+          "qty": 4,
+          "name": "Gloriosa",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-049",
+          "qty": 4,
+          "name": "Charlotte Linlin",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-040",
+          "qty": 4,
+          "name": "Edward.Newgate",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-048",
+          "qty": 4,
+          "name": "Shiki",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-118",
+          "qty": 4,
+          "name": "Rocks.D.Xebec",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-055",
+          "qty": 4,
+          "name": "There's No Authority in the World That Lasts Forever!!!",
+          "category": "Event"
+        },
+        {
+          "code": "OP17-056",
+          "qty": 4,
+          "name": "Rocks Pirates",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Thailand",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": false,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "8a4cba8c65c57a1633ccfede46a34fcf60fbc59eecfaf3956cd3d7f536c1714c",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "5e9c415ad1dddf49c470bf2162c6ab289a94cd7186dea8dc04f923369a57501f"
+    },
+    {
+      "id": "opcg-auto-c3ea15cae2e94abafe500805",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=Teach&date=12/12/2026&cn=JP&au=Saitoh&pl=1st%20(4-0)&tn=FS&hs=Cardshop&dg=1nOP09-081a4nOP09-089a4nOP09-095a4nOP11-083a3nOP17-095a4nOP09-086a3nEB05-046a4nOP18-080a1nOP09-084a4nOP10-082a4nST27-003a4nOP09-093a4nOP09-096a4nOP09-099a1nOP09-097a2nOP09-098&cs=196",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-12",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "Teach",
+      "player": "Saitoh",
+      "placement": "1st (4-0)",
+      "event": "FS",
+      "host": "Cardshop",
+      "leader": "OP09-081",
+      "color": "Black",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "Teach"
+      ],
+      "cards": [
+        {
+          "code": "OP09-089",
+          "qty": 4,
+          "name": "Stronger",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-095",
+          "qty": 4,
+          "name": "Laffitte",
+          "category": "Character"
+        },
+        {
+          "code": "OP11-083",
+          "qty": 4,
+          "name": "Caribou",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-095",
+          "qty": 3,
+          "name": "Roronoa Zoro",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-086",
+          "qty": 4,
+          "name": "Jesus Burgess",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-046",
+          "qty": 3,
+          "name": "Yamato",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-080",
+          "qty": 4,
+          "name": "Van Augur",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-084",
+          "qty": 1,
+          "name": "Catarina Devon",
+          "category": "Character"
+        },
+        {
+          "code": "OP10-082",
+          "qty": 4,
+          "name": "Kuzan",
+          "category": "Character"
+        },
+        {
+          "code": "ST27-003",
+          "qty": 4,
+          "name": "Kuzan",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-093",
+          "qty": 4,
+          "name": "Marshall.D.Teach",
+          "category": "Character"
+        },
+        {
+          "code": "OP09-096",
+          "qty": 4,
+          "name": "My Era...Begins!!",
+          "category": "Event"
+        },
+        {
+          "code": "OP09-099",
+          "qty": 4,
+          "name": "Fullalead",
+          "category": "Stage"
+        },
+        {
+          "code": "OP09-097",
+          "qty": 1,
+          "name": "Black Vortex",
+          "category": "Event"
+        },
+        {
+          "code": "OP09-098",
+          "qty": 2,
+          "name": "Black Hole",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "2ac510772742a6efb1d9b2716c8f590f79cdef9ee6b4b7d6cd5dd91cc95f6c87",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "a792fd952ecb228ebaeb52374bb4fef4c0af2c155600db2a19764f06eeac48b4"
+    },
+    {
+      "id": "opcg-auto-ddd3c7fac672c3e12a9a9870",
+      "sourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/deckgen?dn=G%20Luffy&date=12/12/2026&cn=JP&au=Hideyoshi&pl=1st%20(5-0)&tn=ShopEvent&hs=Cardshop&dg=1nOP18-022a4nEB02-017a4nOP17-023a4nOP18-036a4nEB05-012a1nOP15-024a4nOP18-031a4nOP18-027a2nOP18-034a1nOP18-029a4nOP18-118a3nOP17-038a4nOP12-037a2nOP16-039a4nOP18-038a4nOP18-039a1nEB02-021&cs=219",
+      "indexSourceUrl": "https://onepiecetopdecks.com/deck-list/japan-eb05op18-deck-list-heroines-and-the-dominance-of-god/",
+      "date": "2026-12-12",
+      "country": "JP",
+      "region": "Japan",
+      "sourceLanguage": "English",
+      "language": "Japanese",
+      "printLanguage": "Unspecified",
+      "languageBasis": "Japanese event/card-pool reported by source; physical printing not individually verified",
+      "name": "G Luffy",
+      "player": "Hideyoshi",
+      "placement": "1st (5-0)",
+      "event": "ShopEvent",
+      "host": "Cardshop",
+      "leader": "OP18-022",
+      "color": "Green",
+      "format": "JP OP18",
+      "formatKey": "OP18JP",
+      "searchAliases": [
+        "G Luffy"
+      ],
+      "cards": [
+        {
+          "code": "EB02-017",
+          "qty": 4,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-023",
+          "qty": 4,
+          "name": "Nami",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-036",
+          "qty": 4,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "EB05-012",
+          "qty": 4,
+          "name": "Camie",
+          "category": "Character"
+        },
+        {
+          "code": "OP15-024",
+          "qty": 1,
+          "name": "Usopp",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-031",
+          "qty": 4,
+          "name": "Nico Robin",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-027",
+          "qty": 4,
+          "name": "Zoro & Sogeking",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-034",
+          "qty": 2,
+          "name": "Franky",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-029",
+          "qty": 1,
+          "name": "Tony Tony.Chopper",
+          "category": "Character"
+        },
+        {
+          "code": "OP18-118",
+          "qty": 4,
+          "name": "Monkey.D.Luffy",
+          "category": "Character"
+        },
+        {
+          "code": "OP17-038",
+          "qty": 3,
+          "name": "I Think He's Seen an Ugly Future...",
+          "category": "Event"
+        },
+        {
+          "code": "OP12-037",
+          "qty": 4,
+          "name": "Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game",
+          "category": "Event"
+        },
+        {
+          "code": "OP16-039",
+          "qty": 2,
+          "name": "Gum-Gum Twin Jet Pistol",
+          "category": "Event"
+        },
+        {
+          "code": "OP18-038",
+          "qty": 4,
+          "name": "Shoot Down That Flag.",
+          "category": "Event"
+        },
+        {
+          "code": "OP18-039",
+          "qty": 4,
+          "name": "Gum-Gum Giant Axe",
+          "category": "Event"
+        },
+        {
+          "code": "EB02-021",
+          "qty": 1,
+          "name": "Gum-Gum Giant Pistol",
+          "category": "Event"
+        }
+      ],
+      "source": "ONE PIECE TOP DECKS · Japan",
+      "players": null,
+      "publishedOn": null,
+      "sourceUpdatedOn": null,
+      "checked": "2026-12-14",
+      "containsOP18": true,
+      "placementScope": "source-reported",
+      "detailEvidence": {
+        "htmlSha256": "a6b76b07532a1b2010c928f0a283981e643aaac7cddff8b2f55c205562d6afd5",
+        "checkedOn": "2026-12-14",
+        "verification": "linked-index-recipe-and-detail-complete50card-grid-plus-single-leader-and-explicit-metadata-matched"
+      },
+      "deckFingerprint": "639449b892e066595c6c24b7780fe09445a356dba8f96cd90e13133d12a54bdf"
     }
   ]
 }
