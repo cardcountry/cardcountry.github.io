@@ -36224,15 +36224,15 @@
       "sourceName": "Pokémon Card Game 日本公式",
       "sourceLanguage": "ja",
       "printEdition": "unknown",
-      "publishedOn": "2026-10-30",
+      "publishedOn": "2026-12-18",
       "sourceUpdatedOn": null,
       "eventOn": null,
       "availableOn": null,
-      "verifiedOn": "2026-11-24",
+      "verifiedOn": "2026-12-18",
       "status": "verified",
       "sourceScope": "index-entry",
       "internalUrl": "ptcg-news.html",
-      "semanticKey": "auto-index|ptcg-ja|2026-10-30",
+      "semanticKey": "auto-index|ptcg-ja|2026-12-18",
       "firstCollectedOn": "2026-11-24",
       "aliases": [],
       "ingestEvidence": {
@@ -36240,11 +36240,17 @@
         "sourceId": "ptcg-ja",
         "sourceUrl": "https://www.pokemon-card.com/info/004753.html",
         "evidenceUrl": "https://www.pokemon-card.com/info/",
-        "fetchedAt": "2026-11-23T17:48:52.534Z",
-        "contentSha256": "6baf4eb8bca46c19053b6a35db0d4f5a788f9fa1c1d74dbda5dc3d2906ec3085",
+        "fetchedAt": "2026-12-18T05:13:04.793Z",
+        "contentSha256": "9da3bed2ee9eb1773c86b09e5a2d77e930e8c2a4ff4efc065755ec72f04ac941",
         "adapter": "html-list",
         "verification": "official-index"
-      }
+      },
+      "previousPublications": [
+        {
+          "date": "2026-10-30",
+          "title": "ポケモンカードストア、新店登場！"
+        }
+      ]
     },
     {
       "game": "ptcg",
@@ -36864,6 +36870,36 @@
     },
     {
       "game": "ptcg",
+      "type": "news",
+      "title": "ポケカチャンネルメンバーがオススメする2026年投稿の動画を紹介！",
+      "sourceUrl": "https://www.pokemon-card.com/info/005815.html",
+      "sourceName": "Pokémon Card Game 日本公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-18",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "ptcg-news.html",
+      "semanticKey": "auto-index|ptcg-ja|2026-12-18",
+      "firstCollectedOn": "2026-12-18",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ptcg-ja",
+        "sourceUrl": "https://www.pokemon-card.com/info/005815.html",
+        "evidenceUrl": "https://www.pokemon-card.com/info/",
+        "fetchedAt": "2026-12-18T05:13:04.793Z",
+        "contentSha256": "9da3bed2ee9eb1773c86b09e5a2d77e930e8c2a4ff4efc065755ec72f04ac941",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "ptcg",
       "type": "event",
       "title": "「シティリーグ2027 シーズン3」がポケモンカードジムでスタート！",
       "sourceUrl": "https://www.pokemon-card.com/info/005816.html",
@@ -36894,6 +36930,36 @@
     },
     {
       "game": "ptcg",
+      "type": "event",
+      "title": "「みんなのポケモンカードユニバース」公開終了について",
+      "sourceUrl": "https://www.pokemon-card.com/info/005819.html",
+      "sourceName": "Pokémon Card Game 日本公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-18",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "ptcg-news.html",
+      "semanticKey": "auto-index|ptcg-ja|2026-12-18",
+      "firstCollectedOn": "2026-12-18",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ptcg-ja",
+        "sourceUrl": "https://www.pokemon-card.com/info/005819.html",
+        "evidenceUrl": "https://www.pokemon-card.com/info/",
+        "fetchedAt": "2026-12-18T05:13:04.793Z",
+        "contentSha256": "9da3bed2ee9eb1773c86b09e5a2d77e930e8c2a4ff4efc065755ec72f04ac941",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "ptcg",
       "type": "product",
       "title": "「スペシャルデッキセットMEGA メガオーダイル・メガカイリュー・メガゲンガー」が11月13日（金）に発売！",
       "sourceUrl": "https://www.pokemon-card.com/products/mega/mg.html",
@@ -36918,6 +36984,36 @@
         "evidenceUrl": "https://www.pokemon-card.com/info/",
         "fetchedAt": "2026-11-23T17:48:52.534Z",
         "contentSha256": "6baf4eb8bca46c19053b6a35db0d4f5a788f9fa1c1d74dbda5dc3d2906ec3085",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "ptcg",
+      "type": "event",
+      "title": "「Pokémon Team Masters 2027 in SEOUL」サイドイベントについて",
+      "sourceUrl": "https://www.pokemon-team-masters.com/pages/news/news-detail/news-detail?id=11",
+      "sourceName": "Pokémon Card Game 日本公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-18",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "ptcg-news.html",
+      "semanticKey": "auto-index|ptcg-ja|2026-12-18",
+      "firstCollectedOn": "2026-12-18",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ptcg-ja",
+        "sourceUrl": "https://www.pokemon-team-masters.com/pages/news/news-detail/news-detail?id=11",
+        "evidenceUrl": "https://www.pokemon-card.com/info/",
+        "fetchedAt": "2026-12-18T05:13:04.793Z",
+        "contentSha256": "9da3bed2ee9eb1773c86b09e5a2d77e930e8c2a4ff4efc065755ec72f04ac941",
         "adapter": "html-list",
         "verification": "official-index"
       }
@@ -37009,6 +37105,36 @@
         "fetchedAt": "2026-11-23T17:48:52.534Z",
         "contentSha256": "6baf4eb8bca46c19053b6a35db0d4f5a788f9fa1c1d74dbda5dc3d2906ec3085",
         "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "riftbound",
+      "type": "news",
+      "title": "Best-Ofs for the North American Championship",
+      "sourceUrl": "https://playriftbound.com/en-us/news/announcements/best-ofs-for-the-north-american-championship",
+      "sourceName": "Riftbound official news",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-17",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-18",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "riftbound-news.html",
+      "semanticKey": "auto-index|rift-en|2026-12-17",
+      "firstCollectedOn": "2026-12-18",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "rift-en",
+        "sourceUrl": "https://playriftbound.com/en-us/news/announcements/best-ofs-for-the-north-american-championship",
+        "evidenceUrl": "https://playriftbound.com/en-us/news/",
+        "fetchedAt": "2026-12-18T05:13:04.793Z",
+        "contentSha256": "8b0944606e20e63790f459064c9579568a2885477ad61612209e16c06db9117a",
+        "adapter": "next-news",
         "verification": "official-index"
       }
     },
