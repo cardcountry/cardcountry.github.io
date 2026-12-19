@@ -162952,6 +162952,4105 @@
         "火焰雞ex",
         "バシャーモex"
       ]
+    },
+    {
+      "archetype": "ドデカバシ",
+      "rank": "ベスト4",
+      "venue": "栃木県 / Wonder GOO 足利店",
+      "player": "海津",
+      "players": 64,
+      "division": null,
+      "url": "https://www.pokemon-card.com/deck/result.html/deckID/2pyMRy-rNwiyO-yRpESp/",
+      "deckCode": "2pyMRy-rNwiyO-yRpESp",
+      "eventOn": "2026-12-06",
+      "date": "2026.12.06",
+      "source": "https://pokecahack.com/city-261206/",
+      "publishedAt": "2026-12-07T02:04:37+0900",
+      "publishedOn": "2026-12-07",
+      "sourceUpdatedAt": "2026-12-09T23:12:24+0900",
+      "sourceUpdatedOn": "2026-12-09",
+      "id": "jp-city-503c2b1d4bdf66f2",
+      "sourceContentSha256": "5b81c6bbbee57dbd749f356c200fceb9c4bcf3b222b95bb90ebd32e4ddb52bc8",
+      "checked": "2026-12-19",
+      "groupKey": "jp-ドデカバシ",
+      "groupName": "ドデカバシ",
+      "cards": [
+        {
+          "name": "ツツケラ",
+          "set": "M5",
+          "no": "064/081",
+          "officialCardId": "50283",
+          "qty": 4,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M5/050283_P_TSUTSUKERA.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ケララッパ",
+          "set": "M5",
+          "no": "065/081",
+          "officialCardId": "50284",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M5/050284_P_KERARAPPA.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "ドデカバシ",
+          "set": "M5",
+          "no": "092/081",
+          "officialCardId": "50312",
+          "qty": 4,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M5/050312_P_DODEKABASHI.jpg",
+          "kind": "stage2"
+        },
+        {
+          "name": "ノコッチ",
+          "set": "MC",
+          "no": "574/742",
+          "officialCardId": "49290",
+          "qty": 3,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049290_P_NOKOTCHI.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ノココッチ",
+          "set": "SV8a",
+          "no": "130/187",
+          "officialCardId": "46945",
+          "qty": 3,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046945_P_NOKOKOTCHI.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "スピンロトム",
+          "set": "M2a",
+          "no": "213/193",
+          "officialCardId": "49973",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/049973_P_SUPINROTOMU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ファイヤー",
+          "set": "M2",
+          "no": "014/080",
+          "officialCardId": "48354",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2/048354_P_FUAIYA.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "シェイミ",
+          "set": "SV9a",
+          "no": "066/063",
+          "officialCardId": "47367",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV9a/047367_P_SHIEIMI.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "パオジアン",
+          "set": "M2a",
+          "no": "043/193",
+          "officialCardId": "49754",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/049754_P_PAOJIAN.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "なかよしポフィン",
+          "set": "SV6",
+          "no": "133/101",
+          "officialCardId": "45875",
+          "qty": 4,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV6/045875_T_NAKAYOSHIPOFUIN.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ポケパッド",
+          "set": "M3",
+          "no": "103/080",
+          "officialCardId": "50070",
+          "qty": 4,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M3/050070_T_POKEPADDO.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ポケギア3.0",
+          "set": "SM11",
+          "no": "092/094",
+          "officialCardId": "36839",
+          "qty": 2,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SM11/036839_T_POKEGIA.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ふしぎなアメ",
+          "set": "SV1V",
+          "no": "107/078",
+          "officialCardId": "44949",
+          "qty": 3,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV1V/044949_T_FUSHIGINAAME.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "夜のタンカ",
+          "set": "SV8",
+          "no": "137/106",
+          "officialCardId": "46660",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8/046660_T_YORUNOTANKA.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "せいなるはい",
+          "set": "M3",
+          "no": "102/080",
+          "officialCardId": "50069",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M3/050069_T_SEINARUHAI.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "アンフェアスタンプ(ACE SPEC)",
+          "set": "SV5a",
+          "no": "053/066",
+          "officialCardId": "45640",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV5a/045640_T_ANFUEASUTANPU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ブレイブバングル",
+          "set": "M5",
+          "no": "107/081",
+          "officialCardId": "50327",
+          "qty": 2,
+          "category": "ポケモンのどうぐ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M5/050327_T_BUREIBUBANGURU.jpg",
+          "kind": "tool"
+        },
+        {
+          "name": "ボスの指令",
+          "set": "S2",
+          "no": "106/096",
+          "officialCardId": "38062",
+          "qty": 3,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/S2/038062_T_BOSUNOSHIREISAKAKI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "トウコ",
+          "set": "SV11W",
+          "no": "166/086",
+          "officialCardId": "48078",
+          "qty": 3,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV11W/048078_T_TOUKO.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "リーリエの決心",
+          "set": "M1L",
+          "no": "086/063",
+          "officialCardId": "48443",
+          "qty": 4,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M1L/048443_T_RIRIENOKESSHIN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "からておうの稽古",
+          "set": "M2a",
+          "no": "220/193",
+          "officialCardId": "49980",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/049980_T_KARATEOUNOKEIKO.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "バトルコロシアム",
+          "set": "M2",
+          "no": "108/080",
+          "officialCardId": "48514",
+          "qty": 2,
+          "category": "スタジアム",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2/048514_T_BATORUKOROSHIAMU.jpg",
+          "kind": "stadium"
+        },
+        {
+          "name": "スパイクエネルギー",
+          "set": "SV9",
+          "no": "132/100",
+          "officialCardId": "47252",
+          "qty": 4,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV9/047252_E_SUPAIKUENERUGI.jpg",
+          "kind": "energy"
+        },
+        {
+          "name": "基本炎エネルギー",
+          "set": "SV3",
+          "no": "141/108",
+          "officialCardId": "44965",
+          "qty": 4,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV3/044965_E_KIHONHONOOENERUGI.jpg",
+          "kind": "energy"
+        }
+      ],
+      "details": [
+        {
+          "id": "JP-50312",
+          "name": "ドデカバシ",
+          "code": "M5-092",
+          "sourceCode": "M5-092",
+          "printedNo": "092/081",
+          "set": {
+            "name": "M5"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M5/050312_P_DODEKABASHI.jpg",
+          "effect": "2 進化\nHP\n150\nタイプ\n[無]\n特性\nスカイドロー\n自分の番に1回使える。自分の山札を1枚引く。\nワザ\n[無]フェザーロンド 60＋\nおたがいのベンチポケモンの数×20ダメージ追加。\n弱点\n抵抗力\nにげる\n[electric]×2\n[闘]－30\n[無][無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/50312",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        }
+      ],
+      "types": {
+        "ツツケラ|M5|064/081": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50283"
+        },
+        "ケララッパ|M5|065/081": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50284"
+        },
+        "ドデカバシ|M5|092/081": {
+          "kind": "stage2",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50312"
+        },
+        "ノコッチ|MC|574/742": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49290"
+        },
+        "ノココッチ|SV8a|130/187": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46945"
+        },
+        "スピンロトム|M2a|213/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49973"
+        },
+        "ファイヤー|M2|014/080": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48354"
+        },
+        "シェイミ|SV9a|066/063": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47367"
+        },
+        "パオジアン|M2a|043/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49754"
+        },
+        "なかよしポフィン|SV6|133/101": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45875"
+        },
+        "ポケパッド|M3|103/080": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50070"
+        },
+        "ポケギア3.0|SM11|092/094": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/36839"
+        },
+        "ふしぎなアメ|SV1V|107/078": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/44949"
+        },
+        "夜のタンカ|SV8|137/106": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46660"
+        },
+        "せいなるはい|M3|102/080": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50069"
+        },
+        "アンフェアスタンプ(ACE SPEC)|SV5a|053/066": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45640"
+        },
+        "ブレイブバングル|M5|107/081": {
+          "kind": "tool",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50327"
+        },
+        "ボスの指令|S2|106/096": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/38062"
+        },
+        "トウコ|SV11W|166/086": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48078"
+        },
+        "リーリエの決心|M1L|086/063": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48443"
+        },
+        "からておうの稽古|M2a|220/193": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49980"
+        },
+        "バトルコロシアム|M2|108/080": {
+          "kind": "stadium",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48514"
+        },
+        "スパイクエネルギー|SV9|132/100": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47252"
+        },
+        "基本炎エネルギー|SV3|141/108": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/44965"
+        }
+      },
+      "sourceImageUrl": "https://www.pokemon-card.com/deck/deckView.php/deckID/2pyMRy-rNwiyO-yRpESp.png",
+      "recipeContentSha256": "90134e9308cf0a545364fa902f48c70b4e5425380c709a7a53aa94d3ade474dc",
+      "sourceLanguage": "Japanese",
+      "printLanguage": "Japanese",
+      "format": "Standard",
+      "region": "Japan",
+      "verification": "official-complete60-card-ID-image-effect-type-and-original-result-checked;not-legality-certification",
+      "resultProvenance": {
+        "sourceUrl": "https://pokecahack.com/city-261206/",
+        "placement": "ベスト4",
+        "player": "海津",
+        "eventOn": "2026-12-06",
+        "notIndependentlyConfirmedByOrganizer": true
+      },
+      "searchAliases": [
+        "ドデカバシ",
+        "toucannon",
+        "Toucannon",
+        "铳嘴大鸟",
+        "銃嘴大鳥",
+        "toucannon ex",
+        "Toucannon ex",
+        "铳嘴大鸟 ex",
+        "銃嘴大鳥 ex",
+        "ドデカバシ ex",
+        "toucannon EX",
+        "Toucannon EX",
+        "铳嘴大鸟 EX",
+        "銃嘴大鳥 EX",
+        "ドデカバシ EX",
+        "toucannonex",
+        "Toucannonex",
+        "铳嘴大鸟ex",
+        "銃嘴大鳥ex",
+        "ドデカバシex"
+      ]
+    },
+    {
+      "archetype": "メガゲンガーex",
+      "rank": "ベスト4",
+      "venue": "千葉県 / TSUTAYA BOOKSTORE そよら成田ニュータウン",
+      "player": "スレ",
+      "players": 64,
+      "division": null,
+      "url": "https://www.pokemon-card.com/deck/result.html/deckID/bk1kfk-byj0GX-kwVFvV/",
+      "deckCode": "bk1kfk-byj0GX-kwVFvV",
+      "eventOn": "2026-12-06",
+      "date": "2026.12.06",
+      "source": "https://pokecahack.com/city-261206/",
+      "publishedAt": "2026-12-07T02:04:37+0900",
+      "publishedOn": "2026-12-07",
+      "sourceUpdatedAt": "2026-12-09T23:12:24+0900",
+      "sourceUpdatedOn": "2026-12-09",
+      "id": "jp-city-fbd87c7426926270",
+      "sourceContentSha256": "5b81c6bbbee57dbd749f356c200fceb9c4bcf3b222b95bb90ebd32e4ddb52bc8",
+      "checked": "2026-12-19",
+      "groupKey": "jp-メガゲンガーex",
+      "groupName": "メガゲンガーex",
+      "cards": [
+        {
+          "name": "ゲンガーex",
+          "set": "M6a",
+          "no": "131/103",
+          "officialCardId": "50961",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050961_P_GENGAIEKKUSU.jpg",
+          "kind": "stage2"
+        },
+        {
+          "name": "メガゲンガーex",
+          "set": "MBG",
+          "no": "003/021",
+          "officialCardId": "48264",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MBG/048264_P_MGENGAEX.jpg",
+          "kind": "stage2"
+        },
+        {
+          "name": "ゴースト",
+          "set": "MC",
+          "no": "444/742",
+          "officialCardId": "49160",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049160_P_GOSUTO.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "ゴース",
+          "set": "M-P",
+          "no": "168/M-P",
+          "officialCardId": "50780",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/050780_P_GOSU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ゴース",
+          "set": "MC",
+          "no": "442/742",
+          "officialCardId": "49158",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049158_P_GOSU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ストリンダー",
+          "set": "M2",
+          "no": "057/080",
+          "officialCardId": "48397",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2/048397_P_SUTORINDA.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "エレズン",
+          "set": "M-P",
+          "no": "047/M-P",
+          "officialCardId": "48482",
+          "qty": 3,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/048482_P_EREZUN.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "メガダークライex",
+          "set": "M5",
+          "no": "046/081",
+          "officialCardId": "50265",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M5/050265_P_MDAKURAIEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "モモワロウex",
+          "set": "SV8a",
+          "no": "105/187",
+          "officialCardId": "46766",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046766_P_MOMOWAROUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "キチキギスex",
+          "set": "MA",
+          "no": "003/043",
+          "officialCardId": "47862",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MA/047862_P_KICHIKIGISUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "イベルタル",
+          "set": "MC",
+          "no": "481/742",
+          "officialCardId": "49197",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049197_P_IBERUTARU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "マシマシラ",
+          "set": "M-P",
+          "no": "003/M-P",
+          "officialCardId": "48249",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/048249_P_MASHIMASHIRA.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ハイパーボール",
+          "set": "M6a",
+          "no": "101/103",
+          "officialCardId": "50742",
+          "qty": 3,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050742_T_HAIPABORU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ポケパッド",
+          "set": "M-P",
+          "no": "",
+          "officialCardId": "50171",
+          "qty": 3,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/050171_T_POKEPADDO.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "なかよしポフィン",
+          "set": "SV-P",
+          "no": "",
+          "officialCardId": "45403",
+          "qty": 3,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV-P/045403_T_NAKAYOSHIPOFUIN.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ふしぎなアメ",
+          "set": "L2-B",
+          "no": "071/080",
+          "officialCardId": "25709",
+          "qty": 2,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/L2-B/025709_T_FUSHIGINAAME.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ダークベル",
+          "set": "M5",
+          "no": "070/081",
+          "officialCardId": "50289",
+          "qty": 2,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M5/050289_T_DAKUBERU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "夜のタンカ",
+          "set": "M-P",
+          "no": "",
+          "officialCardId": "48316",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/048316_T_YORUNOTANKA.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "エネルギーリサイクル",
+          "set": "SM8b",
+          "no": "113/150",
+          "officialCardId": "35573",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SM8b/035573_T_ENERUGIRISAIKURU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "スペシャルレッドカード",
+          "set": "M-P",
+          "no": "",
+          "officialCardId": "50474",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/050474_T_SUPESHIXYARUREDDOKADO.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "シークレットボックス(ACE SPEC)",
+          "set": "SV6",
+          "no": "092/101",
+          "officialCardId": "45783",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV6/045783_T_SHIKURETTOBOKKUSU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "くさりもち",
+          "set": "SV8a",
+          "no": "154/187",
+          "officialCardId": "46815",
+          "qty": 1,
+          "category": "ポケモンのどうぐ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046815_T_KUSARIMOCHI.jpg",
+          "kind": "tool"
+        },
+        {
+          "name": "リーリエの決心",
+          "set": "M-P",
+          "no": "",
+          "officialCardId": "50489",
+          "qty": 4,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/050489_T_RIRIENOKESSHIN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "マツバの確信",
+          "set": "MC",
+          "no": "727/742",
+          "officialCardId": "49443",
+          "qty": 3,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049443_T_MATSUBANOKAKUSHIN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "アンズの秘技",
+          "set": "SV6a",
+          "no": "060/064",
+          "officialCardId": "45935",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV6a/045935_T_ANZUNOHIGI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ジャッジマン",
+          "set": "SI",
+          "no": "398/414",
+          "officialCardId": "40865",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SI/040865_T_JIXYAJJIMAN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ボスの指令",
+          "set": "M-P",
+          "no": "",
+          "officialCardId": "50476",
+          "qty": 2,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/050476_T_BOSUNOSHIREI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ロケット団の監視塔",
+          "set": "SV10",
+          "no": "096/098",
+          "officialCardId": "47489",
+          "qty": 2,
+          "category": "スタジアム",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV10/047489_T_ROKETTODANNOKANSHITOU.jpg",
+          "kind": "stadium"
+        },
+        {
+          "name": "基本悪エネルギー",
+          "set": "M6a",
+          "no": "",
+          "officialCardId": "50751",
+          "qty": 11,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050751_E_KIHONAKUENERUGI.jpg",
+          "kind": "energy"
+        }
+      ],
+      "details": [
+        {
+          "id": "JP-50961",
+          "name": "ゲンガーex",
+          "code": "M6a-131",
+          "sourceCode": "M6a-131",
+          "printedNo": "131/103",
+          "set": {
+            "name": "M6a"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050961_P_GENGAIEKKUSU.jpg",
+          "effect": "2 進化\nHP\n280\nタイプ\n[dark]\n特性\nしのせんこく\nこのポケモンが、相手のポケモンからワザのダメージを受けてきぜつしたとき、自分はコインを1回投げる。オモテなら、ワザを使ったポケモンをきぜつさせる。\nワザ\n[dark][dark]カオスペイン\n相手のポケモン1匹に、ダメカンを13個のせる。\n特別なルール\nポケモンexがきぜつしたとき、相手はサイドを2枚とる。\n弱点\n抵抗力\nにげる\n[闘]×2\n--\n[無][無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/50961",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-48264",
+          "name": "メガゲンガーex",
+          "code": "MBG-003",
+          "sourceCode": "MBG-003",
+          "printedNo": "003/021",
+          "set": {
+            "name": "MBG"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MBG/048264_P_MGENGAEX.jpg",
+          "effect": "2 進化\nHP\n350\nタイプ\n[dark]\n特性\nかげかくし\nこのポケモンがいるかぎり、自分の[dark]ポケモンが、相手の「ポケモンex」からワザのダメージを受けてきぜつしたとき、とられるサイドは1枚少なくなる。この特性の効果は重ならない。\nワザ\n[dark][dark]ヴォイドゲイル 230\nこのポケモンについているエネルギーを1個選び、ベンチポケモンにつけ替える。\n特別なルール\nメガシンカexがきぜつしたとき、相手はサイドを3枚とる。\n弱点\n抵抗力\nにげる\n[闘]×2\n--\n[無][無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/48264",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-49160",
+          "name": "ゴースト",
+          "code": "MC-444",
+          "sourceCode": "MC-444",
+          "printedNo": "444/742",
+          "set": {
+            "name": "MC"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049160_P_GOSUTO.jpg",
+          "effect": "1 進化\nHP\n100\nタイプ\n[dark]\nワザ\n[dark]ホロウショット 40\n弱点\n抵抗力\nにげる\n[闘]×2\n--\n[無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/49160",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-50780",
+          "name": "ゴース",
+          "code": "M-P-168",
+          "sourceCode": "M-P-168",
+          "printedNo": "168/M-P",
+          "set": {
+            "name": "M-P"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/050780_P_GOSU.jpg",
+          "effect": "たね\nHP\n70\nタイプ\n[dark]\nワザ\n[dark]ふいをつく 30\nコインを1回投げウラなら、このワザは失敗。\n弱点\n抵抗力\nにげる\n[闘]×2\n--\n[無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/50780",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-49158",
+          "name": "ゴース",
+          "code": "MC-442",
+          "sourceCode": "MC-442",
+          "printedNo": "442/742",
+          "set": {
+            "name": "MC"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049158_P_GOSU.jpg",
+          "effect": "たね\nHP\n70\nタイプ\n[dark]\nワザ\n[dark]ちょっとうらむ 10\n弱点\n抵抗力\nにげる\n[闘]×2\n--\n[無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/49158",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-50265",
+          "name": "メガダークライex",
+          "code": "M5-046",
+          "sourceCode": "M5-046",
+          "printedNo": "046/081",
+          "set": {
+            "name": "M5"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M5/050265_P_MDAKURAIEX.jpg",
+          "effect": "たね\nHP\n280\nタイプ\n[dark]\nワザ\n[dark][dark]ナイトレイド 110＋\n自分のベンチポケモンにダメカンがのっているなら、110ダメージ追加。\n[dark][dark][dark]アビスアイ\n相手のバトルポケモンが特殊状態なら、そのポケモンをきぜつさせる。\n特別なルール\nメガシンカexがきぜつしたとき、相手はサイドを3枚とる。\n弱点\n抵抗力\nにげる\n[草]×2\n--\n[無][無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/50265",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-45935",
+          "name": "アンズの秘技",
+          "code": "SV6a-060",
+          "sourceCode": "SV6a-060",
+          "printedNo": "060/064",
+          "set": {
+            "name": "SV6a"
+          },
+          "category": "Trainer",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV6a/045935_T_ANZUNOHIGI.jpg",
+          "effect": "サポート\n自分の[dark]ポケモンを2匹まで選び、自分の山札から「基本[dark]エネルギー」を1枚ずつつける。そして山札を切る。バトルポケモンにつけた場合、そのポケモンをどくにする。\nサポートは、自分の番に1枚しか使えない。",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/45935",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        }
+      ],
+      "types": {
+        "ゲンガーex|M6a|131/103": {
+          "kind": "stage2",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50961"
+        },
+        "メガゲンガーex|MBG|003/021": {
+          "kind": "stage2",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48264"
+        },
+        "ゴースト|MC|444/742": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49160"
+        },
+        "ゴース|M-P|168/M-P": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50780"
+        },
+        "ゴース|MC|442/742": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49158"
+        },
+        "ストリンダー|M2|057/080": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48397"
+        },
+        "エレズン|M-P|047/M-P": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48482"
+        },
+        "メガダークライex|M5|046/081": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50265"
+        },
+        "モモワロウex|SV8a|105/187": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46766"
+        },
+        "キチキギスex|MA|003/043": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47862"
+        },
+        "イベルタル|MC|481/742": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49197"
+        },
+        "マシマシラ|M-P|003/M-P": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48249"
+        },
+        "ハイパーボール|M6a|101/103": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50742"
+        },
+        "ポケパッド|M-P|": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50171"
+        },
+        "なかよしポフィン|SV-P|": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45403"
+        },
+        "ふしぎなアメ|L2-B|071/080": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/25709"
+        },
+        "ダークベル|M5|070/081": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50289"
+        },
+        "夜のタンカ|M-P|": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48316"
+        },
+        "エネルギーリサイクル|SM8b|113/150": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/35573"
+        },
+        "スペシャルレッドカード|M-P|": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50474"
+        },
+        "シークレットボックス(ACE SPEC)|SV6|092/101": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45783"
+        },
+        "くさりもち|SV8a|154/187": {
+          "kind": "tool",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46815"
+        },
+        "リーリエの決心|M-P|": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50489"
+        },
+        "マツバの確信|MC|727/742": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49443"
+        },
+        "アンズの秘技|SV6a|060/064": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45935"
+        },
+        "ジャッジマン|SI|398/414": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/40865"
+        },
+        "ボスの指令|M-P|": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50476"
+        },
+        "ロケット団の監視塔|SV10|096/098": {
+          "kind": "stadium",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47489"
+        },
+        "基本悪エネルギー|M6a|": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50751"
+        }
+      },
+      "sourceImageUrl": "https://www.pokemon-card.com/deck/deckView.php/deckID/bk1kfk-byj0GX-kwVFvV.png",
+      "recipeContentSha256": "7f222f242f2c9e1b23827d8420a6bff3d3207656e16c8dcc68d982bc1c768dd5",
+      "sourceLanguage": "Japanese",
+      "printLanguage": "Japanese",
+      "format": "Standard",
+      "region": "Japan",
+      "verification": "official-complete60-card-ID-image-effect-type-and-original-result-checked;not-legality-certification",
+      "resultProvenance": {
+        "sourceUrl": "https://pokecahack.com/city-261206/",
+        "placement": "ベスト4",
+        "player": "スレ",
+        "eventOn": "2026-12-06",
+        "notIndependentlyConfirmedByOrganizer": true
+      },
+      "searchAliases": [
+        "メガゲンガーex",
+        "gengar-mega",
+        "Mega Gengar",
+        "超级耿鬼",
+        "超級耿鬼",
+        "メガゲンガー",
+        "gengar-mega ex",
+        "Mega Gengar ex",
+        "超级耿鬼 ex",
+        "超級耿鬼 ex",
+        "メガゲンガー ex",
+        "gengarmega",
+        "MegaGengar",
+        "gengarmegaex",
+        "MegaGengarex",
+        "超级耿鬼ex",
+        "超級耿鬼ex"
+      ]
+    },
+    {
+      "archetype": "メガゲッコウガex × ドラパルトex",
+      "rank": "ベスト4",
+      "venue": "愛媛県 / カードゲームショップ オレタン松山店",
+      "player": "百足覚醒(ムカデカクセイ)",
+      "players": 64,
+      "division": null,
+      "url": "https://www.pokemon-card.com/deck/result.html/deckID/kFkFVk-TdLrmu-bvbkdf/",
+      "deckCode": "kFkFVk-TdLrmu-bvbkdf",
+      "eventOn": "2026-12-06",
+      "date": "2026.12.06",
+      "source": "https://pokecahack.com/city-261206/",
+      "publishedAt": "2026-12-07T02:04:37+0900",
+      "publishedOn": "2026-12-07",
+      "sourceUpdatedAt": "2026-12-09T23:12:24+0900",
+      "sourceUpdatedOn": "2026-12-09",
+      "id": "jp-city-a7363f28cd599810",
+      "sourceContentSha256": "5b81c6bbbee57dbd749f356c200fceb9c4bcf3b222b95bb90ebd32e4ddb52bc8",
+      "checked": "2026-12-19",
+      "groupKey": "jp-メガゲッコウガex × ドラパルトex",
+      "groupName": "メガゲッコウガex × ドラパルトex",
+      "cards": [
+        {
+          "name": "ゲッコウガex",
+          "set": "M6a",
+          "no": "125/103",
+          "officialCardId": "50955",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050955_P_GEKKOUGAIEKKUSU.jpg",
+          "kind": "stage2"
+        },
+        {
+          "name": "メガゲッコウガex",
+          "set": "M4",
+          "no": "022/083",
+          "officialCardId": "50106",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050106_P_MGEKKOUGAEX.jpg",
+          "kind": "stage2"
+        },
+        {
+          "name": "ゲッコウガex",
+          "set": "SV5a",
+          "no": "083/066",
+          "officialCardId": "45678",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV5a/045678_P_GEKKOUGAEX.jpg",
+          "kind": "stage2"
+        },
+        {
+          "name": "ゲコガシラ",
+          "set": "M4",
+          "no": "087/083",
+          "officialCardId": "50186",
+          "qty": 3,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050186_P_GEKOGASHIRA.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "ケロマツ",
+          "set": "M-P",
+          "no": "118/M-P",
+          "officialCardId": "50802",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/050802_P_KEROMATSU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ケロマツ",
+          "set": "M4",
+          "no": "086/083",
+          "officialCardId": "50185",
+          "qty": 3,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050185_P_KEROMATSU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ドラメシヤ",
+          "set": "SV8a",
+          "no": "118/187",
+          "officialCardId": "46936",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046936_P_DORAMESHIYA.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ドロンチ",
+          "set": "SV8a",
+          "no": "119/187",
+          "officialCardId": "46937",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046937_P_DORONCHI.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "ドラパルトex",
+          "set": "M2a",
+          "no": "134/193",
+          "officialCardId": "48656",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048656_P_DORAPARUTOEX.jpg",
+          "kind": "stage2"
+        },
+        {
+          "name": "キチキギスex",
+          "set": "SV6a",
+          "no": "081/064",
+          "officialCardId": "46058",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV6a/046058_P_KICHIKIGISUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ニャースex",
+          "set": "M3",
+          "no": "100/080",
+          "officialCardId": "50067",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M3/050067_P_NIXYASUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "スボミー",
+          "set": "SV8a",
+          "no": "001/187",
+          "officialCardId": "46849",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046849_P_SUBOMI.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ふしぎなアメ",
+          "set": "MEE",
+          "no": "012/019",
+          "officialCardId": "50423",
+          "qty": 3,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MEE/050423_T_FUSHIGINAAME.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ハイパーボール",
+          "set": "MEZ",
+          "no": "012/019",
+          "officialCardId": "50443",
+          "qty": 3,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MEZ/050443_T_HAIPABORU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "なかよしポフィン",
+          "set": "MC",
+          "no": "648/742",
+          "officialCardId": "49364",
+          "qty": 4,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049364_T_NAKAYOSHIPOFUIN.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ポケパッド",
+          "set": "MG",
+          "no": "029/038",
+          "officialCardId": "50846",
+          "qty": 3,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MG/050846_T_POKEPADDO.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "エネルギー回収",
+          "set": "SI",
+          "no": "365/414",
+          "officialCardId": "40458",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SI/040458_T_ENERUGIKAISHIXYUU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ポケモンいれかえ",
+          "set": "SV2a",
+          "no": "209/165",
+          "officialCardId": "44961",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV2a/044961_T_POKEMONIREKAE.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "夜のタンカ",
+          "set": "M1L",
+          "no": "083/063",
+          "officialCardId": "48440",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M1L/048440_T_YORUNOTANKA.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "スペシャルレッドカード",
+          "set": "M4",
+          "no": "106/083",
+          "officialCardId": "50205",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050205_T_SUPESHIXYARUREDDOKADO.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ふうせん",
+          "set": "M1L",
+          "no": "084/063",
+          "officialCardId": "48441",
+          "qty": 1,
+          "category": "ポケモンのどうぐ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M1L/048441_T_FUUSEN.jpg",
+          "kind": "tool"
+        },
+        {
+          "name": "ボスの指令",
+          "set": "S12a",
+          "no": "250/172",
+          "officialCardId": "42900",
+          "qty": 2,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/S12a/042900_T_BOSUNOSHIREIAKAGI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ジャッジマン",
+          "set": "SV4a",
+          "no": "342/190",
+          "officialCardId": "45128",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV4a/045128_T_JIXYAJJIMAN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "リーリエの決心",
+          "set": "MEZ",
+          "no": "019/019",
+          "officialCardId": "50450",
+          "qty": 4,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MEZ/050450_T_RIRIENOKESSHIN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "トウコ",
+          "set": "SV11W",
+          "no": "085/086",
+          "officialCardId": "48245",
+          "qty": 2,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV11W/048245_T_TOUKO.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "メイのはげまし",
+          "set": "MG",
+          "no": "037/038",
+          "officialCardId": "50854",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MG/050854_T_MEINOHAGEMASHI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "なみのりビーチ",
+          "set": "M4",
+          "no": "112/083",
+          "officialCardId": "50211",
+          "qty": 2,
+          "category": "スタジアム",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050211_T_NAMINORIBICHI.jpg",
+          "kind": "stadium"
+        },
+        {
+          "name": "ネオアッパーエネルギー",
+          "set": "SV5K",
+          "no": "071/071",
+          "officialCardId": "45217",
+          "qty": 1,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV5K/045217_E_NEOAPPAENERUGI.jpg",
+          "kind": "energy"
+        },
+        {
+          "name": "基本水エネルギー",
+          "set": "M6a",
+          "no": "",
+          "officialCardId": "50747",
+          "qty": 8,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050747_E_KIHONMIZUENERUGI.jpg",
+          "kind": "energy"
+        },
+        {
+          "name": "イグニッションエネルギー",
+          "set": "M2",
+          "no": "109/080",
+          "officialCardId": "48515",
+          "qty": 2,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2/048515_E_IGUNISSHIXYONENERUGI.jpg",
+          "kind": "energy"
+        }
+      ],
+      "details": [
+        {
+          "id": "JP-40458",
+          "name": "エネルギー回収",
+          "code": "SI-365",
+          "sourceCode": "SI-365",
+          "printedNo": "365/414",
+          "set": {
+            "name": "SI"
+          },
+          "category": "Trainer",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SI/040458_T_ENERUGIKAISHIXYUU.jpg",
+          "effect": "グッズ\n自分のトラッシュから基本エネルギーを2枚まで選び、相手に見せて、手札に加える。\nグッズは、自分の番に何枚でも使える。",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/40458",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        }
+      ],
+      "types": {
+        "ゲッコウガex|M6a|125/103": {
+          "kind": "stage2",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50955"
+        },
+        "メガゲッコウガex|M4|022/083": {
+          "kind": "stage2",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50106"
+        },
+        "ゲッコウガex|SV5a|083/066": {
+          "kind": "stage2",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45678"
+        },
+        "ゲコガシラ|M4|087/083": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50186"
+        },
+        "ケロマツ|M-P|118/M-P": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50802"
+        },
+        "ケロマツ|M4|086/083": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50185"
+        },
+        "ドラメシヤ|SV8a|118/187": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46936"
+        },
+        "ドロンチ|SV8a|119/187": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46937"
+        },
+        "ドラパルトex|M2a|134/193": {
+          "kind": "stage2",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48656"
+        },
+        "キチキギスex|SV6a|081/064": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46058"
+        },
+        "ニャースex|M3|100/080": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50067"
+        },
+        "スボミー|SV8a|001/187": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46849"
+        },
+        "ふしぎなアメ|MEE|012/019": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50423"
+        },
+        "ハイパーボール|MEZ|012/019": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50443"
+        },
+        "なかよしポフィン|MC|648/742": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49364"
+        },
+        "ポケパッド|MG|029/038": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50846"
+        },
+        "エネルギー回収|SI|365/414": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/40458"
+        },
+        "ポケモンいれかえ|SV2a|209/165": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/44961"
+        },
+        "夜のタンカ|M1L|083/063": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48440"
+        },
+        "スペシャルレッドカード|M4|106/083": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50205"
+        },
+        "ふうせん|M1L|084/063": {
+          "kind": "tool",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48441"
+        },
+        "ボスの指令|S12a|250/172": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/42900"
+        },
+        "ジャッジマン|SV4a|342/190": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45128"
+        },
+        "リーリエの決心|MEZ|019/019": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50450"
+        },
+        "トウコ|SV11W|085/086": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48245"
+        },
+        "メイのはげまし|MG|037/038": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50854"
+        },
+        "なみのりビーチ|M4|112/083": {
+          "kind": "stadium",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50211"
+        },
+        "ネオアッパーエネルギー|SV5K|071/071": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45217"
+        },
+        "基本水エネルギー|M6a|": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50747"
+        },
+        "イグニッションエネルギー|M2|109/080": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48515"
+        }
+      },
+      "sourceImageUrl": "https://www.pokemon-card.com/deck/deckView.php/deckID/kFkFVk-TdLrmu-bvbkdf.png",
+      "recipeContentSha256": "55077b4f1091bd1f678a6cc3e9aeabfd8ad41868901d0aa5e9c4a662da1a5876",
+      "sourceLanguage": "Japanese",
+      "printLanguage": "Japanese",
+      "format": "Standard",
+      "region": "Japan",
+      "verification": "official-complete60-card-ID-image-effect-type-and-original-result-checked;not-legality-certification",
+      "resultProvenance": {
+        "sourceUrl": "https://pokecahack.com/city-261206/",
+        "placement": "ベスト4",
+        "player": "百足覚醒(ムカデカクセイ)",
+        "eventOn": "2026-12-06",
+        "notIndependentlyConfirmedByOrganizer": true
+      },
+      "searchAliases": [
+        "メガゲッコウガex × ドラパルトex",
+        "greninja-mega",
+        "Mega Greninja",
+        "超级甲贺忍蛙",
+        "超級甲賀忍蛙",
+        "メガゲッコウガ",
+        "greninja-mega ex",
+        "Mega Greninja ex",
+        "超级甲贺忍蛙 ex",
+        "超級甲賀忍蛙 ex",
+        "メガゲッコウガ ex",
+        "greninjamega",
+        "MegaGreninja",
+        "greninjamegaex",
+        "MegaGreninjaex",
+        "超级甲贺忍蛙ex",
+        "超級甲賀忍蛙ex",
+        "メガゲッコウガex",
+        "Dragapult",
+        "多龙巴鲁托",
+        "多龍巴魯托",
+        "ドラパルト",
+        "多龙",
+        "多龍",
+        "Dragapult ex",
+        "多龙巴鲁托 ex",
+        "多龍巴魯托 ex",
+        "ドラパルト ex",
+        "多龙 ex",
+        "多龍 ex",
+        "Dragapultex",
+        "多龙巴鲁托ex",
+        "多龍巴魯托ex",
+        "ドラパルトex",
+        "多龙ex",
+        "多龍ex"
+      ]
+    },
+    {
+      "archetype": "メガルカリオZex × メガユキメノコex",
+      "rank": "ベスト4",
+      "venue": "福岡県 / トレカワールド 小倉駅前店",
+      "player": "おと",
+      "players": 64,
+      "division": null,
+      "url": "https://www.pokemon-card.com/deck/result.html/deckID/XS2ypy-VMI3F4-M3MypR/",
+      "deckCode": "XS2ypy-VMI3F4-M3MypR",
+      "eventOn": "2026-12-06",
+      "date": "2026.12.06",
+      "source": "https://pokecahack.com/city-261206/",
+      "publishedAt": "2026-12-07T02:04:37+0900",
+      "publishedOn": "2026-12-07",
+      "sourceUpdatedAt": "2026-12-09T23:12:24+0900",
+      "sourceUpdatedOn": "2026-12-09",
+      "id": "jp-city-e14ef8d51ba2c801",
+      "sourceContentSha256": "5b81c6bbbee57dbd749f356c200fceb9c4bcf3b222b95bb90ebd32e4ddb52bc8",
+      "checked": "2026-12-19",
+      "groupKey": "jp-メガルカリオZex × メガユキメノコex",
+      "groupName": "メガルカリオZex × メガユキメノコex",
+      "cards": [
+        {
+          "name": "メガルカリオZex",
+          "set": "M7",
+          "no": "057/078",
+          "officialCardId": "50912",
+          "qty": 3,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M7/050912_P_MRUKARIOZETTOIEKKUSU.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "リオル",
+          "set": "SVM",
+          "no": "064/175",
+          "officialCardId": "46518",
+          "qty": 4,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SVM/046518_P_RIORU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ユキメノコ",
+          "set": "SV8a",
+          "no": "038/187",
+          "officialCardId": "46699",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046699_P_YUKIMENOKO.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "ユキワラシ",
+          "set": "M2a",
+          "no": "035/193",
+          "officialCardId": "48557",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048557_P_YUKIWARASHI.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "マシマシラ",
+          "set": "M-P",
+          "no": "003/M-P",
+          "officialCardId": "48249",
+          "qty": 3,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/048249_P_MASHIMASHIRA.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "スボミー",
+          "set": "M2a",
+          "no": "011/193",
+          "officialCardId": "48533",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048533_P_SUBOMI.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "シェイミ",
+          "set": "M2a",
+          "no": "012/193",
+          "officialCardId": "48534",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048534_P_SHIEIMI.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "イベルタル",
+          "set": "MC",
+          "no": "481/742",
+          "officialCardId": "49197",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049197_P_IBERUTARU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "なかよしポフィン",
+          "set": "MC",
+          "no": "648/742",
+          "officialCardId": "49364",
+          "qty": 4,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049364_T_NAKAYOSHIPOFUIN.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "プライムキャッチャー(ACE SPEC)",
+          "set": "MC",
+          "no": "656/742",
+          "officialCardId": "49372",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049372_T_PURAIMUKIXYATCHIXYA.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "夜のタンカ",
+          "set": "MC",
+          "no": "670/742",
+          "officialCardId": "49386",
+          "qty": 2,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049386_T_YORUNOTANKA.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ハイパーボール",
+          "set": "MG",
+          "no": "026/038",
+          "officialCardId": "50843",
+          "qty": 3,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MG/050843_T_HAIPABORU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ポケパッド",
+          "set": "MG",
+          "no": "029/038",
+          "officialCardId": "50846",
+          "qty": 4,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MG/050846_T_POKEPADDO.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "アカマツ",
+          "set": "MC",
+          "no": "696/742",
+          "officialCardId": "49412",
+          "qty": 2,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049412_T_AKAMATSU.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "トウコ",
+          "set": "MC",
+          "no": "718/742",
+          "officialCardId": "49434",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049434_T_TOUKO.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "AZの安らぎ",
+          "set": "M4",
+          "no": "075/083",
+          "officialCardId": "50159",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050159_T_AZNOYASURAGI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ジャッジマン",
+          "set": "MG",
+          "no": "034/038",
+          "officialCardId": "50851",
+          "qty": 2,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MG/050851_T_JIXYAJJIMAN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ボスの指令",
+          "set": "MG",
+          "no": "036/038",
+          "officialCardId": "50853",
+          "qty": 3,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MG/050853_T_BOSUNOSHIREI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "リーリエの決心",
+          "set": "MG",
+          "no": "038/038",
+          "officialCardId": "50855",
+          "qty": 4,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MG/050855_T_RIRIENOKESSHIN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "コルニの本気",
+          "set": "M7",
+          "no": "075/078",
+          "officialCardId": "50930",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M7/050930_T_KORUNINOHONKI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ロケット団の監視塔",
+          "set": "M2a",
+          "no": "189/193",
+          "officialCardId": "48711",
+          "qty": 2,
+          "category": "スタジアム",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048711_T_ROKETTODANNOKANSHITOU.jpg",
+          "kind": "stadium"
+        },
+        {
+          "name": "マグネット鋼エネルギー",
+          "set": "M4",
+          "no": "083/083",
+          "officialCardId": "50167",
+          "qty": 4,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050167_E_MAGUNETTOHAGANEENERUGI.jpg",
+          "kind": "energy"
+        },
+        {
+          "name": "基本鋼エネルギー",
+          "set": "M6a",
+          "no": "",
+          "officialCardId": "50752",
+          "qty": 4,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050752_E_KIHONHAGANEENERUGI.jpg",
+          "kind": "energy"
+        },
+        {
+          "name": "基本悪エネルギー",
+          "set": "M6a",
+          "no": "",
+          "officialCardId": "50751",
+          "qty": 4,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050751_E_KIHONAKUENERUGI.jpg",
+          "kind": "energy"
+        }
+      ],
+      "details": [],
+      "types": {
+        "メガルカリオZex|M7|057/078": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50912"
+        },
+        "リオル|SVM|064/175": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46518"
+        },
+        "ユキメノコ|SV8a|038/187": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46699"
+        },
+        "ユキワラシ|M2a|035/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48557"
+        },
+        "マシマシラ|M-P|003/M-P": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48249"
+        },
+        "スボミー|M2a|011/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48533"
+        },
+        "シェイミ|M2a|012/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48534"
+        },
+        "イベルタル|MC|481/742": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49197"
+        },
+        "なかよしポフィン|MC|648/742": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49364"
+        },
+        "プライムキャッチャー(ACE SPEC)|MC|656/742": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49372"
+        },
+        "夜のタンカ|MC|670/742": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49386"
+        },
+        "ハイパーボール|MG|026/038": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50843"
+        },
+        "ポケパッド|MG|029/038": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50846"
+        },
+        "アカマツ|MC|696/742": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49412"
+        },
+        "トウコ|MC|718/742": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49434"
+        },
+        "AZの安らぎ|M4|075/083": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50159"
+        },
+        "ジャッジマン|MG|034/038": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50851"
+        },
+        "ボスの指令|MG|036/038": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50853"
+        },
+        "リーリエの決心|MG|038/038": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50855"
+        },
+        "コルニの本気|M7|075/078": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50930"
+        },
+        "ロケット団の監視塔|M2a|189/193": {
+          "kind": "stadium",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48711"
+        },
+        "マグネット鋼エネルギー|M4|083/083": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50167"
+        },
+        "基本鋼エネルギー|M6a|": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50752"
+        },
+        "基本悪エネルギー|M6a|": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50751"
+        }
+      },
+      "sourceImageUrl": "https://www.pokemon-card.com/deck/deckView.php/deckID/XS2ypy-VMI3F4-M3MypR.png",
+      "recipeContentSha256": "238e5ba632473502fae9121495d410c229e428cec9bbb2c804228431a7d2163f",
+      "sourceLanguage": "Japanese",
+      "printLanguage": "Japanese",
+      "format": "Standard",
+      "region": "Japan",
+      "verification": "official-complete60-card-ID-image-effect-type-and-original-result-checked;not-legality-certification",
+      "resultProvenance": {
+        "sourceUrl": "https://pokecahack.com/city-261206/",
+        "placement": "ベスト4",
+        "player": "おと",
+        "eventOn": "2026-12-06",
+        "notIndependentlyConfirmedByOrganizer": true
+      },
+      "searchAliases": [
+        "メガルカリオZex × メガユキメノコex",
+        "lucario-mega-z",
+        "Mega Lucario Z",
+        "超级路卡利欧Ｚ",
+        "超級路卡利歐Ｚ",
+        "メガルカリオZ",
+        "lucario-mega-z ex",
+        "Mega Lucario Z ex",
+        "超级路卡利欧Ｚ ex",
+        "超級路卡利歐Ｚ ex",
+        "メガルカリオZ ex",
+        "lucariomegaz",
+        "MegaLucarioZ",
+        "超级路卡利欧Z",
+        "超級路卡利歐Z",
+        "lucariomegazex",
+        "MegaLucarioZex",
+        "超级路卡利欧Zex",
+        "超級路卡利歐Zex",
+        "メガルカリオZex",
+        "froslass-mega",
+        "Mega Froslass",
+        "超级雪妖女",
+        "超級雪妖女",
+        "メガユキメノコ",
+        "froslass-mega ex",
+        "Mega Froslass ex",
+        "超级雪妖女 ex",
+        "超級雪妖女 ex",
+        "メガユキメノコ ex",
+        "froslassmega",
+        "MegaFroslass",
+        "froslassmegaex",
+        "MegaFroslassex",
+        "超级雪妖女ex",
+        "超級雪妖女ex",
+        "メガユキメノコex"
+      ]
+    },
+    {
+      "archetype": "メガゴルーグex × メガアブソルZex",
+      "rank": "ベスト4",
+      "venue": "山梨県 / BOOKOFFSUPERBAZAAR甲府貢川店",
+      "player": "きゅう",
+      "players": 64,
+      "division": null,
+      "url": "https://www.pokemon-card.com/deck/result.html/deckID/bVvkFF-CdtpfS-kbffFk/",
+      "deckCode": "bVvkFF-CdtpfS-kbffFk",
+      "eventOn": "2026-12-06",
+      "date": "2026.12.06",
+      "source": "https://pokecahack.com/city-261206/",
+      "publishedAt": "2026-12-07T02:04:37+0900",
+      "publishedOn": "2026-12-07",
+      "sourceUpdatedAt": "2026-12-09T23:12:24+0900",
+      "sourceUpdatedOn": "2026-12-09",
+      "id": "jp-city-e76f36266cd8b83c",
+      "sourceContentSha256": "5b81c6bbbee57dbd749f356c200fceb9c4bcf3b222b95bb90ebd32e4ddb52bc8",
+      "checked": "2026-12-19",
+      "groupKey": "jp-メガゴルーグex × メガアブソルZex",
+      "groupName": "メガゴルーグex × メガアブソルZex",
+      "cards": [
+        {
+          "name": "ミュウex",
+          "set": "M6a",
+          "no": "057/103",
+          "officialCardId": "50669",
+          "qty": 3,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050669_P_MIXYUUIEKKUSU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "メガゴルーグex",
+          "set": "M6",
+          "no": "033/076",
+          "officialCardId": "50371",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6/050371_P_MGORUGUIEKKUSU.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "ゴビット",
+          "set": "M6",
+          "no": "032/076",
+          "officialCardId": "50370",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6/050370_P_GOBITTO.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "リーリエのピッピex",
+          "set": "SV9",
+          "no": "033/100",
+          "officialCardId": "47041",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV9/047041_P_RIRIENOPIPPIEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "メガアブソルZex",
+          "set": "M7",
+          "no": "030/078",
+          "officialCardId": "50885",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M7/050885_P_MABUSORUZETTOIEKKUSU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "メガディアンシーex",
+          "set": "MBD",
+          "no": "005/021",
+          "officialCardId": "48289",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MBD/048289_P_MDEIANSHIEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "アンノーン",
+          "set": "M6a",
+          "no": "060/103",
+          "officialCardId": "50672",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050672_P_ANNON.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ラティアスex",
+          "set": "M2a",
+          "no": "075/193",
+          "officialCardId": "48597",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048597_P_RATEIASUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ムチュール",
+          "set": "SV7a",
+          "no": "018/064",
+          "officialCardId": "46247",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV7a/046247_P_MUCHIXYURU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "メガガルーラex",
+          "set": "M1S",
+          "no": "051/063",
+          "officialCardId": "47847",
+          "qty": 4,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M1S/047847_P_MGARURAEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ニャースex",
+          "set": "M3",
+          "no": "061/080",
+          "officialCardId": "49694",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M3/049694_P_NIXYASUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "キチキギスex",
+          "set": "SV6a",
+          "no": "038/064",
+          "officialCardId": "45913",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV6a/045913_P_KICHIKIGISUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ハイパーボール",
+          "set": "SVC",
+          "no": "014/021",
+          "officialCardId": "43106",
+          "qty": 4,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SVC/043106_T_HAIPABORU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ワンダーパッチ",
+          "set": "MBD",
+          "no": "015/021",
+          "officialCardId": "48299",
+          "qty": 4,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MBD/048299_T_WANDAPATCHI.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "スペシャルレッドカード",
+          "set": "M4",
+          "no": "072/083",
+          "officialCardId": "50156",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050156_T_SUPESHIXYARUREDDOKADO.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ポケモンいれかえ",
+          "set": "SI",
+          "no": "377/414",
+          "officialCardId": "40466",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SI/040466_T_POKEMONIREKAE.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "プライムキャッチャー(ACE SPEC)",
+          "set": "SV5M",
+          "no": "062/071",
+          "officialCardId": "45279",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV5M/045279_T_PURAIMUKIXYATCHIXYA.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "リーリエの決心",
+          "set": "MBD",
+          "no": "020/021",
+          "officialCardId": "48304",
+          "qty": 4,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MBD/048304_T_RIRIENOKESSHIN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "暗号マニアの解読",
+          "set": "SV8a",
+          "no": "165/187",
+          "officialCardId": "46826",
+          "qty": 2,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046826_T_ANGOUMANIANOKAIDOKU.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ボスの指令",
+          "set": "MC",
+          "no": "724/742",
+          "officialCardId": "49440",
+          "qty": 2,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049440_T_BOSUNOSHIREI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "マツバの確信",
+          "set": "SV8a",
+          "no": "178/187",
+          "officialCardId": "46839",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046839_T_MATSUBANOKAKUSHIN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ジャッジマン",
+          "set": "SI",
+          "no": "398/414",
+          "officialCardId": "40865",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SI/040865_T_JIXYAJJIMAN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ギリー",
+          "set": "M6",
+          "no": "068/076",
+          "officialCardId": "50406",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6/050406_T_GIRI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "からておうの稽古",
+          "set": "SVM",
+          "no": "148/175",
+          "officialCardId": "46602",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SVM/046602_T_KARATEOUNOKEIKO.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "伝説の溶岩洞",
+          "set": "M6",
+          "no": "075/076",
+          "officialCardId": "50411",
+          "qty": 4,
+          "category": "スタジアム",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6/050411_T_DENSETSUNOYOUGANDOU.jpg",
+          "kind": "stadium"
+        },
+        {
+          "name": "基本超エネルギー",
+          "set": "ENE",
+          "no": "",
+          "officialCardId": "46120",
+          "qty": 8,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/ENE/046120_E_KIHONCHIXYOUENERUGI.jpg",
+          "kind": "energy"
+        },
+        {
+          "name": "テレパス超エネルギー",
+          "set": "M3",
+          "no": "079/080",
+          "officialCardId": "49712",
+          "qty": 4,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M3/049712_E_TEREPASUCHIXYOUENERUGI.jpg",
+          "kind": "energy"
+        }
+      ],
+      "details": [
+        {
+          "id": "JP-50371",
+          "name": "メガゴルーグex",
+          "code": "M6-033",
+          "sourceCode": "M6-033",
+          "printedNo": "033/076",
+          "set": {
+            "name": "M6"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6/050371_P_MGORUGUIEKKUSU.jpg",
+          "effect": "1 進化\nHP\n350\nタイプ\n[超]\n特性\nきどうせいげん\n自分の手札が10枚以上のときにしか、このポケモンはワザが使えない。\nワザ\n[超][超]ゴライアスパンチ 300\nこのポケモンにも30ダメージ。\n特別なルール\nメガシンカexがきぜつしたとき、相手はサイドを3枚とる。\n弱点\n抵抗力\nにげる\n[dark]×2\n[闘]－30\n[無][無][無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/50371",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-50370",
+          "name": "ゴビット",
+          "code": "M6-032",
+          "sourceCode": "M6-032",
+          "printedNo": "032/076",
+          "set": {
+            "name": "M6"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6/050370_P_GOBITTO.jpg",
+          "effect": "たね\nHP\n90\nタイプ\n[超]\nワザ\n[超][超]なぐる 50\n弱点\n抵抗力\nにげる\n[dark]×2\n[闘]－30\n[無][無][無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/50370",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-48289",
+          "name": "メガディアンシーex",
+          "code": "MBD-005",
+          "sourceCode": "MBD-005",
+          "printedNo": "005/021",
+          "set": {
+            "name": "MBD"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MBD/048289_P_MDEIANSHIEX.jpg",
+          "effect": "たね\nHP\n270\nタイプ\n[超]\n特性\nダイヤコート\nこのポケモンが受けるワザのダメージは「-30」される。\nワザ\n[超][超]ガーランドレイ 120×\nこのポケモンについているエネルギーを2枚までトラッシュし、その枚数×120ダメージ。\n特別なルール\nメガシンカexがきぜつしたとき、相手はサイドを3枚とる。\n弱点\n抵抗力\nにげる\n[steel]×2\n--\n[無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/48289",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-43106",
+          "name": "ハイパーボール",
+          "code": "SVC-014",
+          "sourceCode": "SVC-014",
+          "printedNo": "014/021",
+          "set": {
+            "name": "SVC"
+          },
+          "category": "Trainer",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SVC/043106_T_HAIPABORU.jpg",
+          "effect": "グッズ\nこのカードは、自分の手札を2枚トラッシュしなければ使えない。\n自分の山札からポケモンを1枚選び、相手に見せて、手札に加える。そして山札を切る。\nグッズは、自分の番に何枚でも使える。",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/43106",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-40466",
+          "name": "ポケモンいれかえ",
+          "code": "SI-377",
+          "sourceCode": "SI-377",
+          "printedNo": "377/414",
+          "set": {
+            "name": "SI"
+          },
+          "category": "Trainer",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SI/040466_T_POKEMONIREKAE.jpg",
+          "effect": "グッズ\n自分のバトルポケモンをベンチポケモンと入れ替える。\nグッズは、自分の番に何枚でも使える。",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/40466",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-46826",
+          "name": "暗号マニアの解読",
+          "code": "SV8a-165",
+          "sourceCode": "SV8a-165",
+          "printedNo": "165/187",
+          "set": {
+            "name": "SV8a"
+          },
+          "category": "Trainer",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046826_T_ANGOUMANIANOKAIDOKU.jpg",
+          "effect": "サポート\n自分の山札から好きなカードを2枚選ぶ。残りの山札を切り、選んだカードを好きな順番に入れ替えて、山札の上にもどす。\nサポートは、自分の番に1枚しか使えない。",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/46826",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-46839",
+          "name": "マツバの確信",
+          "code": "SV8a-178",
+          "sourceCode": "SV8a-178",
+          "printedNo": "178/187",
+          "set": {
+            "name": "SV8a"
+          },
+          "category": "Trainer",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046839_T_MATSUBANOKAKUSHIN.jpg",
+          "effect": "サポート\nこのカードは、自分の手札を1枚トラッシュしなければ使えない。\n相手のベンチポケモンの数ぶん、自分の山札を引く。\nサポートは、自分の番に1枚しか使えない。",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/46839",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-50406",
+          "name": "ギリー",
+          "code": "M6-068",
+          "sourceCode": "M6-068",
+          "printedNo": "068/076",
+          "set": {
+            "name": "M6"
+          },
+          "category": "Trainer",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6/050406_T_GIRI.jpg",
+          "effect": "サポート\n自分の山札からサポートとスタジアムを合計3枚まで選び、相手に見せて、手札に加える。そして山札を切る。\nサポートは、自分の番に1枚しか使えない。",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/50406",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-46602",
+          "name": "からておうの稽古",
+          "code": "SVM-148",
+          "sourceCode": "SVM-148",
+          "printedNo": "148/175",
+          "set": {
+            "name": "SVM"
+          },
+          "category": "Trainer",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SVM/046602_T_KARATEOUNOKEIKO.jpg",
+          "effect": "サポート\nこの番、自分のポケモンが使うワザの、相手のバトル場の「ポケモンex」へのダメージは「+40」される。\nサポートは、自分の番に1枚しか使えない。",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/46602",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        }
+      ],
+      "types": {
+        "ミュウex|M6a|057/103": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50669"
+        },
+        "メガゴルーグex|M6|033/076": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50371"
+        },
+        "ゴビット|M6|032/076": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50370"
+        },
+        "リーリエのピッピex|SV9|033/100": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47041"
+        },
+        "メガアブソルZex|M7|030/078": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50885"
+        },
+        "メガディアンシーex|MBD|005/021": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48289"
+        },
+        "アンノーン|M6a|060/103": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50672"
+        },
+        "ラティアスex|M2a|075/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48597"
+        },
+        "ムチュール|SV7a|018/064": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46247"
+        },
+        "メガガルーラex|M1S|051/063": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47847"
+        },
+        "ニャースex|M3|061/080": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49694"
+        },
+        "キチキギスex|SV6a|038/064": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45913"
+        },
+        "ハイパーボール|SVC|014/021": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/43106"
+        },
+        "ワンダーパッチ|MBD|015/021": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48299"
+        },
+        "スペシャルレッドカード|M4|072/083": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50156"
+        },
+        "ポケモンいれかえ|SI|377/414": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/40466"
+        },
+        "プライムキャッチャー(ACE SPEC)|SV5M|062/071": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45279"
+        },
+        "リーリエの決心|MBD|020/021": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48304"
+        },
+        "暗号マニアの解読|SV8a|165/187": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46826"
+        },
+        "ボスの指令|MC|724/742": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49440"
+        },
+        "マツバの確信|SV8a|178/187": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46839"
+        },
+        "ジャッジマン|SI|398/414": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/40865"
+        },
+        "ギリー|M6|068/076": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50406"
+        },
+        "からておうの稽古|SVM|148/175": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46602"
+        },
+        "伝説の溶岩洞|M6|075/076": {
+          "kind": "stadium",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50411"
+        },
+        "基本超エネルギー|ENE|": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46120"
+        },
+        "テレパス超エネルギー|M3|079/080": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49712"
+        }
+      },
+      "sourceImageUrl": "https://www.pokemon-card.com/deck/deckView.php/deckID/bVvkFF-CdtpfS-kbffFk.png",
+      "recipeContentSha256": "3d049ec32cdd2827ed3c3391c6c141d0c8ada22427d2ad897556e5ff5cfdec3c",
+      "sourceLanguage": "Japanese",
+      "printLanguage": "Japanese",
+      "format": "Standard",
+      "region": "Japan",
+      "verification": "official-complete60-card-ID-image-effect-type-and-original-result-checked;not-legality-certification",
+      "resultProvenance": {
+        "sourceUrl": "https://pokecahack.com/city-261206/",
+        "placement": "ベスト4",
+        "player": "きゅう",
+        "eventOn": "2026-12-06",
+        "notIndependentlyConfirmedByOrganizer": true
+      },
+      "searchAliases": [
+        "メガゴルーグex × メガアブソルZex",
+        "golurk-mega",
+        "Mega Golurk",
+        "超级泥偶巨人",
+        "超級泥偶巨人",
+        "メガゴルーグ",
+        "golurk-mega ex",
+        "Mega Golurk ex",
+        "超级泥偶巨人 ex",
+        "超級泥偶巨人 ex",
+        "メガゴルーグ ex",
+        "golurkmega",
+        "MegaGolurk",
+        "golurkmegaex",
+        "MegaGolurkex",
+        "超级泥偶巨人ex",
+        "超級泥偶巨人ex",
+        "メガゴルーグex",
+        "absol-mega-z",
+        "Mega Absol Z",
+        "超级阿勃梭鲁Ｚ",
+        "超級阿勃梭魯Ｚ",
+        "メガアブソルZ",
+        "absol-mega-z ex",
+        "Mega Absol Z ex",
+        "超级阿勃梭鲁Ｚ ex",
+        "超級阿勃梭魯Ｚ ex",
+        "メガアブソルZ ex",
+        "absolmegaz",
+        "MegaAbsolZ",
+        "超级阿勃梭鲁Z",
+        "超級阿勃梭魯Z",
+        "absolmegazex",
+        "MegaAbsolZex",
+        "超级阿勃梭鲁Zex",
+        "超級阿勃梭魯Zex",
+        "メガアブソルZex"
+      ]
+    },
+    {
+      "archetype": "メガユキメノコex × ドータクン",
+      "rank": "ベスト4",
+      "venue": "愛知県 / 王の洞窟jr. 一宮２２号バイパス店",
+      "player": "やつはし",
+      "players": 64,
+      "division": null,
+      "url": "https://www.pokemon-card.com/deck/result.html/deckID/LNL9NL-crveW7-gn9Lgn/",
+      "deckCode": "LNL9NL-crveW7-gn9Lgn",
+      "eventOn": "2026-12-06",
+      "date": "2026.12.06",
+      "source": "https://pokecahack.com/city-261206/",
+      "publishedAt": "2026-12-07T02:04:37+0900",
+      "publishedOn": "2026-12-07",
+      "sourceUpdatedAt": "2026-12-09T23:12:24+0900",
+      "sourceUpdatedOn": "2026-12-09",
+      "id": "jp-city-bf87a535d82f8ac6",
+      "sourceContentSha256": "5b81c6bbbee57dbd749f356c200fceb9c4bcf3b222b95bb90ebd32e4ddb52bc8",
+      "checked": "2026-12-19",
+      "groupKey": "jp-メガユキメノコex × ドータクン",
+      "groupName": "メガユキメノコex × ドータクン",
+      "cards": [
+        {
+          "name": "ドータクン",
+          "set": "SV5K",
+          "no": "029/071",
+          "officialCardId": "45175",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV5K/045175_P_DOTAKUN.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "ドーミラー",
+          "set": "SVM",
+          "no": "081/175",
+          "officialCardId": "46535",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SVM/046535_P_DOMIRA.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ユキワラシ",
+          "set": "M2a",
+          "no": "035/193",
+          "officialCardId": "48557",
+          "qty": 4,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048557_P_YUKIWARASHI.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "メガユキメノコex",
+          "set": "M2a",
+          "no": "036/193",
+          "officialCardId": "48558",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048558_P_MYUKIMENOKOEX.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "ユキメノコ",
+          "set": "SV8a",
+          "no": "038/187",
+          "officialCardId": "46699",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046699_P_YUKIMENOKO.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "マシマシラ",
+          "set": "M2a",
+          "no": "081/193",
+          "officialCardId": "48603",
+          "qty": 3,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048603_P_MASHIMASHIRA.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "スボミー",
+          "set": "M2a",
+          "no": "011/193",
+          "officialCardId": "48533",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048533_P_SUBOMI.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ニャースex",
+          "set": "M3",
+          "no": "061/080",
+          "officialCardId": "49694",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M3/049694_P_NIXYASUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "キチキギスex",
+          "set": "M2a",
+          "no": "114/193",
+          "officialCardId": "48636",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048636_P_KICHIKIGISUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "シークレットボックス(ACE SPEC)",
+          "set": "SV6",
+          "no": "092/101",
+          "officialCardId": "45783",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV6/045783_T_SHIKURETTOBOKKUSU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ポケパッド",
+          "set": "MG",
+          "no": "029/038",
+          "officialCardId": "50846",
+          "qty": 4,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MG/050846_T_POKEPADDO.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "なかよしポフィン",
+          "set": "MC",
+          "no": "648/742",
+          "officialCardId": "49364",
+          "qty": 3,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049364_T_NAKAYOSHIPOFUIN.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ハイパーボール",
+          "set": "MG",
+          "no": "026/038",
+          "officialCardId": "50843",
+          "qty": 3,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MG/050843_T_HAIPABORU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "夜のタンカ",
+          "set": "MC",
+          "no": "670/742",
+          "officialCardId": "49386",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049386_T_YORUNOTANKA.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "エネルギー転送",
+          "set": "MC",
+          "no": "639/742",
+          "officialCardId": "49355",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049355_T_ENERUGITENSOU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ポケモンいれかえ",
+          "set": "M6a",
+          "no": "103/103",
+          "officialCardId": "50744",
+          "qty": 2,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050744_T_POKEMONIREKAE.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "リーリエの決心",
+          "set": "MF",
+          "no": "040/040",
+          "officialCardId": "50607",
+          "qty": 3,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MF/050607_T_RIRIENOKESSHIN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "トウコ",
+          "set": "MC",
+          "no": "718/742",
+          "officialCardId": "49434",
+          "qty": 4,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049434_T_TOUKO.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "セイジ",
+          "set": "MC",
+          "no": "714/742",
+          "officialCardId": "49430",
+          "qty": 2,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049430_T_SEIJI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "アカマツ",
+          "set": "MC",
+          "no": "696/742",
+          "officialCardId": "49412",
+          "qty": 2,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049412_T_AKAMATSU.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ボスの指令",
+          "set": "MG",
+          "no": "036/038",
+          "officialCardId": "50853",
+          "qty": 2,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MG/050853_T_BOSUNOSHIREI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "スイレンのお世話",
+          "set": "MC",
+          "no": "712/742",
+          "officialCardId": "49428",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049428_T_SUIRENNOOSEWA.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ゴヨウ",
+          "set": "MC",
+          "no": "707/742",
+          "officialCardId": "49423",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049423_T_GOYOU.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ロケット団の監視塔",
+          "set": "M2a",
+          "no": "189/193",
+          "officialCardId": "48711",
+          "qty": 1,
+          "category": "スタジアム",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048711_T_ROKETTODANNOKANSHITOU.jpg",
+          "kind": "stadium"
+        },
+        {
+          "name": "ジャミングタワー",
+          "set": "SVN",
+          "no": "039/045",
+          "officialCardId": "47214",
+          "qty": 1,
+          "category": "スタジアム",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SVN/047214_T_JIXYAMINGUTAWA.jpg",
+          "kind": "stadium"
+        },
+        {
+          "name": "基本超エネルギー",
+          "set": "M6a",
+          "no": "",
+          "officialCardId": "50749",
+          "qty": 4,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050749_E_KIHONCHIXYOUENERUGI.jpg",
+          "kind": "energy"
+        },
+        {
+          "name": "基本悪エネルギー",
+          "set": "M6a",
+          "no": "",
+          "officialCardId": "50751",
+          "qty": 3,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050751_E_KIHONAKUENERUGI.jpg",
+          "kind": "energy"
+        },
+        {
+          "name": "基本水エネルギー",
+          "set": "M6a",
+          "no": "",
+          "officialCardId": "50747",
+          "qty": 3,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050747_E_KIHONMIZUENERUGI.jpg",
+          "kind": "energy"
+        }
+      ],
+      "details": [],
+      "types": {
+        "ドータクン|SV5K|029/071": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45175"
+        },
+        "ドーミラー|SVM|081/175": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46535"
+        },
+        "ユキワラシ|M2a|035/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48557"
+        },
+        "メガユキメノコex|M2a|036/193": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48558"
+        },
+        "ユキメノコ|SV8a|038/187": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46699"
+        },
+        "マシマシラ|M2a|081/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48603"
+        },
+        "スボミー|M2a|011/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48533"
+        },
+        "ニャースex|M3|061/080": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49694"
+        },
+        "キチキギスex|M2a|114/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48636"
+        },
+        "シークレットボックス(ACE SPEC)|SV6|092/101": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45783"
+        },
+        "ポケパッド|MG|029/038": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50846"
+        },
+        "なかよしポフィン|MC|648/742": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49364"
+        },
+        "ハイパーボール|MG|026/038": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50843"
+        },
+        "夜のタンカ|MC|670/742": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49386"
+        },
+        "エネルギー転送|MC|639/742": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49355"
+        },
+        "ポケモンいれかえ|M6a|103/103": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50744"
+        },
+        "リーリエの決心|MF|040/040": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50607"
+        },
+        "トウコ|MC|718/742": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49434"
+        },
+        "セイジ|MC|714/742": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49430"
+        },
+        "アカマツ|MC|696/742": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49412"
+        },
+        "ボスの指令|MG|036/038": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50853"
+        },
+        "スイレンのお世話|MC|712/742": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49428"
+        },
+        "ゴヨウ|MC|707/742": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49423"
+        },
+        "ロケット団の監視塔|M2a|189/193": {
+          "kind": "stadium",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48711"
+        },
+        "ジャミングタワー|SVN|039/045": {
+          "kind": "stadium",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47214"
+        },
+        "基本超エネルギー|M6a|": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50749"
+        },
+        "基本悪エネルギー|M6a|": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50751"
+        },
+        "基本水エネルギー|M6a|": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50747"
+        }
+      },
+      "sourceImageUrl": "https://www.pokemon-card.com/deck/deckView.php/deckID/LNL9NL-crveW7-gn9Lgn.png",
+      "recipeContentSha256": "31c3a45bbdac9cb711a59454cdd20836229ed45cb684d1f011ad843a3800be78",
+      "sourceLanguage": "Japanese",
+      "printLanguage": "Japanese",
+      "format": "Standard",
+      "region": "Japan",
+      "verification": "official-complete60-card-ID-image-effect-type-and-original-result-checked;not-legality-certification",
+      "resultProvenance": {
+        "sourceUrl": "https://pokecahack.com/city-261206/",
+        "placement": "ベスト4",
+        "player": "やつはし",
+        "eventOn": "2026-12-06",
+        "notIndependentlyConfirmedByOrganizer": true
+      },
+      "searchAliases": [
+        "メガユキメノコex × ドータクン",
+        "froslass-mega",
+        "Mega Froslass",
+        "超级雪妖女",
+        "超級雪妖女",
+        "メガユキメノコ",
+        "froslass-mega ex",
+        "Mega Froslass ex",
+        "超级雪妖女 ex",
+        "超級雪妖女 ex",
+        "メガユキメノコ ex",
+        "froslassmega",
+        "MegaFroslass",
+        "froslassmegaex",
+        "MegaFroslassex",
+        "超级雪妖女ex",
+        "超級雪妖女ex",
+        "メガユキメノコex",
+        "bronzong",
+        "Bronzong",
+        "青铜钟",
+        "青銅鐘",
+        "ドータクン",
+        "bronzong ex",
+        "Bronzong ex",
+        "青铜钟 ex",
+        "青銅鐘 ex",
+        "ドータクン ex",
+        "bronzong EX",
+        "Bronzong EX",
+        "青铜钟 EX",
+        "青銅鐘 EX",
+        "ドータクン EX",
+        "bronzongex",
+        "Bronzongex",
+        "青铜钟ex",
+        "青銅鐘ex",
+        "ドータクンex"
+      ]
+    },
+    {
+      "archetype": "ヤバソチャex × メガヤンマex",
+      "rank": "ベスト4",
+      "venue": "栃木県 / TSUTAYA Trading Card 宇都宮インターパークビレッジ店",
+      "player": "ふみ",
+      "players": 64,
+      "division": null,
+      "url": "https://www.pokemon-card.com/deck/result.html/deckID/5fvFkV-QUjbIl-kkVFbf/",
+      "deckCode": "5fvFkV-QUjbIl-kkVFbf",
+      "eventOn": "2026-12-06",
+      "date": "2026.12.06",
+      "source": "https://pokecahack.com/city-261206/",
+      "publishedAt": "2026-12-07T02:04:37+0900",
+      "publishedOn": "2026-12-07",
+      "sourceUpdatedAt": "2026-12-09T23:12:24+0900",
+      "sourceUpdatedOn": "2026-12-09",
+      "id": "jp-city-2d7aa1d8dca3e882",
+      "sourceContentSha256": "5b81c6bbbee57dbd749f356c200fceb9c4bcf3b222b95bb90ebd32e4ddb52bc8",
+      "checked": "2026-12-19",
+      "groupKey": "jp-ヤバソチャex × メガヤンマex",
+      "groupName": "ヤバソチャex × メガヤンマex",
+      "cards": [
+        {
+          "name": "チャデス",
+          "set": "SV8a",
+          "no": "017/187",
+          "officialCardId": "46678",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046678_P_CHIXYADESU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "チャデス",
+          "set": "M5",
+          "no": "005/081",
+          "officialCardId": "50224",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M5/050224_P_CHIXYADESU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ヤバソチャ",
+          "set": "SV8a",
+          "no": "018/187",
+          "officialCardId": "46679",
+          "qty": 3,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046679_P_YABASOCHIXYA.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "ヤバソチャex",
+          "set": "SV8a",
+          "no": "019/187",
+          "officialCardId": "46680",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046680_P_YABASOCHIXYAEX.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "オーガポン みどりのめんex",
+          "set": "M2a",
+          "no": "017/193",
+          "officialCardId": "48539",
+          "qty": 4,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048539_P_OGAPONMIDORINOMENEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ヤンヤンマ",
+          "set": "M7",
+          "no": "004/078",
+          "officialCardId": "50859",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M7/050859_P_YANYANMA.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "メガヤンマex",
+          "set": "MC",
+          "no": "022/742",
+          "officialCardId": "48738",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/048738_P_MYANMAEX.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "スボミー",
+          "set": "M2a",
+          "no": "011/193",
+          "officialCardId": "48533",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048533_P_SUBOMI.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ミュウex",
+          "set": "M6a",
+          "no": "057/103",
+          "officialCardId": "50669",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050669_P_MIXYUUIEKKUSU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "リーリエのピッピex",
+          "set": "SV9",
+          "no": "033/100",
+          "officialCardId": "47041",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV9/047041_P_RIRIENOPIPPIEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ファイヤー",
+          "set": "M2",
+          "no": "014/080",
+          "officialCardId": "48354",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2/048354_P_FUAIYA.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "キチキギスex",
+          "set": "MC",
+          "no": "489/742",
+          "officialCardId": "49205",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049205_P_KICHIKIGISUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ニャースex",
+          "set": "M3",
+          "no": "061/080",
+          "officialCardId": "49694",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M3/049694_P_NIXYASUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "むしとりセット",
+          "set": "SV6",
+          "no": "094/101",
+          "officialCardId": "45785",
+          "qty": 4,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV6/045785_T_MUSHITORISETTO.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ハイパーボール",
+          "set": "SVLN",
+          "no": "014/022",
+          "officialCardId": "46219",
+          "qty": 4,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SVLN/046219_T_HAIPABORU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ポケパッド",
+          "set": "M-P",
+          "no": "",
+          "officialCardId": "50171",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/050171_T_POKEPADDO.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "夜のタンカ",
+          "set": "M-P",
+          "no": "",
+          "officialCardId": "48316",
+          "qty": 2,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/048316_T_YORUNOTANKA.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "スペシャルレッドカード",
+          "set": "M-P",
+          "no": "",
+          "officialCardId": "50474",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M-P/050474_T_SUPESHIXYARUREDDOKADO.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "アンフェアスタンプ(ACE SPEC)",
+          "set": "MA",
+          "no": "011/043",
+          "officialCardId": "47870",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MA/047870_T_ANFUEASUTANPU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "リーリエの決心",
+          "set": "MBD",
+          "no": "020/021",
+          "officialCardId": "48304",
+          "qty": 4,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MBD/048304_T_RIRIENOKESSHIN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ジャッジマン",
+          "set": "MC",
+          "no": "711/742",
+          "officialCardId": "49427",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049427_T_JIXYAJJIMAN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "Nの筋書き",
+          "set": "SV11B",
+          "no": "083/086",
+          "officialCardId": "47619",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV11B/047619_T_NNOSUJIGAKI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ボスの指令",
+          "set": "SV4a",
+          "no": "181/190",
+          "officialCardId": "44704",
+          "qty": 4,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV4a/044704_T_BOSUNOSHIREI.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ジャミングタワー",
+          "set": "M2a",
+          "no": "222/193",
+          "officialCardId": "49982",
+          "qty": 1,
+          "category": "スタジアム",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/049982_T_JIXYAMINGUTAWA.jpg",
+          "kind": "stadium"
+        },
+        {
+          "name": "基本草エネルギー",
+          "set": "ENE",
+          "no": "",
+          "officialCardId": "47903",
+          "qty": 15,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/ENE/047903_E_KIHONKUSAENERUGI.jpg",
+          "kind": "energy"
+        },
+        {
+          "name": "プリズムエネルギー",
+          "set": "M2a",
+          "no": "192/193",
+          "officialCardId": "48714",
+          "qty": 2,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/048714_E_PURIZUMUENERUGI.jpg",
+          "kind": "energy"
+        }
+      ],
+      "details": [
+        {
+          "id": "JP-46678",
+          "name": "チャデス",
+          "code": "SV8a-017",
+          "sourceCode": "SV8a-017",
+          "printedNo": "017/187",
+          "set": {
+            "name": "SV8a"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046678_P_CHIXYADESU.jpg",
+          "effect": "たね\nHP\n30\nタイプ\n[草]\n特性\nくらがくれ\nこのポケモンは、ベンチにいるかぎり、相手のポケモンからワザのダメージや効果を受けない。\nワザ\n[草]ひっかける 10\n弱点\n抵抗力\nにげる\n[炎]×2\n--\n[無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/46678",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-46679",
+          "name": "ヤバソチャ",
+          "code": "SV8a-018",
+          "sourceCode": "SV8a-018",
+          "printedNo": "018/187",
+          "set": {
+            "name": "SV8a"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046679_P_YABASOCHIXYA.jpg",
+          "effect": "1 進化\nHP\n70\nタイプ\n[草]\nワザ\n[草]のろいのしずく\nダメカン4個を、相手のポケモンに好きなようにのせる。\n[草]ぶちまけちゃ 70×\n自分の場のポケモンについている[草]エネルギーを3枚までトラッシュし、その枚数×70ダメージ。\n弱点\n抵抗力\nにげる\n[炎]×2\n--\n[無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/46679",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-46680",
+          "name": "ヤバソチャex",
+          "code": "SV8a-019",
+          "sourceCode": "SV8a-019",
+          "printedNo": "019/187",
+          "set": {
+            "name": "SV8a"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV8a/046680_P_YABASOCHIXYAEX.jpg",
+          "effect": "1 進化\nHP\n240\nタイプ\n[草]\nワザ\n[無]せんじがえし\n自分のトラッシュにある「基本[草]エネルギー」をすべて相手に見せ、その枚数×2個ぶんのダメカンを、相手のポケモン1匹にのせる。その後、見せたエネルギーを山札にもどして切る。\n[草][無]まっちゃスプラッシュ 120\n自分のポケモン全員のHPを、それぞれ「30」回復する。\n特別なルール\nポケモンexがきぜつしたとき、相手はサイドを2枚とる。\n弱点\n抵抗力\nにげる\n[炎]×2\n--\n[無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/46680",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-50859",
+          "name": "ヤンヤンマ",
+          "code": "M7-004",
+          "sourceCode": "M7-004",
+          "printedNo": "004/078",
+          "set": {
+            "name": "M7"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M7/050859_P_YANYANMA.jpg",
+          "effect": "たね\nHP\n60\nタイプ\n[草]\nワザ\n[草]ぶつかる 10\n[草][無][無]かぜおこし 40\n弱点\n抵抗力\nにげる\n[electric]×2\n[闘]－30",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/50859",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-48738",
+          "name": "メガヤンマex",
+          "code": "MC-022",
+          "sourceCode": "MC-022",
+          "printedNo": "022/742",
+          "set": {
+            "name": "MC"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/048738_P_MYANMAEX.jpg",
+          "effect": "1 進化\nHP\n280\nタイプ\n[草]\n特性\nバズブースト\n自分の番に、このポケモンがベンチからバトル場に出たとき、1回使える。自分の山札から「基本[草]エネルギー」を3枚まで選び、このポケモンにつける。そして山札を切る。\nワザ\n[草][草][草][無]ジェットサイクロン 210\nこのポケモンについているエネルギーを3個選び、ベンチポケモン1匹につけ替える。\n特別なルール\nポケモンexがきぜつしたとき、相手はサイドを2枚とる。\n弱点\n抵抗力\nにげる\n[electric]×2\n[闘]－30\n[無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/48738",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        }
+      ],
+      "types": {
+        "チャデス|SV8a|017/187": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46678"
+        },
+        "チャデス|M5|005/081": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50224"
+        },
+        "ヤバソチャ|SV8a|018/187": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46679"
+        },
+        "ヤバソチャex|SV8a|019/187": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46680"
+        },
+        "オーガポン みどりのめんex|M2a|017/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48539"
+        },
+        "ヤンヤンマ|M7|004/078": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50859"
+        },
+        "メガヤンマex|MC|022/742": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48738"
+        },
+        "スボミー|M2a|011/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48533"
+        },
+        "ミュウex|M6a|057/103": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50669"
+        },
+        "リーリエのピッピex|SV9|033/100": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47041"
+        },
+        "ファイヤー|M2|014/080": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48354"
+        },
+        "キチキギスex|MC|489/742": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49205"
+        },
+        "ニャースex|M3|061/080": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49694"
+        },
+        "むしとりセット|SV6|094/101": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45785"
+        },
+        "ハイパーボール|SVLN|014/022": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46219"
+        },
+        "ポケパッド|M-P|": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50171"
+        },
+        "夜のタンカ|M-P|": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48316"
+        },
+        "スペシャルレッドカード|M-P|": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50474"
+        },
+        "アンフェアスタンプ(ACE SPEC)|MA|011/043": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47870"
+        },
+        "リーリエの決心|MBD|020/021": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48304"
+        },
+        "ジャッジマン|MC|711/742": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49427"
+        },
+        "Nの筋書き|SV11B|083/086": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47619"
+        },
+        "ボスの指令|SV4a|181/190": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/44704"
+        },
+        "ジャミングタワー|M2a|222/193": {
+          "kind": "stadium",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49982"
+        },
+        "基本草エネルギー|ENE|": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47903"
+        },
+        "プリズムエネルギー|M2a|192/193": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48714"
+        }
+      },
+      "sourceImageUrl": "https://www.pokemon-card.com/deck/deckView.php/deckID/5fvFkV-QUjbIl-kkVFbf.png",
+      "recipeContentSha256": "51e833621022ee5cbabaa99a12e3e0c1d259dbce5264e926f1e96d31defd35a3",
+      "sourceLanguage": "Japanese",
+      "printLanguage": "Japanese",
+      "format": "Standard",
+      "region": "Japan",
+      "verification": "official-complete60-card-ID-image-effect-type-and-original-result-checked;not-legality-certification",
+      "resultProvenance": {
+        "sourceUrl": "https://pokecahack.com/city-261206/",
+        "placement": "ベスト4",
+        "player": "ふみ",
+        "eventOn": "2026-12-06",
+        "notIndependentlyConfirmedByOrganizer": true
+      },
+      "searchAliases": [
+        "ヤバソチャex × メガヤンマex",
+        "sinistcha",
+        "Sinistcha",
+        "来悲粗茶",
+        "來悲粗茶",
+        "ヤバソチャ",
+        "sinistcha ex",
+        "Sinistcha ex",
+        "来悲粗茶 ex",
+        "來悲粗茶 ex",
+        "ヤバソチャ ex",
+        "sinistcha EX",
+        "Sinistcha EX",
+        "来悲粗茶 EX",
+        "來悲粗茶 EX",
+        "ヤバソチャ EX",
+        "sinistchaex",
+        "Sinistchaex",
+        "来悲粗茶ex",
+        "來悲粗茶ex",
+        "ヤバソチャex",
+        "yanmega",
+        "Yanmega",
+        "远古巨蜓",
+        "遠古巨蜓",
+        "メガヤンマ",
+        "yanmega ex",
+        "Yanmega ex",
+        "远古巨蜓 ex",
+        "遠古巨蜓 ex",
+        "メガヤンマ ex",
+        "yanmega EX",
+        "Yanmega EX",
+        "远古巨蜓 EX",
+        "遠古巨蜓 EX",
+        "メガヤンマ EX",
+        "yanmegaex",
+        "Yanmegaex",
+        "远古巨蜓ex",
+        "遠古巨蜓ex",
+        "メガヤンマex"
+      ]
+    },
+    {
+      "archetype": "ちょうバレット",
+      "rank": "ベスト4",
+      "venue": "福井県 / 【CARDBOX】Super KaBoS 二の宮本店",
+      "player": "テラ",
+      "players": 64,
+      "division": null,
+      "url": "https://www.pokemon-card.com/deck/result.html/deckID/fkkkFV-Ah4EWj-FVbFbk/",
+      "deckCode": "fkkkFV-Ah4EWj-FVbFbk",
+      "eventOn": "2026-12-06",
+      "date": "2026.12.06",
+      "source": "https://pokecahack.com/city-261206/",
+      "publishedAt": "2026-12-07T02:04:37+0900",
+      "publishedOn": "2026-12-07",
+      "sourceUpdatedAt": "2026-12-09T23:12:24+0900",
+      "sourceUpdatedOn": "2026-12-09",
+      "id": "jp-city-58805b6cf32cf5b4",
+      "sourceContentSha256": "5b81c6bbbee57dbd749f356c200fceb9c4bcf3b222b95bb90ebd32e4ddb52bc8",
+      "checked": "2026-12-19",
+      "groupKey": "jp-ちょうバレット",
+      "groupName": "ちょうバレット",
+      "cards": [
+        {
+          "name": "メガガルーラex",
+          "set": "M1S",
+          "no": "089/063",
+          "officialCardId": "48475",
+          "qty": 3,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M1S/048475_P_MGARURAEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "メガディアンシーex",
+          "set": "M2a",
+          "no": "238/193",
+          "officialCardId": "49998",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/049998_P_MDEIANSHIEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "メガアブソルZex",
+          "set": "M7",
+          "no": "030/078",
+          "officialCardId": "50885",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M7/050885_P_MABUSORUZETTOIEKKUSU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "メガゴルーグex",
+          "set": "M6",
+          "no": "109/076",
+          "officialCardId": "50550",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6/050550_P_MGORUGUIEKKUSU.jpg",
+          "kind": "stage1"
+        },
+        {
+          "name": "ゴビット",
+          "set": "SV11B",
+          "no": "128/086",
+          "officialCardId": "47952",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV11B/047952_P_GOBITTO.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "テツノカシラex",
+          "set": "SV5M",
+          "no": "094/071",
+          "officialCardId": "45566",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV5M/045566_P_TETSUNOKASHIRAEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ラティアスex",
+          "set": "SV7a",
+          "no": "087/064",
+          "officialCardId": "46333",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV7a/046333_P_RATEIASUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "リーリエのピッピex",
+          "set": "SV9",
+          "no": "126/100",
+          "officialCardId": "47246",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV9/047246_P_RIRIENOPIPPIEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ミュウex",
+          "set": "M6a",
+          "no": "129/103",
+          "officialCardId": "50959",
+          "qty": 2,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050959_P_MIXYUUIEKKUSU.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ギラティナ",
+          "set": "M6",
+          "no": "031/076",
+          "officialCardId": "50369",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6/050369_P_GIRATEINA.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "アンノーン",
+          "set": "M6a",
+          "no": "060/103",
+          "officialCardId": "50672",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6a/050672_P_ANNON.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ニャースex",
+          "set": "M3",
+          "no": "114/080",
+          "officialCardId": "50081",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M3/050081_P_NIXYASUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "キチキギスex",
+          "set": "SV6a",
+          "no": "089/064",
+          "officialCardId": "46066",
+          "qty": 1,
+          "category": "ポケモン",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV6a/046066_P_KICHIKIGISUEX.jpg",
+          "kind": "basic"
+        },
+        {
+          "name": "ハイパーボール",
+          "set": "M2a",
+          "no": "216/193",
+          "officialCardId": "49976",
+          "qty": 4,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/049976_T_HAIPABORU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ワンダーパッチ",
+          "set": "M3",
+          "no": "104/080",
+          "officialCardId": "50071",
+          "qty": 4,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M3/050071_T_WANDAPATCHI.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ポケモンいれかえ",
+          "set": "M2",
+          "no": "102/080",
+          "officialCardId": "48508",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2/048508_T_POKEMONIREKAE.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "ツールスクラッパー",
+          "set": "M4",
+          "no": "107/083",
+          "officialCardId": "50206",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050206_T_TSURUSUKURAPPA.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "夜のタンカ",
+          "set": "M1L",
+          "no": "083/063",
+          "officialCardId": "48440",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M1L/048440_T_YORUNOTANKA.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "スペシャルレッドカード",
+          "set": "M4",
+          "no": "106/083",
+          "officialCardId": "50205",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M4/050205_T_SUPESHIXYARUREDDOKADO.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "シークレットボックス(ACE SPEC)",
+          "set": "SV6",
+          "no": "092/101",
+          "officialCardId": "45783",
+          "qty": 1,
+          "category": "グッズ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV6/045783_T_SHIKURETTOBOKKUSU.jpg",
+          "kind": "item"
+        },
+        {
+          "name": "リーリエのしんじゅ",
+          "set": "MC",
+          "no": "692/742",
+          "officialCardId": "49408",
+          "qty": 1,
+          "category": "ポケモンのどうぐ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/MC/049408_T_RIRIENOSHINJIXYU.jpg",
+          "kind": "tool"
+        },
+        {
+          "name": "重力玉",
+          "set": "SV7",
+          "no": "095/102",
+          "officialCardId": "46034",
+          "qty": 1,
+          "category": "ポケモンのどうぐ",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV7/046034_T_JIXYUURIXYOKUDAMA.jpg",
+          "kind": "tool"
+        },
+        {
+          "name": "マツバの確信",
+          "set": "SV5K",
+          "no": "092/071",
+          "officialCardId": "45535",
+          "qty": 2,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV5K/045535_T_MATSUBANOKAKUSHIN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "リーリエの決心",
+          "set": "M1L",
+          "no": "086/063",
+          "officialCardId": "48443",
+          "qty": 2,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M1L/048443_T_RIRIENOKESSHIN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ジャッジマン",
+          "set": "SV4a",
+          "no": "342/190",
+          "officialCardId": "45128",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV4a/045128_T_JIXYAJJIMAN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "アクロマの執念",
+          "set": "SV6a",
+          "no": "083/064",
+          "officialCardId": "46060",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV6a/046060_T_AKUROMANOSHIXYUUNEN.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "暗号マニアの解読",
+          "set": "SV5M",
+          "no": "090/071",
+          "officialCardId": "45562",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV5M/045562_T_ANGOUMANIANOKAIDOKU.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "からておうの稽古",
+          "set": "M2a",
+          "no": "220/193",
+          "officialCardId": "49980",
+          "qty": 1,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M2a/049980_T_KARATEOUNOKEIKO.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "ボスの指令",
+          "set": "SV1a",
+          "no": "095/073",
+          "officialCardId": "43300",
+          "qty": 3,
+          "category": "サポート",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV1a/043300_T_BOSUNOSHIREIGECHISU.jpg",
+          "kind": "supporter"
+        },
+        {
+          "name": "伝説の溶岩洞",
+          "set": "M6",
+          "no": "075/076",
+          "officialCardId": "50411",
+          "qty": 4,
+          "category": "スタジアム",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6/050411_T_DENSETSUNOYOUGANDOU.jpg",
+          "kind": "stadium"
+        },
+        {
+          "name": "基本超エネルギー",
+          "set": "S12a",
+          "no": "",
+          "officialCardId": "42948",
+          "qty": 8,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/S12a/042948_E_KIHONCHIXYOUENERUGI.jpg",
+          "kind": "energy"
+        },
+        {
+          "name": "テレパス超エネルギー",
+          "set": "M3",
+          "no": "079/080",
+          "officialCardId": "49712",
+          "qty": 4,
+          "category": "エネルギー",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M3/049712_E_TEREPASUCHIXYOUENERUGI.jpg",
+          "kind": "energy"
+        }
+      ],
+      "details": [
+        {
+          "id": "JP-50550",
+          "name": "メガゴルーグex",
+          "code": "M6-109",
+          "sourceCode": "M6-109",
+          "printedNo": "109/076",
+          "set": {
+            "name": "M6"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/M6/050550_P_MGORUGUIEKKUSU.jpg",
+          "effect": "1 進化\nHP\n350\nタイプ\n[超]\n特性\nきどうせいげん\n自分の手札が10枚以上のときにしか、このポケモンはワザが使えない。\nワザ\n[超][超]ゴライアスパンチ 300\nこのポケモンにも30ダメージ。\n特別なルール\nメガシンカexがきぜつしたとき、相手はサイドを3枚とる。\n弱点\n抵抗力\nにげる\n[dark]×2\n[闘]－30\n[無][無][無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/50550",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-47952",
+          "name": "ゴビット",
+          "code": "SV11B-128",
+          "sourceCode": "SV11B-128",
+          "printedNo": "128/086",
+          "set": {
+            "name": "SV11B"
+          },
+          "category": "Pokemon",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV11B/047952_P_GOBITTO.jpg",
+          "effect": "たね\nHP\n90\nタイプ\n[超]\nワザ\n[無][無]ぜんりょくパンチ 60\nコインを1回投げウラなら、このワザは失敗。\n弱点\n抵抗力\nにげる\n[dark]×2\n[闘]－30\n[無][無][無]",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/47952",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        },
+        {
+          "id": "JP-45535",
+          "name": "マツバの確信",
+          "code": "SV5K-092",
+          "sourceCode": "SV5K-092",
+          "printedNo": "092/071",
+          "set": {
+            "name": "SV5K"
+          },
+          "category": "Trainer",
+          "image": "https://www.pokemon-card.com/assets/images/card_images/large/SV5K/045535_T_MATSUBANOKAKUSHIN.jpg",
+          "effect": "サポート\nこのカードは、自分の手札を1枚トラッシュしなければ使えない。\n相手のベンチポケモンの数ぶん、自分の山札を引く。\nサポートは、自分の番に1枚しか使えない。",
+          "sourceUrl": "https://www.pokemon-card.com/card-search/details.php/card/45535",
+          "language": "ja",
+          "checked": "2026-12-19",
+          "physicalOfficial": true
+        }
+      ],
+      "types": {
+        "メガガルーラex|M1S|089/063": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48475"
+        },
+        "メガディアンシーex|M2a|238/193": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49998"
+        },
+        "メガアブソルZex|M7|030/078": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50885"
+        },
+        "メガゴルーグex|M6|109/076": {
+          "kind": "stage1",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50550"
+        },
+        "ゴビット|SV11B|128/086": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47952"
+        },
+        "テツノカシラex|SV5M|094/071": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45566"
+        },
+        "ラティアスex|SV7a|087/064": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46333"
+        },
+        "リーリエのピッピex|SV9|126/100": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47246"
+        },
+        "ミュウex|M6a|129/103": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50959"
+        },
+        "ギラティナ|M6|031/076": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50369"
+        },
+        "アンノーン|M6a|060/103": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50672"
+        },
+        "ニャースex|M3|114/080": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50081"
+        },
+        "キチキギスex|SV6a|089/064": {
+          "kind": "basic",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46066"
+        },
+        "ハイパーボール|M2a|216/193": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49976"
+        },
+        "ワンダーパッチ|M3|104/080": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50071"
+        },
+        "ポケモンいれかえ|M2|102/080": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48508"
+        },
+        "ツールスクラッパー|M4|107/083": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50206"
+        },
+        "夜のタンカ|M1L|083/063": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48440"
+        },
+        "スペシャルレッドカード|M4|106/083": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50205"
+        },
+        "シークレットボックス(ACE SPEC)|SV6|092/101": {
+          "kind": "item",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45783"
+        },
+        "リーリエのしんじゅ|MC|692/742": {
+          "kind": "tool",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49408"
+        },
+        "重力玉|SV7|095/102": {
+          "kind": "tool",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46034"
+        },
+        "マツバの確信|SV5K|092/071": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45535"
+        },
+        "リーリエの決心|M1L|086/063": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48443"
+        },
+        "ジャッジマン|SV4a|342/190": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45128"
+        },
+        "アクロマの執念|SV6a|083/064": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46060"
+        },
+        "暗号マニアの解読|SV5M|090/071": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45562"
+        },
+        "からておうの稽古|M2a|220/193": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49980"
+        },
+        "ボスの指令|SV1a|095/073": {
+          "kind": "supporter",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/43300"
+        },
+        "伝説の溶岩洞|M6|075/076": {
+          "kind": "stadium",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/50411"
+        },
+        "基本超エネルギー|S12a|": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/42948"
+        },
+        "テレパス超エネルギー|M3|079/080": {
+          "kind": "energy",
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49712"
+        }
+      },
+      "sourceImageUrl": "https://www.pokemon-card.com/deck/deckView.php/deckID/fkkkFV-Ah4EWj-FVbFbk.png",
+      "recipeContentSha256": "06b78b4b799ea552a108c9b12724fb49b3c1cbb5d5eabed0b76e5637d8eaf0d8",
+      "sourceLanguage": "Japanese",
+      "printLanguage": "Japanese",
+      "format": "Standard",
+      "region": "Japan",
+      "verification": "official-complete60-card-ID-image-effect-type-and-original-result-checked;not-legality-certification",
+      "resultProvenance": {
+        "sourceUrl": "https://pokecahack.com/city-261206/",
+        "placement": "ベスト4",
+        "player": "テラ",
+        "eventOn": "2026-12-06",
+        "notIndependentlyConfirmedByOrganizer": true
+      },
+      "searchAliases": [
+        "ちょうバレット"
+      ]
     }
   ]
 }
