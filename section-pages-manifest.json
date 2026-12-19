@@ -17,7 +17,7 @@
       "path": "ptcg-cards.html",
       "game": "ptcg",
       "view": "cards",
-      "bytes": 81324
+      "bytes": 81438
     },
     {
       "path": "ptcg-news.html",
@@ -59,7 +59,7 @@
       "path": "gcg-cards.html",
       "game": "gcg",
       "view": "cards",
-      "bytes": 19096
+      "bytes": 19210
     },
     {
       "path": "gcg-news.html",
@@ -107,7 +107,7 @@
       "path": "opcg-cards.html",
       "game": "opcg",
       "view": "cards",
-      "bytes": 23898
+      "bytes": 24073
     },
     {
       "path": "opcg-news.html",
@@ -149,7 +149,7 @@
       "path": "unionarena-cards.html",
       "game": "unionarena",
       "view": "cards",
-      "bytes": 16693
+      "bytes": 16928
     },
     {
       "path": "unionarena-news.html",
@@ -191,7 +191,7 @@
       "path": "riftbound-cards.html",
       "game": "riftbound",
       "view": "cards",
-      "bytes": 22705
+      "bytes": 22823
     },
     {
       "path": "riftbound-news.html",
@@ -233,7 +233,7 @@
       "path": "marvel-cards.html",
       "game": "marvel",
       "view": "cards",
-      "bytes": 16668
+      "bytes": 16782
     },
     {
       "path": "marvel-news.html",

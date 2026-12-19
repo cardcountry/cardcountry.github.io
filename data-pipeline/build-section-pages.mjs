@@ -43,6 +43,7 @@ function documentPage(g,t){let source=fs.readFileSync(path.join(site,'data-pipel
  source=source.replace(/<title>[\s\S]*?<\/title>/,`<title>${label(g,t)[0]} · ${esc(games[g].name)} — Card Country · META LAB</title>`);
  source=source.replace(/<meta name="description"[^>]*>/,`<meta name="description" content="${esc(games[g].name+' · '+label(g,t)[0]+' · '+label(g,t)[2])}">`);
  source=source.replace('</head>',`<link rel="stylesheet" href="section-pages.css?v=${version}"><script src="section-map.js?v=${version}"></script><script src="section-pages.js?v=${assetVersions['section-pages.js']||version}" defer></script><link rel="stylesheet" href="arena-theme.css?v=2026120107"><link rel="stylesheet" href="arena-motion.css?v=2026120107"><script src="arena-motion.js?v=2026120107" defer></script>\n</head>`);
+ if(t==='cards')source=source.replace('</head>',`<link rel="stylesheet" href="card-atlas.css?v=${assetVersions['card-atlas.css']}"><script src="card-atlas.js?v=${assetVersions['card-atlas.js']}" defer></script></head>`);
  if(g==='beyblade'&&t==='builder')source=source.replace('</head>','<script defer src="bey-config-download.js?v=2026120405"></script></head>');
  source=source.replace(/<header\b[^>]*>[\s\S]*?<\/header>/,legacy=>header(g,t,legacy));
  source=source.replace(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/,(_,a,body,z)=>a+heading(g,t)+markSections(body,games[g].roots[t]||[])+z);

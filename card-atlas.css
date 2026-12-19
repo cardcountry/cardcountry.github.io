@@ -1,0 +1,133 @@
+/* Card Country • progressive catalogue controls. The original search and
+   selectors remain usable if this module cannot mount. */
+html[data-page-view="cards"] .ca-section [data-ca-replaced],
+html[data-page-view="cards"] .ca-shell [hidden]{display:none!important}
+html[data-page-view="cards"] .ca-section [data-atlas="ptcg"] .database{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+html[data-page-view="cards"] .ca-section [data-atlas="unionarena"]{margin-top:0!important;padding-top:0!important}
+html[data-page-view="cards"] .ca-section .ca-shell{
+ --ca-line:#383b45;--ca-muted:#bac1cd;--ca-white:#f6f7fa;--ca-red:#fa8391;
+ color:var(--ca-white);margin:0 auto 14px;max-width:100%;width:100%;min-width:0;
+ font:500 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;
+}
+.ca-shell *{box-sizing:border-box;min-width:0}
+.ca-shell .ca-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;pointer-events:none}
+.ca-shell .ca-icon svg{display:block;flex:none}
+.ca-shell .ca-box{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-items:start}
+html[data-page-view="cards"] .ca-shell button.ca-button,
+html[data-page-view="cards"] .ca-shell .ca-select,
+html[data-page-view="cards"] .ca-shell .ca-search,
+html[data-page-view="cards"] .ca-shell .ca-language #dexLangs button{
+ display:flex!important;position:relative!important;align-items:center;justify-content:center;
+ gap:6px;min-width:0;max-width:100%;width:auto;height:auto;min-height:44px;margin:0;
+ border:1px solid var(--ca-line);background:#191c23;border-radius:8px;
+ box-shadow:none;color:var(--ca-white);padding:0 11px;letter-spacing:normal;
+ font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:none;cursor:pointer;transition:border-color .16s,background .16s;
+}
+html[data-page-view="cards"] .ca-shell .ca-search{
+ background:#101218;padding:0 4px 0 14px;box-shadow:inset 0 1px 0 #ffffff08;
+ gap:2px;border-color:#545968;cursor:text;min-height:50px;
+}
+.ca-search>.ca-icon{color:var(--ca-red);margin-right:8px}
+.ca-search>.ca-icon svg{width:21px;height:21px}
+html[data-page-view="cards"] .ca-shell .ca-search input:is([type],#cardSearch){
+ display:block!important;position:static!important;appearance:none;flex:1 1 0%!important;
+ border:none!important;outline:none!important;background:transparent!important;box-shadow:none!important;
+ width:100%!important;min-width:0!important;height:46px!important;padding:0!important;margin:0!important;
+ font:500 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif!important;color:var(--ca-white)!important;
+ text-indent:0!important;letter-spacing:0!important;
+}
+.ca-search input::placeholder{color:#aeb5c2!important;opacity:1}
+.ca-search input::-webkit-search-cancel-button{display:none}
+html[data-page-view="cards"] .ca-shell .ca-search button.ca-button,
+html[data-page-view="cards"] .ca-shell button.ca-source,
+html[data-page-view="cards"] .ca-shell .ca-modes button.ca-button{
+ width:42px;min-height:42px;padding:0;flex:none;border-color:transparent;background:transparent;color:var(--ca-muted);
+}
+.ca-shell .ca-common,.ca-shell .ca-extra{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px}
+.ca-shell .ca-extra{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr))}
+html[data-page-view="cards"] .ca-shell .ca-select{justify-content:space-between;overflow:hidden}
+.ca-shell .ca-select .ca-label{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ca-shell .ca-select .ca-icon{color:var(--ca-muted)}
+.ca-shell .ca-select svg{width:15px;height:15px}
+html[data-page-view="cards"] .ca-shell .ca-select select{
+ display:block!important;position:absolute!important;inset:0!important;opacity:0!important;cursor:pointer;
+ width:100%!important;min-width:0!important;max-width:none!important;height:100%!important;
+ margin:0!important;padding:0!important;border:0!important;font-size:16px!important;
+}
+.ca-shell .ca-common.ca-language{display:block}
+html[data-page-view="cards"] .ca-shell .ca-language #dexLangs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;margin:0}
+html[data-page-view="cards"] .ca-shell .ca-language #dexLangs button{width:100%;padding:0 4px;font-size:13px}
+html[data-page-view="cards"] .ca-shell .ca-language #dexLangs button.active,
+html[data-page-view="cards"] .ca-shell .ca-select.ca-on,
+html[data-page-view="cards"] .ca-shell button.ca-button:is(.ca-on,[aria-expanded="true"],[aria-pressed="true"],.ca-done){
+ color:#fff3f4;background:linear-gradient(119deg,#8b2234,#571421);border-color:#cc4159;
+}
+html[data-page-view="cards"] .ca-shell .ca-chips,
+.ca-shell .ca-history-items,.ca-shell .ca-history-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.ca-shell .ca-history-head{justify-content:space-between;margin-bottom:6px}
+html[data-page-view="cards"] .ca-shell button:is(.ca-chip,.ca-term,.ca-reset,.ca-forget){
+ min-height:36px;font-size:13px;max-width:100%;text-align:left;padding:4px 10px;border-radius:20px;overflow-wrap:anywhere;
+}
+html[data-page-view="cards"] .ca-shell button:is(.ca-reset,.ca-forget){background:transparent;color:var(--ca-red);border:0}
+.ca-shell button.ca-chip .ca-icon svg{width:15px;height:15px;color:var(--ca-red)}
+.ca-shell .ca-tools{margin-top:9px;padding-bottom:9px;display:flex;gap:3px;align-items:center;border-bottom:1px solid #30333b}
+.ca-shell .ca-total{font-variant-numeric:tabular-nums;letter-spacing:.01em;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.ca-shell .ca-modes{margin-left:auto;display:flex;gap:2px;align-items:center;flex:none}
+.ca-shell .ca-text{display:none}
+.ca-shell .ca-promo{color:#ffabb5;font-size:12px;white-space:nowrap}
+html[data-page-view="cards"] .ca-shell button.ca-source{width:auto;padding:0 9px;margin-left:3px}
+.ca-shell .ca-recent,.ca-shell .ca-info{
+ color:var(--ca-muted);background:#13161c;padding:12px 14px;border:1px solid var(--ca-line);
+ border-radius:8px;grid-column:1/-1;overflow-wrap:anywhere;
+}
+.ca-shell .ca-info{margin:9px 0 15px}
+.ca-shell .ca-info>*{margin:0!important;max-width:100%}
+.ca-shell .ca-info .dex-aside{display:block!important;position:static;padding:10px 0;background:none;border:0}
+.ca-shell .ca-info .dex-status{text-align:left}
+.ca-shell .ca-info .ua-upcoming li{flex-wrap:wrap;gap:4px}
+.ca-shell .ca-info .ua-upcoming li a{white-space:normal;overflow-wrap:anywhere}
+.ca-shell .ca-info .section-head>div{display:none!important}
+.ca-shell .ca-info .section-head{border:0!important;padding:0!important;min-height:0!important}
+.ca-shell .ca-info .section-head p{margin:8px 0 0!important}
+html[data-page-view="cards"] .ca-shell :is(button:focus-visible,.ca-select:focus-within,.ca-search:focus-within){
+ outline:2px solid var(--ca-red);outline-offset:2px;
+}
+@media (hover:hover){
+ html[data-page-view="cards"] .ca-shell button.ca-button:hover,
+ html[data-page-view="cards"] .ca-shell .ca-select:hover,
+ html[data-page-view="cards"] .ca-shell .ca-language #dexLangs button:hover{
+  border-color:#d86679;color:#fff;background-color:#322027;
+ }
+}
+html[data-page-view="cards"] [data-ca-density="compact"] .ca-grid:is(#cardGrid,.ua-catalog-grid){
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px 7px!important;
+}
+html[data-page-view="cards"] [data-ca-density="compact"] .ca-grid :is(.card-item,.ua-catalog-card,.ua-list-card){
+ width:100%!important;min-width:0!important;padding:2px!important;height:auto!important;min-height:0!important;
+}
+html[data-page-view="cards"] [data-ca-density="compact"] .ca-grid :is(.card-item,.ua-list-card) :is(h3,b,small,.card-code){
+ display:block!important;text-overflow:ellipsis;min-height:0!important;overflow:hidden!important;
+ white-space:nowrap!important;max-width:100%!important;line-height:1.5!important;font-size:12px!important;
+}
+html[data-page-view="cards"] [data-ca-density="compact"] .ca-grid :is(.card-type,.card-image-language){display:none!important}
+html[data-page-view="cards"] [data-ca-density="compact"] .ca-grid .card-item img{width:100%!important;max-width:100%;object-fit:contain}
+html[data-page-view="cards"] [data-ca-density="compact"] .ca-grid :is(.card-item,.ua-list-card)>span:not([class]){display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+@media(min-width:600px){
+ html[data-page-view="cards"] [data-ca-density="compact"] .ca-grid:is(#cardGrid,.ua-catalog-grid){grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:15px 11px!important}
+}
+@media(min-width:800px){
+ .ca-shell .ca-box{grid-template-columns:minmax(0,1.35fr) minmax(325px,1fr);gap:12px;align-items:center}
+ .ca-shell .ca-common{grid-area:1/2}
+ .ca-shell .ca-chips{grid-column:1/-1}
+ html[data-page-view="cards"] .ca-shell .ca-common :is(.ca-button,.ca-select),
+ html[data-page-view="cards"] .ca-shell .ca-language #dexLangs button{min-height:50px}
+}
+@media(min-width:980px){
+ .ca-shell .ca-text{display:inline}
+ .ca-shell .ca-common{grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+}
+@media(max-width:374px){
+ .ca-shell .ca-total{font-size:12px}
+ html[data-page-view="cards"] .ca-shell .ca-modes button.ca-button{width:36px}
+}
+html[data-page-view="cards"] .ca-shell .ca-box [hidden],html[data-page-view="cards"] .ca-shell .ca-search button.ca-button[hidden]{display:none!important}

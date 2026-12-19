@@ -36,7 +36,7 @@
    const key=card.number?.split('/')[1]?.split('-')[0];
    if(!sets.has(key))return false;
    if(!requests.has(key)){
-    const request=fetch('ua-card-text/'+key+'.json?v='+(['BLC','HTR','MGS','DGM','UPD'].includes(key)?'2026121402':key==='SLG'?'2026121301':'2026121113')).then(async response=>{
+    const request=fetch('ua-card-text/'+key+'.json?v='+(key==='DGM'?'2026121901':['BLC','HTR','MGS','UPD'].includes(key)?'2026121402':key==='SLG'?'2026121301':'2026121113')).then(async response=>{
      if(!response.ok)throw Error('Card text HTTP '+response.status);
      const rows=await response.json();for(const row of rows)add(row);
      return true;
@@ -71,13 +71,13 @@
    const field=i=>(lang==='zh-cn'&&v[i+3])||v[i]||'';
    const kinds={Character:lang==='zh'?'角色卡':'角色卡',Event:'事件卡',Site:lang==='zh'?'場域卡':'场域卡'};
    return {proofread:!!fromEnglish||zh.proofread?.includes(n),number:n,language:lang,name:nameFor(card,lang),source:zh.source+'&Version='+encodeURIComponent(k)+'&Find1='+encodeURIComponent(n.split('/')[1]),translated:true,
-    checked:zh.checked,affinity:field(0),effect:field(1),trigger:field(2),ap:native?.ap,bp:native?.bp,
+    checked:zh.checkedByNumber?.[n]||zh.checked,affinity:field(0),effect:field(1),trigger:field(2),ap:native?.ap,bp:native?.bp,
     requiredEnergy:zhColor(native?.requiredEnergy,lang),generatedEnergy:zhColor(native?.generatedEnergy,lang),category:kinds[native?.identity?.type]};
   }
   function loadZh(card){
    const n=zhNumber(card),k=seriesCode(n);
    if(!zh.labels[n]||!zh.series[k]||!/^[A-Z0-9]{3,4}$/.test(k))return Promise.resolve(false);
-   if(!inflight.has(k))inflight.set(k,fetch('ua-zh/'+k+'.json?v='+zh.version).then(async r=>{
+   if(!inflight.has(k))inflight.set(k,fetch('ua-zh/'+k+'.json?v='+(zh.seriesVersions?.[k]||zh.version)).then(async r=>{
     if(!r.ok)throw Error('Missing Chinese text');const data=await r.json();
     if(!data.items||data.source!==zh.source+'&Version='+k)throw Error('Mismatched title');
     cache.set(k,data);return true;

@@ -21,7 +21,7 @@ function pokemonType(c) {
   return ({'グッズ':'item','サポート':'supporter','ポケモンのどうぐ':'tool','スタジアム':'stadium','たね':'basic','1 進化':'stage1','2 進化':'stage2','Basic':'basic','Stage1':'stage1','Stage2':'stage2'})[first] || c.trainerType || c.stage || c.category;
 }
 function indexGame(game) {
-  importScripts(...sources[game].map(name => name + '.js'+(name==='unionarena-catalog-jp'?'?v=2026121402':'')));
+  importScripts(...sources[game].map(name => name + '.js'+(name==='unionarena-catalog-jp'?'?v=2026121901':'')));
   const index = new Map();
   function add(id, name, code, image, aliases = [], meta = {}) {
     if (!id || !name || !image) return;
@@ -48,7 +48,7 @@ function indexGame(game) {
   } else if (game === 'gcg') {
     for (const c of GCG_DATA.cards) add(c.code,c.name,c.code,/^https:\/\//.test(c.image)?c.image:'https://img.egmanevents.com/gundam/'+encodeURIComponent(c.image),[c.name_ja],{type:c.category,set:c.code.split('-')[0]});
   } else if (game === 'unionarena') {
-    try { importScripts('ua-zh/names.js?v=2026121402'); } catch { /* Base catalog remains usable offline. */ }
+    try { importScripts('ua-zh/names.js?v=2026121901'); } catch { /* Base catalog remains usable offline. */ }
     function aliasesFor(id){
       const n=id.replace(/_p\d+$/i,''), zh=self.UA_ZH, k=zh?.bridge[n]||n;
       return [...(zh?.labels[k]||[]),...(zh?.series[k.split('/').at(-1).split('-')[0]]||[])];
