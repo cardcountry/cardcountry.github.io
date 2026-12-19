@@ -108,6 +108,36 @@
     {
       "game": "beyblade",
       "type": "event",
+      "title": "BEYBLADE X X-TREME CUP G2 2027 WINTERが開催決定",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/event/g2_2027_winter.html",
+      "sourceName": "BEYBLADE X タカラトミー公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "beyblade-news.html",
+      "semanticKey": "auto-index|bey-ja|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "bey-ja",
+        "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/event/g2_2027_winter.html",
+        "evidenceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "dd3164580b878834d5592afe44b8a4c6236e416e64c8cafbf8063490a7ad869e",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "beyblade",
+      "type": "event",
       "title": "BEYBLADE X 第2回企業対抗戦が2027年2月11日（木・祝）に開催決定",
       "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/event/g2_corporateTeambattle2027.html",
       "sourceName": "BEYBLADE X タカラトミー公式",
@@ -1037,6 +1067,36 @@
         "evidenceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/news/",
         "fetchedAt": "2026-12-15T19:29:43.768Z",
         "contentSha256": "e9a7edcb60b65b07a7dddabbd68b59aa4f21b90b946680b124a2bbe788603527",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "beyblade",
+      "type": "event",
+      "title": "第12回キャプテン翼CUPかつしか2027でBEYBLADE X 体験会を開催",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/news/news261218.html",
+      "sourceName": "BEYBLADE X タカラトミー公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "beyblade-news.html",
+      "semanticKey": "auto-index|bey-ja|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "bey-ja",
+        "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/news/news261218.html",
+        "evidenceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "dd3164580b878834d5592afe44b8a4c6236e416e64c8cafbf8063490a7ad869e",
         "adapter": "html-list",
         "verification": "official-index"
       }
@@ -8446,6 +8506,231 @@
     {
       "game": "gcg",
       "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · S CARD OASIS 鳳店",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA1CAGVW4B55WZ0DZASPAV4R.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-17",
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MA1CAGVW4B55WZ0DZASPAV4R",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA1CAGVW4B55WZ0DZASPAV4R.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ea2a3fd80c6744f6f71b60a5513efb231f4eddbbf384981460ab6ff1891ee94c",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · ジラフル広島店",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA1FSAK99NQGANJSKHZ6WYZQ.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-17",
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MA1FSAK99NQGANJSKHZ6WYZQ",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA1FSAK99NQGANJSKHZ6WYZQ.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ea2a3fd80c6744f6f71b60a5513efb231f4eddbbf384981460ab6ff1891ee94c",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · カードラボオタロード本店",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA1K7XJ1VYBQ91EJW4CXVS6A.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-17",
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MA1K7XJ1VYBQ91EJW4CXVS6A",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA1K7XJ1VYBQ91EJW4CXVS6A.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ea2a3fd80c6744f6f71b60a5513efb231f4eddbbf384981460ab6ff1891ee94c",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · ビデオインアメリカ京都西七条店",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA1XG9QQQFP23S6JJDH6E5DC.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-17",
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MA1XG9QQQFP23S6JJDH6E5DC",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA1XG9QQQFP23S6JJDH6E5DC.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ea2a3fd80c6744f6f71b60a5513efb231f4eddbbf384981460ab6ff1891ee94c",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · ドラゴンスター神戸三宮",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA426FQ5YZ6ZRGWSH4MAH1KD.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-18",
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MA426FQ5YZ6ZRGWSH4MAH1KD",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA426FQ5YZ6ZRGWSH4MAH1KD.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ea2a3fd80c6744f6f71b60a5513efb231f4eddbbf384981460ab6ff1891ee94c",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · プレイズ京都駅前店",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA45MFE5N1Q8E2F0Y4AEV4C0.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-18",
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MA45MFE5N1Q8E2F0Y4AEV4C0",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA45MFE5N1Q8E2F0Y4AEV4C0.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ea2a3fd80c6744f6f71b60a5513efb231f4eddbbf384981460ab6ff1891ee94c",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · カードボックス京都店",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA492N5T9VJFT3V4PNE4RGQ9.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-18",
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MA492N5T9VJFT3V4PNE4RGQ9",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA492N5T9VJFT3V4PNE4RGQ9.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ea2a3fd80c6744f6f71b60a5513efb231f4eddbbf384981460ab6ff1891ee94c",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · TSUTAYA大安寺店",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA4931BZ589V386Y66A5HWHQ.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-18",
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MA4931BZ589V386Y66A5HWHQ",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA4931BZ589V386Y66A5HWHQ.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ea2a3fd80c6744f6f71b60a5513efb231f4eddbbf384981460ab6ff1891ee94c",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · トレカチャンピオン各務原店",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA4T68ZR87VPZ34NB04D0JCR.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-18",
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MA4T68ZR87VPZ34NB04D0JCR",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MA4T68ZR87VPZ34NB04D0JCR.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ea2a3fd80c6744f6f71b60a5513efb231f4eddbbf384981460ab6ff1891ee94c",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
       "title": "GUNDAM CARD GAME \"CLAIM MIORINE\" 3on3 Battle",
       "sourceUrl": "https://www.gundam-gcg.com/en/events/claim_miorine.html",
       "sourceName": "GUNDAM CARD GAME English official",
@@ -8542,6 +8827,36 @@
     {
       "game": "gcg",
       "type": "event",
+      "title": "Store Tournament 2027 SEASON 1",
+      "sourceUrl": "https://www.gundam-gcg.com/en/events/storetournament2027_01.html",
+      "sourceName": "GUNDAM CARD GAME English official",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "gcg-news.html",
+      "semanticKey": "auto-index|gcg-en|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-en",
+        "sourceUrl": "https://www.gundam-gcg.com/en/events/storetournament2027_01.html",
+        "evidenceUrl": "https://www.gundam-gcg.com/en/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "e000e749fd49d99549003d293a2558fe3416934a64d4387f145d20eaae319526",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
       "title": "WORLD CHAMPIONSHIPS 26-27 AREA FINALS",
       "sourceUrl": "https://www.gundam-gcg.com/en/events/wcs26_27_regional.html",
       "sourceName": "GUNDAM CARD GAME English official",
@@ -8631,6 +8946,36 @@
         "evidenceUrl": "https://www.gundam-gcg.com/en/news/",
         "fetchedAt": "2026-11-23T17:48:52.534Z",
         "contentSha256": "81a6392012dbc693473b120688b357d44e6b23a106b444f907c83f918137dbb3",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "news",
+      "title": "GUNDAM CARD GAME art poll!",
+      "sourceUrl": "https://www.gundam-gcg.com/en/news/ww-vote.html",
+      "sourceName": "GUNDAM CARD GAME English official",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-19",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "gcg-news.html",
+      "semanticKey": "auto-index|gcg-en|2026-12-19",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-en",
+        "sourceUrl": "https://www.gundam-gcg.com/en/news/ww-vote.html",
+        "evidenceUrl": "https://www.gundam-gcg.com/en/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "e000e749fd49d99549003d293a2558fe3416934a64d4387f145d20eaae319526",
         "adapter": "html-list",
         "verification": "official-index"
       }
@@ -9579,6 +9924,36 @@
     },
     {
       "game": "gcg",
+      "type": "news",
+      "title": "ガンダムカードゲーム 全世界イラスト総選挙開催！",
+      "sourceUrl": "https://www.gundam-gcg.com/jp/news/ww-vote.html",
+      "sourceName": "GUNDAM CARD GAME 日本公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-19",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "gcg-news.html",
+      "semanticKey": "auto-index|gcg-ja|2026-12-19",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-ja",
+        "sourceUrl": "https://www.gundam-gcg.com/jp/news/ww-vote.html",
+        "evidenceUrl": "https://www.gundam-gcg.com/jp/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "3234e6d98513b6bd54c5830eba240b549efad930029e2d26d61dafa270e3b2ab",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "gcg",
       "type": "product",
       "title": "Cosmic Crisis [EB02]",
       "sourceUrl": "https://www.gundam-gcg.com/jp/products/eb02.html",
@@ -9957,6 +10332,36 @@
     },
     {
       "game": "gcg",
+      "type": "news",
+      "title": "舉辦高達卡牌遊戲全球插圖總選舉！",
+      "sourceUrl": "https://www.gundam-gcg.com/zh-tw/news/ww-vote.html",
+      "sourceName": "GUNDAM CARD GAME 繁體中文官方",
+      "sourceLanguage": "zh-Hant",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-19",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "gcg-news.html",
+      "semanticKey": "auto-index|gcg-tc|2026-12-19",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-tc",
+        "sourceUrl": "https://www.gundam-gcg.com/zh-tw/news/ww-vote.html",
+        "evidenceUrl": "https://www.gundam-gcg.com/zh-tw/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "f7be20ba4283461e8df914482ebb59386c2aff9d32b8281aef062935d4dcbefa",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "gcg",
       "type": "product",
       "title": "Cosmic Crisis [EB02]",
       "sourceUrl": "https://www.gundam-gcg.com/zh-tw/products/eb02.html",
@@ -10263,15 +10668,15 @@
       "sourceName": "ONE PIECE CARD GAME English official",
       "sourceLanguage": "en",
       "printEdition": "unknown",
-      "publishedOn": "2026-12-11",
+      "publishedOn": "2026-12-18",
       "sourceUpdatedOn": null,
       "eventOn": null,
       "availableOn": null,
-      "verifiedOn": "2026-12-11",
+      "verifiedOn": "2026-12-19",
       "status": "verified",
       "sourceScope": "index-entry",
       "internalUrl": "opcg-news.html",
-      "semanticKey": "auto-index|opcg-en|2026-12-11",
+      "semanticKey": "auto-index|opcg-en|2026-12-18",
       "firstCollectedOn": "2026-12-11",
       "aliases": [],
       "ingestEvidence": {
@@ -10279,11 +10684,17 @@
         "sourceId": "opcg-en",
         "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?series=569037",
         "evidenceUrl": "https://en.onepiece-cardgame.com/",
-        "fetchedAt": "2026-12-11T06:06:35.867Z",
-        "contentSha256": "cba4dd579234099bb75ee5e0944092cb792c3a9ce8ae8a040f282a52cbce2913",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ecb495e01c054ce47b1342a0ac679c0d8f5870de7fb23807cd2ae64c15c63dd2",
         "adapter": "html-list",
         "verification": "official-index"
-      }
+      },
+      "previousPublications": [
+        {
+          "date": "2026-12-11",
+          "title": "CARD LIST STARTER DECK -The Desert Princess and the Pirates- [ST-37] has been announced."
+        }
+      ]
     },
     {
       "game": "opcg",
@@ -10293,15 +10704,15 @@
       "sourceName": "ONE PIECE CARD GAME English official",
       "sourceLanguage": "en",
       "printEdition": "unknown",
-      "publishedOn": "2026-12-11",
+      "publishedOn": "2026-12-18",
       "sourceUpdatedOn": null,
       "eventOn": null,
       "availableOn": null,
-      "verifiedOn": "2026-12-11",
+      "verifiedOn": "2026-12-19",
       "status": "verified",
       "sourceScope": "index-entry",
       "internalUrl": "opcg-news.html",
-      "semanticKey": "auto-index|opcg-en|2026-12-11",
+      "semanticKey": "auto-index|opcg-en|2026-12-18",
       "firstCollectedOn": "2026-12-11",
       "aliases": [],
       "ingestEvidence": {
@@ -10309,11 +10720,17 @@
         "sourceId": "opcg-en",
         "sourceUrl": "https://en.onepiece-cardgame.com/cardlist/?series=569038",
         "evidenceUrl": "https://en.onepiece-cardgame.com/",
-        "fetchedAt": "2026-12-11T06:06:35.867Z",
-        "contentSha256": "cba4dd579234099bb75ee5e0944092cb792c3a9ce8ae8a040f282a52cbce2913",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ecb495e01c054ce47b1342a0ac679c0d8f5870de7fb23807cd2ae64c15c63dd2",
         "adapter": "html-list",
         "verification": "official-index"
-      }
+      },
+      "previousPublications": [
+        {
+          "date": "2026-12-11",
+          "title": "CARD LIST STARTER DECK -Baroque Works- [ST-38] has been announced."
+        }
+      ]
     },
     {
       "game": "opcg",
@@ -10350,6 +10767,36 @@
           "title": "CARD LIST EXTRA BOOSTER PACK -THE DOMINANCE OF GOD- [OP-18] has been updated."
         }
       ]
+    },
+    {
+      "game": "opcg",
+      "type": "event",
+      "title": "EB-06 Release Event has been announced.",
+      "sourceUrl": "https://en.onepiece-cardgame.com/events/store-tournament-eb06.html",
+      "sourceName": "ONE PIECE CARD GAME English official",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "opcg-news.html",
+      "semanticKey": "auto-index|opcg-en|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-en",
+        "sourceUrl": "https://en.onepiece-cardgame.com/events/store-tournament-eb06.html",
+        "evidenceUrl": "https://en.onepiece-cardgame.com/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ecb495e01c054ce47b1342a0ac679c0d8f5870de7fb23807cd2ae64c15c63dd2",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
     },
     {
       "game": "opcg",
@@ -10407,6 +10854,36 @@
         "evidenceUrl": "https://en.onepiece-cardgame.com/",
         "fetchedAt": "2026-12-11T06:06:35.867Z",
         "contentSha256": "cba4dd579234099bb75ee5e0944092cb792c3a9ce8ae8a040f282a52cbce2913",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "news",
+      "title": "Apology for the errata and revision in card effect text of BOOSTER PACK -THE DOMINANCE OF GOD- [OP-18]",
+      "sourceUrl": "https://en.onepiece-cardgame.com/news/notice_op18.html",
+      "sourceName": "ONE PIECE CARD GAME English official",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "opcg-news.html",
+      "semanticKey": "auto-index|opcg-en|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-en",
+        "sourceUrl": "https://en.onepiece-cardgame.com/news/notice_op18.html",
+        "evidenceUrl": "https://en.onepiece-cardgame.com/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ecb495e01c054ce47b1342a0ac679c0d8f5870de7fb23807cd2ae64c15c63dd2",
         "adapter": "html-list",
         "verification": "official-index"
       }
@@ -10630,6 +11107,36 @@
     {
       "game": "opcg",
       "type": "product",
+      "title": "Questionnaire for [ST-38] has been announced.",
+      "sourceUrl": "https://join.carddass.com/en/survey/products/detail/827",
+      "sourceName": "ONE PIECE CARD GAME English official",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "opcg-news.html",
+      "semanticKey": "auto-index|opcg-en|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-en",
+        "sourceUrl": "https://join.carddass.com/en/survey/products/detail/827",
+        "evidenceUrl": "https://en.onepiece-cardgame.com/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "ecb495e01c054ce47b1342a0ac679c0d8f5870de7fb23807cd2ae64c15c63dd2",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "product",
       "title": "アンケートに答えてプレイシートをダウンロード！",
       "sourceUrl": "https://join.carddass.com/jp/survey/products/detail/758",
       "sourceName": "ONE PIECE CARD GAME 日本公式最新情報",
@@ -10653,6 +11160,36 @@
         "evidenceUrl": "https://www.onepiece-cardgame.com/",
         "fetchedAt": "2026-11-23T17:48:52.534Z",
         "contentSha256": "be14a02f33259bc1483edf6665f80d5a219a2e8879128001e2890f1489c8e9d5",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "opcg",
+      "type": "product",
+      "title": "アンケートに答えてプレイシートをダウンロード！",
+      "sourceUrl": "https://join.carddass.com/jp/survey/products/detail/833",
+      "sourceName": "ONE PIECE CARD GAME 日本公式最新情報",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "opcg-news.html",
+      "semanticKey": "auto-index|opcg-home|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "opcg-home",
+        "sourceUrl": "https://join.carddass.com/jp/survey/products/detail/833",
+        "evidenceUrl": "https://www.onepiece-cardgame.com/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "eefbca7986b33e49124cd18bd8e8c2d120ee4b0f3e407b8b42467b4af62b5f83",
         "adapter": "html-list",
         "verification": "official-index"
       }
@@ -14654,8 +15191,7 @@
         "OP13-004",
         "FS",
         "DragonStar(23)",
-        "JP OP18",
-        "RB Sabo"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -16587,8 +17123,7 @@
         "OP18-060",
         "FS",
         "Cardshop",
-        "JP OP18",
-        "Saint Gunko"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -17134,8 +17669,7 @@
         "OP18-079",
         "SB",
         "CK_mizonokuchi",
-        "JP OP18",
-        "Spandam"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -17513,8 +18047,7 @@
         "OP09-081",
         "EGB",
         "Cardshop",
-        "JP OP18",
-        "Teach"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -17724,8 +18257,7 @@
         "OP05-098",
         "SB",
         "CK_mizonokuchi",
-        "JP OP18",
-        "Y Enel"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -17944,20 +18476,20 @@
     {
       "game": "opcg",
       "type": "news",
-      "title": "「スタートデッキ 砂漠の王女と海賊たち【ST-37】」収録カードをチェック！",
+      "title": "「スタートデッキ 砂漠の王女と海賊たち【ST-37】」収録パラレルカードをチェック！",
       "sourceUrl": "https://www.onepiece-cardgame.com/cardlist/?series=550037",
       "sourceName": "ONE PIECE CARD GAME 日本公式最新情報",
       "sourceLanguage": "ja",
       "printEdition": "unknown",
-      "publishedOn": "2026-12-11",
+      "publishedOn": "2026-12-18",
       "sourceUpdatedOn": null,
       "eventOn": null,
       "availableOn": null,
-      "verifiedOn": "2026-12-11",
+      "verifiedOn": "2026-12-19",
       "status": "verified",
       "sourceScope": "index-entry",
       "internalUrl": "opcg-news.html",
-      "semanticKey": "auto-index|opcg-home|2026-12-11",
+      "semanticKey": "auto-index|opcg-home|2026-12-18",
       "firstCollectedOn": "2026-12-11",
       "aliases": [],
       "ingestEvidence": {
@@ -17965,29 +18497,35 @@
         "sourceId": "opcg-home",
         "sourceUrl": "https://www.onepiece-cardgame.com/cardlist/?series=550037",
         "evidenceUrl": "https://www.onepiece-cardgame.com/",
-        "fetchedAt": "2026-12-11T06:06:35.867Z",
-        "contentSha256": "a6cf51b5c93baf2d60e324bac5c8cb9be7d691cbad4cdd40912d19cf75443746",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "eefbca7986b33e49124cd18bd8e8c2d120ee4b0f3e407b8b42467b4af62b5f83",
         "adapter": "html-list",
         "verification": "official-index"
-      }
+      },
+      "previousPublications": [
+        {
+          "date": "2026-12-11",
+          "title": "「スタートデッキ 砂漠の王女と海賊たち【ST-37】」収録カードをチェック！"
+        }
+      ]
     },
     {
       "game": "opcg",
       "type": "news",
-      "title": "「スタートデッキ バロックワークス【ST-38】」収録カードをチェック！",
+      "title": "「スタートデッキ バロックワークス【ST-38】」収録パラレルカードをチェック！",
       "sourceUrl": "https://www.onepiece-cardgame.com/cardlist/?series=550038",
       "sourceName": "ONE PIECE CARD GAME 日本公式最新情報",
       "sourceLanguage": "ja",
       "printEdition": "unknown",
-      "publishedOn": "2026-12-11",
+      "publishedOn": "2026-12-18",
       "sourceUpdatedOn": null,
       "eventOn": null,
       "availableOn": null,
-      "verifiedOn": "2026-12-11",
+      "verifiedOn": "2026-12-19",
       "status": "verified",
       "sourceScope": "index-entry",
       "internalUrl": "opcg-news.html",
-      "semanticKey": "auto-index|opcg-home|2026-12-11",
+      "semanticKey": "auto-index|opcg-home|2026-12-18",
       "firstCollectedOn": "2026-12-11",
       "aliases": [],
       "ingestEvidence": {
@@ -17995,11 +18533,17 @@
         "sourceId": "opcg-home",
         "sourceUrl": "https://www.onepiece-cardgame.com/cardlist/?series=550038",
         "evidenceUrl": "https://www.onepiece-cardgame.com/",
-        "fetchedAt": "2026-12-11T06:06:35.867Z",
-        "contentSha256": "a6cf51b5c93baf2d60e324bac5c8cb9be7d691cbad4cdd40912d19cf75443746",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "eefbca7986b33e49124cd18bd8e8c2d120ee4b0f3e407b8b42467b4af62b5f83",
         "adapter": "html-list",
         "verification": "official-index"
-      }
+      },
+      "previousPublications": [
+        {
+          "date": "2026-12-11",
+          "title": "「スタートデッキ バロックワークス【ST-38】」収録カードをチェック！"
+        }
+      ]
     },
     {
       "game": "opcg",
@@ -37231,6 +37775,36 @@
     {
       "game": "riftbound",
       "type": "news",
+      "title": "Legacy Preview Season",
+      "sourceUrl": "https://playriftbound.com/en-us/news/announcements/legacy-preview-season",
+      "sourceName": "Riftbound official news",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "riftbound-news.html",
+      "semanticKey": "auto-index|rift-en|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "rift-en",
+        "sourceUrl": "https://playriftbound.com/en-us/news/announcements/legacy-preview-season",
+        "evidenceUrl": "https://playriftbound.com/en-us/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "8111992bbdfa6b4d85b562265350508f3b0aafe753677b0f1eb4b5de62a30862",
+        "adapter": "next-news",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "riftbound",
+      "type": "news",
       "title": "October 2026 Tournament Rules Changelog",
       "sourceUrl": "https://playriftbound.com/en-us/news/announcements/october-2026-tournament-rules-changelog",
       "sourceName": "Riftbound official news",
@@ -51466,15 +52040,15 @@
       "sourceName": "UNION ARENA 日本公式",
       "sourceLanguage": "ja",
       "printEdition": "unknown",
-      "publishedOn": "2026-12-01",
+      "publishedOn": "2026-12-18",
       "sourceUpdatedOn": null,
       "eventOn": null,
       "availableOn": null,
-      "verifiedOn": "2026-12-03",
+      "verifiedOn": "2026-12-19",
       "status": "verified",
       "sourceScope": "index-entry",
       "internalUrl": "unionarena-news.html",
-      "semanticKey": "auto-index|ua-ja|2026-12-01",
+      "semanticKey": "auto-index|ua-ja|2026-12-18",
       "firstCollectedOn": "2026-11-28",
       "aliases": [],
       "ingestEvidence": {
@@ -51482,8 +52056,8 @@
         "sourceId": "ua-ja",
         "sourceUrl": "https://www.unionarena-tcg.com/jp/events/shinsyun-uniare-party/2027/titlegrandbattle/",
         "evidenceUrl": "https://www.unionarena-tcg.com/jp/news/",
-        "fetchedAt": "2026-12-02T21:30:08.845Z",
-        "contentSha256": "866ee0d5f9702fd39fec9d28673adefeee9342b3ddc2c54353fa9a8f24c72def",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "dd5ef4c0863c3b842ca9519ffcc8067658cd5da17faccfe6bde03276dd1ff396",
         "adapter": "html-list",
         "verification": "official-index"
       },
@@ -51491,6 +52065,10 @@
         {
           "date": "2026-11-27",
           "title": "「TITLE GRAND BATTLE 新春ユニアリパーティー2027 in幕張」を公開"
+        },
+        {
+          "date": "2026-12-01",
+          "title": "「TITLE GRAND BATTLE 新春ユニアリパーティー2027 in幕張」を更新"
         }
       ]
     },
@@ -51587,6 +52165,36 @@
     {
       "game": "unionarena",
       "type": "event",
+      "title": "「ユニアリフェスティバル26-27 in 愛知」を更新",
+      "sourceUrl": "https://www.unionarena-tcg.com/jp/events/uniare-fes/2026/",
+      "sourceName": "UNION ARENA 日本公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "unionarena-news.html",
+      "semanticKey": "auto-index|ua-ja|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ua-ja",
+        "sourceUrl": "https://www.unionarena-tcg.com/jp/events/uniare-fes/2026/",
+        "evidenceUrl": "https://www.unionarena-tcg.com/jp/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "dd5ef4c0863c3b842ca9519ffcc8067658cd5da17faccfe6bde03276dd1ff396",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "unionarena",
+      "type": "event",
       "title": "「3on3 -ユニアリフェスティバル26-27 in 愛知-」を更新",
       "sourceUrl": "https://www.unionarena-tcg.com/jp/events/uniare-fes/2026/aichi/3on3/",
       "sourceName": "UNION ARENA 日本公式",
@@ -51610,6 +52218,66 @@
         "evidenceUrl": "https://www.unionarena-tcg.com/jp/news/",
         "fetchedAt": "2026-11-28T01:21:03.332Z",
         "contentSha256": "73f6adb80a9fe4cf371877e946fb64c8d6007c63176afdd093ff6e2e8fa3434a",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "unionarena",
+      "type": "event",
+      "title": "「マッチングバトル -ユニアリフェスティバル26-27 in 愛知-」を公開",
+      "sourceUrl": "https://www.unionarena-tcg.com/jp/events/uniare-fes/2026/aichi/matching-battle/",
+      "sourceName": "UNION ARENA 日本公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "unionarena-news.html",
+      "semanticKey": "auto-index|ua-ja|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ua-ja",
+        "sourceUrl": "https://www.unionarena-tcg.com/jp/events/uniare-fes/2026/aichi/matching-battle/",
+        "evidenceUrl": "https://www.unionarena-tcg.com/jp/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "dd5ef4c0863c3b842ca9519ffcc8067658cd5da17faccfe6bde03276dd1ff396",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "unionarena",
+      "type": "event",
+      "title": "「物販情報／ユニチケゲットバトル記念品交換情報」を公開",
+      "sourceUrl": "https://www.unionarena-tcg.com/jp/events/uniare-fes/2026/aichi/merchandise/",
+      "sourceName": "UNION ARENA 日本公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "unionarena-news.html",
+      "semanticKey": "auto-index|ua-ja|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ua-ja",
+        "sourceUrl": "https://www.unionarena-tcg.com/jp/events/uniare-fes/2026/aichi/merchandise/",
+        "evidenceUrl": "https://www.unionarena-tcg.com/jp/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "dd5ef4c0863c3b842ca9519ffcc8067658cd5da17faccfe6bde03276dd1ff396",
         "adapter": "html-list",
         "verification": "official-index"
       }
@@ -51790,6 +52458,36 @@
         "evidenceUrl": "https://www.unionarena-tcg.com/jp/news/",
         "fetchedAt": "2026-11-23T17:48:52.534Z",
         "contentSha256": "6ed2f6822d4475ba48ba5e29b9fbef6acf896e102f177630a1b3b4136eaab772",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "unionarena",
+      "type": "event",
+      "title": "「ユニオンレア争奪バトル いちご100％ 先行開催」を公開",
+      "sourceUrl": "https://www.unionarena-tcg.com/jp/events/unionrare-struggle-battle/2027/icg/",
+      "sourceName": "UNION ARENA 日本公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "unionarena-news.html",
+      "semanticKey": "auto-index|ua-ja|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ua-ja",
+        "sourceUrl": "https://www.unionarena-tcg.com/jp/events/unionrare-struggle-battle/2027/icg/",
+        "evidenceUrl": "https://www.unionarena-tcg.com/jp/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "dd5ef4c0863c3b842ca9519ffcc8067658cd5da17faccfe6bde03276dd1ff396",
         "adapter": "html-list",
         "verification": "official-index"
       }
@@ -52562,6 +53260,36 @@
     },
     {
       "game": "unionarena",
+      "type": "news",
+      "title": "Top-Placing Decks has been updated",
+      "sourceUrl": "https://www.unionarena-tcg.com/na/decks/top-placing/",
+      "sourceName": "UNION ARENA North America official",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "unionarena-news.html",
+      "semanticKey": "auto-index|ua-en|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ua-en",
+        "sourceUrl": "https://www.unionarena-tcg.com/na/decks/top-placing/",
+        "evidenceUrl": "https://www.unionarena-tcg.com/na/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "b71b80c88c33b2987a5212c76c21f2f70ba8de500cc76494d49ae4c38a4e93e9",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "unionarena",
       "type": "event",
       "title": "Championship 26-27 North America Finals has been updated",
       "sourceUrl": "https://www.unionarena-tcg.com/na/events/championship/2026-27/north-america-finals/",
@@ -52688,15 +53416,15 @@
       "sourceName": "UNION ARENA North America official",
       "sourceLanguage": "en",
       "printEdition": "unknown",
-      "publishedOn": "2026-12-04",
+      "publishedOn": "2026-12-18",
       "sourceUpdatedOn": null,
       "eventOn": null,
       "availableOn": null,
-      "verifiedOn": "2026-12-11",
+      "verifiedOn": "2026-12-19",
       "status": "verified",
       "sourceScope": "index-entry",
       "internalUrl": "unionarena-news.html",
-      "semanticKey": "auto-index|ua-en|2026-12-04",
+      "semanticKey": "auto-index|ua-en|2026-12-18",
       "firstCollectedOn": "2026-11-24",
       "aliases": [],
       "ingestEvidence": {
@@ -52704,8 +53432,8 @@
         "sourceId": "ua-en",
         "sourceUrl": "https://www.unionarena-tcg.com/na/events/rare-battle/2026/online/",
         "evidenceUrl": "https://www.unionarena-tcg.com/na/news/",
-        "fetchedAt": "2026-12-11T04:46:55.720Z",
-        "contentSha256": "76a175da67e9f4e1909abd752c9fc4dca73458828bf414507392d5058ce4f167",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "b71b80c88c33b2987a5212c76c21f2f70ba8de500cc76494d49ae4c38a4e93e9",
         "adapter": "html-list",
         "verification": "official-index"
       },
@@ -52713,8 +53441,42 @@
         {
           "date": "2026-11-06",
           "title": "UNION ARENA Online RARE BATTLE has been added"
+        },
+        {
+          "date": "2026-12-04",
+          "title": "UNION ARENA Online RARE BATTLE has been updated"
         }
       ]
+    },
+    {
+      "game": "unionarena",
+      "type": "event",
+      "title": "UNION ARENA Special 3on3 RARE BATTLE -My Hero Academia- has been added",
+      "sourceUrl": "https://www.unionarena-tcg.com/na/events/rare-battle/2027/mha/",
+      "sourceName": "UNION ARENA North America official",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "unionarena-news.html",
+      "semanticKey": "auto-index|ua-en|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ua-en",
+        "sourceUrl": "https://www.unionarena-tcg.com/na/events/rare-battle/2027/mha/",
+        "evidenceUrl": "https://www.unionarena-tcg.com/na/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "b71b80c88c33b2987a5212c76c21f2f70ba8de500cc76494d49ae4c38a4e93e9",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
     },
     {
       "game": "unionarena",
@@ -52749,7 +53511,7 @@
     {
       "game": "unionarena",
       "type": "event",
-      "title": "My Hero Academia [UE25BT] Release Event has been added",
+      "title": "[Ended]My Hero Academia [UE25BT] Release Event has been added",
       "sourceUrl": "https://www.unionarena-tcg.com/na/events/release_event/2026/ue25bt/",
       "sourceName": "UNION ARENA North America official",
       "sourceLanguage": "en",
@@ -52758,7 +53520,7 @@
       "sourceUpdatedOn": null,
       "eventOn": null,
       "availableOn": null,
-      "verifiedOn": "2026-11-28",
+      "verifiedOn": "2026-12-19",
       "status": "verified",
       "sourceScope": "index-entry",
       "internalUrl": "unionarena-news.html",
@@ -52770,11 +53532,17 @@
         "sourceId": "ua-en",
         "sourceUrl": "https://www.unionarena-tcg.com/na/events/release_event/2026/ue25bt/",
         "evidenceUrl": "https://www.unionarena-tcg.com/na/news/",
-        "fetchedAt": "2026-11-28T01:21:03.332Z",
-        "contentSha256": "d36a02242ee88d69545c638a3a900c18b944228cef661e8eaa0937bf7e75a9e8",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "b71b80c88c33b2987a5212c76c21f2f70ba8de500cc76494d49ae4c38a4e93e9",
         "adapter": "html-list",
         "verification": "official-index"
-      }
+      },
+      "previousPublications": [
+        {
+          "date": "2026-11-27",
+          "title": "My Hero Academia [UE25BT] Release Event has been added"
+        }
+      ]
     },
     {
       "game": "unionarena",
@@ -53048,6 +53816,36 @@
         "evidenceUrl": "https://www.unionarena-tcg.com/na/news/",
         "fetchedAt": "2026-11-23T17:48:52.534Z",
         "contentSha256": "bbeac61209766dbbb5f8358ec4d933e074e616ebccbf7d78aaa96ea7a6ebc1c1",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "unionarena",
+      "type": "product",
+      "title": "BOOSTER PACK ONE PUNCH MAN Vol.2 [UEX09BT] has been added",
+      "sourceUrl": "https://www.unionarena-tcg.com/na/products/boosters/ex_opm.php",
+      "sourceName": "UNION ARENA North America official",
+      "sourceLanguage": "en",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "unionarena-news.html",
+      "semanticKey": "auto-index|ua-en|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ua-en",
+        "sourceUrl": "https://www.unionarena-tcg.com/na/products/boosters/ex_opm.php",
+        "evidenceUrl": "https://www.unionarena-tcg.com/na/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "b71b80c88c33b2987a5212c76c21f2f70ba8de500cc76494d49ae4c38a4e93e9",
         "adapter": "html-list",
         "verification": "official-index"
       }
@@ -54073,6 +54871,36 @@
     {
       "game": "unionarena",
       "type": "product",
+      "title": "公開補充包 超超超超超喜歡你的100個女朋友 Vol.2 商品情報",
+      "sourceUrl": "https://www.unionarena-tcg.com/tc/products/boosters/ex_rly.php",
+      "sourceName": "UNION ARENA 繁體中文官方",
+      "sourceLanguage": "zh-Hant",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "unionarena-news.html",
+      "semanticKey": "auto-index|ua-tc|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ua-tc",
+        "sourceUrl": "https://www.unionarena-tcg.com/tc/products/boosters/ex_rly.php",
+        "evidenceUrl": "https://www.unionarena-tcg.com/tc/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "2b912d348ca7da3e803a2fa2a0db1de1c62e9352ea22e6d25f7d0ba13a7eacfc",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "unionarena",
+      "type": "product",
       "title": "公開補充包 草莓100% 商品情報",
       "sourceUrl": "https://www.unionarena-tcg.com/tc/products/boosters/icg-1.php",
       "sourceName": "UNION ARENA 繁體中文官方",
@@ -54126,6 +54954,66 @@
         "evidenceUrl": "https://www.unionarena-tcg.com/tc/news/",
         "fetchedAt": "2026-11-23T17:48:52.534Z",
         "contentSha256": "c9921442deeed86c0cf35a4d6ebf140ab867d99c10548fd7d1b526f5c84245e9",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "unionarena",
+      "type": "product",
+      "title": "公開補充包 魔法科高中的劣等生 商品情報",
+      "sourceUrl": "https://www.unionarena-tcg.com/tc/products/boosters/mkr-1.php",
+      "sourceName": "UNION ARENA 繁體中文官方",
+      "sourceLanguage": "zh-Hant",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "unionarena-news.html",
+      "semanticKey": "auto-index|ua-tc|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ua-tc",
+        "sourceUrl": "https://www.unionarena-tcg.com/tc/products/boosters/mkr-1.php",
+        "evidenceUrl": "https://www.unionarena-tcg.com/tc/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "2b912d348ca7da3e803a2fa2a0db1de1c62e9352ea22e6d25f7d0ba13a7eacfc",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "unionarena",
+      "type": "product",
+      "title": "公開補充包 涼宮春日的憂鬱 商品情報",
+      "sourceUrl": "https://www.unionarena-tcg.com/tc/products/boosters/shs-1.php",
+      "sourceName": "UNION ARENA 繁體中文官方",
+      "sourceLanguage": "zh-Hant",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-18",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-19",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "unionarena-news.html",
+      "semanticKey": "auto-index|ua-tc|2026-12-18",
+      "firstCollectedOn": "2026-12-19",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ua-tc",
+        "sourceUrl": "https://www.unionarena-tcg.com/tc/products/boosters/shs-1.php",
+        "evidenceUrl": "https://www.unionarena-tcg.com/tc/news/",
+        "fetchedAt": "2026-12-19T03:31:30.996Z",
+        "contentSha256": "2b912d348ca7da3e803a2fa2a0db1de1c62e9352ea22e6d25f7d0ba13a7eacfc",
         "adapter": "html-list",
         "verification": "official-index"
       }
