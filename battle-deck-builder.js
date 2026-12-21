@@ -123,13 +123,13 @@ function change(card, by) {
 function search() {
   clearTimeout(timer);
   const request=++seq;
-  timer=setTimeout(()=>worker?.postMessage({seq:request,game:workerGame,query:$('builtSearch').value,limit,family,type:$('deckType').value,set:$('deckSet').value,art:$('deckArt').value,facets:needFacets}),90);
+  timer=setTimeout(()=>worker?.postMessage({seq:request,/* BP02 · Doomsday */game:workerGame,locale:document.documentElement.lang,query:$('builtSearch').value,limit,family,type:$('deckType').value,set:$('deckSet').value,art:$('deckArt').value,facets:needFacets}),90);
 }
 function open(game, rows, save) {
   selected=clean(rows); commit=save; resetFilters(); needFacets=true;
   if(workerGame!==game || !worker) {
     worker?.terminate(); workerGame=game;
-    worker=new Worker('battle-deck-catalog.js?v=2026121901');
+    worker=new Worker('battle-deck-catalog.js?v=2026122101');
     worker.onmessage=({data})=>{
       if(data.seq!==seq)return;
       const results=$('builtResults');results.replaceChildren();
@@ -177,7 +177,7 @@ $('builtCancel').onclick=()=>$('builtDialog').close();
 $('builtApply').onclick=()=>{commit(clean(selected));$('builtDialog').close();};
 async function restoreTypes(game,rows) {
   if(!game || !rows?.some(c=>!c.type)) return rows;
-  const index=new Worker('battle-deck-catalog.js?v=2026121901');
+  const index=new Worker('battle-deck-catalog.js?v=2026122101');
   try{
     const metadata=await new Promise((resolve,reject)=>{
       const timeout=setTimeout(()=>reject(Error(uiText('图鉴读取超时，请重试'))),15000);

@@ -21,7 +21,7 @@ function pokemonType(c) {
   return ({'グッズ':'item','サポート':'supporter','ポケモンのどうぐ':'tool','スタジアム':'stadium','たね':'basic','1 進化':'stage1','2 進化':'stage2','Basic':'basic','Stage1':'stage1','Stage2':'stage2'})[first] || c.trainerType || c.stage || c.category;
 }
 function indexGame(game) {
-  importScripts(...sources[game].map(name => name + '.js'+(name==='unionarena-catalog-jp'?'?v=2026121901':'')));
+  importScripts(...sources[game].map(name => name + '.js'+(name==='marvel-data'?'?v=2026122101':name==='unionarena-catalog-jp'?'?v=2026121901':'')));
   const index = new Map();
   function add(id, name, code, image, aliases = [], meta = {}) {
     if (!id || !name || !image) return;
@@ -58,9 +58,20 @@ function indexGame(game) {
   } else if (game === 'riftbound') {
     for (const c of RIFTBOUND_CARDS) add(c.id,c.l?.['zh-cn']?.[0] || c.name,c.code,c.image,[c.name,c.subtitle,...Object.values(c.l||{}).map(v=>v[0])],{set:c.set?.[0],type:c.type==='Unit'&&c.super?.includes('Champion')?'英雄单位':c.type,family:JSON.stringify([c.name,c.subtitle,c.type,c.text,c.energy,c.might]),alt:c.rarity==='Showcase',edition:c.rarity});
   } else {
+    /* BP02 · Doomsday */
     for (const c of MARVEL_DATA.cards) {
       const key=c.fallback?.['zh-cn'] || Object.values(c.fallback || {})[0];
-      add(c.id,c.names['zh-cn'] || c.names.en,c.code,key?'marvel-cards/'+key+'.webp':c.images?.['zh-cn'],Object.values(c.names),{type:c.type,set:c.series,family:c.code+'|'+(c.names.en || c.names['zh-cn']).trim(),edition:c.rarity});
+      add(c.id,c.names['zh-cn'] || c.names.en,c.code,key?'marvel-cards/'+key+'.webp':c.images?.['zh-cn'],[...Object.values(c.names),c.rarity,...(c.series==='BP02'?['Doomsday','BP-02','BP 02',c.code.replace('-','')]:[])],{type:c.type,set:c.series,family:c.code+'|'+(c.names.en || c.names['zh-cn']).trim(),edition:c.rarity});
+    }
+  }
+  if(game==='marvel'){
+    for(const c of MARVEL_DATA.cards){
+      const row=index.get(c.id);if(!row||c.series!=='BP02')continue;
+      row.localized={};
+      for(const locale of ['zh-cn','zh','en']){
+        const name=c.names?.[locale]?.trim(),key=c.fallback?.[locale];
+        if(name&&key)row.localized[locale]={name,image:'marvel-cards/'+key+'.webp'};
+      }
     }
   }
   for(const [code,version,image] of self.BATTLE_DECK_PRINTS?.[game] || []) {
@@ -83,7 +94,9 @@ self.onmessage = ({data}) => {
     }
     const terms = normalize(data.query).split(/\s+/);
     const matches = cards.filter(c=>(!data.family || c.family===data.family) && (!data.type || c.type===data.type) && (!data.set || c.set===data.set) && (!data.art || (data.art==='alt'?c.alt:c.versions>1)) && terms.every(term=>c.search.includes(term)));
-    const rows = matches.slice(0,data.limit).map(({search,...card})=>card);
+    const locale=String(data.locale||'zh-Hans').toLowerCase();
+    const lang=/^zh(?:$|-(?:hant|tw|hk|mo))/.test(locale)?'zh':locale.startsWith('zh')?'zh-cn':'en';
+    const rows = matches.slice(0,data.limit).map(({search,localized,...card})=>localized?.[lang]?{...card,...localized[lang]}:card);
     self.postMessage({seq:data.seq,rows,total:matches.length, facets:data.facets?{hasAlt:cards.some(c=>c.alt),types:[...new Set(cards.map(c=>c.type))].sort(),sets:[...new Set(cards.map(c=>c.set).filter(Boolean))].sort()}:null});
   } catch { self.postMessage({seq:data.seq,error:true}); }
 };

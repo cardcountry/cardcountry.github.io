@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-11-23",
+  "checkedOn": "2026-12-21",
   "items": [
     {
       "game": "ptcg",
@@ -4091,6 +4091,32 @@
       },
       "summary": "12 月 11 日卡牌设计座谈；12 月 13 日北美地区锦标赛转播。",
       "evidence": "8d4e1f422315e7962b861f8992d769829504431c2e72cd28301a7bfe9c91c56e"
+    },
+    {
+      "game": "marvel",
+      "type": "product",
+      "title": "漫威超英击战 BP02「Doomsday」图鉴收录 120 个卡号、175 个版本",
+      "originalTitle": "DOOMSDAY【BP02】",
+      "summary": "BP02-001 至 BP02-120 已可在图鉴和制作卡表中检索。包含 134 个角色版本和 41 个 RUSH POINT 版本，提供简中、繁中和英文卡图。日期为英文官网产品条目上线时间，各地发售日以当地公告为准。",
+      "sourceUrl": "https://www.marvelherorush.com/en/products/6b1f486f478266cb8a3563ed",
+      "sourceName": "MARVEL HERO RUSH",
+      "sourceLanguage": "en",
+      "publishedOn": "2026-12-16",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-21",
+      "status": "verified",
+      "internalUrl": "marvel-cards.html",
+      "aliases": [
+        "Doomsday",
+        "BP02",
+        "BP-02",
+        "RUSH POINT"
+      ],
+      "dateEvidenceUrl": "https://www.marvelherorush.com/en/products",
+      "evidence": "Official product start_time 1797422400000, sale_time unspecified. Official card/list zh-CN, zh-TW and en matched on 175 unique BP02 card number and rarity pairs.",
+      "semanticKey": "marvel-bp02-doomsday-en"
     }
   ],
   "updatedOn": "2026-11-30"
