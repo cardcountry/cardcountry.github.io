@@ -156,6 +156,13 @@
     const leader=cardMap.get(deck.leader)||{code:deck.leader};const image=cardImage(leader);
     const label=uiLang==='ja'?'リスト':uiLang==='en'?'LISTS':uiLang==='zh'?'牌組':'卡表';return `<button class="rogue-card" data-open-deck="${esc(deck.leader)}"><span class="rogue-card-art"><img class="rogue-art-bg" src="${esc(image)}" alt="" aria-hidden="true"><img class="rogue-art-card" src="${esc(image)}" alt="${esc(deck.name)}" loading="lazy"></span><div class="rogue-card-copy"><b>${esc(deck.name)}</b><small>${esc(deck.leader)} · ${deck.lists.length} ${label}</small></div></button>`;
   }
+  function listDate(value){
+ const s=String(value||'').trim();
+ const ymd=s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/),mdy=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+ if(!ymd&&!mdy)return 0;
+ const [y,m,d]=(ymd?ymd.slice(1):[mdy[3],mdy[1],mdy[2]]).map(Number);
+ return y*10000+m*100+d;
+}
   function searchableDecks(){
     if(!deckQuery.trim())return D.meta[currentFormat]||[];
     const pool=new Map();
@@ -168,7 +175,7 @@
       group.aliases=[...new Set([group.name,group.color,...group.aliases,deck.name,deck.color,...(deck.aliases||[])].flat().filter(value=>typeof value==='string'&&value.trim()))];
       const seen=new Set(group.lists.map(list=>list.id||list.sourceUrl));
       for(const list of deck.lists)if(!seen.has(list.id||list.sourceUrl)){group.lists.push(list);seen.add(list.id||list.sourceUrl)}
-      group.lists.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+      group.lists.sort((a,b)=>listDate(b.date)-listDate(a.date));
     }
     return [...pool.values()];
   }
@@ -205,7 +212,7 @@
     $$('.format-tabs button').forEach(button=>{button.classList.toggle('active',button.dataset.format===currentFormat);if(button.dataset.format==='ASIA')button.textContent={ja:'アジア（日本以外）',en:'Asia (outside Japan)',zh:'亞洲（日本以外）','zh-cn':'亚洲（日本以外）'}[uiLang];});
   }
   function findDeck(leader){return searchableDecks().find(deck=>deck.leader===leader)||Object.values(D.meta).flat().find(deck=>deck.leader===leader)}
-  function openDeck(leader){const deck=findDeck(leader);if(!deck||!deck.lists?.length){showToast(uiLang==='ja'?'このデッキタイプの検証済み完全リストは未収録です。':uiLang==='en'?'No verified full list is stored for this archetype.':'这个牌型暂时没有已核实的完整卡表。');return}currentDeck=deck;currentList=deck.lists[0];currentDeckTab='list';deckView='image';renderDeckModal(true)}
+  function openDeck(leader){const deck=findDeck(leader);if(!deck||!deck.lists?.length){showToast(uiLang==='ja'?'このデッキタイプの検証済み完全リストは未収録です。':uiLang==='en'?'No verified full list is stored for this archetype.':'这个牌型暂时没有已核实的完整卡表。');return}currentDeck=deck;const query=deckQuery.trim().normalize('NFKC').toLowerCase();currentList=(query&&deck.lists.find(x=>String(x.player||'').trim().normalize('NFKC').toLowerCase()===query))||deck.lists[0];currentDeckTab='list';deckView='image';renderDeckModal(true)}
   function renderDeckModal(open=true){
     if(!currentDeck)return;const leader=cardMap.get(currentDeck.leader)||{code:currentDeck.leader};const image=cardImage(leader);
     $('#deckModalImage').alt=currentDeck.name;bindCardImage($('#deckModalImage'),currentDeck.leader);
