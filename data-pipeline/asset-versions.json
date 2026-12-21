@@ -95,5 +95,9 @@
   "lab-card-engine.js": "2026122103",
   "lab-samples.json": "2026122103",
   "tools-language-copy.js": "2026120501",
-  "tools-language.js": "2026120501"
+  "tools-language.js": "2026120501",
+  "bey-usage.js": "2026122001",
+  "regional-rules.css": "2026122001",
+  "regional-rules.js": "2026122001",
+  "opcg-data.js": "2026120701"
 }

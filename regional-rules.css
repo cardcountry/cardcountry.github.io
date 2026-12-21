@@ -1,0 +1,19 @@
+#regional-rules {margin:0 0 18px;box-sizing:border-box;min-width:0;border:1px solid #383d49;border-left:3px solid #c44251;border-radius:7px;background:#151820;color:#eff1f5;text-align:left;font: normal 15px/1.55 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+#regional-rules summary {display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:14px 38px 14px 15px;position:relative;cursor:pointer;list-style:none}
+#regional-rules summary::-webkit-details-marker {display:none}
+#regional-rules summary::after {content:'';position:absolute;right:19px;top:calc(50% - 7px);width:8px;height:8px;transform:rotate(45deg);border:solid #d9dce5;border-width:0 2px 2px 0}
+#regional-rules[open] summary::after {transform:translateY(4px) rotate(225deg)}
+#regional-rules summary span,#regional-rules small {color:#bbc2ce;font:500 13px/1.4 system-ui,sans-serif;letter-spacing:normal}
+#regional-rules summary:focus-visible,#regional-rules a:focus-visible {outline:2px solid #ff9aa4;outline-offset:2px}
+#regional-rules > div {padding:2px 15px 10px;border-top:1px solid #353a45}
+#regional-rules h3 {color:#f9dbe0;font:bold 15px/1.45 system-ui,sans-serif;margin:12px 0 6px;letter-spacing:normal;text-transform:none}
+#regional-rules p {font:inherit;color:#dde1eb;margin:12px 0}
+#regional-rules > div > div {display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:7px 0}
+#regional-rules b {font-weight:600;font-size:14px;color:#e0e4ec}
+#regional-rules code {font:600 14px/1.4 ui-monospace,monospace;padding:3px 7px;border-radius:3px;color:#fff;background:#2a303b;white-space:nowrap}
+#regional-rules a {display:inline-flex;align-items:center;min-height:42px;color:#ffabb5;font:600 14px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
+#regional-rules small {margin-right:auto}
+#regional-rules > div > div:last-child {border-top:1px solid #353a45;margin:14px 0 0;padding:6px 0 0}
+html[data-page-game="gcg"] #regional-rules ~ .ban-notice {display:none}
+@media (max-width:480px){#regional-rules summary {gap:3px 12px}#regional-rules b,#regional-rules small {width:100%}#regional-rules a {font-size:13px}}
+@media (max-width:480px){#regional-rules > div > div:last-child {padding-right:32px}}

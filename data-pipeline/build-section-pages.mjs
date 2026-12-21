@@ -42,20 +42,26 @@ function documentPage(g,t){let source=fs.readFileSync(path.join(site,'data-pipel
  source=source.replace(/<html\b([^>]*)>/,`<html$1 data-page-game="${g}" data-page-view="${t}" style="--ml-accent:${games[g].accent}">`);
  source=source.replace(/<title>[\s\S]*?<\/title>/,`<title>${label(g,t)[0]} · ${esc(games[g].name)} — Card Country · META LAB</title>`);
  source=source.replace(/<meta name="description"[^>]*>/,`<meta name="description" content="${esc(games[g].name+' · '+label(g,t)[0]+' · '+label(g,t)[2])}">`);
+ const guardTag='<script defer src="lab-guard.js"></script>';
+ source=source.replace(/<script defer src="lab-guard\.js(?:\?[^" ]*)?"><\/script>/g,'');
  source=source.replace('</head>',`<link rel="stylesheet" href="section-pages.css?v=${version}"><script src="section-map.js?v=${version}"></script><script src="section-pages.js?v=${assetVersions['section-pages.js']||version}" defer></script><link rel="stylesheet" href="arena-theme.css?v=2026120107"><link rel="stylesheet" href="arena-motion.css?v=2026120107"><script src="arena-motion.js?v=2026120107" defer></script>\n</head>`);
  if(t==='cards')source=source.replace('</head>',`<link rel="stylesheet" href="card-atlas.css?v=${assetVersions['card-atlas.css']}"><script src="card-atlas.js?v=${assetVersions['card-atlas.js']}" defer></script></head>`);
+ if(g==='beyblade'&&t==='usage')source=source.replace('usage-ranking.js','bey-usage.js');
  if(g==='beyblade'&&t==='builder')source=source.replace('</head>','<script defer src="bey-config-download.js?v=2026120405"></script></head>');
  source=source.replace(/<header\b[^>]*>[\s\S]*?<\/header>/,legacy=>header(g,t,legacy));
  source=source.replace(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/,(_,a,body,z)=>a+heading(g,t)+markSections(body,games[g].roots[t]||[])+z);
  // Native lazy images in hidden support sections never start network requests.
  source=source.replace(/<img\b([^>]*)>/gi,(tag,attrs)=>/\bloading=/.test(attrs)?tag:`<img loading="lazy"${attrs}>`);
+ source=source.replace('</head>',guardTag+'</head>');
+ if(t==='rules'&&['ptcg','gcg','unionarena'].includes(g))source=source.replace('</head>',`<link rel="stylesheet" href="regional-rules.css?v=${assetVersions['regional-rules.css']}"><script src="regional-rules.js?v=${assetVersions['regional-rules.js']}" defer></script></head>`);
+ if(g==='unionarena'&&!['cards','decks'].includes(t))source=source.replace(/<script src="ua-zh\/(?:prints|names)\.js[^" ]*" defer><\/script>\r?\n  /g,'');
  if(g==='unionarena'&&!['cards','decks'].includes(t))source=source.replace(/<script\b[^>]*\bsrc=["'](?:unionarena-(?:catalog(?:-jp)?|library)|ua-auto-decks)\.js[^"']*["'][^>]*>\s*<\/script>/g,'');
  // Replace obsolete top-of-monolith footer links with the category landing page.
  source=source.replace(/<a\b([^>]*?)href=["']#(?:home|top)["']([^>]*)>[\s\S]*?<\/a>/g,(_,a,b)=>`<a ${a.replace(/data-i18n=["'][^"']+["']/g,'')}href="${g}.html" ${b.replace(/data-i18n=["'][^"']+["']/g,'')} data-section-word="back">${w.back}</a>`);
  source=source.replace(/<footer\b/,`<nav class="ml-page-heading ml-return" aria-label="Return"><a href="${g}.html" data-section-word="back">${w.back}</a> · <a href="index.html?connectionCheck=202611230219" data-section-word="all">${w.all}</a></nav><footer`);
  return source;
 }
-for(const [g,G]of Object.entries(games)){for(const t of ['overview',...G.topics]){const name=route(g,t),content=versionAssets(t==='overview'||t==='news'?hub(g,t):documentPage(g,t));fs.writeFileSync(path.join(site,name),content);files.push({path:name,game:g,view:t,bytes:Buffer.byteLength(content)});}}
+for(const [g,G]of Object.entries(games)){for(const t of ['overview',...G.topics]){const name=route(g,t),content=versionAssets(t==='overview'||t==='news'?hub(g,t).replace('</head>','<script defer src="lab-guard.js"></script>'+(t==='overview'?'<script defer src="lab-entry.js"></script>':'')+'</head>'):documentPage(g,t));fs.writeFileSync(path.join(site,name),content);files.push({path:name,game:g,view:t,bytes:Buffer.byteLength(content)});}}
 // The legacy compatibility address forwards its known section bookmarks too.
 fs.writeFileSync(path.join(site,'v22.html'),`<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PTCG — Card Country · META LAB</title><script>const routes={meta:'decks',cards:'cards',rules:'rules',sources:'sources','usage-ranking':'usage'};const section=routes[location.hash.slice(1)];location.replace((section?'ptcg-'+section+'.html':'ptcg.html')+location.search);</script></head><body><a href="ptcg.html">进入 PTCG</a></body></html>\n`);files.push({path:'v22.html',game:'ptcg',view:'compatibility'});
 const indexPath=path.join(site,'index.html');let index=versionAssets(fs.readFileSync(indexPath,'utf8'));fs.writeFileSync(indexPath,index);
