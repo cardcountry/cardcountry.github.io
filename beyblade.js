@@ -277,6 +277,11 @@
     if(build.system==='uxi'){score[3]+=4;score[1]+=2}
     return {scores:score.map(clamp),weight:calcWeight(build,p),type:key,name:comboName(build)};
   }
+  // The duel lab reuses the exact parts and ratings shown on the builder.
+  if(document.currentScript?.hasAttribute?.('data-bey-engine')){
+    window.BeyLabParts={componentParts,buildParts,builderBlades,calculateBuild,emptyBuild,isLocklessBit,bladeAssemblyWeight};
+    return;
+  }
   const SMART_STATS=['attack','defense','stamina','burst','control'];
   let lastSmartResult=null;
   function setupSmartBuilder(){
@@ -352,6 +357,11 @@
     $('#buildName').textContent=buildMode==='deck'?(language==='ja'?'3ON3 デッキ':language==='en'?'3ON3 DECK':'3ON3 套组'):(calculated[0]?.name||'—');
     $('#buildRole').textContent=calculated.length?`${buildMode==='deck'?t('average'):labelType(calculated[0].type)} · ${t('calculated')}`:'SELECT PARTS';
     $('#legality').className=`legality ${validity.kind}`;$('#legality span').textContent=validity.text;
+    const test=$('#compareBeys');
+    if(test){
+      test.hidden=!calculated.length;
+      test.textContent=({'zh-cn':'模拟对决','zh':'模擬對決',en:'Simulate duel',ja:'対戦を試す'})[language]+' · '+Math.min(2,calculated.length)+' →';
+    }
   }
   function buildText(){
     const active=builds.slice(0,buildMode==='deck'?3:1);return active.map((item,index)=>`${buildMode==='deck'?`${index+1}. `:''}[${item.system==='cx'?'CX':item.system==='uxi'?'UX-I':'BX/UX'}] ${comboName(item)||t('incomplete')}${measuredBladeWeight(item)!==null?` · Blade ${Number(item.bladeWeight).toFixed(2)}g`:''}`).join('\n');
@@ -374,7 +384,18 @@
   }
   function closeModal(){$('#comboModal').classList.remove('open');document.body.classList.remove('modal-open')}
   function renderAll(){updateSummary();if(onPage('decks'))renderMeta();if(onPage('configs')){renderConfigs();renderPlacements()}if(onPage('parts','cards'))renderParts();if(onPage('builder'))renderBuilder();if(onPage('sources'))renderSources()}
-  if(onPage('builder'))setupSmartBuilder();
+  if(onPage('builder')){
+    setupSmartBuilder();
+    const test=document.createElement('button');test.id='compareBeys';test.type='button';test.hidden=true;
+    test.style.cssText='margin-top:10px;width:100%;min-height:44px;background:#a12135;color:white;border:1px solid #d94254;border-radius:6px;font:bold 15px sans-serif';
+    $('.build-actions')?.after(test);
+    test.onclick=()=>{
+      const selected=builds.slice(0,buildMode==='deck'?3:1).filter(buildComplete).slice(0,2);
+      try{sessionStorage.setItem('cc-bey-import',JSON.stringify(selected))}
+      catch{toast(t('copyFailed'));return}
+      location.href='ai.html?game=beyblade&mode=duel&lang='+encodeURIComponent(language);
+    };
+  }
 
   $('#uiLang').addEventListener('change',event=>setLanguage(event.target.value));
   $('#menuBtn').addEventListener('click',()=>$('#nav').classList.toggle('open'));

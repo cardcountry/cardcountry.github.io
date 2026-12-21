@@ -1,0 +1,78 @@
+.bey-lab{--bl-red:#ff6276;--bl-blue:#57d6cb;--bl-line:#343b48;--bl-muted:#aeb8ca;container-type:inline-size;color:#f4f6fa;line-height:1.45;font-size:15px;max-width:100%;min-width:0}
+.bey-lab *{box-sizing:border-box;min-width:0}
+.bey-lab [hidden]{display:none!important}
+.bey-lab .bl-form{display:block;width:100%;margin:0;padding:0;border:0;background:transparent;line-height:1.45}
+.bey-lab h3,.bey-lab h4,.bey-lab p{margin:0;padding:0;letter-spacing:normal;font:inherit;color:inherit;text-transform:none;overflow-wrap:anywhere}
+.bey-lab h3{font-size:clamp(19px,3.1cqi,26px);font-weight:800;line-height:1.3}
+.bey-lab small,.bey-lab label>span,.bey-lab .bl-rates span,.bey-lab .bl-metric span{color:var(--bl-muted);font-size:13px;letter-spacing:normal}
+.bey-lab small{display:block;margin-top:4px}
+.bey-lab .bl-heading,.bey-lab .bl-result header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.bey-lab .bl-heading a{font-weight:700;font-size:14px;color:#ffd0d8;text-decoration:none}
+.bey-lab .bl-heading a:hover{text-decoration:underline}
+.bey-lab .bl-top,.bey-lab .bl-tools{display:flex;gap:12px;align-items:center}
+.bey-lab .bl-notice{display:block;font-weight:650;font-size:14px;margin:0 0 12px;color:var(--bl-blue)}
+.bey-lab .bl-pair,.bey-lab .bl-parts,.bey-lab .bl-params,.bey-lab .bl-rail,.bey-lab .bl-rates{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bey-lab .bl-pair{align-items:start;gap:16px}
+.bey-lab .bl-team,.bey-lab .bl-result{border:1px solid var(--bl-line);border-radius:12px;padding:clamp(12px,2.3cqi,21px);margin:0;overflow:hidden;background:#171a22}
+.bey-lab .bl-team{--side:var(--bl-red);border-top:2px solid var(--side);background:linear-gradient(155deg,#2b1d2a 0%,#171a22 37%)}
+.bey-lab .bl-team[data-team="1"]{--side:var(--bl-blue);background:linear-gradient(155deg,#152b30 0%,#171a22 37%)}
+.bey-lab .bl-team .bl-top{margin-bottom:14px;border-bottom:1px solid var(--bl-line);padding-bottom:14px;min-height:72px}
+.bey-lab .bl-top b{font:italic 900 29px/1.1 system-ui,sans-serif;color:var(--side)}
+.bey-lab .bl-top img{width:54px;height:54px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 4px #0008)}
+.bey-lab .bl-top strong{display:block;overflow-wrap:anywhere;font-size:16px;letter-spacing:0;line-height:1.3}
+.bey-lab .bl-parts,.bey-lab .bl-params{gap:9px}
+.bey-lab .bl-params{grid-template-columns:1.38fr 1fr 1fr;margin-top:12px}
+.bey-lab .bl-parts label:last-child:nth-child(odd){grid-column:1 / -1}
+.bey-lab label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font:inherit;letter-spacing:normal;align-items:stretch;width:auto;text-align:left;text-transform:none;margin:0}
+.bey-lab label>span{overflow-wrap:anywhere}
+.bey-lab select,.bey-lab input,.bey-lab button{width:100%;min-height:44px;display:block;border:1px solid #434b5c;color:#f3f5fb;line-height:normal;letter-spacing:normal;text-align:left;border-radius:7px;box-shadow:none;cursor:pointer;background:#0d1017;padding:8px 9px;font:inherit;text-transform:none;max-width:100%;font-size:16px;margin:0;color-scheme:dark}
+.bey-lab input{cursor:text;font-variant-numeric:tabular-nums}
+.bey-lab input::placeholder{color:#a0adc0;opacity:1}
+.bey-lab select{appearance:auto;text-overflow:ellipsis}
+.bey-lab :is(select,input,button,a,summary):focus-visible{outline:2px solid var(--side,#ff8192);outline-offset:2px}
+.bey-lab button{font-size:14px;text-align:center;font-weight:700}
+.bey-lab .bl-tools{margin:8px 0 12px;justify-content:flex-end;gap:3px;flex-wrap:wrap}
+.bey-lab .bl-tools button{color:#c8cfde;border:0;background:transparent;width:auto;padding:7px 13px}
+.bey-lab .bl-tools button:hover{background:#ffffff0e;color:white}
+.bey-lab .bl-rail{grid-template-columns:1fr 1fr 1.4fr;align-items:end;padding:14px;background:#171a22;border:1px solid var(--bl-line);border-radius:10px}
+.bey-lab .bl-rail button{background:linear-gradient(110deg,#8d1129,#bc233e 55%,#92112b);color:white;border-color:#e2475e;line-height:1.3;font-size:16px}
+.bey-lab .bl-rail button:hover{filter:brightness(1.15)}
+.bey-lab details{margin:10px 0 0;border:0;padding:0;background:none}
+.bey-lab summary{cursor:pointer;font-size:14px;padding:12px 0;color:#d3d9e4}
+.bey-lab details p,.bey-lab .bl-trial{color:var(--bl-muted);font-size:14px}
+.bey-lab .bl-result{margin:16px 0;scroll-margin-top:90px;outline:none;font-variant-numeric:tabular-nums}
+.bey-lab .bl-result header{position:static;background:none;padding:0;border:none;height:auto}
+.bey-lab .bl-result h4{margin:18px 0 8px;border-top:1px solid var(--bl-line);padding-top:14px;font-weight:750}
+.bey-lab .bl-rates{grid-template-columns:1fr .85fr 1fr;gap:5px}
+.bey-lab .bl-rates div:nth-child(2){text-align:center;color:#aeb8ca}
+.bey-lab .bl-rates div:first-child,.bey-lab .bl-metric b:first-child{color:var(--bl-red)}
+.bey-lab .bl-rates div:last-child,.bey-lab .bl-metric b:last-child{text-align:right;color:var(--bl-blue)}
+.bey-lab .bl-rates b{display:block;font-size:clamp(20px,5.2cqi,38px);font-weight:850;letter-spacing:-.04em}
+.bey-lab .bl-split{height:11px;margin:10px 0 16px;border-radius:10px;overflow:hidden;display:flex}
+.bey-lab .bl-split i:first-child,.bey-lab .bl-metric em{background:var(--bl-red)}
+.bey-lab .bl-split i:nth-child(2){background:#7b879b}
+.bey-lab .bl-split i:last-child,.bey-lab .bl-metric i:last-of-type em{background:var(--bl-blue)}
+.bey-lab .bl-trial strong{display:inline-block;color:#f3f5fb}
+.bey-lab .bl-sensitivity{display:flex;flex-wrap:wrap;gap:7px 14px;justify-content:space-between;margin-top:10px;font-size:14px}
+.bey-lab .bl-sensitivity b{color:var(--bl-red);margin-right:5px}
+.bey-lab .bl-sensitivity div:last-child b{color:var(--bl-blue)}
+.bey-lab .bl-metric{display:grid;grid-template-columns:3em 1fr minmax(76px,18%) 1fr 3em;align-items:center;gap:7px;margin:7px 0}
+.bey-lab .bl-metric i{background:#303541;display:flex;height:7px;border-radius:6px;overflow:hidden}
+.bey-lab .bl-metric i:first-of-type{justify-content:flex-end}
+.bey-lab .bl-metric span{text-align:center;overflow-wrap:anywhere}
+.bey-lab .bl-result>small{margin-top:17px}
+@container(max-width:690px){
+ .bey-lab .bl-pair{grid-template-columns:minmax(0,1fr);gap:12px}
+ .bey-lab .bl-top strong{font-size:15px}
+ .bey-lab .bl-rail{grid-template-columns:1fr 1fr;gap:10px}
+ .bey-lab .bl-rail button{grid-column:1/-1}
+ .bey-lab .bl-params{grid-template-columns:1.1fr 1fr .86fr}
+}
+@container(max-width:366px){
+ .bey-lab .bl-metric{grid-template-columns:2.7em 1fr 5.7em 1fr 2.7em;gap:4px;font-size:13px}
+ .bey-lab .bl-top img{width:43px;height:43px}
+ .bey-lab .bl-parts,.bey-lab .bl-params{gap:7px}
+ .bey-lab input,.bey-lab select{padding:8px 5px}
+ .bey-lab .bl-tools button{padding:6px}
+ .bey-lab .bl-rates span,.bey-lab label>span,.bey-lab .bl-metric span{font-size:12px}
+}
