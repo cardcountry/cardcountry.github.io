@@ -277,9 +277,12 @@
   function applyCardSearch(){cancelCardSearch();cardQuery=$('#cardSearch').value;cardPage=1;renderCards();}
   function queueCardSearch(event){cancelCardSearch();const input=$('#cardSearch');if(!input.value.trim()){cardSearchComposing=false;applyCardSearch();return;}if(cardSearchComposing||event?.isComposing)return;cardSearchTimer=setTimeout(applyCardSearch,150);}
   function bindCardSearchInput(){const input=$('#cardSearch');input.addEventListener('compositionstart',()=>{cardSearchComposing=true;cancelCardSearch();});input.addEventListener('compositionend',()=>{cardSearchComposing=false;queueCardSearch();});input.addEventListener('input',queueCardSearch);}
+  const atlasFilter={rows:()=>cards,refresh:applyCardSearch};
+  if(pageView==='cards')document.addEventListener('metalab:atlas',e=>e.detail?.bindCatalog?.(atlasFilter));
   function filteredCards(){
     const set=$('#setFilter').value,color=$('#colorFilter').value,type=$('#typeFilter').value,cost=$('#costFilter').value,query=cardQuery.trim().toLowerCase(),matches=cardSearchMatcher(query);
     return cards.filter(card=>{
+      if(atlasFilter.test&&!atlasFilter.test(card))return false;
       if(set&&setCode(card.code)!==set)return false;if(color&&!String(card.color).includes(color))return false;if(type&&String(card.category).toLowerCase()!==type.toLowerCase())return false;
       if(cost){const value=parseInt(card.cost,10);if(cost==='10+'?!(value>=10):String(value)!==cost)return false}
       if(query&&!matches(cachedCardSearch(card,()=>[card.code,card.name,card.name_ja,card.effect,card.effect_ja,card.traits,card.traits_ja,card.set,card.color,card.category,card.cost])))return false;

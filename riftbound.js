@@ -196,7 +196,10 @@
 
   let activeCardId=null;
   let cardTextLanguage='';
+  const atlasFilter={rows:()=>VERIFIED_CARDS,refresh:()=>renderCards(true)};
+  if(pageView==='cards')document.addEventListener('metalab:atlas',e=>e.detail?.bindCatalog?.(atlasFilter));
   function cardScore(card,context){
+    if(atlasFilter.test&&!atlasFilter.test(card))return 0;
     const{query,set,domain,type,rarity,compiled}=context;
     if((set&&card.set[0]!==set)||(domain&&!card.domains.includes(domain))||(type&&card.type!==type)||(rarity&&card.rarity!==rarity))return 0;
     return query?preparedCardScore(query,cardSearchEntry(card),compiled):1;

@@ -2,6 +2,24 @@
 'use strict';
 const names={all:'META LAB',ptcg:'PTCG',gcg:'GCG',opcg:'OPCG',unionarena:'UNION ARENA',riftbound:'RIFTBOUND',marvel:'MARVEL HERO RUSH',beyblade:'BEYBLADE X'};
 const labels={
+ refine:['筛选卡牌','篩選卡牌','Card filters','カード絞り込み'],refineParts:['筛选零件','篩選零件','Part filters','パーツ絞り込み'],
+ refineAll:['卡牌与零件筛选','卡牌與零件篩選','Card & part filters','カード・パーツ絞り込み'],
+ pick:['先选择游戏，再按资料库中的参数组合筛选。','先選擇遊戲，再依資料庫中的參數組合篩選。','Choose a game to browse its filters.','ゲームを選んで条件を指定できます。'],
+ any:['全部','全部','Any','すべて'],reset:['清除筛选','清除篩選','Clear filters','条件をクリア'],
+ filtersMore:['更多条件','更多條件','More filters','詳細条件'],filtersLess:['收起条件','收起條件','Fewer filters','閉じる'],
+ narrow:['可不填关键词。只按已收录的参数筛选。','可不填關鍵字。只依已收錄的參數篩選。','Keywords are optional. Filters use recorded values only.','キーワードなしでも登録済みの項目から絞り込めます。'],
+ noMatch:['没有符合的记录，请放宽筛选条件或清空关键词。','沒有符合的記錄，請放寬篩選條件或清空關鍵字。','No match. Remove a filter or clear your keywords.','該当なし。条件を減らすかキーワードを消してください。'],
+ part:['零件','零件','Part','パーツ'],type:['类别','類別','Type','種類'],set:['系列','系列','Set','収録弾'],category:['大类','大類','Category','カテゴリー'],
+ color:['颜色','顏色','Color','色'],series:['作品','作品','Title','作品'],rarity:['稀有度','稀有度','Rarity','レアリティ'],
+ language:['印刷语言','印刷語言','Print language','印刷言語'],element:['属性','屬性','Element','タイプ'],mark:['赛制标记','賽制標記','Regulation mark','レギュレーションマーク'],
+ trait:['特征','特徵','Trait','特徴'],retreat:['撤退费用','撤退費用','Retreat cost','にげる'],art:['卡图版本','卡圖版本','Print style','イラスト'],
+ power:['力量','力量','Power','パワー'],cost:['费用','費用','Cost','コスト'],counter:['反击值','反擊值','Counter','カウンター'],attribute:['属性','屬性','Attribute','属性'],
+ life:['生命','生命','Life','ライフ'],trigger:['触发','觸發','Trigger','トリガー'],block:['区块编号','區塊編號','Block','ブロック番号'],
+ level:['等级','等級','Level','レベル'],location:['适应地形','適應地形','Terrain','地形'],domain:['领域','領域','Domain','ドメイン'],
+ energy:['能量','能量','Energy','エナジー'],might:['战力','戰力','Might','戦力'],timing:['时机','時機','Timing','タイミング'],subtype:['子类','子類','Supertype','特殊タイプ'],
+ range:['射程','射程','Range','射程'],weight:['重量 (g)','重量 (g)','Weight (g)','重さ (g)'],spin:['旋转方向','旋轉方向','Spin','回転方向'],shape:['形状','形狀','Shape','形状'],
+ height:['高度','高度','Height','高さ'],contacts:['接触点','接觸點','Contacts','接触点'],gear:['齿数','齒數','Gear teeth','ギアの歯数'],shaft:['轴','軸','Shaft','軸'],
+ hp:['HP','HP','HP','HP'],ap:['AP','AP','AP','AP'],bp:['BP','BP','BP','BP'],
  placeholder:['输入问题、卡名、选手或零件','輸入問題、卡名、選手或零件','Ask about a card, player or part','質問・カード名・選手・パーツ'],
  find:['搜索','搜尋','Search','検索'],try:['试试','試試','Try','例'],all:['全部游戏','全部遊戲','All games','全ゲーム'],
  card:['卡图版本','卡圖版本','Card prints','収録カード'],parts:['陀螺零件','陀螺零件','Parts','パーツ'],
@@ -29,6 +47,23 @@ const labels={
  exact:['个卡号','個卡號','card numbers','種類の番号'],
  noEffect:['此 RUSH POINT 无效果文字。','此 RUSH POINT 無效果文字。','This RUSH POINT has no effect text.','このRUSH POINTには効果テキストがありません。']
 };
+const values={
+ alt:['已标记异图','已標記異圖','Alt art','パラレル'],versions:['含多个版本','含多個版本','Multiple prints','複数の印刷'],
+ ja:['日文','日文','Japanese','日本語'],en:['英文','英文','English','英語'],'zh-tw':['繁体中文','繁體中文','Traditional Chinese','繁体字中国語'],
+ Pokemon:['宝可梦','寶可夢','Pokémon','ポケモン'],Trainer:['训练家','訓練家','Trainer','トレーナーズ'],Energy:['能量','能量','Energy','エネルギー'],
+ Grass:['草','草','Grass','草'],Fire:['火','火','Fire','炎'],Dragon:['龙','龍','Dragon','ドラゴン'],Metal:['钢','鋼','Metal','鋼'],Lightning:['雷','雷','Lightning','雷'],
+ Water:['水','水','Water','水'],Psychic:['超','超','Psychic','超'],Fighting:['斗','鬥','Fighting','闘'],Darkness:['恶','惡','Darkness','悪'],Colorless:['无色','無色','Colorless','無色'],Ability:['特性','特性','Ability','特性'],
+ Red:['红','紅','Red','赤'],Blue:['蓝','藍','Blue','青'],Green:['绿','綠','Green','緑'],Yellow:['黄','黃','Yellow','黄'],Purple:['紫','紫','Purple','紫'],
+ White:['白','白','White','白'],Black:['黑','黑','Black','黒'],Orange:['橙','橙','Orange','橙'],
+ Strike:['打','打','Strike','打'],Slash:['斩','斬','Slash','斬'],Ranged:['射','射','Ranged','射'],Special:['特殊','特殊','Special','特'],Wisdom:['知','知','Wisdom','知'],
+ Space:['宇宙','宇宙','Space','宇宙'],Earth:['地球','地球','Earth','地球'],
+ Champion:['英雄','英雄','Champion','チャンピオン'],Signature:['专属','專屬','Signature','シグネチャー'],Token:['衍生物','衍生物','Token','トークン'],Basic:['基础','基礎','Basic','基本'],
+ Action:['行动','行動','Action','アクション'],Reaction:['反应','反應','Reaction','リアクション'],
+ Attack:['攻击型','攻擊型','Attack','アタック'],Defense:['防御型','防禦型','Defense','ディフェンス'],Stamina:['持久型','持久型','Stamina','スタミナ'],Balance:['平衡型','平衡型','Balance','バランス'],
+ R:['右回旋','右迴旋','Right','右回転'],L:['左回旋','左迴旋','Left','左回転'],Flat:['平头','平頭','Flat','フラット'],Round:['圆头','圓頭','Round','ラウンド'],Sharp:['尖头','尖頭','Sharp','シャープ'],'Multi-mode':['多模式','多模式','Multi-mode','モード切替'],
+ lt5:['<5','<5','<5','<5']
+};
+const memory=new WeakMap();
 const examples={
  all:['BP02-001','OPCG 路飞卡表','Wizard Rod'],ptcg:['Dragapult','キチキギスex','City League'],gcg:['GD06','Gundam','Zaku'],opcg:['OP18-005','Doramon','Luffy'],
  unionarena:['BLEACH','MHA-1-088','鬼滅の刃'],riftbound:['Ahri','Azir','Radiance'],marvel:['BP02','Thor','BP02-001'],beyblade:['Wizard Rod','1-60','Hexa']
@@ -61,8 +96,58 @@ function mount(container,{lang='zh-cn',game='all',query='',ask=null}={}){
  if(!Object.hasOwn(names,game))game='all';
  const i=({'zh-cn':0,zh:1,en:2,ja:3})[lang]??0,t=key=>labels[key]?.[i]||key;
  const box=make('section','panel'),form=make('form','form'),input=make('input','input'),submit=make('button','submit',t('find'));
- let worker=null,seq=0,watch,dead=false,runId=0,active='',request='';
- input.type='search';input.autocomplete='off';input.placeholder=t('placeholder');input.setAttribute('aria-label',t('placeholder'));input.maxLength=150;input.required=true;
+ let worker=null,seq=0,watch,dead=false,runId=0,active='',request='',acceptBatch;
+ input.type='search';input.autocomplete='off';input.placeholder=t('placeholder');input.setAttribute('aria-label',t('placeholder'));input.maxLength=150;
+ // Keep selections through a language switch within this workbench only.
+ const owner=container.parentElement?.id==='workbench'?container.parentElement:container;
+ const prev=memory.get(owner);
+ const restore=prev?.game===game&&prev.query===query;
+ let open=prev?.open||false,advanced=restore&&prev.advanced,filters=restore?prev.filters:{},facets={};
+ const expand=button(t(game==='beyblade'?'refineParts':game==='all'?'refineAll':'refine'),'filter-toggle',()=>{
+  open=!open;paintFilters();
+  if(open&&game!=='all')run();
+ });
+ const toolbar=make('div','filter-bar'),pane=make('div','filter-pane'),selected=make('div','selected');
+ const reset=button(t('reset'),'reset',()=>{filters={};paintFilters();run()});
+ const grid=make('div','fields'),extra=button('', 'extra',()=>{advanced=!advanced;paintFilters()});
+ toolbar.append(expand,reset);
+ function optionText(k,v,label){
+  if(k==='trigger'||k==='rarity'||k==='set'||k==='series'||k==='domain'||k==='part'||k==='trait'&&game!=='ptcg')return label;
+  if((v==='R'||v==='L')&&k!=='spin')return label;
+  return values[v]?.[i]||label;
+ }
+ function clearField(k){delete filters[k];paintFilters();run()}
+ function paintFilters(){
+  const size=Object.keys(filters).length;
+  reset.hidden=!size;selected.hidden=!size;selected.replaceChildren();
+  expand.setAttribute('aria-expanded',String(open));
+  pane.hidden=!open;chips.hidden=open||!!size;
+  grid.replaceChildren();
+  let n=0;
+  for(const [key,choices] of Object.entries(facets)){
+   const chosen=filters[key],heading=t(key),field=make('label','field'),select=make('select','choice');
+   select.dataset.filter=key;
+   select.add(new Option(t('any'),''));
+   // Keep explicit zeros. A player can still change an incompatible choice.
+   for(const [v,count,label] of choices){
+    const localized=optionText(key,v,label);
+    const opt=new Option(localized+' · '+count.toLocaleString(),v);
+    select.add(opt);
+    if(v===chosen)selected.append(button(heading+' · '+localized+' ×','pill',()=>clearField(key)));
+   }
+   select.value=chosen||'';
+   select.onchange=()=>{
+    if(select.value)filters[key]=select.value;else delete filters[key];
+    field.classList.toggle('chosen',!!filters[key]);
+    run();
+   };
+   field.append(make('span','field-title',heading),select);
+   field.classList.toggle('chosen',!!chosen);field.hidden=n++>=4&&!advanced;
+   grid.append(field);
+  }
+  extra.hidden=n<=4;extra.setAttribute('aria-expanded',String(advanced));
+  extra.textContent=advanced?t('filtersLess'):t('filtersMore')+'  +'+(n-4);
+ }
  submit.type='submit';
  const status=make('p','status',t('ready'));status.role='status';status.setAttribute('aria-live','polite');
  const chips=make('div','examples'),content=make('div','content');
@@ -71,7 +156,18 @@ function mount(container,{lang='zh-cn',game='all',query='',ask=null}={}){
   if(term==='OPCG 路飞卡表')term=['OPCG 路飞卡表','OPCG 魯夫牌組','OPCG Luffy decks','OPCG ルフィ デッキ'][i];
   chips.append(button(term,'example',()=>{input.value=term;run()}));
  }
- form.append(input,submit);box.append(form,chips,status,content);container.replaceChildren(box);
+ if(game==='all'){
+  pane.append(make('p','muted',t('pick')));
+  const picker=make('div','pick');
+  for(const [g,label] of Object.entries(names))if(g!=='all')picker.append(button(label,'pick-game',()=>{
+   const outside=document.getElementById('game');
+   if(outside){outside.value=g;outside.dispatchEvent(new Event('change',{bubbles:true}))}
+   else mount(container,{game:g,lang,query:input.value,ask});
+  }));
+  pane.append(picker);
+ }else pane.append(grid,extra,make('p','muted',t('narrow')));
+ form.append(input,submit);box.append(form,toolbar,selected,pane,chips,status,content);container.replaceChildren(box);
+ paintFilters();
  function cardText(r,body){
   const details=make('details','text'),summary=make('summary','read',t('read')),bodyText=make('p','effect',r.effect||(/rush point/i.test(r.title)&&/^BP02-1/.test(r.code)?t('noEffect'):t('noText')));
   details.append(summary,bodyText);body.append(details);
@@ -119,9 +215,14 @@ function mount(container,{lang='zh-cn',game='all',query='',ask=null}={}){
   body.append(buttons);row.append(body);list.append(row);
  }
  function show(d){
+  if(d.facets){
+   const focus=grid.contains(document.activeElement)?document.activeElement.dataset.filter:null;
+   facets=d.facets;paintFilters();
+   if(focus)grid.querySelector('[data-filter="'+focus+'"]')?.focus({preventScroll:true});
+  }
   const total=d.totals;
   const keys=['card','parts','deck','news'].filter(k=>total[k]>0);
-  if(!keys.length){status.textContent=d.failed.length?t('failed'):t('empty');return}
+  if(!keys.length){status.textContent=d.failed.length?t('failed'):d.facets?t('noMatch'):t('empty');return}
   const warn=d.failed.length?t('partial')+' ':'';
   status.textContent=warn+(d.plan.game==='all'?t('all'):names[d.plan.game])+' · '+keys.map(k=>t(k)+' '+total[k]).join(' / ');
   const tabs=make('div','tabs'),summary=make('section','summary'),list=make('div','list'),footer=make('div','footer');
@@ -163,6 +264,18 @@ function mount(container,{lang='zh-cn',game='all',query='',ask=null}={}){
     for(const row of records.slice(offset,offset+8))addResult(row,list);
     offset+=8;footer.replaceChildren();
     if(offset<records.length)footer.append(button(t('more'),'more',add));
+    else if(d.facets&&records.length<n){
+     const b=button(t('more'),'more',()=>{
+      b.disabled=true;b.textContent=t('loading');
+      acceptBatch=data=>{
+       if(data.offset!==records.length||!data.batch?.length)return failure();
+       records.push(...data.batch);add();
+      };
+      watch=setTimeout(failure,60000);
+      worker.postMessage({seq,offset:records.length});
+     });
+     footer.append(b);
+    }
     else if(records.length<n)footer.append(make('p','muted',t('cap')));
    };
    add();
@@ -177,26 +290,34 @@ function mount(container,{lang='zh-cn',game='all',query='',ask=null}={}){
  }
  function run(){
   if(dead)return;
-  const val=input.value.trim().slice(0,150);if(!val){input.focus();return}
-  if(submit.disabled){worker?.terminate();worker=null}
-  request=val;runId++;seq++;clearTimeout(watch);content.replaceChildren();status.textContent=t('loading');submit.disabled=true;
+  const val=input.value.trim().slice(0,150),browse=game!=='all'&&(open||!!Object.keys(filters).length||!val);
+  if(!val&&game==='all'){open=true;paintFilters();status.textContent=t('pick');return}
+  request=val;runId++;seq++;clearTimeout(watch);acceptBatch=null;content.replaceChildren();status.textContent=t('loading');submit.disabled=true;
   try{
    if(!worker){
-    worker=new Worker('lab-search-worker.js?v=2026122103');
+    worker=new Worker('lab-search-worker.js?v=2026122201');
     worker.onerror=failure;
     worker.onmessage=({data})=>{
      if(dead||data.seq!==seq)return;
      if(data.error){failure();return}
-     clearTimeout(watch);submit.disabled=false;show(data);
+     clearTimeout(watch);submit.disabled=false;
+     if(data.batch)return acceptBatch?.(data);
+     show(data);
     };
    }
-   worker.postMessage({seq,game,query:request,lang});watch=setTimeout(failure,60000);
+   worker.postMessage({seq,game,query:request,lang,browse,filters});watch=setTimeout(failure,60000);
   }catch{failure()}
  }
  form.onsubmit=e=>{e.preventDefault();run()};
- const destroy=()=>{dead=true;clearTimeout(watch);worker?.terminate();if(container.__slDestroy===destroy)delete container.__slDestroy};
+ input.onsearch=()=>{if(!input.value&&game!=='all')run()};
+ const destroy=()=>{
+  memory.set(owner,{game,query,text:input.value,open,filters,advanced});
+  dead=true;clearTimeout(watch);worker?.terminate();if(container.__slDestroy===destroy)delete container.__slDestroy
+ };
  container.__slDestroy=destroy;
- if(query){input.value=String(query).slice(0,150);run()}
+ if(restore||open&&prev?.game==='all')input.value=prev.text;
+ else input.value=String(query).slice(0,150);
+ if(input.value||game!=='all'&&(open||Object.keys(filters).length))run();
  return {destroy};
 }
 window.SearchLab={mount};

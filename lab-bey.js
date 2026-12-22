@@ -123,12 +123,26 @@ function round(a,b,key){
   }
   return [0,'draw'];
 }
-function run(a,b,n,seed){
+function bins(x){
+ return [x.launch,x.tilt,clip((x.weight-20)/50,0,1),x.atk,x.def,x.stam,x.res,x.ctrl].map(v=>clip(Math.round(v*10),0,10));
+}
+function run(a,b,n,seed,means){
   if(!Number.isInteger(n)||n<1||n>10000||!Number.isInteger(seed)||seed<1||seed>2147483647)throw new Error('Invalid settings');
   const out={a:0,b:0,draw:0,ring:[0,0],break:[0,0],spin:[0,0]};
   for(let i=0;i<n;i++){
     const swap=i%2,key=(seed+Math.imul(i>>1,2654435769))>>>0;
-    const [winner,reason]=swap?round(b,a,key):round(a,b,key);
+    let x=a,y=b;
+    if(means){
+      // Identical perturbations per paired round and sensitivity probe.
+      // Launch ranges are bounded; the chosen parts and their stats never change.
+      let state=key^0x31964ee;
+      const delta=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/2147483648-1};
+      const force=.015+.0025*means[0]+.002*(10-means[7])+.001*means[3];
+      const angle=.025+.006*means[1]+.002*means[2];
+      const jitter=z=>({...z,launch:clip(z.launch+force*delta(),.25,1),tilt:clip(z.tilt+angle*delta(),0,1)});
+      x=jitter(a);y=jitter(b);
+    }
+    const [winner,reason]=swap?round(y,x,key):round(x,y,key);
     if(!winner){out.draw++;continue}
     const side=winner*(swap?-1:1)>0?0:1;
     out[side?'b':'a']++;out[reason][side]++;
@@ -148,8 +162,8 @@ function initialize(){
     if(!window.BeyLabParts)throw Error('Part engine missing');
   })();
 }
-function renderResult(a,b,n,seed,t){
-  const stats=run(a,b,n,seed),flat=run({...a,tilt:0},{...b,tilt:0},n,seed);
+function renderResult(a,b,n,seed,t,stats,means){
+  const flat=run({...a,tilt:0},{...b,tilt:0},n,seed,means);
   const pct=x=>(x*100/n).toFixed(1)+'%';
   const lead=n<30?t('small'):Math.abs(stats.a-stats.b)<=Math.max(.03*n,1.96*Math.sqrt(n))?t('even'):(stats.a>stats.b?'A':'B')+' '+t('ahead');
   function sensitivity(side){
@@ -157,7 +171,7 @@ function renderResult(a,b,n,seed,t){
     let wins=stats[side],angle=original.tilt*30;
     for(const deg of [0,10,20]){
       const probe={...original,tilt:deg/30};
-      const trial=side==='a'?run(probe,b,n,seed):run(a,probe,n,seed);
+      const trial=side==='a'?run(probe,b,n,seed,means):run(a,probe,n,seed,means);
       if(trial[side]>wins){wins=trial[side];angle=deg}
     }
     const gain=wins-stats[side];
@@ -221,6 +235,7 @@ async function mount(container,{lang='zh-cn'}={}){
       '</div><div class="bl-params">'+num('mass',b.bladeWeight,15,80,c.baseMass.toFixed(2))+num('power',b.power,25,100)+num('tilt',b.tilt,0,30)+'</div></section>';
   }
   function weight(c){return t('weight')+' '+c.weight.toFixed(2)+' g'+(c.approx?' · '+t('estimate'):'')}
+  const scenarios=LabScenarios.mount('beyblade',lang,invalidate);
   function refresh(){
     form.innerHTML='<div class="bl-heading"><div><h3>'+t('title')+'</h3><small>'+t('hint')+'</small></div><a href="beyblade-builder.html">'+t('builder')+' ↗</a></div>'+
       (incoming?'<output class="bl-notice">'+incoming+'</output>':'')+
@@ -228,6 +243,7 @@ async function mount(container,{lang='zh-cn'}={}){
       '<div class="bl-tools"><button type="button" data-swap>⇄ '+t('swap')+'</button><button type="button" data-reset>'+t('defaults')+'</button></div>'+
       '<div class="bl-rail">'+num('runs',n,1,10000)+num('seed',seed,1,2147483647)+'<button type="submit">'+t('start')+' →</button></div>'+
       '<div class="bl-result" tabindex="-1" hidden aria-live="polite"></div><details><summary>'+t('note')+'</summary><p>'+t('method')+'</p></details>';
+    form.querySelector('.bl-rail').before(scenarios.box);
     save();
   }
   function invalidate(){form.querySelector('.bl-result').hidden=true}
@@ -268,7 +284,11 @@ async function mount(container,{lang='zh-cn'}={}){
     const box=form.querySelector('.bl-result');
     try{
       const [a,b]=builds.map(profile);
-      box.innerHTML=renderResult(a,b,n,seed,t);
+      const context=scenarios.snapshot(),stats=run(a,b,n,seed,context.means);
+      box.innerHTML=renderResult(a,b,n,seed,t,stats,context.means);
+      const label=document.createElement('small');label.className='cc-breakdown';
+      label.textContent=scenarios.marker(context);box.querySelector('header').after(label);
+      scenarios.save([bins(a),bins(b)],context,n,stats.a,stats.draw,0);
     }catch{box.textContent=t('invalid')}
     box.hidden=false;box.focus({preventScroll:true});box.scrollIntoView({block:'start'});
   });

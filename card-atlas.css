@@ -131,3 +131,9 @@ html[data-page-view="cards"] [data-ca-density="compact"] .ca-grid :is(.card-item
  html[data-page-view="cards"] .ca-shell .ca-modes button.ca-button{width:36px}
 }
 html[data-page-view="cards"] .ca-shell .ca-box [hidden],html[data-page-view="cards"] .ca-shell .ca-search button.ca-button[hidden]{display:none!important}
+
+html[data-page-view="cards"] .ca-shell .ca-common.ca-language{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+html[data-page-view="cards"] .ca-shell .ca-hint,html[data-page-view="cards"] .ca-shell .ca-retry{grid-column:1/-1;line-height:1.55;font-size:13px;text-align:left;color:#cdd4e2;overflow-wrap:anywhere}
+html[data-page-view="cards"] .ca-shell .ca-retry{color:#ffbec6}
+html[data-page-view="cards"] .ca-shell .ca-extra .ca-done{order:2}
+@media(max-width:530px){html[data-page-view="cards"] .ca-shell .ca-extra{grid-template-columns:repeat(2,minmax(0,1fr))}}

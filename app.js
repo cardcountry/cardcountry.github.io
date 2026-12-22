@@ -581,12 +581,15 @@ const mainMatchupLocales={
       syncDexCatalog(false);
       dexSyncTimer=setInterval(()=>{if(!document.hidden)syncDexCatalog(true)},10*60*1000)
     }
+    const atlasDex={edition:()=>dexLang,refresh:()=>scheduleDexSearch({target:$('#cardSearch')})};
+    if(document.documentElement?.dataset?.pageView==='cards')document.addEventListener('metalab:atlas',e=>e.detail?.bindCatalog?.(atlasDex));
     async function searchDex(query='',reset=true){
       // Only one append request may own the next page; commit that page after success.
       if(!reset&&dexLoading)return;
       clearTimeout(dexTimer);dexTimer=null;dexAbort?.abort();const controller=new AbortController();dexAbort=controller;const request=++dexRequest,requestLanguage=dexLang,requestPage=reset?1:dexPage+1;dexQuery=query.trim();dexLoading=true;$('#loadMoreCards').disabled=true;
       if(reset){dexPage=0;dexCards=[];$('#cardGrid').innerHTML='<div class="dex-loading">LOADING PHYSICAL TCG CATALOG</div>';$('#loadMoreCards').classList.add('hidden')}
       const params=new URLSearchParams({'pagination:page':requestPage,'pagination:itemsPerPage':24});
+      atlasDex.params?.(params,requestLanguage);
       const apiQuery=dexLang==='zh-tw'&&uiLang==='zh-cn'?toTraditional(dexQuery):dexQuery;
       if(apiQuery){if(/^\d+$/.test(apiQuery))params.set('localId',apiQuery);else if(/^[a-z0-9]+-[a-z0-9]+$/i.test(apiQuery))params.set('id',apiQuery);else params.set('name',apiQuery)}
       try{const response=await fetch(`https://api.tcgdex.net/v2/${requestLanguage}/cards?${params}`,{signal:controller.signal});if(!response.ok)throw new Error(`HTTP ${response.status}`);const raw=await response.json(),incoming=raw.filter(c=>c?.id&&c?.localId&&/^[a-z0-9][a-z0-9.-]*-[a-z0-9]+$/i.test(c.id)&&isPhysicalTcgdexImage(c.image));if(request!==dexRequest)return;const known=new Set(dexCards.map(c=>c.id));dexCards=[...dexCards,...incoming.filter(c=>!known.has(c.id))];dexPage=requestPage;renderDexCards();$('#resultCount').textContent=`${dexCards.length}${raw.length===24?'+':''} CARDS`;$('#loadMoreCards').classList.toggle('hidden',raw.length<24)}catch(error){if(error.name==='AbortError'||request!==dexRequest)return;if(reset){$('#cardGrid').innerHTML=`<div class="empty">CARD DATABASE UNAVAILABLE<br><small>${error.message} · ${pageText().retry}</small></div>`;$('#resultCount').textContent='OFFLINE';}else{$('#resultCount').textContent=`${dexCards.length} CARDS · ${pageText().retry}`;}}finally{if(request===dexRequest){dexLoading=false;$('#loadMoreCards').disabled=false;}}

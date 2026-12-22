@@ -68,7 +68,8 @@ function cards(root,version){
  });
  const overwrite=t('将替换已选的模拟卡表，制表器原稿不变。继续吗？','將替換已選的模擬牌組，原稿不變。繼續嗎？','Replace the selected simulation decks? Your original builder draft will stay unchanged.','選択したシミュレーション用デッキを上書きしますか？作成中の下書きは残ります。');
  actions.append(sample,button(t('交换 A / B','交換 A / B','Swap A / B','A / B 入替'),()=>{parts.reverse();meta.reverse();paint()}));
- root.append(rows,actions,controls,info,msg,report);
+ const scenarios=LabScenarios.mount(game,lang,invalidate);
+ root.append(rows,actions,scenarios.box,controls,info,msg,report);
  const persist=()=>{try{localStorage.setItem(key,JSON.stringify({A:parts[0],B:parts[1],meta,trials:num.value,first:first.value,seed:seed.value}))}catch{msg.textContent=t('本机存储空间不足，配置无法保留。','本機空間不足，無法儲存。','Unable to save on this device.','端末に保存できません。')}};
  function invalidate(){stop();run.textContent=ready;report.hidden=true;msg.textContent=''}
  for(const el of [num,seed,first])el.oninput=()=>{invalidate();persist()};
@@ -113,14 +114,15 @@ function cards(root,version){
   if(!seed.value.trim())seed.value='42';persist();
   report.hidden=true;run.textContent=t('停止模拟','停止模擬','Stop','中止');msg.textContent=t('正在读取卡牌参数并模拟…','正在讀取卡牌參數並模擬…','Loading card stats and simulating…','カード情報を読み込んで計算中…');
   try{
-   const w=worker=new Worker('lab-duel-worker.js?v=2026122103');
-   const finish=(err,r)=>{if(w!==worker)return;clearTimeout(timeout);invalidate();if(err)msg.textContent=err;else show(r)};
+   const context=scenarios.snapshot();
+   const w=worker=new Worker('lab-duel-worker.js?v=2026122201');
+   const finish=(err,r)=>{if(w!==worker)return;clearTimeout(timeout);invalidate();if(err)msg.textContent=err;else show(r,context)};
    const timeout=setTimeout(()=>finish(failure()),70000);
    w.onerror=()=>finish(failure());w.onmessage=({data})=>finish(data.ok?null:data.error||failure(),data.result);
-   w.postMessage({game,a:parts[0],b:parts[1],options:{lang,trials:+num.value,seed:seed.value,first:first.value}});
+   w.postMessage({game,a:parts[0],b:parts[1],options:{lang,trials:+num.value,seed:seed.value,first:first.value,means:context.means}});
   }catch{invalidate();msg.textContent=failure()}
  }
- function show(r){
+ function show(r,context){
   const pct=x=>(100*x/r.trials).toFixed(1)+'%',box=create('div','lab-scores');
   const heading=t('模拟结果 · 非赛事胜率','模擬結果 · 非賽事勝率','Simulation · not tournament win rates','試算結果 · 大会勝率とは異なります');
   report.replaceChildren(create('h2','',heading),create('p','lab-help',games[game]+' · '+r.trials+' × · '+first.selectedOptions[0].textContent+' · #'+seed.value));
@@ -131,6 +133,10 @@ function cards(root,version){
    const f=create('i',cls);f.style.width=100*n/r.trials+'%';bar.append(f)
   }
   report.append(box,bar);
+  r.variation={source:context.source,total:context.total,means:context.means};
+  const modes=t(['标准','快攻','战力'],['標準','快攻','戰力'],['Standard','Tempo','Power'],['標準','速攻','戦力']);
+  report.append(create('p','lab-help cc-breakdown',scenarios.marker(context)+(context.means?' · '+modes.map((s,i)=>s+' '+r.split[i]).join(' / '):'')));
+  scenarios.save(r.params,context,r.trials,r.winsA,r.draws,{alternate:0,a:1,b:2}[first.value]);
   if(r.trials<100)report.append(create('p','lab-help',t('局数较少，结果容易波动。','局數較少，結果容易波動。','Small sample. Results may vary.','試行回数が少なく変動が大きくなります。')));
   for(const m of r.metrics){
    const metric=create('div','lab-metric');metric.append(create('strong','',m.label));

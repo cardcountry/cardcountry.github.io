@@ -1,7 +1,7 @@
 /* Search the same versioned catalogs as the builder. Never execute a query or a feed value as code. */
 'use strict';
 self.window=self;
-importScripts('multilingual-search.js?v=2026111301','battle-deck-catalog.js?v=2026122101');
+importScripts('multilingual-search.js?v=2026111301','battle-deck-catalog.js?v=2026122201');
 const games=['ptcg','gcg','opcg','unionarena','riftbound','marvel','beyblade'];
 const aliases=[
  /pok[eé]mon\s*tcg|\bptcg\b|宝可梦卡牌|寶可夢卡牌|ポケカ/iu,
@@ -65,7 +65,10 @@ function loadGame(game){
   importScripts('beyblade-data.js?v=2026121112');
   const d=BEYX_DATA,arr=[];
   for(const [kind,rows] of [['Blade',d.blades],['Ratchet',d.ratchets],['Bit',d.bits]])for(const p of rows){
-   arr.push({game,kind:'parts',title:p.name,code:p.code,image:p.image,weight:p.weight,
+   const facets={part:[kind]};
+   for(const k of ['type','spin','shape','height','contacts','gear','shaft'])if(p[k]!=null&&p[k]!=='')facets[k]=[String(p[k])];
+   if(Number(p.weight)>0)facets.weight=[p.weight<5?'lt5':p.weight<10?'5–<10':p.weight<20?'10–<20':p.weight<30?'20–<30':p.weight<35?'30–<35':'35+'];
+   arr.push({game,kind:'parts',title:p.name,code:p.code,image:p.image,weight:p.weight,facets,
     detail:[kind,p.type,p.spin,p.shape,p.weight? p.weight+' g':''].filter(Boolean).join(' · '),
     href:'beyblade-parts.html',source:'BeybladeHub',url:d.sources.find(x=>x.name==='BeybladeHub')?.url});
   }
@@ -82,7 +85,11 @@ function loadGame(game){
  if(game==='opcg')for(const c of OPCG_CARDS)byId.set(c.code,c);
  if(game==='gcg')for(const c of GCG_DATA.cards)byId.set(c.code,c);
  if(game==='riftbound')for(const c of RIFTBOUND_CARDS)byId.set(c.id,c);
- if(game==='unionarena')for(const c of UNION_ARENA_CATALOG.cards)byId.set(c.number,c);
+ if(game==='unionarena'){
+  for(const c of UNION_ARENA_CATALOG.cards)byId.set(c.number,c);
+  for(const [number,name,path,series,set,colors,types,rarities] of UNION_ARENA_CATALOG_JP.cards)
+   byId.set(number,{name,set,colors,types,rarities,series:UNION_ARENA_CATALOG_JP.titles[series]});
+ }
  const index={rows,byId};cache.set(game,index);return index;
 }
 function cardInfo(game,row,lang){
@@ -92,8 +99,17 @@ function cardInfo(game,row,lang){
  let title=c.names?.[key]||tuple?.[0]||(lang==='ja'&&c.name_ja)||(game==='riftbound'&&c.name)||(zh&&row.translation?.[lang==='zh'?0:1])||(zh&&row.translation?.[0])||row.name;
  const effect=c.effects?.[key]||c.effects?.en||tuple?.[3]||c.text||(lang==='ja'&&c.effect_ja)||text;
  const bp=game==='marvel'&&c.series==='BP02';
+ const f=row.facets||{},rarity=f.rarity?.join('/')||c.rarity;
+ const subtitle=[row.set,rarity,typeLabel(row.type,lang),f.color?.join('/')||c.color];
+ if(f.cost?.length)subtitle.push(['费用','費用','Cost','コスト'][{'zh-cn':0,zh:1,en:2,ja:3}[lang]]+' '+f.cost[0]);
+ if(f.level?.length)subtitle.push('Lv '+f.level[0]);
+ if(f.hp?.length)subtitle.push('HP '+f.hp[0]);
+ if(f.counter?.length)subtitle.push('Counter '+f.counter[0]);
+ if(f.power?.length)subtitle.push('P '+f.power[0]);
+ if(row.alt)subtitle.push(['异图','異圖','Alt art','パラレル'][{'zh-cn':0,zh:1,en:2,ja:3}[lang]]);
+ if(f.language?.length)subtitle.push(f.language[0].toUpperCase());
  return {game,kind:'card',title,code:row.code,image:row.localized?.[lang]?.image||row.image,
-  detail:[row.set,row.edition||c.rarity,typeLabel(row.type,lang),c.color,c.level?'Lv '+c.level:'',c.power?'P '+c.power:''].filter(Boolean).join(' · '),
+  detail:subtitle.filter(Boolean).join(' · '),
   effect:String(effect||'').slice(0,1100),date:c.verifiedOn||c.checked||'',dateKind:'check',source:bp?'MARVEL HERO RUSH':'',url:c.sourceUrl||c.source,
   href:game+'-cards.html'+(bp?'?set=BP02':''),ua:game==='unionarena'?row.family:null,zhKey:game==='unionarena'?self.UA_ZH?.bridge?.[row.family]:null};
 }
@@ -126,7 +142,93 @@ function feedRows(data,game,score,plan){
  }
  return all;
 }
-async function search({query,game,lang,seq}){
+// Build one index per opened game, never on the main thread. Keyword searches
+// for events and decklists remain independent of card-specific dimensions.
+const facetIndex=new Map();
+const fieldOrder={
+ ptcg:'type set language rarity category element hp mark trait retreat art',
+ gcg:'type set color rarity level cost ap hp location trait trigger art',
+ opcg:'type set color rarity cost power counter attribute life trigger trait block art',
+ unionarena:'type series color rarity language set energy ap bp trigger art',
+ riftbound:'type set domain rarity energy might power timing subtype trait art',
+ marvel:'type set color rarity level range power trait art',
+ beyblade:'part type weight spin shape height contacts gear shaft'
+};
+function getFacetIndex(g){
+ if(facetIndex.has(g))return facetIndex.get(g);
+ const parts=g==='beyblade',data=loadGame(g);
+ const fields=fieldOrder[g].split(' '),dictionary=new Map(fields.map(k=>[k,new Set()]));
+ const rows=(parts?data.filter(r=>r.kind==='parts'):data.rows).map(row=>{
+  const values={...row.facets};
+  if(!parts){
+   values.type=[row.type];
+   if(row.set.trim())values.set=[row.set.trim()];
+   values.art=[];
+   if(row.alt)values.art.push('alt');
+   if(row.versions>1)values.art.push('versions');
+  }
+  for(const key of fields)for(const v of values[key]||[])dictionary.get(key).add(v);
+  return {row,values};
+ });
+ const order=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+ const options={};
+ for(const [key,set] of dictionary)if(set.size){
+  const choices=[...set].sort(order.compare);
+  if(key==='set')choices.reverse();
+  if(key==='weight')choices.sort((a,b)=>(parseFloat(a)||0)-(parseFloat(b)||0));
+  options[key]=choices;
+ }
+ const idx={parts,rows,options};facetIndex.set(g,idx);return idx;
+}
+let lastBrowse;
+function resultBatch(offset){
+ const {ranked,game,lang,parts}=lastBrowse;
+ return ranked.slice(offset,offset+48).map(({row})=>parts?row:cardInfo(game,row,lang));
+}
+function browseCatalog({seq,game,lang,query,filters={}}){
+ const {parts,rows,options}=getFacetIndex(game),plan=understand(query,game);
+ const match=plan.word?matcher(plan.word):null;
+ const counts={},keys=Object.keys(options),active=keys.filter(k=>options[k].includes(filters[k]));
+ for(const key of keys)counts[key]=new Map();
+ const numbers=new Set(),distribution=new Map(),ranked=[];
+ for(const {row,values} of rows){
+  let missing=null,exclude=false;
+  for(const key of active)if(!values[key]?.includes(filters[key])){
+   if(missing){exclude=true;break}
+   missing=key;
+  }
+  if(exclude)continue;
+  const rank=!match?1:parts?match([row.title,row.code,row.detail],row.title,row.code):
+   match([row.search,row.type,typeLabels[row.type],row.set,row.edition,...Object.values(row.facets||{})],row.name,row.code);
+  if(!rank)continue;
+  // Count alternatives for each drop-down ignoring only that field.
+  for(const key of missing?[missing]:keys){
+   const countsFor=counts[key];
+   for(const v of values[key]||[])countsFor.set(v,(countsFor.get(v)||0)+1);
+  }
+  if(missing)continue;
+  ranked.push({rank,row});
+  if(!parts){
+   numbers.add(String(row.code).replace(/_p\d+$/i,''));
+   const label=typeLabel(row.type,lang);distribution.set(label,(distribution.get(label)||0)+1);
+  }
+ }
+ ranked.sort((a,b)=>b.rank-a.rank);
+ lastBrowse={game,lang,seq,parts,ranked};
+ const facets={};
+ for(const key of keys){
+  facets[key]=options[key].map(v=>[v,counts[key].get(v)||0,key==='type'?typeLabel(v,lang):v]);
+ }
+ const focus=parts?'parts':'card';
+ postMessage({seq,plan,facets,focus,failed:[],totals:{[focus]:ranked.length},pages:{[focus]:resultBatch(0)},
+  distribution:[...distribution].sort((a,b)=>b[1]-a[1]).slice(0,4),unique:numbers.size});
+}
+async function search({query,game,lang,seq,browse,filters,offset}){
+ if(offset>0&&lastBrowse?.seq===seq){
+  postMessage({seq,offset,batch:resultBatch(offset)});return;
+ }
+ lastBrowse=null;
+ if(browse&&games.includes(game))return browseCatalog({seq,game,lang,query,filters});
  const plan=understand(query,game),match=matcher(plan.word),gamesToLoad=games.filter(g=>plan.game==='all'||g===plan.game);
  const failed=[],pages={card:[],parts:[],deck:[],news:[]},stats={},numbers=new Set(),distribution=new Map();
  let activity;

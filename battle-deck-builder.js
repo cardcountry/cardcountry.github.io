@@ -11,7 +11,7 @@ function clean(rows) {
   return rows.map(row => {
     if (!row || !['id','name','code','image'].every(k=>typeof row[k]==='string' && row[k].length>0 && row[k].length<=1500) || !Number.isInteger(row.qty) || row.qty<1 || row.qty>999 || ids.has(row.id)) throw Error(uiText('卡表条目无效'));
     const url = new URL(row.image, location.href);
-    if (!(url.origin===location.origin && (/^\/(marvel-cards|opcg-card-images)\/[\w.-]+$/.test(url.pathname)||(/^\/ua-card-images\/jp\/[A-Z0-9]+_[A-Z0-9-]+(?:_p\d+)?\.png$/.test(url.pathname)&&url.pathname==='/ua-card-images/jp/'+row.id.replace('/','_')+'.png'))) && !(url.protocol==='https:' && hosts.has(url.hostname))) throw Error(uiText('无法识别卡图来源'));
+    if (!(url.origin===location.origin && ((/^JP-\d+$/.test(row.id)&&url.pathname==='/ptcg-card-images/'+row.id+'.jpg')||/^\/(marvel-cards|opcg-card-images)\/[\w.-]+$/.test(url.pathname)||(/^\/ua-card-images\/jp\/[A-Z0-9]+_[A-Z0-9-]+(?:_p\d+)?\.png$/.test(url.pathname)&&url.pathname==='/ua-card-images/jp/'+row.id.replace('/','_')+'.png'))) && !(url.protocol==='https:' && hosts.has(url.hostname))) throw Error(uiText('无法识别卡图来源'));
     ids.add(row.id);
     return {id:row.id,name:row.name,code:row.code,image:row.image,qty:row.qty,type:String(row.type||'').slice(0,100),edition:String(row.edition||'').slice(0,100)};
   });
@@ -100,6 +100,77 @@ function display(host, rows) {
   for (const card of rows) {const f=tile(card); f.append(element('b','×'+card.qty)); grid.append(f);}
   area.append(grid); host.append(area);
 }
+
+const typeLabels={
+ '基础宝可梦':['基礎寶可夢','Basic','たね'],'一阶进化':['一階進化','Stage 1','1進化'],'二阶进化':['二階進化','Stage 2','2進化'],
+ '支援者':['支援者','Supporter','サポート'],'物品':['物品','Item','グッズ'],'宝可梦道具':['寶可夢道具','Tool','ポケモンのどうぐ'],'竞技场':['競技場','Stadium','スタジアム'],'能量':['能量','Energy','エネルギー'],
+ '宝可梦':['寶可夢','Pokémon','ポケモン'],'训练家':['訓練家','Trainer','トレーナー'],'角色':['角色','Character','キャラクター'],'领袖':['領袖','Leader','リーダー'],'场地':['場地','Field','フィールド'],'事件':['事件','Event','イベント'],'单位':['單位','Unit','ユニット'],'基地':['基地','Base','ベース'],'驾驶员':['駕駛員','Pilot','パイロット'],'指令':['指令','Command','コマンド'],'行动点':['行動點','Action Point','アクションポイント'],'单位衍生物':['單位衍生物','Unit token','トークン'],'战场':['戰場','Battlefield','戦場'],'法术':['法術','Spell','スペル'],'装备':['裝備','Gear','装備'],'符文':['符文','Rune','ルーン'],'传奇':['傳奇','Legend','レジェンド'],'英雄单位':['英雄單位','Champion unit','チャンピオンユニット'],'未分类':['未分類','Other','その他']
+};
+function typeLabel(type,lang){return typeLabels[type]?.[{zh:0,en:1,ja:2}[lang]]||type}
+
+const deckFieldNames={
+ part:['零件','零件','Part','パーツ'],type:['类别','類別','Type','種類'],set:['系列','系列','Set','収録弾'],category:['大类','大類','Category','カテゴリー'],
+ color:['颜色','顏色','Color','色'],series:['作品','作品','Title','作品'],rarity:['稀有度','稀有度','Rarity','レアリティ'],
+ language:['印刷语言','印刷語言','Print language','印刷言語'],element:['属性','屬性','Element','タイプ'],mark:['赛制标记','賽制標記','Regulation mark','レギュレーションマーク'],
+ trait:['特征','特徵','Trait','特徴'],retreat:['撤退费用','撤退費用','Retreat cost','にげる'],art:['卡图版本','卡圖版本','Print style','イラスト'],
+ power:['力量','力量','Power','パワー'],cost:['费用','費用','Cost','コスト'],counter:['反击值','反擊值','Counter','カウンター'],attribute:['属性','屬性','Attribute','属性'],
+ life:['生命','生命','Life','ライフ'],trigger:['触发','觸發','Trigger','トリガー'],block:['区块编号','區塊編號','Block','ブロック番号'],
+ level:['等级','等級','Level','レベル'],location:['适应地形','適應地形','Terrain','地形'],domain:['领域','領域','Domain','ドメイン'],
+ energy:['能量','能量','Energy','エナジー'],might:['战力','戰力','Might','戦力'],timing:['时机','時機','Timing','タイミング'],subtype:['子类','子類','Supertype','特殊タイプ'],
+ range:['射程','射程','Range','射程'],weight:['重量 (g)','重量 (g)','Weight (g)','重さ (g)'],spin:['旋转方向','旋轉方向','Spin','回転方向'],shape:['形状','形狀','Shape','形状'],
+ height:['高度','高度','Height','高さ'],contacts:['接触点','接觸點','Contacts','接触点'],gear:['齿数','齒數','Gear teeth','ギアの歯数'],shaft:['轴','軸','Shaft','軸'],
+ hp:['HP','HP','HP','HP'],ap:['AP','AP','AP','AP'],bp:['BP','BP','BP','BP'],
+ more:['更多条件','更多條件','More filters','詳細条件'],
+ all:['全部','全部','Any','すべて']
+};
+const deckLabels={
+ alt:['已标记异图','已標記異圖','Alt art','パラレル'],versions:['含多个版本','含多個版本','Multiple prints','複数の印刷'],
+ ja:['日文','日文','Japanese','日本語'],en:['英文','英文','English','英語'],'zh-tw':['繁体中文','繁體中文','Traditional Chinese','繁体字中国語'],
+ Pokemon:['宝可梦','寶可夢','Pokémon','ポケモン'],Trainer:['训练家','訓練家','Trainer','トレーナーズ'],Energy:['能量','能量','Energy','エネルギー'],
+ Grass:['草','草','Grass','草'],Fire:['火','火','Fire','炎'],Dragon:['龙','龍','Dragon','ドラゴン'],Metal:['钢','鋼','Metal','鋼'],Lightning:['雷','雷','Lightning','雷'],
+ Water:['水','水','Water','水'],Psychic:['超','超','Psychic','超'],Fighting:['斗','鬥','Fighting','闘'],Darkness:['恶','惡','Darkness','悪'],Colorless:['无色','無色','Colorless','無色'],Ability:['特性','特性','Ability','特性'],
+ Red:['红','紅','Red','赤'],Blue:['蓝','藍','Blue','青'],Green:['绿','綠','Green','緑'],Yellow:['黄','黃','Yellow','黄'],Purple:['紫','紫','Purple','紫'],
+ White:['白','白','White','白'],Black:['黑','黑','Black','黒'],Orange:['橙','橙','Orange','橙'],
+ Strike:['打','打','Strike','打'],Slash:['斩','斬','Slash','斬'],Ranged:['射','射','Ranged','射'],Special:['特殊','特殊','Special','特'],Wisdom:['知','知','Wisdom','知'],
+ Space:['宇宙','宇宙','Space','宇宙'],Earth:['地球','地球','Earth','地球'],
+ Champion:['英雄','英雄','Champion','チャンピオン'],Signature:['专属','專屬','Signature','シグネチャー'],Token:['衍生物','衍生物','Token','トークン'],Basic:['基础','基礎','Basic','基本'],
+ Action:['行动','行動','Action','アクション'],Reaction:['反应','反應','Reaction','リアクション'],
+ Attack:['攻击型','攻擊型','Attack','アタック'],Defense:['防御型','防禦型','Defense','ディフェンス'],Stamina:['持久型','持久型','Stamina','スタミナ'],Balance:['平衡型','平衡型','Balance','バランス'],
+ R:['右回旋','右迴旋','Right','右回転'],L:['左回旋','左迴旋','Left','左回転'],Flat:['平头','平頭','Flat','フラット'],Round:['圆头','圓頭','Round','ラウンド'],Sharp:['尖头','尖頭','Sharp','シャープ'],'Multi-mode':['多模式','多模式','Multi-mode','モード切替'],
+ lt5:['<5','<5','<5','<5']
+};
+
+let detailMenu;
+function extraFields(){
+ return Object.fromEntries([...document.querySelectorAll('#builtDialog [data-deck-field]')].filter(x=>x.value).map(x=>[x.dataset.deckField,x.value]));
+}
+function detailTitle(){
+ if(!detailMenu)return;
+ const n=Object.keys(extraFields()).length;
+ detailMenu.firstElementChild.textContent=facetTitle('more')+(n?' · '+n:'');
+ detailMenu.classList.toggle('chosen',!!n);
+}
+function facetTitle(key){
+ const i=({'zh-cn':0,zh:1,en:2,ja:3})[globalThis.MetaLabToolsLocale?.language]??({'zh-Hans':0,'zh-Hant':1,en:2,ja:3})[document.documentElement.lang]??0;
+ return deckFieldNames[key]?.[i]||deckLabels[key]?.[i]||key;
+}
+function renderFilters(fields){
+ detailMenu?.remove();
+ const entries=Object.entries(fields||{}).filter(([,arr])=>arr?.length);
+ if(!entries.length)return;
+ detailMenu=element('details');detailMenu.className='deck-refine';
+ const panel=element('div');detailMenu.append(element('summary'),panel);
+ $('deckReset').closest('.deck-filters').after(detailMenu);
+ for(const [key,choices] of entries){
+  const label=element('label',facetTitle(key)),select=element('select');
+  select.dataset.deckField=key;select.add(new Option(facetTitle('all'),''));
+  for(const v of choices)select.add(new Option(['set','series','rarity','trait','trigger','domain'].includes(key)?v:facetTitle(v),v));
+  select.onchange=()=>{limit=24;detailTitle();search()};
+  label.append(select);panel.append(label);
+ }
+ detailTitle();
+}
+
 let family='', needFacets=true;
 let worker, workerGame, seq=0, limit=24, selected=[], commit, timer;
 function button(label, action) {const b=element('button',label); b.type='button'; b.addEventListener('click',action); return b;}
@@ -123,13 +194,13 @@ function change(card, by) {
 function search() {
   clearTimeout(timer);
   const request=++seq;
-  timer=setTimeout(()=>worker?.postMessage({seq:request,/* BP02 · Doomsday */game:workerGame,locale:document.documentElement.lang,query:$('builtSearch').value,limit,family,type:$('deckType').value,set:$('deckSet').value,art:$('deckArt').value,facets:needFacets}),90);
+  timer=setTimeout(()=>worker?.postMessage({seq:request,/* BP02 · Doomsday */game:workerGame,locale:document.documentElement.lang,query:$('builtSearch').value,limit,family,type:$('deckType').value,set:$('deckSet').value,art:$('deckArt').value,filters:extraFields(),facets:needFacets}),90);
 }
 function open(game, rows, save) {
-  selected=clean(rows); commit=save; resetFilters(); needFacets=true;
+  selected=clean(rows); commit=save; resetFilters();detailMenu?.remove();detailMenu=null;needFacets=true;
   if(workerGame!==game || !worker) {
     worker?.terminate(); workerGame=game;
-    worker=new Worker('battle-deck-catalog.js?v=2026122101');
+    worker=new Worker('battle-deck-catalog.js?v=2026122201');
     worker.onmessage=({data})=>{
       if(data.seq!==seq)return;
       const results=$('builtResults');results.replaceChildren();
@@ -137,10 +208,11 @@ function open(game, rows, save) {
       $('builtStatus').textContent=data.error?uiText('图鉴读取失败，请重新打开制作卡表。'):data.total?uiText('找到 ')+data.total+uiText(' 张卡'):uiText('没有匹配卡牌，可换卡名或卡号搜索。');
       if(data.error){worker.terminate();worker=null;return;}
       if(data.facets){
+        renderFilters(data.facets.fields);
         $('deckArt').options[1].hidden=!data.facets.hasAlt;
         for(const [id,values] of [['deckType',data.facets.types],['deckSet',data.facets.sets]]) {
           const field=$(id),value=field.value;field.length=1;
-          for(const v of values)field.add(new Option(v,v));
+          for(const v of values)field.add(new Option(id==='deckType'?typeLabel(v,globalThis.MetaLabToolsLocale?.language):v,v));
           field.value=value;
         }
         needFacets=false;
@@ -166,7 +238,7 @@ function open(game, rows, save) {
   $('builtSearch').value=''; tally(); $('builtDialog').showModal();search();
 }
 function resetFilters(){
-  limit=24;family='';$('deckFamily').hidden=true;
+  limit=24;family='';if(detailMenu){for(const field of detailMenu.querySelectorAll('select'))field.value='';detailMenu.open=false;detailTitle()}$('deckFamily').hidden=true;
   for(const id of ['builtSearch','deckType','deckSet','deckArt'])$(id).value='';
 }
 for(const id of ['deckType','deckSet','deckArt'])$(id).onchange=()=>{limit=24;search();};
@@ -177,7 +249,7 @@ $('builtCancel').onclick=()=>$('builtDialog').close();
 $('builtApply').onclick=()=>{commit(clean(selected));$('builtDialog').close();};
 async function restoreTypes(game,rows) {
   if(!game || !rows?.some(c=>!c.type)) return rows;
-  const index=new Worker('battle-deck-catalog.js?v=2026122101');
+  const index=new Worker('battle-deck-catalog.js?v=2026122201');
   try{
     const metadata=await new Promise((resolve,reject)=>{
       const timeout=setTimeout(()=>reject(Error(uiText('图鉴读取超时，请重试'))),15000);

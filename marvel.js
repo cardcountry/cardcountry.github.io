@@ -207,9 +207,12 @@
     select.innerHTML=`<option value="">${esc(all)}</option>${rarities.map(rarity=>`<option value="${esc(rarity)}">${esc(rarity)}</option>`).join('')}`;
     select.value=rarities.includes(selected)?selected:'';
   }
+  const atlasFilter={rows:()=>cards,refresh:()=>{cardPage=1;renderCards()}};
+  if(pageView==='cards')document.addEventListener('metalab:atlas',e=>e.detail?.bindCatalog?.(atlasFilter));
   function filteredCards(){
     const set=$('#setFilter').value,color=$('#colorFilter').value,level=$('#levelFilter').value,rarity=$('#rarityFilter').value,query=cardQuery.trim().toLowerCase(),api=window.MetaSearch,variants=api?.queryVariants?.(query),multiWord=query.split(/\s+/).length>1;
     return cards.filter(card=>{
+      if(atlasFilter.test&&!atlasFilter.test(card))return false;
       if(set&&card.series!==set)return false;if(color&&normalizeColor(card.color)!==normalizeColor(color))return false;if(level&&String(card.level)!==level)return false;if(rarity&&card.rarity!==rarity)return false;
       if(!query)return true;const entry=cardSearchEntry(card);
       if(variants){if(variants.some(variant=>entry.haystack.includes(variant)))return true;return multiWord?api.matches(query,entry.fields):false;}

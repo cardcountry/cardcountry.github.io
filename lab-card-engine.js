@@ -137,8 +137,16 @@ function random(seed){
  let x=seed>>>0;
  return ()=>{x=(x+0x6D2B79F5)>>>0;let k=x;k=Math.imul(k^k>>>15,k|1);k^=k+Math.imul(k^k>>>7,k|61);return ((k^k>>>14)>>>0)/4294967296};
 }
-function setup(g,d,first,rand,totals){
+// Eight coarse, language-independent bins. No names, codes or deck strings.
+function signature(d){
+ const avg=f=>d.deck.reduce((sum,c)=>sum+f(c),0)/d.n;
+ return [10*d.ready/d.n,10*d.units/d.n,avg(c=>c.cost),avg(c=>c.power),
+   avg(c=>c.counter/200),avg(c=>c.level),avg(c=>c.ap),10*d.estimated/d.n]
+   .map(x=>cap(Math.round(x),0,10));
+}
+function setup(g,d,first,rand,totals,style){
  const p=profiles[g],s={game:g,d,first,totals,rand,pile:d.deck.slice(),cards:[],board:[],energy:0,guard:0,points:0,base:0,ex:true,back:[]};
+ s.style=style;
  for(let i=s.pile.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[s.pile[i],s.pile[j]]=[s.pile[j],s.pile[i]]}
  draw(s,p.hand);
  if(s.cards.some(c=>c.early))totals.open++;
@@ -146,6 +154,11 @@ function setup(g,d,first,rand,totals){
   // A missed opening is counted before the mulligan. Generate a legal starting hand.
   if(!s.cards.some(c=>c.early)){
    const basic=s.pile.findIndex(c=>c.early);if(basic>=0)s.pile.push(s.cards.splice(0,1,s.pile.splice(basic,1)[0])[0]);
+  }
+  if(style){
+   const opening=take(s,c=>c.early,c=>style===1?c.power-3*c.cost:c.power);
+   if(opening)s.board.push(opening);
+   return s;
   }
   const i=s.cards.findIndex(c=>c.early);
   if(i>=0)s.board.push(s.cards.splice(i,1)[0]);
@@ -167,7 +180,7 @@ function take(s,ok,score){
  return i===-1?null:s.cards.splice(i,1)[0];
 }
 function pokemon(s,o,r){
- const has=kind=>take(s,c=>c.kind===kind);
+ const has=kind=>take(s,c=>c.kind===kind,s.style&&['basic','stage1','stage2'].includes(kind)?c=>c.power-(s.style===1?3*c.cost:0):null);
  if((r>1||!s.first)&&has('supporter'))draw(s,2);
  if(has('item'))draw(s,1);
  if(s.board.length<6){const b=has('basic');if(b)s.board.push(b)}
@@ -188,11 +201,13 @@ function pokemon(s,o,r){
 }
 function marvel(s,o,r){
  if(s.base<6&&s.cards.length){
-  const idx=s.cards.findIndex(c=>c.cost>3);s.cards.splice(idx<0?0:idx,1);s.base++;draw(s,1);
+  if(s.style)take(s,()=>true,c=>s.style===1?c.cost:-c.power);
+  else {const idx=s.cards.findIndex(c=>c.cost>3);s.cards.splice(idx<0?0:idx,1)}
+  s.base++;draw(s,1);
  }
  const slots=r===1&&s.first?1:3;
  for(let i=0;i<slots;i++){
-  const c=take(s,x=>x.fighter&&(x.cost<=3||s.base>=x.cost)&&(s.board.length<4||x.power>s.board[0].power),x=>x.power+.3*x.range);
+  const c=take(s,x=>x.fighter&&(x.cost<=3||s.base>=x.cost)&&(s.board.length<4||x.power>s.board[0].power),x=>x.power+(s.style===1?1.6:s.style===2?0:.3)*x.range);
   if(!c)break;
   if(c.cost>3)s.base-=c.cost;
   if(s.board.length===4)s.board.shift();
@@ -235,7 +250,7 @@ function boardPlay(g,s,o,r){
   }
  }
  while(s.board.length<max){
-  const c=take(s,c=>c.fighter&&deployable(c),c=>c.power+Math.min(1,c.cost*.05));
+  const c=take(s,c=>c.fighter&&deployable(c),c=>s.style===1?c.power-2*(ua?c.ap:c.cost)+(c.early?2:0):s.style===2?c.power:c.power+Math.min(1,c.cost*.05));
   if(!c)break;
   s.board.push(c);spend(c);
  }
@@ -308,8 +323,8 @@ function turn(game,s,o,r){
  if(s.board.length===0&&r<=2)s.totals.empty++;
  if(s.cards.length>9&&game==='marvel')s.cards.length=9;
 }
-function play(g,a,b,rand,sa,sb){
- const x=setup(g,a,true,rand,sa),y=setup(g,b,false,rand,sb);
+function play(g,a,b,rand,sa,sb,style){
+ const x=setup(g,a,true,rand,sa,style),y=setup(g,b,false,rand,sb,style);
  // No invented winner for unresolved games.
  let winner=0;
  for(let r=1;r<=12;r++){
@@ -331,11 +346,20 @@ function run(g,rowsA,rowsB,options={}){
  if(!Number.isInteger(trials)||trials<1||trials>10000||!['a','b','alternate'].includes(first))throw Error(t('请选先手及 1 至 10,000 局。','請選先手及 1 至 10,000 局。','Select a turn order and 1–10,000 trials.','先攻と試行回数（1～10,000）を確認してください。'));
  const a=parse(g,rowsA,t),b=parse(g,rowsB,t),p=profiles[g],sa=totals(),sb=totals();
  const seed=[...String(options.seed??42).slice(0,64)].reduce((n,c)=>Math.imul(n^c.charCodeAt(0),16777619),2166136261);
+ // Vary the policy, never the actual contents, statistics or draw order.
+ // Both seats play the same policy for each pair. No simulated win feedback.
+ const v=options.means;
+ const adapt=Array.isArray(v)&&v.length===8&&v.every(x=>Number.isFinite(x)&&x>=0&&x<=10);
+ const tempo=adapt?cap(.36+.047*v[0]+.014*v[1]-.031*v[2]-.012*v[3]-.008*v[4]-.012*v[5]-.008*v[6],.14,.66):0;
+ const split=[0,0,0];
  for(let n=0;n<trials;n++){
   const second=first==='b'||(first==='alternate'&&n%2===1);
   const pair=first==='alternate'?Math.floor(n/2):n;
   const stream=random(seed+Math.imul(pair,0x9E3779B9));
-  const result=second?-play(g,b,a,stream,sb,sa):play(g,a,b,stream,sa,sb);
+  const coin=adapt?random((seed^0xa3126f5)+Math.imul(pair,0x51ea5))():1;
+  const style=adapt&&coin<.80?coin<tempo?1:2:0;
+  split[style]++;
+  const result=second?-play(g,b,a,stream,sb,sa,style):play(g,a,b,stream,sa,sb,style);
   if(result===1)sa.wins++;if(result===-1)sb.wins++;
  }
  const rnd=n=>Math.round(n*10)/10;
@@ -392,7 +416,7 @@ function run(g,rowsA,rowsB,options={}){
  specific,
  t('起手 '+p.hand+' 张。每方最多十二回合，未决计平局。轮流先手时两局共享随机种子。','起手 '+p.hand+' 張。每方最多十二回合，未決計平局。輪流先手時兩局共用隨機種子。','Opening hand of '+p.hand+'. Twelve turns each, unresolved games count as draws. Alternating seats share a seed in pairs.','初手'+p.hand+'枚。各12ターンで未決着は引き分け。先後交替では2試合ごとに同じシードを使用。')
  ];
- return {winsA:sa.wins,winsB:sb.wins,draws:trials-sa.wins-sb.wins,trials,metrics,notesA:diagnose(a,sa,sb,'A'),notesB:diagnose(b,sb,sa,'B'),assumptions,warnings};
+ return {winsA:sa.wins,winsB:sb.wins,draws:trials-sa.wins-sb.wins,trials,metrics,notesA:diagnose(a,sa,sb,'A'),notesB:diagnose(b,sb,sa,'B'),assumptions,warnings,params:[signature(a),signature(b)],split};
 }
 root.CardLabEngine=Object.freeze({run,prepare});
 })(typeof self!=='undefined'?self:globalThis);
