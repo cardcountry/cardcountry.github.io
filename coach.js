@@ -11,7 +11,6 @@ const words={
  fanAdd:['确认加入','確認加入','Confirm and add','確認して追加'],
  fanCheck:['请核对','請核對','Check','要確認'],
  fanDone:['已加入','已加入','Added','追加済み'],
- fanName:['卡图识别','卡圖辨識','Visual match','画像認識'],
  moves:['卡面基础伤害 · 点选后核对能量和最终伤害','卡面基礎傷害 · 點選後核對能量和最終傷害','Printed damage · Tap, then check Energy and modifiers','記載ダメージを選び、必要エネルギーと補正を確認'],
  heading:['拍照分析','拍照分析','Photo coach','写真で対戦分析'],
  lead:['分别拍下手牌和双方场面，确认卡牌后查看下一步。照片只在本机处理。','分別拍下手牌與雙方場面，確認卡牌後查看下一步。照片僅在本機處理。','Capture your hand and both boards, then confirm cards for a suggested move. Photos stay on this device.','手札と両者の場を撮影し、カードを確認して次の一手を検討。写真は端末内でのみ処理します。'],
@@ -74,8 +73,11 @@ function drawFan(){
  });
  box.append(footer);tally();
 }
+function preloadVision(){
+ if(game==='gcg'&&!visual)visual=new Worker('coach-index.js?v=2026122207&fan=1');
+}
 function scanArtwork(source){
- if(!visual)visual=new Worker('coach-index.js?v=2026122206');
+ preloadVision();
  const temp=document.createElement('canvas'),s=Math.min(1,1400/Math.max(source.width,source.height));
  temp.width=Math.max(1,Math.round(source.width*s));temp.height=Math.max(1,Math.round(source.height*s));
  const ctx=temp.getContext('2d');ctx.drawImage(source,0,0,temp.width,temp.height);
@@ -155,7 +157,7 @@ function lookup(q,auto){
  if(!q.trim()){say(auto?'no':'');return}
  say('finding');
  if(!index){
-  index=new Worker('coach-index.js?v=2026122206');
+  index=new Worker('coach-index.js?v=2026122207');
   index.onerror=()=>{say('fail');index.terminate();index=null};
   index.onmessage=({data})=>{
     if(data.seq!==seq)return;
@@ -241,7 +243,11 @@ async function capture(e){
   photo.getContext('2d').drawImage(img,0,0,photo.width,photo.height);shots[zone]=photo;show(zone);await scan();
  }catch{say('fail')}finally{URL.revokeObjectURL(url)}
 }
-$('shoot').onclick=()=>$('camera').click();$('album').onclick=()=>$('file').click();
+function choosePhoto(id){
+ try{preloadVision()}catch{}
+ $(id).click();
+}
+$('shoot').onclick=()=>choosePhoto('camera');$('album').onclick=()=>choosePhoto('file');
 $('camera').onchange=$('file').onchange=capture;$('read').onclick=scan;
 $('whole').onclick=()=>{show(zone);scan()};$('remove').onclick=()=>{delete shots[zone];show(zone)};
 const cv=$('canvas'),pos=e=>{const rect=cv.getBoundingClientRect();return [Math.min(1,Math.max(0,(e.clientX-rect.left)/rect.width)),Math.min(1,Math.max(0,(e.clientY-rect.top)/rect.height))]};

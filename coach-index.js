@@ -1,7 +1,8 @@
 'use strict';
-importScripts('battle-deck-catalog.js?v=2026122201','multilingual-search.js?v=2026111301');
+const visualOnly=new URL(self.location.href).searchParams.has('fan');
+if(!visualOnly)importScripts('battle-deck-catalog.js?v=2026122201','multilingual-search.js?v=2026111301');
 (()=>{
- const norm=MetaSearch.normalize;
+ const norm=self.MetaSearch?.normalize;
  let deck;
  const printedMoves=new Map();
  function load(game){
@@ -28,19 +29,21 @@ importScripts('battle-deck-catalog.js?v=2026122201','multilingual-search.js?v=20
  }
  let library;
  const output=c=>({id:c.id,name:c.name,code:c.code,type:c.type,qty:1,stats:c.facets,moves:printedMoves.get(c.id)});
+ async function prepare(){
+  const files=Promise.all([fetch('coach-gcg.bin?v=2026122206'),fetch('coach-gcg-rows.json?v=2026122207')]);
+  importScripts('coach-vision.js?v=2026122207');
+  const [ref,text]=await files;
+  if(!ref.ok||!text.ok)throw Error('Index unavailable');
+  const [buf,rows]=await Promise.all([ref.arrayBuffer(),text.json()]);
+  return {index:FanVision.load(buf),rows};
+ }
+ if(visualOnly)library=prepare().catch(()=>null);
  async function visualize(frame){
-  if(!library){
-   importScripts('coach-vision.js?v=2026122206');
-   const [ref,text]=await Promise.all([fetch('coach-gcg.bin?v=2026122206'),fetch('gcg-official-text.json')]);
-   if(!ref.ok)throw Error('Index unavailable');
-   const index=FanVision.load(await ref.arrayBuffer());
-   const titles=text.ok?(await text.json()).cards:{};
-   library={index,titles,rows:new Map(indexGame('gcg').map(c=>[c.code,c]))};
-  }
-  const {index,titles,rows}=library;
-  return FanVision.identify(FanVision.prepare(frame),index).filter(hit=>rows.has(hit.code)).map(hit=>{
-   const r=titles[hit.code];
-   return {...hit,card:output(rows.get(hit.code)),ja:r?.ja?.name,zh:r?.zh?.name};
+  const {index,rows}=await (library??=prepare());
+  return FanVision.identify(FanVision.prepare(frame),index).filter(hit=>rows[hit.code]).map(hit=>{
+   const [name,zh,ja,type,level,cost,ap,hp]=rows[hit.code];
+   const stats={};for(const [key,v] of Object.entries({level,cost,ap,hp}))if(v!=null)stats[key]=[v];
+   return {...hit,card:{id:hit.code,code:hit.code,name,type,qty:1,stats},ja,zh};
   });
  }
  self.onmessage=async({data:{game,q,seq,auto,frame}})=>{

@@ -104,6 +104,13 @@ function corners(im,bank){
     const a=Math.atan2(dy,dx)-Math.atan2(58,-14),s=d/60;
     const fit=evalPose(pose(c.x,c.y,s,a),im,neg,bank);
     if(fit&&fit.score>.38)hits.push(fit);
+    // In two-digit corners the trailing zero is a separate component.
+    // Recenter that stroke pair before comparing both full glyphs.
+    if(c.big>=d*.82&&u.big<d*.7&&u.n<c.n*.59){
+     const turn=Math.atan2(dy,dx)-Math.atan2(58,-10),scale=d/59;
+     const two=evalPose(pose(c.x-12*scale*Math.cos(turn),c.y-12*scale*Math.sin(turn),scale,turn),im,neg,bank);
+     if(two?.cost>=10&&two.lv>=10&&two.score>.55)hits.push(two);
+    }
    }
   }
  }
