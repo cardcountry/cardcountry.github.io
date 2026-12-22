@@ -4,6 +4,14 @@ const $=id=>document.getElementById(id),make=(tag,text,cls)=>{const n=document.c
 const button=(s,fn,cl)=>{const b=make('button',s,cl);b.type='button';b.onclick=fn;return b};
 const games={ptcg:'Pokémon TCG',opcg:'ONE PIECE',gcg:'GUNDAM',unionarena:'UNION ARENA',riftbound:'Riftbound',marvel:'MARVEL HERO RUSH'};
 const words={
+ fanGuide:['手牌可以扇形展开。尽量露出每张牌的左上角等级、费用和一部分插画。','手牌可扇形展開。盡量露出每張牌左上角的等級、費用及部分插畫。','Fan out the cards. Show the level, cost and part of the art on the left of each card.','手札を扇状に広げ、各カードの左上のレベル、コストと絵の一部を見せてください。'],
+ fanScan:['正在逐张比对插画…','正在逐張比對插畫…','Matching card artwork…','イラストを照合中…'],
+ fanTitle:['插画候选','插畫候選','Artwork matches','イラストの候補'],
+ fanNote:['按照片编号核对，取消勾选不符的牌。漏掉的可框选卡名或搜索。','按照片編號核對，不符的牌請取消勾選。可框選卡名或搜尋補充。','Check each number. Untick wrong matches. Crop a name or search to add missing cards.','番号を照合し、異なる候補は外してください。不足分はカード名の範囲指定か検索で追加できます。'],
+ fanAdd:['确认加入','確認加入','Confirm and add','確認して追加'],
+ fanCheck:['请核对','請核對','Check','要確認'],
+ fanDone:['已加入','已加入','Added','追加済み'],
+ fanName:['卡图识别','卡圖辨識','Visual match','画像認識'],
  moves:['卡面基础伤害 · 点选后核对能量和最终伤害','卡面基礎傷害 · 點選後核對能量和最終傷害','Printed damage · Tap, then check Energy and modifiers','記載ダメージを選び、必要エネルギーと補正を確認'],
  heading:['拍照分析','拍照分析','Photo coach','写真で対戦分析'],
  lead:['分别拍下手牌和双方场面，确认卡牌后查看下一步。照片只在本机处理。','分別拍下手牌與雙方場面，確認卡牌後查看下一步。照片僅在本機處理。','Capture your hand and both boards, then confirm cards for a suggested move. Photos stay on this device.','手札と両者の場を撮影し、カードを確認して次の一手を検討。写真は端末内でのみ処理します。'],
@@ -32,6 +40,52 @@ const words={
 };
 const lang=()=>MetaLabToolsLocale.language,t=k=>words[k][{'zh-cn':0,zh:1,en:2,ja:3}[lang()]||0];
 const zones=['hand','mine','foe'],list={hand:[],mine:[],foe:[]},shots={},state={};
+const readings=new WeakMap();
+let visual;
+function drawFan(){
+ const rows=readings.get(shots[zone]),pins=$('pins'),box=$('fan');
+ box.replaceChildren();pins.replaceChildren();box.hidden=!rows?.length;
+ if(box.hidden)return;
+ const footer=button('',()=>{
+  for(const r of rows)if(!r.added&&r.checked){
+   change(zone,r.card,1);r.added=true;
+  }
+  drawFan();
+ },'primary');
+ function tally(){
+  const n=rows.filter(r=>r.checked&&!r.added).length;
+  footer.textContent=t('fanAdd')+' · '+n;footer.disabled=!n;
+  footer.hidden=rows.every(r=>r.added);
+ }
+ const heading=make('div',null,'fan-head');
+ heading.append(make('strong',t('fanTitle')+' · '+rows.length),make('small','GCG'));
+ box.append(heading,make('p',t('fanNote'),'muted'));
+ rows.forEach((r,i)=>{
+  const pin=make('i',i+1,'pin');
+  pin.style.left=(100*r.x)+'%';pin.style.top=(100*r.y)+'%';pins.append(pin);
+  const label=make('label',null,'fan-card'),ck=make('input'),name=(lang()==='ja'?r.ja:lang()==='en'?null:r.zh)||r.card.name;
+  const title=make('span',name),m=r.card.stats;
+  title.append(make('small',r.code+' · Lv.'+m.level+' / Cost '+m.cost));
+  if(!r.strong&&!r.added)title.append(make('small',t('fanCheck'),'review'));
+  ck.type='checkbox';ck.checked=r.checked;ck.disabled=!!r.added;
+  pin.classList.toggle('off',!ck.checked);
+  ck.onchange=()=>{r.checked=ck.checked;pin.classList.toggle('off',!ck.checked);tally()};
+  label.append(make('i',i+1,'pin'),title,r.added?make('small',t('fanDone'),'done'):ck);box.append(label);
+ });
+ box.append(footer);tally();
+}
+function scanArtwork(source){
+ if(!visual)visual=new Worker('coach-index.js?v=2026122206');
+ const temp=document.createElement('canvas'),s=Math.min(1,1400/Math.max(source.width,source.height));
+ temp.width=Math.max(1,Math.round(source.width*s));temp.height=Math.max(1,Math.round(source.height*s));
+ const ctx=temp.getContext('2d');ctx.drawImage(source,0,0,temp.width,temp.height);
+ const frame=ctx.getImageData(0,0,temp.width,temp.height);temp.width=1;
+ return new Promise((ok,bad)=>{
+  visual.onmessage=e=>e.data.error?bad():ok(e.data.hits);
+  visual.onerror=bad;
+  visual.postMessage({game:'gcg',frame},[frame.data.buffer]);
+ });
+}
 let game=new URL(location.href).searchParams.get('game'),zone='hand',seq=0,session=0,engine,alphabet='',index,debounce,start,selection,busy=false;
 if(!Object.hasOwn(games,game))game='ptcg';
 for(const [id,label] of Object.entries(games))$('game').add(new Option(label,id));
@@ -75,6 +129,7 @@ function drawLists(){
 }
 function render(){
  for(const el of document.querySelectorAll('[data-i]'))el.textContent=t(el.dataset.i);
+ if(game==='gcg')$('guide').textContent=t('fanGuide');
  document.title=t('heading')+' · Card Country';$('duel').href='ai.html?mode=duel&game='+game+'&lang='+lang();
  $('order').textContent=t(game==='ptcg'?'active':'order');$('query').placeholder=t('query');$('query').setAttribute('aria-label',t('query'));
  $('facts').replaceChildren();
@@ -93,13 +148,14 @@ function show(z){
  zone=z;session++;clearMatches();$('subject').textContent=t(zone);drawLists();start=null;selection=null;$('crop').hidden=true;
  const canvas=$('canvas'),shot=shots[z];$('photo').hidden=!shot;
  canvas.width=shot?.width||1;canvas.height=shot?.height||1;if(shot)canvas.getContext('2d').drawImage(shot,0,0);
+ drawFan();
 }
 function lookup(q,auto){
  const ticket=++seq;$('results').replaceChildren();
  if(!q.trim()){say(auto?'no':'');return}
  say('finding');
  if(!index){
-  index=new Worker('coach-index.js?v=2026122205');
+  index=new Worker('coach-index.js?v=2026122206');
   index.onerror=()=>{say('fail');index.terminate();index=null};
   index.onmessage=({data})=>{
     if(data.seq!==seq)return;
@@ -129,6 +185,19 @@ async function scan(){
  piece.width=Math.ceil(w*scale);piece.height=Math.ceil(h*scale);const ctx=piece.getContext('2d');ctx.drawImage(source,x,y,w,h,0,0,piece.width,piece.height);
  const desired=$('print').value;freeze(true);
  try{
+  if(game==='gcg'&&!selection){
+   say('fanScan');
+   try{
+    const shot=shots[zone];
+    const hits=readings.get(shot)||await limit(scanArtwork(source));
+    if(ticket!==session)return;
+    if(hits?.length){
+     if(!readings.has(shot))readings.set(shot,hits.map(r=>({...r,checked:r.strong})));
+     say('');drawFan();return;
+    }
+   }catch{visual?.terminate();visual=null}
+   if(ticket!==session)return;
+  }
   if(!engine||alphabet!==desired){
    say('loading');stopOCR();const path=new URL('ocr/',location.href).href;
    const loading=Tesseract.createWorker(desired==='eng'?'eng':desired+'+eng',1,{workerPath:path+'worker.min.js',workerBlobURL:false,corePath:path+'tesseract-core-lstm.wasm.js',langPath:path.slice(0,-1),errorHandler:e=>failed?.(e)});
@@ -189,7 +258,7 @@ function reset(next){
  if(zones.some(z=>list[z].length||shots[z])&&!confirm(t('erase')))return false;
  for(const z of zones){list[z]=[];delete shots[z]}
  for(const k of Object.keys(state))delete state[k];
- index?.terminate();index=null;stopOCR();game=next;zone='hand';render();return true;
+ index?.terminate();index=null;visual?.terminate();visual=null;stopOCR();game=next;zone='hand';render();return true;
 }
 $('game').onchange=()=>{if(reset($('game').value)){const u=new URL(location.href);u.searchParams.set('game',game);history.replaceState(null,'',u)}$('game').value=game};
 $('reset').onclick=()=>reset(game);
@@ -205,6 +274,6 @@ $('compute').onclick=()=>{
  out.hidden=false;out.focus({preventScroll:true});out.scrollIntoView({block:'start'});
 };
 document.addEventListener('metalab:tool-language',render);
-window.addEventListener('pagehide',()=>{session++;stopOCR();index?.terminate();index=null;freeze(false)});
+window.addEventListener('pagehide',()=>{session++;failed?.();stopOCR();visual?.terminate();visual=null;index?.terminate();index=null;freeze(false)});
 render();
 })();

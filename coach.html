@@ -5,10 +5,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="site-local.js?v=2026122205"></script><title>拍照分析 · Card Country</title>
-<link rel="stylesheet" href="coach.css?v=2026122205">
+<link rel="stylesheet" href="coach.css?v=2026122206">
 <script defer src="tools-language-copy.js?v=2026120501"></script><script defer src="tools-language.js?v=2026120501"></script>
 <script defer src="ocr/tesseract.min.js"></script>
-<script defer src="coach-plan.js?v=2026122205"></script><script defer src="coach.js?v=2026122205"></script>
+<script defer src="coach-plan.js?v=2026122205"></script><script defer src="coach.js?v=2026122206"></script>
 </head>
 <body>
 <header><div><a href="index.html"><img src="cardcountry-logo.webp" width="39" height="39" alt="">CARD COUNTRY</a>
@@ -20,14 +20,15 @@
 <div class="layout">
 <section id="reader">
 <h2><b>01</b> <span id="subject"></span></h2>
-<p class="muted" data-i="guide"></p>
+<p class="muted" id="guide" data-i="guide"></p>
 <div class="action">
 <button id="shoot" class="primary"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v11H2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="12.5" r="4"/></svg><span data-i="shoot"></span></button>
 <button id="album" data-i="album"></button></div>
 <input id="camera" type="file" capture="environment" accept="image/*" hidden><input id="file" type="file" accept="image/*" hidden>
 <div class="langs"><label for="print" data-i="print"></label><select id="print"><option value="eng">English</option><option value="jpn">日本語 + EN</option><option value="chi_sim">简中 + EN</option><option value="chi_tra">繁中 + EN</option></select></div>
 <div id="photo" hidden>
-<div id="frame"><canvas id="canvas"></canvas><div id="crop" hidden></div></div>
+<div id="frame"><canvas id="canvas"></canvas><div id="pins" aria-hidden="true"></div><div id="crop" hidden></div></div>
+<div id="fan" hidden></div>
 <p class="muted" data-i="crop"></p>
 <div class="row"><button id="read" data-i="read"></button><button id="whole" data-i="whole"></button><button id="remove" data-i="remove"></button></div></div>
 <p role="status" id="progress"></p>

@@ -46,4 +46,17 @@ input[type=checkbox]{accent-color:#d4314a;width:19px;min-height:20px;flex-shrink
 footer{margin:23px 0 40px;color:#e8b3be}
 @media(max-width:740px){.layout{grid-template-columns:1fr}.hero{margin-top:19px}#game{width:100%}.explain{font-size:14px}.zones button{flex-direction:column;padding:7px 2px;line-height:1.25;font-size:14px}.zones i{font-size:12px}header a{font-size:14px}main,header>div{width:calc(100% - 24px)}header select{max-width:39%;padding:6px}.action button{padding:6px;font-size:15px}.quantity button{width:33px}}
 .moves{display:grid;gap:7px;margin:10px 0 14px;color:#cdd5df}.moves button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+#pins{position:absolute;inset:0;pointer-events:none}
+.pin{display:grid;place-items:center;width:24px;height:24px;background:#6fe4d4;border-radius:50%;font:800 13px/1 system-ui;color:#102522}
+#pins .pin{position:absolute;transform:translate(-50%,-126%);box-shadow:0 0 0 2px #11151f,0 3px 9px #0009}
+.pin.off{background:#fff5df;color:#883c10}
+#fan{margin-top:16px}
+.fan-head,.fan-card{display:flex;align-items:center;gap:11px}
+.fan-head{justify-content:space-between}.fan-head small{letter-spacing:.12em;color:var(--cool)}
+.fan-card{min-height:60px;padding:9px 4px;border-top:1px solid var(--line);cursor:pointer}
+.fan-card>span{min-width:0;flex:1;font-weight:650}
+.fan-card .pin{flex-shrink:0;background:#253a40;color:#93f2e3}
+.fan-card small{display:block;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.fan-card .done{color:var(--cool)}.fan-card .review{color:#ffcc83}
+#fan button{width:100%;margin-top:10px}
 [hidden]{display:none!important}

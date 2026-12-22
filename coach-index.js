@@ -26,8 +26,26 @@ importScripts('battle-deck-catalog.js?v=2026122201','multilingual-search.js?v=20
    if(x.alt||seen.has(key))return false;seen.add(key);return true;
   }).map(c=>({card:c,code:norm(c.code),name:norm(c.name),hay:norm(c.search),aliases:(aliases.get(c.id)||[]).map(norm).filter(a=>a.length>1)}));
  }
- self.onmessage=({data:{game,q,seq,auto}})=>{
+ let library;
+ const output=c=>({id:c.id,name:c.name,code:c.code,type:c.type,qty:1,stats:c.facets,moves:printedMoves.get(c.id)});
+ async function visualize(frame){
+  if(!library){
+   importScripts('coach-vision.js?v=2026122206');
+   const [ref,text]=await Promise.all([fetch('coach-gcg.bin?v=2026122206'),fetch('gcg-official-text.json')]);
+   if(!ref.ok)throw Error('Index unavailable');
+   const index=FanVision.load(await ref.arrayBuffer());
+   const titles=text.ok?(await text.json()).cards:{};
+   library={index,titles,rows:new Map(indexGame('gcg').map(c=>[c.code,c]))};
+  }
+  const {index,titles,rows}=library;
+  return FanVision.identify(FanVision.prepare(frame),index).filter(hit=>rows.has(hit.code)).map(hit=>{
+   const r=titles[hit.code];
+   return {...hit,card:output(rows.get(hit.code)),ja:r?.ja?.name,zh:r?.zh?.name};
+  });
+ }
+ self.onmessage=async({data:{game,q,seq,auto,frame}})=>{
   try{
+   if(frame&&game==='gcg')return postMessage({seq,hits:await visualize(frame)});
    deck??=load(game);
    const word=norm(q),candidates=[],queries=auto?[]:MetaSearch.queryVariants(q);
    if(!word)return postMessage({seq,rows:[]});
@@ -45,9 +63,7 @@ importScripts('battle-deck-catalog.js?v=2026122201','multilingual-search.js?v=20
     if(rank)candidates.push({c,rank});
    }
    candidates.sort((a,b)=>b.rank-a.rank);
-   const rows=candidates.slice(0,24).map(({c})=>{
-    return {id:c.id,name:c.name,code:c.code,type:c.type,qty:1,stats:c.facets,moves:printedMoves.get(c.id)};
-   });
+   const rows=candidates.slice(0,24).map(({c})=>output(c));
    postMessage({seq,rows});
   }catch{postMessage({seq,error:true})}
  };
