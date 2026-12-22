@@ -155,6 +155,7 @@ function cards(root,version){
     const txt=report.textContent&&[heading,games[game],first.selectedOptions[0].textContent,'#'+seed.value,JSON.stringify(r,null,2),...parts.map((l,i)=>(i?'B':'A')+'\n'+l.map(x=>x.qty+' × '+x.name+' '+x.code).join('\n'))].join('\n');
     const a=create('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=UTF-8'}));a.download='CardCountry-'+game+'-analysis.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   }));
+  window.LabExport?.cards(report,{lang,game,title:games[game],result:r,parts,meta,first:first.selectedOptions[0].textContent,source:context.source});
   report.hidden=false;report.focus({preventScroll:true});report.scrollIntoView({block:'start'});
  }
  paint()

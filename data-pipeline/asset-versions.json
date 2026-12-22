@@ -84,12 +84,12 @@
   "card-atlas.js": "2026122201",
   "lab-entry.js": "2026122103",
   "lab-guard.js": "2026122103",
-  "lab-ui.js": "2026122201",
+  "lab-ui.js": "2026122203",
   "lab-ui.css": "2026122201",
   "lab-search.js": "2026122202",
   "lab-search.css": "2026122201",
   "lab-search-worker.js": "2026122201",
-  "lab-bey.js": "2026122201",
+  "lab-bey.js": "2026122203",
   "lab-bey.css": "2026122103",
   "lab-duel-worker.js": "2026122201",
   "lab-card-engine.js": "2026122201",
@@ -100,6 +100,7 @@
   "regional-rules.css": "2026122001",
   "regional-rules.js": "2026122001",
   "opcg-data.js": "2026120701",
-  "lab-scenarios.js": "2026122201",
-  "ua-deck-facets.js": "2026122201"
+  "lab-scenarios.js": "2026122203",
+  "ua-deck-facets.js": "2026122201",
+  "lab-export.js": "2026122203"
 }

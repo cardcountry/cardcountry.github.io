@@ -26,7 +26,7 @@ function mount(game,lang,change){
  for(const k of (enabled?['standard','local','pool']:['standard','local']))mode.add(new Option(text[k],k));
  head.append(mode);row.append(head,count);box.append(row);
  share.type='checkbox';share.className='cc-contribute';share.checked=get(consent)===true;
- label.append(share,document.createTextNode(t('允许此设备贡献模拟参数','允許此裝置貢獻模擬參數','Share simulation parameters from this device','この端末から試算パラメータを共有')));
+ label.append(share,document.createTextNode(t('贡献此设备各游戏的分档参数和模拟结果','貢獻此裝置各遊戲的分組參數和試算結果','Share grouped stats and results across games on this device','この端末の全ゲームで集計値と試算結果を共有')));
  clear.type='button';clear.textContent=t('清空本机样本','清除本機樣本','Clear local samples','端末の履歴を消去');
  const desc=make('details');desc.append(make('summary',t('样本与隐私','樣本與隱私','Samples & privacy','サンプルとプライバシー')),make('p',t(
  '每个游戏在本机保留最近 48 组不同的参数。勾选后，各游戏每次成功模拟会发送分档参数、局数、先后手和模拟结果。完整卡表、零件名称、复现编号和私人战报不会上传。取消勾选即可停止后续贡献。社区只使用近 90 天的参数分布，不把模拟胜负计入赛事统计。',
@@ -34,7 +34,11 @@ function mount(game,lang,change){
  'This browser keeps the last 48 distinct parameter pairs per game. Opt in to share grouped stats, trials, turn order and simulated results after successful runs across games. Deck lists, part names, seeds and personal records stay private. Uncheck to stop future sharing. Variation uses 90 days of inputs only. Simulations never count as tournament results.',
  'ゲーム別に直近48組の数値を端末に保存します。同意すると全ゲームで試算後に区分した数値、回数、先後と結果を送信します。デッキ、パーツ名、シード、個人戦績は送信しません。解除すると以後の共有を停止します。直近90日の入力傾向のみを使用し、大会集計には含めません。')),clear);
  box.append(help);
- if(enabled)box.append(label,status);
+ if(enabled){
+  box.append(label,status);
+  const notice=make('small',t('使用社区变化无需贡献。每个游戏近 90 天满 5 组不同配置后启用。','使用社群變化無需貢獻。每款遊戲近 90 天滿 5 組不同配置後啟用。','Sharing is optional. Each game needs 5 distinct pairs in the last 90 days.','共有は任意です。ゲームごとに直近90日間で5組以上の異なる設定が必要です。'));
+  box.append(notice);
+ }
  else desc.querySelector('p').textContent=t(
  '本机为每个游戏保留最近 48 组不同的分档参数。选择本机变化，可让之前的模拟影响下一次试算。清空样本会保留卡表和战报。没有样本时先用标准模式。',
  '本機為每款遊戲保留最近 48 組不同的分組參數。本機變化會參考先前試算。清除樣本不影響牌組和戰報。尚無樣本時使用標準模式。',
@@ -57,7 +61,7 @@ function mount(game,lang,change){
  const total=make('small');desc.insertBefore(total,clear);
  function paint(){
   const current=context(),n=read().length;
-  const prefix=mode.value==='pool'&&!remote?.means?(pending?text.wait:remote?text.short:text.offline)+' → ':'';
+  const prefix=mode.value==='pool'&&!remote?.means?(pending?text.wait:remote?text.pool+' '+remote.total+'/5':text.offline)+' → ':'';
   count.textContent=prefix+(mode.value==='standard'||current.source==='local'?'':marker(current)+' · ')+t('本机 ','本機 ','Local ','端末 ')+qty(n);
   const log=get(logKey),trials=Array.isArray(log)?log.reduce((s,x)=>s+(Number.isSafeInteger(x?.n)?x.n:0),0):0;
   total.textContent=trials?t('最近模拟局数 ','近期試算局數 ','Recent trials: ','直近の試算回数 ')+trials.toLocaleString():'';
@@ -65,8 +69,8 @@ function mount(game,lang,change){
   help.textContent=mode.value==='standard'?t('固定策略，同参数与编号可复现。','固定策略，同參數與編號可重現。','Fixed strategy. Replay with identical settings and seed.','固定方針。同じ設定とシードで再現できます。'):
    game==='beyblade'?t('按发射参数分布轻微调整力度和角度波动。','依發射參數分布調整力度和角度波動。','Vary launch power and tilt slightly using sample trends.','サンプルに応じて強さと角度を少し変動させます。'):t('根据样本构成，在快速展开与优先战力之间切换策略。','依樣本構成，在快速展開與優先戰力之間切換策略。','Mix early deployment and power-first strategies using sample trends.','サンプルに応じて速攻と戦力優先の方針を切り替えます。');
  }
- async function load(){
-  const id=++epoch;pending=mode.value==='pool';remote=null;paint();
+ async function load(refresh=false){
+  const id=++epoch;pending=mode.value==='pool';if(!refresh)remote=null;paint();
   if(!pending)return;
   try{
    const r=await fetch(base+'?game='+game,{...net,signal:AbortSignal.timeout(4500)});
@@ -97,7 +101,10 @@ function mount(game,lang,change){
   try{
    const r=await fetch(base,{...net,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(5500)});
    if(!r.ok||!(await r.json()).ok)throw Error();
-   if(id===nonce&&share.checked)status.textContent=t('已贡献分档参数','已貢獻分組參數','Grouped parameters shared','集計値を共有しました');
+   if(id===nonce&&share.checked){
+    status.textContent=t('已贡献分档参数和模拟结果','已貢獻分組參數和試算結果','Grouped stats and results shared','集計値と試算結果を共有しました');
+    if(mode.value==='pool'&&box.isConnected)load(true);
+   }
   }catch{if(id===nonce&&share.checked)status.textContent=t('本次未计入社区样本','本次未計入社群樣本','Run not added to community','今回は共有されませんでした')}
  }
  paint();return {box,snapshot,marker,save};

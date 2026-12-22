@@ -38,7 +38,7 @@ const labels={
   title:['双陀螺模拟','雙陀螺模擬','Beyblade matchup','ベイの対戦比較'],
   load:['正在读取零件…','正在讀取零件…','Loading parts…','パーツ読込中…'],
   error:['零件读取失败，点此重试','零件讀取失敗，點此重試','Parts unavailable · retry','パーツ読込失敗 · 再試行'],
-  hint:['单局模型估算，不能代表实战胜率。参数只保留在本机。','單局模型估算，不能代表實戰勝率。參數只保留在本機。','Single-round estimates, not recorded win rates. Inputs stay on this device.','単戦の推定値です。実戦勝率とは異なります。入力は端末内のみで処理します。'],
+  hint:['单局模拟估算，不能代表实战胜率。只有勾选贡献后才发送分档统计。','單局模擬估算，不能代表實戰勝率。僅在勾選貢獻後傳送分組統計。','Single-round estimates. Grouped statistics are shared only if you opt in.','単戦の推定値です。集計値は共有を選んだ場合のみ送信します。'],
   note:['计算方式与限制','計算方式與限制','Method and limits','計算方法と限界'],
   method:[
    '以组装台的五项指数和重量为基础。每局随机模拟发射偏差和碰撞。倾角增大可提高冲击，也会加快失速。受击方按防御和爆裂抗性判定出界、爆裂或继续消耗。近乎同时停止计平局。相邻两局互换随机条件。种子与参数相同即可重现。未按真实比赛校准，未模拟场地、旋向、磨损或特殊机构。缺少重量时沿用组装台估值，可填写实测战刃总重。仅核对模型支持的零件槽位，赛事合法性须另查。',
@@ -289,6 +289,7 @@ async function mount(container,{lang='zh-cn'}={}){
       const label=document.createElement('small');label.className='cc-breakdown';
       label.textContent=scenarios.marker(context);box.querySelector('header').after(label);
       scenarios.save([bins(a),bins(b)],context,n,stats.a,stats.draw,0);
+      window.LabExport?.bey(box,{lang,n,a,b,stats,t,source:context.source});
     }catch{box.textContent=t('invalid')}
     box.hidden=false;box.focus({preventScroll:true});box.scrollIntoView({block:'start'});
   });
