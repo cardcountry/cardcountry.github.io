@@ -23,6 +23,7 @@ function render(){
  document.title=$('labTitle').textContent+' · Card Country';
  options(pick,mode==='search'?{all:t('全部游戏','全部遊戲','All games','すべてのゲーム'),...games}:games,game);
  const wrap=create('div','lab-panel');board.replaceChildren(wrap);
+ window.ccConsent?.(mode==='duel'?board:null,false,()=>{if(worker){stop();render()}});
  try{
   if(mode==='search'){
    search=SearchLab.mount(wrap,{lang,game,query:url.searchParams.get('q')||'',ask:globalThis.LanguageModel?.create?ask:null});
@@ -140,14 +141,14 @@ function cards(root,version){
   report.hidden=true;run.textContent=t('停止模拟','停止模擬','Stop','中止');msg.textContent=t('正在读取卡牌参数并模拟…','正在讀取卡牌參數並模擬…','Loading card stats and simulating…','カード情報を読み込んで計算中…');
   try{
    const context=scenarios.snapshot();
-   const w=worker=new Worker('lab-duel-worker.js?v=2026122208');
-   const finish=(err,r)=>{if(w!==worker)return;clearTimeout(timeout);invalidate();if(err)msg.textContent=err;else show(r,context)};
+   const w=worker=new Worker('lab-duel-worker.js?v=2026122301');
+   const finish=(err,r,cloud=false)=>{if(w!==worker)return;clearTimeout(timeout);invalidate();if(err)msg.textContent=err;else show(r,context,cloud)};
    const timeout=setTimeout(()=>finish(failure()),70000);
-   w.onerror=()=>finish(failure());w.onmessage=({data})=>finish(data.ok?null:data.error||failure(),data.result);
-   w.postMessage({game,a:parts[0],b:parts[1],options:{lang,trials:+num.value,seed:seed.value,first:first.value,means:context.means}});
+   w.onerror=()=>finish(failure());w.onmessage=({data})=>finish(data.ok?null:data.error||failure(),data.result,data.cloud===true);
+   w.postMessage({cloud:window.ccCloudEnabled?.()===true,game,a:parts[0],b:parts[1],options:{lang,trials:+num.value,seed:seed.value,first:first.value,means:context.means}});
   }catch{invalidate();msg.textContent=failure()}
  }
- function show(r,context){
+ function show(r,context,cloud){
   const pct=x=>(100*x/r.trials).toFixed(1)+'%',box=create('div','lab-scores');
   const heading=t('模拟结果 · 非赛事胜率','模擬結果 · 非賽事勝率','Simulation · not tournament win rates','試算結果 · 大会勝率とは異なります');
   report.replaceChildren(create('h2','',heading),create('p','lab-help',games[game]+' · '+r.trials+' × · '+first.selectedOptions[0].textContent+' · #'+seed.value));
@@ -160,7 +161,7 @@ function cards(root,version){
   report.append(box,bar);
   r.variation={source:context.source,total:context.total,means:context.means};
   const modes=t(['标准','快攻','战力'],['標準','快攻','戰力'],['Standard','Tempo','Power'],['標準','速攻','戦力']);
-  report.append(create('p','lab-help cc-breakdown',scenarios.marker(context)+(context.means?' · '+modes.map((s,i)=>s+' '+r.split[i]).join(' / '):'')));
+  report.append(create('p','lab-help cc-breakdown',[scenarios.marker(context),window.ccComputeLabel?.(cloud)].filter(Boolean).join(' · ')+(context.means?' · '+modes.map((s,i)=>s+' '+r.split[i]).join(' / '):'')));
   scenarios.save(r.params,context,r.trials,r.winsA,r.draws,{alternate:0,a:1,b:2}[first.value]);
   if(r.trials<100)report.append(create('p','lab-help',t('局数较少，结果容易波动。','局數較少，結果容易波動。','Small sample. Results may vary.','試行回数が少なく変動が大きくなります。')));
   for(const m of r.metrics){

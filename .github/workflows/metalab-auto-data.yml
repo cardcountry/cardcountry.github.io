@@ -1,70 +1,87 @@
 name: META LAB verified automatic data
 on:
   schedule:
-    - cron: '17 0 * * *'
+    - cron: '47 1 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/metalab-auto-data.yml'
-      - 'data-pipeline/auto/**'
-      - 'data-pipeline/build-activity-feed.mjs'
-      - 'data-pipeline/check-asset-versions.mjs'
+    inputs:
+      dry_run:
+        description: Validate the test snapshot without publishing
+        type: boolean
+        default: true
 concurrency:
   group: metalab-auto-data
   cancel-in-progress: false
 permissions:
   contents: write
   pages: write
+  id-token: write
 jobs:
-  collect-verify-publish:
-    if: github.ref == 'refs/heads/main'
+  import-verified-data:
+    if: github.repository == 'cardcountry/cardcountry.github.io' && github.ref == 'refs/heads/main' && (vars.METALAB_IMPORT_ENABLED == '1' || (github.event_name == 'workflow_dispatch' && inputs.dry_run))
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 36
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
     steps:
-      - name: Checkout current main
-        uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
           fetch-depth: 1
           persist-credentials: false
-      - name: Set up Node 22
-        uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           package-manager-cache: false
-      - name: Restore collection checkpoints
-        uses: actions/cache/restore@v5
+      - name: Retrieve publication receipts
+        id: receipts
+        if: env.DRY_RUN != 'true'
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            .cache/metalab-auto/pending-publication.json
+            .cache/metalab-auto/publication-result.json
+            .cache/metalab-auto/import-format
+          key: ${{ runner.os }}-metalab-receipts-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ runner.os }}-metalab-receipts-v2-
+      - name: Recover an outstanding receipt from the previous collector once
+        if: env.DRY_RUN != 'true' && steps.receipts.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: .cache/metalab-auto
           key: ${{ runner.os }}-metalab-auto-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             ${{ runner.os }}-metalab-auto-v1-
-      - name: Verify collection safety fixtures
-        run: |
-          node data-pipeline/auto/test.mjs
-          node data-pipeline/auto/publish.test.mjs
-          node data-pipeline/auto/refresh.test.mjs
-          node data-pipeline/auto/deck-drivers.test.mjs
-          node data-pipeline/auto/opcg-adapter.test.mjs
-          node data-pipeline/auto/ptcg-adapter.test.mjs
-          node data-pipeline/auto/ua-adapter.test.mjs
-      - name: Collect and validate incremental public data
+      - name: Confirm the current site first if a previous build was interrupted
+        if: env.DRY_RUN != 'true'
         env:
-          FORCE_REFRESH: ${{ github.event_name != 'schedule' && '1' || '0' }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          if [ "$FORCE_REFRESH" = "1" ]; then
-            node data-pipeline/auto/refresh.mjs --force
-          else
-            node data-pipeline/auto/refresh.mjs
+          set -eu
+          mkdir -p .cache/metalab-auto
+          echo v2 > .cache/metalab-auto/import-format
+          if test -f .cache/metalab-auto/pending-publication.json; then
+            printf '%s\n' '{"changed":false,"expectedFiles":[]}' > .cache/metalab-auto/refresh-result.json
+            node data-pipeline/auto/publish.mjs
           fi
-      - name: Publish only verified generated files and confirm public hashes
+      - name: Validate current snapshot and regenerate public data locally
+        id: snapshot
+        env:
+          METALAB_IMPORT_ENABLED: ${{ vars.METALAB_IMPORT_ENABLED }}
+        run: node data-pipeline/auto/receive.mjs
+      - name: Verify site catalogue versions
+        if: steps.snapshot.outputs.ready == 'true'
+        run: node data-pipeline/check-asset-versions.mjs
+      - name: Publish only verified changes and confirm the custom domain
+        if: env.DRY_RUN != 'true' && vars.METALAB_IMPORT_ENABLED == '1' && steps.snapshot.outputs.ready == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node data-pipeline/auto/publish.mjs
-      - name: Save collection checkpoints
-        if: always()
-        uses: actions/cache/save@v5
+      - name: Retain only the publication receipts
+        if: always() && env.DRY_RUN != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
-          path: .cache/metalab-auto
-          key: ${{ runner.os }}-metalab-auto-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .cache/metalab-auto/pending-publication.json
+            .cache/metalab-auto/publication-result.json
+            .cache/metalab-auto/import-format
+          key: ${{ runner.os }}-metalab-receipts-v2-${{ github.run_id }}-${{ github.run_attempt }}

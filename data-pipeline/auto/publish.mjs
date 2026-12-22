@@ -1,6 +1,6 @@
 import {catalogues,verifyRepairs} from './upgrade.mjs';
 import fs from'node:fs';import path from'node:path';import crypto from'node:crypto';import{fileURLToPath,pathToFileURL}from'node:url';import{execFileSync}from'node:child_process';
-import{GENERATED_OUTPUTS}from'./deck-drivers.mjs';
+import{GENERATED_OUTPUTS}from'./output-schema.mjs';
 export const GENERATED=GENERATED_OUTPUTS;
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex'),failure=code=>Object.assign(Error(code),{code});
 export function validateResult(result,site){if(typeof result?.changed!=='boolean'||!Array.isArray(result.expectedFiles))throw failure('invalid_refresh_result');if(!result.changed)return[];if(result.expectedFiles.length!==GENERATED.length||new Set(result.expectedFiles.map(x=>x.path)).size!==GENERATED.length)throw failure('unexpected_generated_paths');for(const f of result.expectedFiles){if(!GENERATED.includes(f.path)||!/^([a-f0-9]{64})$/.test(f.sha256))throw failure('unexpected_generated_paths');const p=path.join(site,f.path);if(!fs.existsSync(p)||hash(fs.readFileSync(p))!==f.sha256)throw failure('generated_hash_mismatch');}return result.expectedFiles;}

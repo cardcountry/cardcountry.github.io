@@ -97,7 +97,8 @@ let game=new URL(location.href).searchParams.get('game'),zone='hand',seq=0,sessi
 if(!Object.hasOwn(games,game))game='ptcg';
 for(const [id,label] of Object.entries(games))$('game').add(new Option(label,id));
 $('game').value=game;$('print').value=lang()==='ja'?'jpn':'eng';
-function hide(){$('out').hidden=true}
+let calculation=0;
+function hide(){calculation++;$('out').hidden=true}
 function say(k){$('progress').textContent=k?t(k):''}
 function count(z){return list[z].reduce((n,x)=>n+x.qty,0)}
 function change(z,c,n){
@@ -135,6 +136,7 @@ function drawLists(){
  }
 }
 function render(){
+ window.ccConsent?.($('compute'),true,hide);
  for(const el of document.querySelectorAll('[data-i]'))el.textContent=t(el.dataset.i);
  if(game==='gcg')$('guide').textContent=t('fanGuide');
  document.title=t('heading')+' · Card Country';$('duel').href='ai.html?mode=duel&game='+game+'&lang='+lang();
@@ -273,12 +275,21 @@ function reset(next){
 }
 $('game').onchange=()=>{if(reset($('game').value)){const u=new URL(location.href);u.searchParams.set('game',game);history.replaceState(null,'',u)}$('game').value=game};
 $('reset').onclick=()=>reset(game);
-$('compute').onclick=()=>{
+$('compute').onclick=async()=>{
+ const ticket=++calculation;
  for(const n of document.querySelectorAll('#facts input'))if(!n.reportValidity())return;
  const out=$('out');out.replaceChildren(make('h2',t('result')));
  if(!list.mine.length&&!list.hand.length)out.append(make('p',t('empty')));
  else{
-  const {steps,cautions}=CCPlan.suggest({game,lang:lang(),...list,state});
+  let remote=null;
+  if(window.ccCloudEnabled?.()){
+   out.replaceChildren(make('p',t('compute')+'…'));out.hidden=false;
+   try{remote=await window.ccPosition(game,lang(),list,state)}catch{}
+   if(ticket!==calculation)return;
+   out.replaceChildren(make('h2',t('result')));
+  }
+  const {steps,cautions}=remote||CCPlan.suggest({game,lang:lang(),...list,state});
+  if(window.ccComputeLabel)out.append(make('small',window.ccComputeLabel(!!remote),'muted'));
   steps.forEach((s,i)=>out.append(make('h3',(i+1)+'　'+s.title),make('p',s.reason)));
   for(const text of cautions)out.append(make('p',text,'caution'));
  }

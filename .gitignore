@@ -24,3 +24,14 @@ codex-clipboard-*
 CURRENT-HANDOFF.md
 META-LAB-*.md
 META-LAB-*.json
+/data-pipeline/auto/*
+!/data-pipeline/auto/approved.json
+!/data-pipeline/auto/install.mjs
+!/data-pipeline/auto/output-schema.mjs
+!/data-pipeline/auto/publish.mjs
+!/data-pipeline/auto/receive.mjs
+!/data-pipeline/auto/render.mjs
+!/data-pipeline/auto/upgrade.mjs
+/engine/
+/worker/
+/core/
