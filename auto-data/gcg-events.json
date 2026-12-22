@@ -320383,6 +320383,1462 @@
       "sourceSeriesName": "ニュータイプチャレンジ 2026 MISSION5（12月開催）",
       "sourceSnapshotRecordedAt": "2026-12-20T22:05:30.988+09:00",
       "sourceSnapshotRecordedAtMeaning": "database collection timestamp, not publication time"
+    },
+    {
+      "id": "gcg-stats-ntcd-01MABSCCCPFDM7G37SCHQ2E4AX",
+      "name": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · ホビーステーション仙台駅前店",
+      "date": "2026-12-21",
+      "players": null,
+      "region": "Japan",
+      "language": "Unspecified",
+      "printLanguage": "Not individually verified",
+      "sourceLanguage": "Japanese",
+      "format": "GD06",
+      "setGroup": "GD06",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MABSCCCPFDM7G37SCHQ2E4AX.html",
+      "publishedOn": null,
+      "checked": "2026-12-22",
+      "results": [
+        {
+          "id": "gcg-auto-6dff695b25e8f27a135b69a9",
+          "place": 1,
+          "placementLabel": "1位",
+          "player": "金子",
+          "primary": "GD05-033",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD01-128",
+              2
+            ],
+            [
+              "GD04-068",
+              1
+            ],
+            [
+              "GD05-033",
+              4
+            ],
+            [
+              "GD05-066",
+              4
+            ],
+            [
+              "GD05-069",
+              4
+            ],
+            [
+              "GD05-072",
+              4
+            ],
+            [
+              "GD05-089",
+              2
+            ],
+            [
+              "GD05-097",
+              4
+            ],
+            [
+              "GD05-110",
+              4
+            ],
+            [
+              "GD05-111",
+              4
+            ],
+            [
+              "GD05-120",
+              3
+            ],
+            [
+              "GD05-121",
+              4
+            ],
+            [
+              "GD06-033",
+              2
+            ],
+            [
+              "GD06-064",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MABSCCCPFDM7G37SCHQ2E4AX.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "dea8601f9e1cd49a6186b0c83d837925a228fd7fbaeb7f16dc0ccc83fde8a18d",
+          "sourceResultNumber": 0,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Red+White",
+          "archetype": "Red / White",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-2d19bb44ec6e98b735ae36ef",
+          "place": 2,
+          "placementLabel": "2位",
+          "player": "しっしー",
+          "primary": "GD05-033",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD01-128",
+              2
+            ],
+            [
+              "GD04-068",
+              2
+            ],
+            [
+              "GD05-033",
+              4
+            ],
+            [
+              "GD05-066",
+              4
+            ],
+            [
+              "GD05-069",
+              4
+            ],
+            [
+              "GD05-072",
+              4
+            ],
+            [
+              "GD05-089",
+              3
+            ],
+            [
+              "GD05-097",
+              4
+            ],
+            [
+              "GD05-110",
+              4
+            ],
+            [
+              "GD05-111",
+              4
+            ],
+            [
+              "GD05-120",
+              3
+            ],
+            [
+              "GD05-121",
+              4
+            ],
+            [
+              "GD06-033",
+              2
+            ],
+            [
+              "GD06-064",
+              2
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MABSCCCPFDM7G37SCHQ2E4AX.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "24de242155649558cc239d72c4506c254eb60dd5db5a57f29b535cf1ff59f0e2",
+          "sourceResultNumber": 1,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Red+White",
+          "archetype": "Red / White",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-c2aa68f95fe14346c90abbfe",
+          "place": 3,
+          "placementLabel": "3位",
+          "player": "シンナ",
+          "primary": "GD05-002",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-066",
+              3
+            ],
+            [
+              "GD01-100",
+              1
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD04-068",
+              4
+            ],
+            [
+              "GD04-077",
+              3
+            ],
+            [
+              "GD05-002",
+              4
+            ],
+            [
+              "GD05-010",
+              3
+            ],
+            [
+              "GD05-081",
+              4
+            ],
+            [
+              "GD06-002",
+              1
+            ],
+            [
+              "GD06-064",
+              2
+            ],
+            [
+              "GD06-077",
+              4
+            ],
+            [
+              "GD06-082",
+              4
+            ],
+            [
+              "GD06-120",
+              1
+            ],
+            [
+              "GD06-130",
+              3
+            ],
+            [
+              "ST01-014",
+              1
+            ],
+            [
+              "ST04-001",
+              4
+            ],
+            [
+              "ST04-010",
+              3
+            ],
+            [
+              "ST14-001",
+              1
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MABSCCCPFDM7G37SCHQ2E4AX.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "616e87c7bf1c3c31d4905dbd9d0f2af3294a7d13d29fd00ac6f3da81bc334899",
+          "sourceResultNumber": 2,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Blue+White",
+          "archetype": "Blue / White",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-6e6d559939e88dd849cd84e4",
+          "place": 4,
+          "placementLabel": "4位",
+          "player": "くれされ",
+          "primary": "ST01-001",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-008",
+              4
+            ],
+            [
+              "GD01-023",
+              1
+            ],
+            [
+              "GD01-030",
+              4
+            ],
+            [
+              "GD01-035",
+              4
+            ],
+            [
+              "GD01-039",
+              2
+            ],
+            [
+              "GD01-100",
+              3
+            ],
+            [
+              "GD04-017",
+              3
+            ],
+            [
+              "GD05-105",
+              2
+            ],
+            [
+              "ST01-001",
+              4
+            ],
+            [
+              "ST01-010",
+              4
+            ],
+            [
+              "ST02-016",
+              2
+            ],
+            [
+              "ST03-006",
+              4
+            ],
+            [
+              "ST03-007",
+              3
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "ST03-011",
+              4
+            ],
+            [
+              "ST03-016",
+              2
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MABSCCCPFDM7G37SCHQ2E4AX.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "0d3a927ae156ed6664146d5087a0147c562663d5be540ee0a098ed9eeee67a00",
+          "sourceResultNumber": 3,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Blue+Green",
+          "archetype": "Blue / Green",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-cf66de228d38305070c40435",
+          "place": 5,
+          "placementLabel": "5位",
+          "player": "たなか",
+          "primary": "GD05-004",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-066",
+              2
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD02-076",
+              2
+            ],
+            [
+              "GD05-003",
+              4
+            ],
+            [
+              "GD05-004",
+              4
+            ],
+            [
+              "GD05-005",
+              4
+            ],
+            [
+              "GD05-010",
+              4
+            ],
+            [
+              "GD05-015",
+              4
+            ],
+            [
+              "GD05-016",
+              2
+            ],
+            [
+              "GD05-081",
+              4
+            ],
+            [
+              "GD05-082",
+              4
+            ],
+            [
+              "GD05-123",
+              2
+            ],
+            [
+              "GD06-016",
+              4
+            ],
+            [
+              "GD06-082",
+              4
+            ],
+            [
+              "ST04-001",
+              2
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MABSCCCPFDM7G37SCHQ2E4AX.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "154f1dc168e0b9a8ba96900eb7fda724cf28e654eb0ff4bd67cf747c35ba9118",
+          "sourceResultNumber": 4,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Blue+White",
+          "archetype": "Blue / White",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-3298d3fefe7c77f6ee559788",
+          "place": 6,
+          "placementLabel": "6位",
+          "player": "かのこん",
+          "primary": "GD05-002",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-066",
+              3
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD04-068",
+              3
+            ],
+            [
+              "GD04-077",
+              4
+            ],
+            [
+              "GD05-002",
+              4
+            ],
+            [
+              "GD05-010",
+              4
+            ],
+            [
+              "GD05-081",
+              4
+            ],
+            [
+              "GD06-064",
+              4
+            ],
+            [
+              "GD06-077",
+              4
+            ],
+            [
+              "GD06-082",
+              3
+            ],
+            [
+              "GD06-130",
+              3
+            ],
+            [
+              "ST01-010",
+              2
+            ],
+            [
+              "ST04-001",
+              4
+            ],
+            [
+              "ST04-010",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MABSCCCPFDM7G37SCHQ2E4AX.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "4266615f338f890f969f4a46eeac3c88ca776c55e89b177e1076e3d00760e820",
+          "sourceResultNumber": 5,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Blue+White",
+          "archetype": "Blue / White",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-c053e87f03f8bc6a0cedbebc",
+          "place": 7,
+          "placementLabel": "7位",
+          "player": "ハルキ",
+          "primary": "ST12-008",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-023",
+              3
+            ],
+            [
+              "GD01-026",
+              2
+            ],
+            [
+              "GD01-030",
+              4
+            ],
+            [
+              "GD01-031",
+              3
+            ],
+            [
+              "GD01-035",
+              4
+            ],
+            [
+              "GD06-052",
+              2
+            ],
+            [
+              "GD06-060",
+              4
+            ],
+            [
+              "GD06-062",
+              4
+            ],
+            [
+              "GD06-095",
+              4
+            ],
+            [
+              "ST03-006",
+              4
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "ST03-011",
+              4
+            ],
+            [
+              "ST03-016",
+              4
+            ],
+            [
+              "ST12-008",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MABSCCCPFDM7G37SCHQ2E4AX.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "0e1f7dffea36efa763a050596d5f44330ac6054866e42e1ecbc68d538d9a22e7",
+          "sourceResultNumber": 6,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Green+Purple",
+          "archetype": "Green / Purple",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-36f25b764e47e7a13c90e55d",
+          "place": 8,
+          "placementLabel": "8位",
+          "player": "グラビッチ",
+          "primary": "GD01-031",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-030",
+              4
+            ],
+            [
+              "GD01-031",
+              4
+            ],
+            [
+              "GD01-035",
+              4
+            ],
+            [
+              "GD01-092",
+              1
+            ],
+            [
+              "GD06-052",
+              2
+            ],
+            [
+              "GD06-055",
+              4
+            ],
+            [
+              "GD06-060",
+              4
+            ],
+            [
+              "GD06-061",
+              2
+            ],
+            [
+              "GD06-062",
+              2
+            ],
+            [
+              "GD06-093",
+              4
+            ],
+            [
+              "GD06-128",
+              3
+            ],
+            [
+              "ST03-006",
+              4
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "ST03-011",
+              4
+            ],
+            [
+              "ST12-008",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MABSCCCPFDM7G37SCHQ2E4AX.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "b9782187c740bf8ca14f63de59fd57bd1013a6746194ca85a7dad0bf1944e371",
+          "sourceResultNumber": 7,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Green+Purple",
+          "archetype": "Green / Purple",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        }
+      ],
+      "mergeMode": "append-event",
+      "venue": "ホビーステーション仙台駅前店",
+      "subregion": "東北",
+      "sourceSeriesId": "8267",
+      "sourceSeriesName": "ニュータイプチャレンジ 2026 MISSION5（12月開催）",
+      "sourceSnapshotRecordedAt": "2026-12-21T17:13:30.965+09:00",
+      "sourceSnapshotRecordedAtMeaning": "database collection timestamp, not publication time"
+    },
+    {
+      "id": "gcg-stats-ntcd-01MACHDNANBVXJ5QBNZ21MCGHJ",
+      "name": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · カードショップ＠ほ～む。熊本店",
+      "date": "2026-12-21",
+      "players": null,
+      "region": "Japan",
+      "language": "Unspecified",
+      "printLanguage": "Not individually verified",
+      "sourceLanguage": "Japanese",
+      "format": "GD06",
+      "setGroup": "GD06",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MACHDNANBVXJ5QBNZ21MCGHJ.html",
+      "publishedOn": null,
+      "checked": "2026-12-22",
+      "results": [
+        {
+          "id": "gcg-auto-9f28fb0ea2f5a357fad63d75",
+          "place": 1,
+          "placementLabel": "1位",
+          "player": "マツシタ",
+          "primary": "GD05-002",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-073",
+              4
+            ],
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD02-129",
+              3
+            ],
+            [
+              "GD04-068",
+              4
+            ],
+            [
+              "GD05-002",
+              4
+            ],
+            [
+              "GD05-081",
+              4
+            ],
+            [
+              "GD06-003",
+              4
+            ],
+            [
+              "GD06-017",
+              4
+            ],
+            [
+              "GD06-064",
+              4
+            ],
+            [
+              "GD06-077",
+              4
+            ],
+            [
+              "ST01-010",
+              3
+            ],
+            [
+              "ST04-001",
+              3
+            ],
+            [
+              "ST04-010",
+              4
+            ],
+            [
+              "ST04-013",
+              1
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MACHDNANBVXJ5QBNZ21MCGHJ.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "79cedeb025d4be6e7250325af57090ef5d9ec76e7b7c1253d648dd9445450044",
+          "sourceResultNumber": 0,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Blue+White",
+          "archetype": "Blue / White",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-f1c54aa559d8a1a58a181f25",
+          "place": 2,
+          "placementLabel": "2位",
+          "player": "ジータ",
+          "primary": "GD05-002",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-100",
+              1
+            ],
+            [
+              "GD02-055",
+              4
+            ],
+            [
+              "GD05-002",
+              4
+            ],
+            [
+              "GD05-010",
+              2
+            ],
+            [
+              "GD05-081",
+              4
+            ],
+            [
+              "GD05-114",
+              2
+            ],
+            [
+              "GD05-129",
+              3
+            ],
+            [
+              "GD06-003",
+              4
+            ],
+            [
+              "GD06-006",
+              2
+            ],
+            [
+              "GD06-017",
+              4
+            ],
+            [
+              "GD06-051",
+              2
+            ],
+            [
+              "GD06-062",
+              2
+            ],
+            [
+              "GD06-063",
+              4
+            ],
+            [
+              "GD06-081",
+              4
+            ],
+            [
+              "ST01-001",
+              4
+            ],
+            [
+              "ST01-010",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MACHDNANBVXJ5QBNZ21MCGHJ.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "761bad84edf878ab584083d0c3b003399d5c412dec7249c42492359b1f34bec5",
+          "sourceResultNumber": 1,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Blue+Purple",
+          "archetype": "Blue / Purple",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-a653a15a25d70f6d4deb4341",
+          "place": 3,
+          "placementLabel": "3位",
+          "player": "ヒノデス",
+          "primary": "ST13-001",
+          "secondary": [],
+          "main": [
+            [
+              "GD02-054",
+              2
+            ],
+            [
+              "GD02-055",
+              4
+            ],
+            [
+              "GD03-056",
+              4
+            ],
+            [
+              "GD04-017",
+              2
+            ],
+            [
+              "GD05-049",
+              3
+            ],
+            [
+              "GD05-093",
+              4
+            ],
+            [
+              "GD05-114",
+              2
+            ],
+            [
+              "GD05-129",
+              4
+            ],
+            [
+              "GD06-050",
+              1
+            ],
+            [
+              "GD06-053",
+              1
+            ],
+            [
+              "GD06-062",
+              4
+            ],
+            [
+              "ST03-006",
+              4
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "ST05-010",
+              4
+            ],
+            [
+              "ST13-001",
+              4
+            ],
+            [
+              "ST13-011",
+              3
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MACHDNANBVXJ5QBNZ21MCGHJ.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "6b7e5ac0278790c1b2c4afe286b70dd53fd93e53a543dee76c80bc83fd7106a8",
+          "sourceResultNumber": 2,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Green+Purple",
+          "archetype": "Green / Purple",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-ca2a341f5944b5fb79391067",
+          "place": 4,
+          "placementLabel": "4位",
+          "player": "とまぼー",
+          "primary": "GD05-033",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-118",
+              4
+            ],
+            [
+              "GD01-128",
+              2
+            ],
+            [
+              "GD04-068",
+              2
+            ],
+            [
+              "GD05-033",
+              4
+            ],
+            [
+              "GD05-066",
+              4
+            ],
+            [
+              "GD05-069",
+              4
+            ],
+            [
+              "GD05-072",
+              4
+            ],
+            [
+              "GD05-089",
+              4
+            ],
+            [
+              "GD05-097",
+              4
+            ],
+            [
+              "GD05-110",
+              4
+            ],
+            [
+              "GD05-111",
+              4
+            ],
+            [
+              "GD05-120",
+              2
+            ],
+            [
+              "GD05-121",
+              4
+            ],
+            [
+              "GD06-033",
+              2
+            ],
+            [
+              "GD06-064",
+              2
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MACHDNANBVXJ5QBNZ21MCGHJ.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "26800b40bb6d784992219106dabde6af4def3f448005eb9bd86151e14880e630",
+          "sourceResultNumber": 3,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Red+White",
+          "archetype": "Red / White",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-ab9f979768e7aa36f007a06d",
+          "place": 5,
+          "placementLabel": "5位",
+          "player": "ホーリー",
+          "primary": "GD01-023",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-008",
+              4
+            ],
+            [
+              "GD01-023",
+              4
+            ],
+            [
+              "GD01-026",
+              4
+            ],
+            [
+              "GD01-030",
+              4
+            ],
+            [
+              "GD01-031",
+              4
+            ],
+            [
+              "GD01-035",
+              4
+            ],
+            [
+              "GD05-105",
+              2
+            ],
+            [
+              "ST02-016",
+              2
+            ],
+            [
+              "ST03-006",
+              4
+            ],
+            [
+              "ST03-007",
+              4
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "ST03-011",
+              4
+            ],
+            [
+              "ST03-016",
+              2
+            ],
+            [
+              "ST11-011",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MACHDNANBVXJ5QBNZ21MCGHJ.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "be5d7b6b3641ea222f64c96788ded1aef7da823c4fcdaf02194f0ac28b725031",
+          "sourceResultNumber": 4,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Blue+Green",
+          "archetype": "Blue / Green",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-fbd6a8e2d28e5c10fa2c2c8b",
+          "place": 6,
+          "placementLabel": "6位",
+          "player": "ほむ",
+          "primary": "ST13-001",
+          "secondary": [],
+          "main": [
+            [
+              "GD02-054",
+              3
+            ],
+            [
+              "GD02-055",
+              4
+            ],
+            [
+              "GD03-056",
+              4
+            ],
+            [
+              "GD04-017",
+              4
+            ],
+            [
+              "GD05-049",
+              3
+            ],
+            [
+              "GD05-093",
+              4
+            ],
+            [
+              "GD05-114",
+              2
+            ],
+            [
+              "GD05-129",
+              4
+            ],
+            [
+              "GD06-105",
+              1
+            ],
+            [
+              "ST03-006",
+              4
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "ST05-010",
+              4
+            ],
+            [
+              "ST05-013",
+              1
+            ],
+            [
+              "ST13-001",
+              4
+            ],
+            [
+              "ST13-011",
+              4
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MACHDNANBVXJ5QBNZ21MCGHJ.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "2187d0112aa71e1e64e5e4fc816dbe152af0318b5404cf8790da1f5759726f4e",
+          "sourceResultNumber": 5,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Green+Purple",
+          "archetype": "Green / Purple",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-b3b73c1e81d99a2c39f043e7",
+          "place": 7,
+          "placementLabel": "7位",
+          "player": "アッピー",
+          "primary": "GD01-031",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-023",
+              2
+            ],
+            [
+              "GD01-030",
+              4
+            ],
+            [
+              "GD01-031",
+              4
+            ],
+            [
+              "GD01-035",
+              3
+            ],
+            [
+              "GD02-054",
+              2
+            ],
+            [
+              "GD03-056",
+              4
+            ],
+            [
+              "GD05-050",
+              4
+            ],
+            [
+              "GD06-061",
+              4
+            ],
+            [
+              "GD06-062",
+              2
+            ],
+            [
+              "ST03-006",
+              4
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "ST03-011",
+              4
+            ],
+            [
+              "ST03-016",
+              3
+            ],
+            [
+              "ST05-010",
+              4
+            ],
+            [
+              "ST12-008",
+              2
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MACHDNANBVXJ5QBNZ21MCGHJ.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "9c47b46c581c5b294786259aef249b1eae1aa186a989105409727f06052a76d2",
+          "sourceResultNumber": 6,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Green+Purple",
+          "archetype": "Green / Purple",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        },
+        {
+          "id": "gcg-auto-a2bec1bf31cd9163212aeb46",
+          "place": 8,
+          "placementLabel": "8位",
+          "player": "よな",
+          "primary": "GD04-017",
+          "secondary": [],
+          "main": [
+            [
+              "GD01-023",
+              1
+            ],
+            [
+              "GD01-030",
+              4
+            ],
+            [
+              "GD02-054",
+              4
+            ],
+            [
+              "GD03-056",
+              4
+            ],
+            [
+              "GD04-017",
+              4
+            ],
+            [
+              "GD05-050",
+              3
+            ],
+            [
+              "GD05-093",
+              1
+            ],
+            [
+              "GD06-062",
+              1
+            ],
+            [
+              "GD06-063",
+              4
+            ],
+            [
+              "ST03-006",
+              4
+            ],
+            [
+              "ST03-008",
+              4
+            ],
+            [
+              "ST03-011",
+              4
+            ],
+            [
+              "ST03-016",
+              4
+            ],
+            [
+              "ST05-010",
+              4
+            ],
+            [
+              "ST05-014",
+              1
+            ],
+            [
+              "ST11-009",
+              2
+            ],
+            [
+              "ST12-008",
+              1
+            ]
+          ],
+          "side": [],
+          "sourceUrl": "https://gcg-stats.com/events/ntcd-01MACHDNANBVXJ5QBNZ21MCGHJ.html",
+          "region": "Japan",
+          "language": "Unspecified",
+          "printLanguage": "Not individually verified",
+          "sourceLanguage": "Japanese",
+          "sourceType": "public-complete-deck-database",
+          "checked": "2026-12-22",
+          "verification": "50-card-known-codes-count-colors-explicit-placement-checked;legality-not-asserted",
+          "deckFingerprint": "e5a4dc76f8acab8645dc6d85f32a59ed84fc57d51afb80d8b16535e77d5b0673",
+          "sourceResultNumber": 7,
+          "wins": null,
+          "losses": null,
+          "ties": null,
+          "groupKey": "color:Green+Purple",
+          "archetype": "Green / Purple",
+          "archetypeBasis": "card-colors-only; named archetype not inferred"
+        }
+      ],
+      "mergeMode": "append-event",
+      "venue": "カードショップ＠ほ～む。熊本店",
+      "subregion": "九州",
+      "sourceSeriesId": "8267",
+      "sourceSeriesName": "ニュータイプチャレンジ 2026 MISSION5（12月開催）",
+      "sourceSnapshotRecordedAt": "2026-12-22T00:05:31.912+09:00",
+      "sourceSnapshotRecordedAtMeaning": "database collection timestamp, not publication time"
     }
   ]
 }
