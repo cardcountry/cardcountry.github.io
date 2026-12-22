@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="GUNDAM CARD GAME rules, tournament meta, decklists and complete card database.">
-  <title>META LAB — GUNDAM CARD GAME</title>
+  <script src="site-local.js?v=2026122205"></script><title>META LAB — GUNDAM CARD GAME</title>
   <link rel="preconnect" href="https://www.gundam-gcg.com">
   <link rel="preconnect" href="https://img.egmanevents.com">
-  <link rel="stylesheet" href="gcg.css?v=2026111002">
+  <link rel="stylesheet" href="gcg.css?v=2026111306">
   <link rel="stylesheet" href="site-data-quality.css?v=2">
   <link rel="stylesheet" href="deck-responsive.css?v=20261106">
   <style>@keyframes siteEnter{from{opacity:0}to{opacity:1}}body{animation:siteEnter .25s ease}</style>
 <link rel="stylesheet" href="usage-ranking.css?v=20261107">
 <script src="usage-ranking.js?v=2026120106" defer></script>
-<link rel="stylesheet" href="media-library.css?v=2026110712">
-<script src="media-video-data.js?v=2026110712" defer></script>
-<script src="media-deck-videos.js?v=2026110712" defer></script>
+<link rel="stylesheet" href="media-library.css?v=2026111409">
+<script src="media-video-data.js?v=2026112004" defer></script>
+<script src="media-deck-videos.js?v=2026122205" defer></script>
 <script src="matchup-evidence.js?v=2026110712"></script>
   <link rel="stylesheet" href="comfort.css?v=2026111005">
   <script src="comfort-ui.js?v=2026111003" defer></script>
@@ -45,7 +45,7 @@
         <article><span class="rule-no">02</span><h3 data-i18n="ruleTurnTitle">回合流程</h3><p data-i18n="ruleTurn">Start → Draw → Resource → Main → End。主要阶段可部署卡牌、发动能力或让 Unit 攻击。</p></article>
         <article><span class="rule-no">03</span><h3 data-i18n="ruleWinTitle">胜利条件</h3><p data-i18n="ruleWin">对手没有护盾时再造成战斗伤害，或令对手的主牌组耗尽即可获胜。</p></article>
       </div>
-      <div class="rule-video"><div><span>OFFICIAL HOW TO PLAY</span><h3 data-i18n="videoTitle">GCG 官方对战教学</h3><p data-i18n="videoText">涵盖场地设置、资源支付、Unit 与 Pilot 配对、攻击和护盾处理。</p><ol><li data-i18n="phase1">重置所有横置卡牌</li><li data-i18n="phase2">抽 1 张牌与加入 1 张资源</li><li data-i18n="phase3">主要阶段部署、配对、发动与攻击</li><li data-i18n="phase4">结束回合并交给对手</li></ol></div><iframe src="https://www.youtube-nocookie.com/embed/ru02IkvRin4" title="Official Gundam Card Game tutorial" loading="lazy" allowfullscreen></iframe></div>
+      <div class="rule-video"><div><span>OFFICIAL HOW TO PLAY</span><h3 data-i18n="videoTitle">GCG 官方对战教学</h3><p data-i18n="videoText">涵盖场地设置、资源支付、Unit 与 Pilot 配对、攻击和护盾处理。</p><ol><li data-i18n="phase1">重置所有横置卡牌</li><li data-i18n="phase2">抽 1 张牌与加入 1 张资源</li><li data-i18n="phase3">主要阶段部署、配对、发动与攻击</li><li data-i18n="phase4">结束回合并交给对手</li></ol></div><iframe sandbox="allow-scripts allow-same-origin allow-presentation" src="https://www.youtube-nocookie.com/embed/ru02IkvRin4" title="Official Gundam Card Game tutorial" loading="lazy" allowfullscreen></iframe></div>
     </section>
 
     <section class="section meta-section" id="meta">
@@ -82,10 +82,10 @@
   <div class="modal" id="deckModal" role="dialog" aria-modal="true" aria-labelledby="deckModalTitle"><div class="modal-shell deck-shell"><button class="modal-close" data-close="deckModal">×</button><div class="deck-modal-head"><img id="deckModalImage" alt=""><div><span id="deckModalRank"></span><h2 id="deckModalTitle"></h2><p id="deckModalSummary"></p></div></div><div class="deck-modal-body"><div class="deck-list-picker" id="deckListPicker"></div><div id="deckDetail"></div></div></div></div>
   <div class="modal" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalName"><div class="modal-shell card-shell"><button class="modal-close" data-close="cardModal">×</button><div class="card-modal-art"><img id="cardModalImage" alt=""></div><div class="card-modal-copy"><span id="cardModalCode"></span><h2 id="cardModalName"></h2><div id="cardModalBadges" class="card-badges"></div><div class="effect-panel"><h3 data-i18n="effectTitle">官方卡片效果</h3><p id="cardModalEffect"></p><h4>BURST</h4><p id="cardModalBurst"></p></div><p class="official-note" data-i18n="effectNote">效果文字来自公开卡牌资料 API；比赛裁定请以官方 FAQ 与最新综合规则为准。</p></div></div></div>
   <div class="toast" id="toast"></div>
-  <script src="gcg-data.js?v=5"></script><script src="gcg-x-data.js?v=4"></script><script src="gcg-visual-data.js?v=1"></script><script src="gcg-jp-recent.js?v=2026110706"></script>
+  <script src="gcg-data.js?v=2026111307"></script><script src="gcg-x-data.js?v=4"></script><script src="gcg-visual-data.js?v=1"></script><script src="gcg-jp-recent.js?v=2026111301"></script>
 <script src="gcg-preview-increment.js?v=2026111501"></script>
-<script src="gcg-event-increment.js?v=2026111605"></script><script src="gcg-official-decks.js?v=2026110706"></script>
-<script src="gcg-auto-events.js?v=2026121112"></script><script src="site-data-quality.js?v=2026110710"></script><script src="multilingual-search.js?v=2026110710"></script>
-  <script src="gcg.js?v=2026122201"></script>
+<script src="gcg-event-increment.js?v=2026112201"></script><script src="gcg-official-decks.js?v=2026110706"></script>
+<script src="gcg-auto-events.js?v=2026121112"></script><script src="site-data-quality.js?v=2026111305"></script><script src="multilingual-search.js?v=2026111301"></script>
+  <script src="gcg.js?v=2026122205"></script>
 </body>
 </html>

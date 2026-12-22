@@ -33,14 +33,14 @@
  }
  const relation=video=>video.relation==='exact-combo'?'对应完整配置':video.relation==='exact-deck'?'对应完整卡表':video.relation==='same-blade-reference'?'同刃轮参考':'同牌型参考';
  function cards(game,context){return select(game,context).map(video=>{
-  const item=media(video),play=item.embed?'<button type="button" data-video-play="'+esc(item.key)+'" aria-label="播放 '+esc(video.title)+'">▶ 播放视频</button>':'<span>此视频请在原站观看</span>';
-  return '<article class="video-card related-video" data-video-id="'+esc(item.key)+'"><div class="video-meta"><small>'+item.name+' · '+esc(video.kind||'教学与对战')+' · '+relation(video)+(video.historical?' · 历史资料':'')+'</small><b>'+esc(video.title)+'</b><span>'+esc(video.creator||'发布者未注明')+' · '+esc(video.publishedAt||'发布日期未注明')+'</span><p>'+esc(video.scope)+'</p><div class="related-video-actions">'+play+'<a href="'+esc(item.source)+'" target="_blank" rel="noopener noreferrer">观看原视频 ↗</a></div></div>'+(item.embed?'<div class="video-frame" data-video-player hidden></div>':'')+'</article>';
+  const item=media(video),play=item.embed?'<button type="button" data-video-play="'+esc(item.key)+'" aria-label="播放 '+esc(video.title)+'">▶ 播放视频</button>':'<span>暂无站内播放</span>';
+  return '<article class="video-card related-video" data-video-id="'+esc(item.key)+'"><div class="video-meta"><small>'+item.name+' · '+esc(video.kind||'教学与对战')+' · '+relation(video)+(video.historical?' · 历史资料':'')+'</small><b>'+esc(video.title)+'</b><span>'+esc(video.creator||'发布者未注明')+' · '+esc(video.publishedAt||'发布日期未注明')+'</span><p>'+esc(video.scope)+'</p><div class="related-video-actions">'+play+'</div></div>'+(item.embed?'<div class="video-frame" data-video-player hidden></div>':'')+'</article>';
  }).join('');}
  if(typeof document!=='undefined')document.addEventListener('click',event=>{
   const button=event.target?.closest?.('[data-video-play]');if(!button)return;
   const video=data.videos.find(item=>item.verification==='verified'&&media(item)?.key===button.dataset.videoPlay),item=video&&media(video);if(!item?.embed)return;
   const frame=button.closest('[data-video-id]')?.querySelector('[data-video-player]');if(!frame||frame.querySelector('iframe'))return;
-  const player=document.createElement('iframe');player.loading='lazy';player.src=item.embed;player.title=video.title;player.allowFullscreen=true;player.referrerPolicy='strict-origin-when-cross-origin';frame.hidden=false;frame.append(player);button.hidden=true;
+  const player=document.createElement('iframe');player.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');player.loading='lazy';player.src=item.embed;player.title=video.title;player.allowFullscreen=true;player.referrerPolicy='strict-origin-when-cross-origin';frame.hidden=false;frame.append(player);button.hidden=true;
  });
  window.MetaLabMedia={select,cards,data};
 })();

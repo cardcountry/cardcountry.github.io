@@ -47,17 +47,17 @@
     const sourceLanguages=[...new Set([item.sourceLanguage,...alternates.map(x=>x.language)])];
     const tags=[gameNames[item.game]||item.game,t[item.type]||item.type,sourceLanguages.map(lang=>t[lang]||t.unknown).join(' / '),item.printEdition&&item.printEdition!=='unknown'?t.print+' '+(t[item.printEdition]||item.printEdition):'',item.format,item.region,item.sourceScope==='collection'?t.collection:''].filter(value=>value&&value!=='unknown');
     const links=[
-      src?`<a class="activity-original" href="${escape(src)}" target="_blank" rel="noopener noreferrer">${escape(t.source)} · ${escape(item.sourceName||new URL(src).hostname)} ↗</a>`:'',
+      src?`<span class="activity-original">${escape(item.sourceName||new URL(src).hostname)}</span>`:'',
       dest?`<a href="${escape(dest)}">${escape(t.database)} →</a>`:'',
-      evidence&&evidence!==src?`<a href="${escape(evidence)}" target="_blank" rel="noopener noreferrer">${escape(t.dateEvidence)}</a>`:'',
-      result&&result!==src?`<a href="${escape(result)}" target="_blank" rel="noopener noreferrer">${escape(t.resultSource)}</a>`:'',
+      evidence&&evidence!==src?`<span>${escape(t.dateEvidence)} · ${escape(new URL(evidence).hostname)}</span>`:'',
+      result&&result!==src?`<span>${escape(t.resultSource)} · ${escape(new URL(result).hostname)}</span>`:'',
       date(item.coverageThrough)?`<span>${escape(t.through)} ${item.coverageThrough}</span>`:'',
       date(item.availableOn)?`<span>${escape(t.available)} ${item.availableOn}</span>`:'',
       date(item.eventOn)&&item.eventOn!==day?`<span>${escape(t.eventDate)} ${item.eventOn}${date(item.eventEndsOn)?' – '+item.eventEndsOn:''}</span>`:'',
       `<span class="activity-verification">${escape(checked?`${t.verified} · ${t.verifiedOn} ${item.verifiedOn}`:t.indexed)}</span>`
     ].join('');
-    const alternateHtml=alternates.length>1?`<details class="activity-alternates"><summary>${escape(t.otherSources)} · ${alternates.length}</summary><ul>${alternates.map(x=>`<li><a href="${escape(sourceUrl(x.url))}" target="_blank" rel="noopener noreferrer">${escape(t[x.language]||x.label||t.unknown)} ↗</a>${date(x.publishedOn)?` · ${escape(t.published)} ${x.publishedOn}`:''}</li>`).join('')}</ul></details>`:'';
-    return `<article class="activity-item"><div class="activity-date">${day?`<time datetime="${day}">${day}</time><span>${escape(kind)}</span>`:`<span class="undated">${escape(t.noDate)}</span>`}</div><div class="activity-item-content"><div class="activity-tags">${tags.map((x,i)=>`<span${i===0?' class="game-tag"':''}>${escape(x)}</span>`).join('')}</div><h3>${src?`<a href="${escape(src)}" target="_blank" rel="noopener noreferrer">${escape(item.title)}</a>`:escape(item.title)}</h3>${item.summary?`<p class="activity-summary">${escape(item.summary)}</p>`:''}<div class="activity-source-line">${links}</div>${alternateHtml}</div></article>`;
+    const alternateHtml=alternates.length>1?`<details class="activity-alternates"><summary>${escape(t.otherSources)} · ${alternates.length}</summary><ul>${alternates.map(x=>`<li><span>${escape(t[x.language]||x.label||t.unknown)} · ${escape(new URL(x.url).hostname)}</span>${date(x.publishedOn)?` · ${escape(t.published)} ${x.publishedOn}`:''}</li>`).join('')}</ul></details>`:'';
+    return `<article class="activity-item"><div class="activity-date">${day?`<time datetime="${day}">${day}</time><span>${escape(kind)}</span>`:`<span class="undated">${escape(t.noDate)}</span>`}</div><div class="activity-item-content"><div class="activity-tags">${tags.map((x,i)=>`<span${i===0?' class="game-tag"':''}>${escape(x)}</span>`).join('')}</div><h3>${dest?`<a href="${escape(dest)}">${escape(item.title)}</a>`:escape(item.title)}</h3>${item.summary?`<p class="activity-summary">${escape(item.summary)}</p>`:''}<div class="activity-source-line">${links}</div>${alternateHtml}</div></article>`;
   }
   // Pure helpers also support deterministic build checks without loading game catalogs.
   window.MetaLabActivity={select,dateOf,sourceUrl,internalUrl,card};
