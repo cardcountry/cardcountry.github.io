@@ -40,8 +40,9 @@
     for(let i=0;i<3;i++)box(68+i*17,37,11,29,red);
     for(let x=846;x<1200;x+=28)box(x,9,5,181,'#ff6c7c13');
     c.restore();
-    text('CARD COUNTRY',118,52,29,white,'left',380,850);
-    text('AI LAB',1030,52,29,'#ffadb9','right');
+    text('CARD COUNTRY · META LAB',118,52,27,white,'left',405,850);
+    text('www.cardcountrymetalab.run.place',879,52,20,muted,'right',330,550);
+    text('AI LAB',1030,52,29,'#ffadb9','right',122);
     text(title,50,125,59,white,'left',620,850);
     text(n.toLocaleString('en-US')+' '+t('局模拟','局模擬','simulations','回の試算'),1030,126,35,white,'right',340);
 

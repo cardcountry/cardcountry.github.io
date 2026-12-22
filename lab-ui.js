@@ -140,7 +140,7 @@ function cards(root,version){
   report.hidden=true;run.textContent=t('停止模拟','停止模擬','Stop','中止');msg.textContent=t('正在读取卡牌参数并模拟…','正在讀取卡牌參數並模擬…','Loading card stats and simulating…','カード情報を読み込んで計算中…');
   try{
    const context=scenarios.snapshot();
-   const w=worker=new Worker('lab-duel-worker.js?v=2026122201');
+   const w=worker=new Worker('lab-duel-worker.js?v=2026122208');
    const finish=(err,r)=>{if(w!==worker)return;clearTimeout(timeout);invalidate();if(err)msg.textContent=err;else show(r,context)};
    const timeout=setTimeout(()=>finish(failure()),70000);
    w.onerror=()=>finish(failure());w.onmessage=({data})=>finish(data.ok?null:data.error||failure(),data.result);

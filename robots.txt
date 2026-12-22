@@ -1,0 +1,11 @@
+# Card Country META LAB. Index public pages for search. Opt out of model training.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+Disallow: /
+
+User-agent: *
+Disallow: /data-pipeline/
+Disallow: /HANDOFF-README.md
+Allow: /

@@ -31,7 +31,7 @@ if(!visualOnly)importScripts('battle-deck-catalog.js?v=2026122201','multilingual
  const output=c=>({id:c.id,name:c.name,code:c.code,type:c.type,qty:1,stats:c.facets,moves:printedMoves.get(c.id)});
  async function prepare(){
   const files=Promise.all([fetch('coach-gcg.bin?v=2026122206'),fetch('coach-gcg-rows.json?v=2026122207')]);
-  importScripts('coach-vision.js?v=2026122207');
+  importScripts('coach-vision.js?v=2026122208');
   const [ref,text]=await files;
   if(!ref.ok||!text.ok)throw Error('Index unavailable');
   const [buf,rows]=await Promise.all([ref.arrayBuffer(),text.json()]);

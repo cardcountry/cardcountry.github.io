@@ -39,7 +39,9 @@ download.onclick=async()=>{
     const header=document.createElement('canvas');header.width=1080;header.height=134;
     const ctx=header.getContext('2d');ctx.fillStyle='#15191f';ctx.fillRect(0,0,1080,134);
     ctx.fillStyle='#c5324c';ctx.fillRect(0,0,12,134);ctx.fillStyle='#d6bfc3';ctx.font='bold 21px system-ui';
-    ctx.fillText('CARD COUNTRY   /   '+games[current],32,40);
+    ctx.fillText('CARD COUNTRY · META LAB   /   '+games[current],32,40,612);
+    ctx.textAlign='right';ctx.fillStyle='#bcc5d4';ctx.font='500 21px system-ui';
+    ctx.fillText('www.cardcountrymetalab.run.place',1048,40,380);ctx.textAlign='left';
     ctx.fillStyle='white';ctx.font='bold 40px system-ui';ctx.fillText(title,32,102,1016);
     const canvas=await builder.appendPng(header,cards,current);
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));

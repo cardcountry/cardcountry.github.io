@@ -1,5 +1,10 @@
 (()=>{
 'use strict';
+if(!self.CCPlan){
+ const status=document.getElementById('progress');
+ if(status)status.textContent='Card Country · www.cardcountrymetalab.run.place';
+ return;
+}
 const $=id=>document.getElementById(id),make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
 const button=(s,fn,cl)=>{const b=make('button',s,cl);b.type='button';b.onclick=fn;return b};
 const games={ptcg:'Pokémon TCG',opcg:'ONE PIECE',gcg:'GUNDAM',unionarena:'UNION ARENA',riftbound:'Riftbound',marvel:'MARVEL HERO RUSH'};
@@ -74,7 +79,7 @@ function drawFan(){
  box.append(footer);tally();
 }
 function preloadVision(){
- if(game==='gcg'&&!visual)visual=new Worker('coach-index.js?v=2026122207&fan=1');
+ if(game==='gcg'&&!visual)visual=new Worker('coach-index.js?v=2026122208&fan=1');
 }
 function scanArtwork(source){
  preloadVision();
@@ -157,7 +162,7 @@ function lookup(q,auto){
  if(!q.trim()){say(auto?'no':'');return}
  say('finding');
  if(!index){
-  index=new Worker('coach-index.js?v=2026122207');
+  index=new Worker('coach-index.js?v=2026122208');
   index.onerror=()=>{say('fail');index.terminate();index=null};
   index.onmessage=({data})=>{
     if(data.seq!==seq)return;

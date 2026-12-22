@@ -31,6 +31,15 @@ function renderBeySeason(records){const bey=state.filter==='beyblade',cards=docu
 
 function beySummaryTable(summary){const section=node('section',undefined,'bey-config-summary');section.append(node('h3',uiText('按配置汇总')),node('p',uiText('按 Blade、Ratchet、Bit 和 Assist 完整配置汇总；空缺的分数不会当作零分。'),'bey-summary-note'));const table=node('table',undefined,'bey-config-table');table.setAttribute('aria-label',uiText('配置得分汇总'));const head=node('thead'),tr=node('tr');for(const text of [uiText('我的陀螺配置'),uiText('已记得分'),uiText('已记失分'),uiText('记录')])tr.append(node('th',text));head.append(tr);table.append(head);const body=node('tbody');for(const config of [...summary.configurations,...(summary.unassigned.bouts?[{...summary.unassigned,label:uiText('配置待补')}]:[])]){const row=node('tr');row.append(node('th',config.label),node('td',Bey.formatPoints(config)),node('td',Bey.formatPoints(config,'against')),node('td',config.bouts+uiText(' 条 / ')+config.roundCount+uiText(' 轮')));[...row.querySelectorAll('td')].forEach((cell,index)=>cell.dataset.label=[uiText('已记得分'),uiText('已记失分'),uiText('记录')][index]);body.append(row);}table.append(body);if(body.children.length)section.append(table);else section.append(node('p',uiText('尚无配置得分。已有胜负和仍保留在逐轮结果中。'),'bey-empty'));return section;}
 async function reportPng(canvas, record) {
+  // Mark the existing space above the game and match type before appending any deck.
+  const brand=canvas.getContext('2d');
+  brand.save();
+  brand.textBaseline='alphabetic';brand.textAlign='left';
+  brand.fillStyle='#d3dce4';brand.font='700 18px system-ui';
+  brand.fillText('CARD COUNTRY',62,30,400);
+  brand.textAlign='right';brand.fillStyle='#a7b9c5';brand.font='500 18px system-ui';
+  brand.fillText('www.cardcountrymetalab.run.place',1018,30,490);
+  brand.restore();
   if (record.deckPhoto) {
     const image = new Image();
     image.src = record.deckPhoto.src;

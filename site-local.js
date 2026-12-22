@@ -7,7 +7,7 @@
   if(!raw||/^(?:#|blob:|data:image\/)/i.test(raw))return null;
   try{
    const u=new URL(raw,document.baseURI);
-   return u.origin===location.origin||services.has(u.origin)?null:u;
+   return u.origin===location.origin||services.has(u.origin)||u.href==='https://www.cardcountrymetalab.run.place/'?null:u;
   }catch{return null}
  }
  function local(el){
@@ -58,4 +58,58 @@
  scan(document.documentElement);
  const sheet=document.createElement('style');sheet.textContent='a[data-source-site]:not([href]){cursor:default!important;text-decoration:none!important;overflow-wrap:anywhere}a[data-source-site]:not([href]):not(:has(img)):not([role=button]){pointer-events:none}';
  (document.head||document.documentElement).append(sheet);
+ // Keep the site identity outside the player-generated content and dialogs.
+ const official='https://www.cardcountrymetalab.run.place';
+ const hosts=new Set([official,'https://cardcountrymetalab.run.place','https://cardcountry.github.io']);
+ const dev=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+ const locales={'zh-cn':['zh-Hans','作品与分享','请在 Card Country 主站打开','请核对网址，再拍照或填写个人资料。','打开主站'],
+  zh:['zh-Hant','作品與分享','請在 Card Country 主站開啟','請核對網址，再拍照或填寫個人資料。','開啟主站'],
+  en:['en','Sharing and credits','Open Card Country directly','Check the address before taking a photo or entering personal information.','Open official site'],
+  ja:['ja','共有とクレジット','Card Country の公式サイトをご利用ください','撮影や個人情報の入力の前にアドレスを確認してください。','公式サイトを開く']};
+ function language(){
+  const l=(document.documentElement.lang||'').toLowerCase();
+  if(l.startsWith('en'))return 'en';
+  if(l.startsWith('ja'))return 'ja';
+  return ['zh-hant','zh-tw','zh-hk','zh'].includes(l)?'zh':'zh-cn';
+ }
+ function stamp(){
+  const guide=document.getElementById('cc-guide');
+  if(guide){
+   const sel=guide.querySelector('select');
+   function translate(key){
+    if(!Object.hasOwn(locales,key))key='zh-cn';
+    sel.value=key;document.documentElement.lang=locales[key][0];document.title=locales[key][1]+' · META LAB';
+    for(const e of guide.querySelectorAll('article[data-lang]'))e.hidden=e.dataset.lang!==key;
+   }
+   translate(new URLSearchParams(location.search).get('lang'));
+   sel.onchange=()=>{translate(sel.value);history.replaceState(null,'','?lang='+sel.value)};
+  }
+  let embedded=false;
+  try{embedded=self!==top&&top.location.origin!==location.origin}catch{embedded=true}
+  if(!dev&&(!hosts.has(location.origin)||embedded)){
+   const label=locales[language()];
+   const d=document.createElement('dialog');d.id='cc-origin-warning';
+   d.setAttribute('aria-labelledby','cc-check-title');
+   d.innerHTML='<strong>CARD COUNTRY · META LAB</strong><h2 id="cc-check-title"></h2><p></p><small>www.cardcountrymetalab.run.place</small><a rel="noopener noreferrer" target="_blank"></a>';
+   d.querySelector('h2').textContent=label[2];d.querySelector('p').textContent=label[3];
+   const jump=d.querySelector('a');jump.href=official+'/';jump.textContent=label[4];
+   const style=document.createElement('style');
+   style.textContent='#cc-origin-warning{position:fixed;inset:0;margin:auto;z-index:2147483647;width:min(410px,90vw);padding:24px;box-sizing:border-box;background:#141820;color:#f6f8ff;border:1px solid #50313d;border-top:3px solid #cf2948;border-radius:12px;overflow-wrap:anywhere;font:16px/1.55 system-ui;text-align:left}#cc-origin-warning::backdrop{background:#0b0d12fa}#cc-origin-warning strong{color:#ff9ca9;font-size:13px}#cc-origin-warning h2{font:700 21px/1.35 system-ui;color:white;margin:12px 0}#cc-origin-warning small{display:block;color:#bec8d5}#cc-origin-warning a{display:block;text-align:center;background:#ad2039;color:white;padding:12px;border-radius:7px;margin-top:17px}';
+   document.head.append(style);document.body.append(d);
+   d.oncancel=e=>e.preventDefault();
+   if(d.showModal)d.showModal();else d.setAttribute('open','');
+   return;
+  }
+  if(guide)return;
+  const credit=document.createElement('div');credit.id='cc-origin';
+  const a=document.createElement('a');credit.append(a);
+  function update(){
+   const key=language();a.href='rights.html?lang='+key;
+   a.textContent='© 2026 CARD COUNTRY　·　'+locales[key][1];
+  }
+  sheet.textContent+=' #cc-origin{display:block;grid-column:1/-1;flex:0 0 auto;text-align:center;padding:8px 12px max(14px,env(safe-area-inset-bottom));line-height:1.4;background:#0c0e13;color:#abb3c0}#cc-origin a{display:inline-block;font:500 12px/1.5 system-ui;letter-spacing:.025em;padding:10px;color:inherit;text-decoration:none}#cc-origin a:is(:hover,:focus-visible){color:#ff9dac;text-decoration:underline}@media print{#cc-origin{display:none!important}}';
+  update();document.body.append(credit);
+  new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',stamp,{once:true});else stamp();
 })();

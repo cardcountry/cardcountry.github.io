@@ -1,0 +1,26 @@
+# Local-only work. Published game catalogues and scheduled imports are tracked separately.
+.env
+.env.*
+*.p12
+*.pfx
+*.key
+*.pem
+*.sqlite*
+*.map
+*.har
+*.log
+*.bak
+*.zip
+*.tar.gz
+node_modules/
+.sites-checkout/
+.private/
+private-source/
+private-log/
+test-results/
+work/
+codex-clipboard-*
+[1-9]-Photo-*.jpg
+CURRENT-HANDOFF.md
+META-LAB-*.md
+META-LAB-*.json
