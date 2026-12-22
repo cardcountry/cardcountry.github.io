@@ -64,6 +64,18 @@ const values={
  lt5:['<5','<5','<5','<5']
 };
 const memory=new WeakMap();
+let artIndex;
+function verifiedPrint(code){
+ if(!artIndex)artIndex=new Promise(resolve=>{
+   if(window.UA_PRINT_PREVIEWS)return resolve(window.UA_PRINT_PREVIEWS);
+   const script=document.createElement('script');
+   script.src='ua-zh/prints.js?v=2026121901';
+   script.onload=()=>resolve(window.UA_PRINT_PREVIEWS);
+   script.onerror=()=>{artIndex=null;resolve(null)};
+   document.head.append(script);
+ });
+ return artIndex.then(lib=>({src:lib?.preview(code),credit:lib?.attribution(code)}));
+}
 const examples={
  all:['BP02-001','OPCG 路飞卡表','Wizard Rod'],ptcg:['Dragapult','キチキギスex','City League'],gcg:['GD06','Gundam','Zaku'],opcg:['OP18-005','Doramon','Luffy'],
  unionarena:['BLEACH','MHA-1-088','鬼滅の刃'],riftbound:['Ahri','Azir','Radiance'],marvel:['BP02','Thor','BP02-001'],beyblade:['Wizard Rod','1-60','Hexa']
@@ -203,7 +215,18 @@ function mount(container,{lang='zh-cn',game='all',query='',ask=null}={}){
   if(src){
    const preview=make('a','art'),img=make('img','image');
    preview.href=src;preview.target='_blank';preview.rel='noopener noreferrer';preview.setAttribute('aria-label',r.title);
-   img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.alt=String(r.title);img.onerror=()=>preview.remove();img.src=src;
+   img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.alt=String(r.title);
+   const direct=()=>{preview.href=src;img.onload=null;img.onerror=()=>preview.remove();img.src=src};
+   if(r.ua&&new URL(src).hostname==='www.unionarena-tcg.com'){
+    // Only the exact print may supply artwork. The effect-text bridge can
+    // point to a different language or illustration and is never used here.
+    verifiedPrint(r.code).then(({src:alt,credit})=>{
+      const url=safeHref(alt,'image');if(!url)return direct();
+      img.onerror=direct;
+      img.onload=()=>{if(credit)buttons.append(link(credit[0],credit[1],true))};
+      preview.href=url;img.src=url;
+    }).catch(direct);
+   }else direct();
    preview.append(img);row.append(preview);
   }
   body.append(meta,make('h3','title',r.title));
