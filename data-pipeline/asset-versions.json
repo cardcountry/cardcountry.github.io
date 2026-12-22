@@ -5,7 +5,7 @@
   "multilingual-search.js": "2026111301",
   "ptcg-jp-recent.js": "2026111301",
   "ptcg-official-details.js": "2026111301",
-  "ptcg-card-types.js": "2026111301",
+  "ptcg-card-types.js": "2026122204",
   "gcg-jp-recent.js": "2026111301",
   "gcg.js": "2026122201",
   "opcg-eb05-jp.js": "2026111301",
@@ -13,7 +13,7 @@
   "unionarena-data.js": "2026111301",
   "unionarena-recipes.js": "2026111301",
   "unionarena-card-details.js": "2026111301",
-  "riftbound-data.js": "2026121302",
+  "riftbound-data.js": "2026122204",
   "riftbound.js": "2026122201",
   "marvel-data.js": "2026122101",
   "section-pages.css": "2026120301",
@@ -84,7 +84,7 @@
   "card-atlas.js": "2026122201",
   "lab-entry.js": "2026122103",
   "lab-guard.js": "2026122103",
-  "lab-ui.js": "2026122203",
+  "lab-ui.js": "2026122204",
   "lab-ui.css": "2026122201",
   "lab-search.js": "2026122202",
   "lab-search.css": "2026122201",
@@ -102,5 +102,10 @@
   "opcg-data.js": "2026120701",
   "lab-scenarios.js": "2026122203",
   "ua-deck-facets.js": "2026122201",
-  "lab-export.js": "2026122203"
+  "lab-export.js": "2026122204",
+  "lab-tournaments.js": "2026122204",
+  "lab-tournaments.css": "2026122204",
+  "lab-tournament-worker.js": "2026122204",
+  "lab-tournament-ptcg.js": "2026122204",
+  "lab-tournament-ua.js": "2026122204"
 }

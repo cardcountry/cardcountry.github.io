@@ -12,7 +12,7 @@ const failure=()=>t('此项未能载入，请检查网络后重试。','此項�
 const cleanGame=()=>{if(!Object.hasOwn(games,game))game=mode==='duel'?'ptcg':'all'};
 function stop(){if(worker){worker.terminate();worker=null}}
 function render(){
- const version=++token;stop();search?.destroy();search=null;cleanGame();
+ const version=++token;stop();window.LabTournaments?.close();search?.destroy();search=null;cleanGame();
  url.searchParams.set('game',game);url.searchParams.set('mode',mode);url.searchParams.set('lang',lang);
  history.replaceState(null,'',url.href);
  const labels={search:t('全站搜索','全站搜尋','Site search','サイト検索'),duel:t('模拟对战','模擬對戰','Simulate','対戦シミュレーション')};
@@ -79,7 +79,7 @@ function cards(root,version){
    const side=i?'B':'A',card=create('article','lab-side '+side),head=create('div','lab-caption');
    head.append(create('b','',side),create('strong','',games[game]),create('span','',B.total(list)+t(' 张',' 張',' cards',' 枚')));
    const art=create('div','lab-fan');
-   if(!list.length)art.append(create('span','',t('选择卡牌或导入草稿','選擇卡牌或匯入草稿','Choose cards or import a draft','カードを選ぶか下書きを使用')));
+   if(!list.length)art.append(create('span','',t('选择赛事卡表或自组卡组','選擇賽事牌組或自組牌組','Pick a tournament deck or build your own','大会デッキを選択、または自分で作成')));
    const staging=create('div');B.display(staging,list.slice(0,4));
    for(const [index,img] of [...staging.querySelectorAll('img')].entries()){
     img.addEventListener('error',()=>{setTimeout(()=>{if(img.complete&&!img.naturalWidth)img.replaceWith(create('small','',list[index].code))},1000)});art.append(img)
@@ -98,7 +98,32 @@ function cards(root,version){
      if(list.length&&!confirm(overwrite))return;meta[i]={name:read(draft)?.name};parts[i]=source;paint();
     }catch{msg.textContent=t('此分类没有可用的本机草稿。可以直接制作卡表。','此分類沒有可用草稿，可以直接製作牌組。','No local draft for this game yet. Build a deck here.','このゲームの下書きがありません。デッキを作成できます。')}
    });use.id='draft'+side;
-   const bar=create('div','lab-buttons');bar.append(edit,use);card.append(head,art,bar);
+   const details=meta[i]?.tournament;
+   const tour=button(details?t('更换赛事卡表','更換賽事牌組','Change tournament deck','大会デッキを変更'):t('选择赛事卡表','選擇賽事牌組','Choose tournament deck','大会デッキを選ぶ'),()=>{
+    if(!window.LabTournaments){msg.textContent=failure();return}
+    LabTournaments.open({game,lang,side,onSelect:item=>{
+     if(version!==token)return false;
+     const rows=B.clean(item.rows);
+     if(B.total(rows)!==item.count||!rows.length)throw Error();
+     if(list.length&&!confirm(t('只替换 '+side+' 方的模拟卡表？另一方和制表器草稿会保留。','只替換 '+side+' 方的模擬牌組？另一方與原稿會保留。','Replace deck '+side+' only? The other side and your builder draft will stay unchanged.',side+' 側のみ変更しますか？相手と下書きはそのままです。')))return false;
+     const {name,player,place,event,date,region,format,source,basePrint}=item;
+     meta[i]={name,source,tournament:{player,place,event,date,region,format,basePrint}};
+     parts[i]=rows;paint();return true;
+    }});
+   },'lab-tour');
+   tour.id='tour'+side;tour.setAttribute('aria-haspopup','dialog');
+   const bar=create('div','lab-buttons');bar.append(tour,edit,use);card.append(head);
+   if(details){
+    const note=create('div','lab-event-note');
+    const player=[details.place,details.player].filter(Boolean).join(' · ');
+    if(player)note.append(create('strong','',player));
+    note.append(create('span','',details.event));
+    const date=game==='unionarena'&&details.date?t('公开于 ','公開於 ','Published ','公開日 ')+details.date:details.date;
+    note.append(create('small','',[date,details.region,details.format].filter(Boolean).join(' · ')));
+    if(details.basePrint)note.append(create('small','',t('原表未列印刷版，按同名卡展示。','原表未列印刷版，按同名卡展示。','Print unspecified. Matching card art shown.','版指定なし。同名カードの画像を表示。')));
+    card.append(note);
+   }
+   card.append(art,bar);
    if(list.length){
     const d=create('details'),s=create('summary','',t('查看构成','查看組成','Composition','内訳')+' · '+list.length);d.append(s);
     for(const x of list)d.append(create('div','lab-item',x.qty+' × '+x.name+'　'+x.code));

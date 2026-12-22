@@ -127,7 +127,9 @@
     const sides=parts.map((list,i)=>{
       const total=list.reduce((n,row)=>n+Number(row.qty),0);
       const title=meta[i]?.name||list[0].name||list[0].code||t('自组卡组','自組牌組','Custom deck','自作デッキ');
-      const detail=total+t(' 张',' 張',' cards',' 枚')+'  ·  '+list.length+t(' 种卡牌',' 種卡牌',' entries',' 種類');
+      const event=meta[i]?.tournament;
+      const summary=total+t(' 张',' 張',' cards',' 枚')+'  ·  '+list.length+t(' 种卡牌',' 種卡牌',' entries',' 種類');
+      const detail=event?[event.player||event.event,event.place,summary].filter(Boolean).join('  ·  '):summary;
       return {title,detail};
     });
     const notice=r.warnings.length?t('卡组有模拟限制，请查看原报告提示','牌組有模擬限制，請查看原報告提示','Deck warnings apply. See the full report.','構築に関する注意点は元のレポートをご確認ください。'):
