@@ -3,8 +3,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 
 // Resolve verified artwork while building. The original game art remains a local fallback.
-export function makeCovers(site, games) {
- const catalog=JSON.parse(fs.readFileSync(path.join(site,'home-assets/covers.json'),'utf8'));
+export function makeCovers(site, games, catalog=JSON.parse(fs.readFileSync(path.join(site,'home-assets/covers.json'),'utf8')), readAsset=p=>fs.readFileSync(path.join(site,p))) {
  const byDefault=new Map();
  const today=new Date(Date.now()+8*3600000).toISOString().slice(0,10);
  for(const [key,data] of Object.entries(catalog)){
@@ -12,7 +11,7 @@ export function makeCovers(site, games) {
   if(!Object.hasOwn(games,key)||!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today||
     !/^home-assets\/covers\/[a-z0-9-]+\.(jpg|webp|png)$/.test(data.asset)||!data.asset.startsWith('home-assets/covers/'+key+'-')||
     !data.code||!data.name||!data.locale||!data.productUrl?.startsWith('https://'))throw Error('Invalid cover: '+key);
-  const buf=fs.readFileSync(path.join(site,data.asset));
+  const buf=readAsset(data.asset);
   if(createHash('sha256').update(buf).digest('hex')!==data.sha256)throw Error('Damaged cover: '+key);
   byDefault.set(games[key].art,data);
  }

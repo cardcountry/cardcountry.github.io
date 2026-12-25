@@ -1,3 +1,4 @@
+import {prepareCovers} from '../cover-delivery.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -43,7 +44,8 @@ export function install(dir,inbox){
   const base=checkout(dir);
   const allowed=[manifestName,...paths.map(p=>path.basename(p))].sort();
   check(JSON.stringify(fs.readdirSync(inbox).sort())===JSON.stringify(allowed),'Unexpected candidate files');
-  const result=validate(JSON.parse(read(inbox,manifestName,1024*1024)),base);
+  const packet=JSON.parse(read(inbox,manifestName,20*1024*1024));
+  const result=validate(packet,base);
   const data={},out=new Map();
   for(const p of paths){
     const b=read(inbox,path.basename(p));
@@ -76,9 +78,12 @@ export function install(dir,inbox){
   }
   const changed=[...out].filter(([p,b])=>digest(read(dir,p))!==digest(b));
   check(result.changed===(changed.length>0),'Incorrect changed flag');
-  for(const [p,b] of changed)fs.writeFileSync(path.join(dir,p),b);
+  const covers=prepareCovers(dir,packet.covers??[]);
+  const coverFiles=Array.from(covers,([path,b])=>({path,sha256:digest(b)}));
+  for(const [p,b] of [...changed,...covers])fs.writeFileSync(path.join(dir,p),b);
+  console.log('Verified cover updates:',covers.size);
   const receipt=path.join(dir,'.cache/metalab-auto');
   fs.mkdirSync(receipt,{recursive:true});
-  fs.writeFileSync(path.join(receipt,'refresh-result.json'),JSON.stringify({...result,base}));
+  fs.writeFileSync(path.join(receipt,'refresh-result.json'),JSON.stringify({...result,base,coverFiles,changed:result.changed||covers.size>0}));
   console.log(JSON.stringify({base,changed:changed.map(([p])=>p),items:result.added,decks:result.newDecks,events:result.newEvents,failures:result.failures}));
 }

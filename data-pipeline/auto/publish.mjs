@@ -1,3 +1,4 @@
+import {verifyCoverFiles,coverPath} from '../cover-delivery.mjs';
 import {catalogues,verifyRepairs} from './upgrade.mjs';
 import fs from'node:fs';import path from'node:path';import crypto from'node:crypto';import{fileURLToPath,pathToFileURL}from'node:url';import{execFileSync}from'node:child_process';
 import{GENERATED_OUTPUTS}from'./output-schema.mjs';
@@ -10,7 +11,7 @@ export async function publish({site,env=process.env,fetchImpl=fetch,gitImpl,paus
  let expected=validateResult(result,site);const hasPending=fs.existsSync(pendingPath);
  if(!result.changed&&!hasPending)return{status:'no_change',published:false,files:0};
  let priorPages=[];
- if(hasPending){try{const pending=JSON.parse(fs.readFileSync(pendingPath,'utf8'));if(!/^[a-f0-9]{40}$/.test(pending.commit)||!Array.isArray(pending.expectedFiles))throw Error();priorPages=pending.expectedFiles.map(f=>f.path).filter(p=>catalogues.includes(p));}catch{throw failure('invalid_pending_publication');}}
+ if(hasPending){try{const pending=JSON.parse(fs.readFileSync(pendingPath,'utf8'));if(!/^[a-f0-9]{40}$/.test(pending.commit)||!Array.isArray(pending.expectedFiles))throw Error();priorPages=pending.expectedFiles.map(f=>f.path).filter(p=>catalogues.includes(p)||coverPath(p));}catch{throw failure('invalid_pending_publication');}}
  // Resume against the verified CURRENT checkout, never an old outbox commit.
  if(!result.changed){const current=result.expectedFiles.length?result.expectedFiles:GENERATED.map(p=>({path:p,sha256:hash(fs.readFileSync(path.join(site,p)))}));expected=validateResult({changed:true,expectedFiles:current},site);}
  const token=env.GITHUB_TOKEN,repository=env.GITHUB_REPOSITORY;if(!token)throw failure('github_token_unavailable');if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository||''))throw failure('repository_unavailable');if(env.GITHUB_REF!=='refs/heads/main')throw failure('publication_requires_main');
@@ -19,12 +20,14 @@ export async function publish({site,env=process.env,fetchImpl=fetch,gitImpl,paus
  const readTracked=p=>execFileSync('git',['show','HEAD:'+p],{cwd:site,encoding:'utf8',maxBuffer:4*1024*1024});
  const repaired=verifyRepairs(site,result.upgrade?.versionsRepaired??[],readTracked);
  if(!result.changed && repaired.length)throw failure('unexpected_page_repair');
- const allowed=[...GENERATED,...repaired];
- const verifyPages=new Set([...priorPages,...repaired]);
+ const artwork=verifyCoverFiles(result.coverFiles??[],site);
+ if(artwork.length&&!result.changed)throw failure('unexpected_cover_files');
+ const allowed=[...GENERATED,...repaired,...artwork];
+ const verifyPages=new Set([...priorPages.filter(p=>fs.existsSync(path.join(site,p))),...repaired,...artwork]);
  expected=[...expected,...Array.from(verifyPages,p=>({path:p,sha256:hash(fs.readFileSync(path.join(site,p)))}))];
  const modified=git(['status','--porcelain=v1','--untracked-files=all']).split('\n').filter(Boolean);for(const line of modified){const p=line.slice(3);if(!allowed.includes(p)&&!p.startsWith('.cache/metalab-auto/'))throw failure('unexpected_worktree_change');if(!result.changed&&GENERATED.includes(p))throw failure('pending_uncommitted_data');}
  let commit=base,newCommit=false;
- if(result.changed){git(['add','--',...allowed]);const staged=git(['diff','--cached','--name-only']).split('\n').filter(Boolean);if(staged.some(p=>!allowed.includes(p)))throw failure('unexpected_staged_path');for(const p of repaired){if(!staged.includes(p)||git(['ls-files','-s','--',p]).split(' ')[0]!=='100644'||git(['rev-parse',':'+p])!==git(['hash-object','--no-filters','--',p]))throw failure('staged_page_mismatch');}if(!staged.length&&!hasPending)return{status:'no_git_change',published:false,files:0};if(staged.length){git(['config','user.name','github-actions[bot]']);git(['config','user.email','41898282+github-actions[bot]@users.noreply.github.com']);git(['commit','--quiet','-m','Update verified META LAB data']);commit=git(['rev-parse','HEAD']);newCommit=true;}}
+ if(result.changed){git(['add','--',...allowed]);const staged=git(['diff','--cached','--name-only']).split('\n').filter(Boolean);if(staged.some(p=>!allowed.includes(p)))throw failure('unexpected_staged_path');for(const p of [...repaired,...artwork]){if(!staged.includes(p)||git(['ls-files','-s','--',p]).split(' ')[0]!=='100644'||git(['rev-parse',':'+p])!==git(['hash-object','--no-filters','--',p]))throw failure('staged_page_mismatch');}if(!staged.length&&!hasPending)return{status:'no_git_change',published:false,files:0};if(staged.length){git(['config','user.name','github-actions[bot]']);git(['config','user.email','41898282+github-actions[bot]@users.noreply.github.com']);git(['commit','--quiet','-m','Update verified META LAB data']);commit=git(['rev-parse','HEAD']);newCommit=true;}}
  // Persist before push: an interrupted push/build must be resumed by the next run.
  const outbox={commit,expectedFiles:expected};fs.writeFileSync(pendingPath+'.tmp',JSON.stringify(outbox,null,2)+'\n');fs.renameSync(pendingPath+'.tmp',pendingPath);
  if(newCommit){try{git([...authArgs,'push','origin','HEAD:refs/heads/main']);}catch{throw failure('push_rejected_no_rebase');}}
