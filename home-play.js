@@ -4,10 +4,10 @@
   const rail = document.querySelector('[data-home-playbar]');
   if (!rail) return;
   const labels = {
-    'zh-cn': ['对战工具', '模拟对战', '选用赛事卡表', '拍照分析', '看下一步建议', 'AI 搜索', '制作卡表'],
-    zh: ['對戰工具', '模擬對戰', '選用賽事牌組', '拍照分析', '看下一步建議', 'AI 搜尋', '製作牌組'],
-    en: ['Play tools', 'Simulate', 'Tournament decks', 'Photo coach', 'Next move tips', 'AI search', 'Build a deck'],
-    ja: ['対戦ツール', '対戦分析', '大会デッキで試算', '写真で分析', '次の一手を確認', 'AI 検索', 'デッキ作成']
+    'zh-cn': ['对战工具', '模拟对战', '选用赛事卡表', 'AI 搜索', '制作卡表'],
+    zh: ['對戰工具', '模擬對戰', '選用賽事牌組', 'AI 搜尋', '製作牌組'],
+    en: ['Play tools', 'Simulate', 'Tournament decks', 'AI search', 'Build a deck'],
+    ja: ['対戦ツール', '対戦分析', '大会デッキで試算', 'AI 検索', 'デッキ作成']
   };
   function refresh() {
     const requested = document.querySelector('#homeLang, [data-tool-language]')?.value;

@@ -8,7 +8,7 @@ self.onmessage=async({data})=>{
    try{
     const payload=engine.encode(game,a,b,options);
     if(payload){
-     importScripts('cc-compute.js?v=2026122301');
+     importScripts('cc-compute.js?v=2026122501');
      const result=await self.ccCompute('cards',payload);
      if(engine.verify(result,payload)){
       self.postMessage({ok:true,cloud:true,result});

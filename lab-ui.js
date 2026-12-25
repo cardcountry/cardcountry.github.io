@@ -23,7 +23,7 @@ function render(){
  document.title=$('labTitle').textContent+' · Card Country';
  options(pick,mode==='search'?{all:t('全部游戏','全部遊戲','All games','すべてのゲーム'),...games}:games,game);
  const wrap=create('div','lab-panel');board.replaceChildren(wrap);
- window.ccConsent?.(mode==='duel'?board:null,false,()=>{if(worker){stop();render()}});
+ window.ccConsent?.(mode==='duel'?board:null,()=>{if(worker){stop();render()}});
  try{
   if(mode==='search'){
    search=SearchLab.mount(wrap,{lang,game,query:url.searchParams.get('q')||'',ask:globalThis.LanguageModel?.create?ask:null});
@@ -141,7 +141,7 @@ function cards(root,version){
   report.hidden=true;run.textContent=t('停止模拟','停止模擬','Stop','中止');msg.textContent=t('正在读取卡牌参数并模拟…','正在讀取卡牌參數並模擬…','Loading card stats and simulating…','カード情報を読み込んで計算中…');
   try{
    const context=scenarios.snapshot();
-   const w=worker=new Worker('lab-duel-worker.js?v=2026122301');
+   const w=worker=new Worker('lab-duel-worker.js?v=2026122501');
    const finish=(err,r,cloud=false)=>{if(w!==worker)return;clearTimeout(timeout);invalidate();if(err)msg.textContent=err;else show(r,context,cloud)};
    const timeout=setTimeout(()=>finish(failure()),70000);
    w.onerror=()=>finish(failure());w.onmessage=({data})=>finish(data.ok?null:data.error||failure(),data.result,data.cloud===true);
