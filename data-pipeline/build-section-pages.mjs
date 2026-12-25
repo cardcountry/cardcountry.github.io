@@ -1,3 +1,4 @@
+import {makeCovers} from './cover-art.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -5,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 const site=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(site,'section-map.js'),'utf8'),context);
 const {games,topics,words,version}=context.window.METALAB_SECTIONS;
+const withCovers=makeCovers(site,games);
 const assetVersions=JSON.parse(fs.readFileSync(path.join(site,'data-pipeline/asset-versions.json'),'utf8'));
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lang='zh-cn',w=words[lang],files=[];
@@ -61,7 +63,7 @@ function documentPage(g,t){let source=fs.readFileSync(path.join(site,'data-pipel
  source=source.replace(/<footer\b/,`<nav class="ml-page-heading ml-return" aria-label="Return"><a href="${g}.html" data-section-word="back">${w.back}</a> · <a href="index.html?connectionCheck=202611230219" data-section-word="all">${w.all}</a></nav><footer`);
  return source;
 }
-for(const [g,G]of Object.entries(games)){for(const t of ['overview',...G.topics]){const name=route(g,t),content=versionAssets(t==='overview'||t==='news'?hub(g,t).replace('</head>','<script defer src="lab-guard.js"></script>'+(t==='overview'?'<script defer src="lab-entry.js"></script>':'')+'</head>'):documentPage(g,t)).replace('</head>','<link rel="stylesheet" href="cc-sections.css?v='+assetVersions['cc-sections.css']+'"></head>');fs.writeFileSync(path.join(site,name),content);files.push({path:name,game:g,view:t,bytes:Buffer.byteLength(content)});}}
+for(const [g,G]of Object.entries(games)){for(const t of ['overview',...G.topics]){const name=route(g,t),page=versionAssets(t==='overview'||t==='news'?hub(g,t).replace('</head>','<script defer src="lab-guard.js"></script>'+(t==='overview'?'<script defer src="lab-entry.js"></script>':'')+'</head>'):documentPage(g,t)).replace('</head>','<link rel="stylesheet" href="cc-sections.css?v='+assetVersions['cc-sections.css']+'"></head>');const content=t==='overview'?withCovers(page):page;fs.writeFileSync(path.join(site,name),content);files.push({path:name,game:g,view:t,bytes:Buffer.byteLength(content)});}}
 // The legacy compatibility address forwards its known section bookmarks too.
 fs.writeFileSync(path.join(site,'v22.html'),`<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PTCG — Card Country · META LAB</title><script>const routes={meta:'decks',cards:'cards',rules:'rules',sources:'sources','usage-ranking':'usage'};const section=routes[location.hash.slice(1)];location.replace((section?'ptcg-'+section+'.html':'ptcg.html')+location.search);</script></head><body><a href="ptcg.html">进入 PTCG</a></body></html>\n`);files.push({path:'v22.html',game:'ptcg',view:'compatibility'});
 const indexPath=path.join(site,'index.html');let index=versionAssets(fs.readFileSync(indexPath,'utf8'));fs.writeFileSync(indexPath,index);

@@ -1,0 +1,132 @@
+{
+  "ptcg": {
+    "name": "メガルカリオZex",
+    "code": "M7 057/078",
+    "set": "M7",
+    "variant": "RR",
+    "locale": "ja-JP",
+    "releaseDate": "2026-11-27",
+    "productUrl": "https://www.pokemon-card.com/ex/m7/",
+    "cardUrl": "https://www.pokemon-card.com/card-search/details.php/card/50912/regu/all",
+    "imageUrl": "https://www.pokemon-card.com/assets/images/card_images/large/M7/050912_P_MRUKARIOZETTOIEKKUSU.jpg",
+    "checkedOn": "2026-12-25",
+    "sha256": "0e220761684b8c90907fdfbcec6dc3f0e18275c3d32bcb1b44dea9dc14db35c2",
+    "crop": [
+      42,
+      21,
+      1.5
+    ],
+    "asset": "home-assets/covers/ptcg-0e220761684b8c90.jpg"
+  },
+  "gcg": {
+    "name": "ガンダム試作1号機フルバーニアン",
+    "code": "GD06-001",
+    "set": "GD06",
+    "variant": "LR+ (p1)",
+    "locale": "ja-JP",
+    "releaseDate": "2026-10-31",
+    "productUrl": "https://www.gundam-gcg.com/jp/products/gd06.html",
+    "cardUrl": "https://www.gundam-gcg.com/jp/cards/index.php?search=true&category=unit&package=615106",
+    "imageUrl": "https://www.gundam-gcg.com/jp/images/cards/card/GD06-001_p1.webp",
+    "checkedOn": "2026-12-25",
+    "sha256": "24e1a79142928c9eaeccdc03fe43285e31ce610e0f29e12012d8b89f7cc8c1eb",
+    "crop": [
+      60,
+      32,
+      1.42
+    ],
+    "asset": "home-assets/covers/gcg-24e1a79142928c9e.webp"
+  },
+  "opcg": {
+    "name": "モンキー・Ｄ・ルフィ",
+    "code": "OP18-022",
+    "set": "OP18",
+    "variant": "L (p1)",
+    "locale": "ja-JP",
+    "releaseDate": "2026-11-21",
+    "productUrl": "https://www.onepiece-cardgame.com/products/op18.html",
+    "cardUrl": "https://www.onepiece-cardgame.com/cardlist/?series=550118",
+    "imageUrl": "https://www.onepiece-cardgame.com/images/cardlist/card/OP18-022_p1.png",
+    "checkedOn": "2026-12-25",
+    "sha256": "99a3d5260b36cf480a8310f34be80e702471ab14fa947b03d8021b8ab66aea4a",
+    "crop": [
+      52,
+      17,
+      1.44
+    ],
+    "asset": "home-assets/covers/opcg-99a3d5260b36cf48.png"
+  },
+  "unionarena": {
+    "name": "スペシャルウィーク",
+    "code": "UA59BT/UPD-1-085",
+    "set": "UA59BT",
+    "variant": "SR★★★ (p2)",
+    "locale": "ja-JP",
+    "releaseDate": "2026-12-11",
+    "productUrl": "https://www.unionarena-tcg.com/jp/products/boosters/upd-1.php",
+    "cardUrl": "https://www.unionarena-tcg.com/jp/cardlist/detail_iframe.php?card_no=UA59BT/UPD-1-085_p2",
+    "imageUrl": "https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-085_p2.png?v9",
+    "checkedOn": "2026-12-25",
+    "sha256": "1dba6a682dffaccb8b01aee4dc2c2e6dc0428629c9331fe7fac57cba95909745",
+    "crop": [
+      50,
+      19,
+      1.48
+    ],
+    "asset": "home-assets/covers/unionarena-1dba6a682dffaccb.png"
+  },
+  "riftbound": {
+    "name": "Sett · Kingpin",
+    "code": "RAD-183/167",
+    "set": "RAD",
+    "variant": "Showcase",
+    "locale": "en-US",
+    "releaseDate": "2026-10-23",
+    "productUrl": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview/",
+    "cardUrl": "https://playriftbound.com/en-us/card-gallery/",
+    "imageUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fbc2c6a0a0ea33b58c9cfbdc91c6c229b02a90da-744x1039.png?accountingTag=RB&w=480&fm=webp",
+    "checkedOn": "2026-12-25",
+    "sha256": "69e64396241bdc137377a937d812367181425a2d70c31e7baa05c83b90dba707",
+    "crop": [
+      52,
+      6,
+      1.38
+    ],
+    "asset": "home-assets/covers/riftbound-69e64396241bdc13.webp"
+  },
+  "marvel": {
+    "name": "「智慧诅咒」毁灭博士",
+    "code": "BP02-071",
+    "set": "BP02",
+    "variant": "SEC",
+    "locale": "zh-CN",
+    "availableBy": "2026-12-16",
+    "availabilityUrl": "https://www.sina.cn/news/detail/5376791877257455.html",
+    "productUrl": "https://www.marvelherorush.com/en/products/6b1f486f478266cb8a3563ed",
+    "cardUrl": "https://server.marvelherorush.com/marvel/card/list?language=zh-CN&page=1&page_size=1000",
+    "imageUrl": "https://marvel-tcg.janime.cn/6b1f4f5c478266cb8a3566e5?imageView2/2/w/640/q/80/format/webp/ignore-error/1",
+    "checkedOn": "2026-12-25",
+    "sha256": "0c94302d6433530a7fa334edf9bad7ca3a97e543a4f316097cdf4995ae6caf4a",
+    "crop": [
+      55,
+      15,
+      1.54
+    ],
+    "asset": "home-assets/covers/marvel-0c94302d6433530a.webp"
+  },
+  "beyblade": {
+    "name": "メテオドラグーン3-70J メタルコート:オレンジ",
+    "code": "UX-00",
+    "set": "UX-00",
+    "variant": "app-event-limited",
+    "locale": "ja-JP",
+    "releaseDate": "2026-12-23",
+    "productUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/ux00-md.html",
+    "cardUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/",
+    "imageUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG76_01@1.png",
+    "checkedOn": "2026-12-25",
+    "sha256": "4ea694b64d853fef8fa7ee45abd2f8c53e3796d13204df0a93050ac861a74e19",
+    "circle": true,
+    "asset": "home-assets/covers/beyblade-4ea694b64d853fef.png"
+  }
+}

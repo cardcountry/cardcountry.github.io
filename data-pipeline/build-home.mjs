@@ -1,3 +1,4 @@
+import {makeCovers} from './cover-art.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -5,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 const site=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),version='2026120303';
 const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(site,'section-map.js'),'utf8'),context);
 const games=context.window.METALAB_SECTIONS.games;
+const withCovers=makeCovers(site,games);
 const assetVersions=JSON.parse(fs.readFileSync(path.join(site,'data-pipeline/asset-versions.json'),'utf8'));
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const order=['ptcg','gcg','opcg','unionarena','riftbound','marvel','beyblade'];
@@ -29,7 +31,7 @@ for(const [file,news]of [['index.html',false],['news.html',true]]){let content=d
     }
   }
   if(!content.includes('site-local.js'))content=content.replace('<title>','<script src="site-local.js"></script><title>');
-  for(const [asset,tag]of Object.entries(assetVersions))content=content.replace(new RegExp(`((?:src|href)=["']${asset.replaceAll('.','\\.')})(?:\\?[^"']*)?(["'])`,'g'),(_,a,b)=>`${a}?v=${tag}${b}`);fs.writeFileSync(path.join(site,file),content);}
+  for(const [asset,tag]of Object.entries(assetVersions))content=content.replace(new RegExp(`((?:src|href)=["']${asset.replaceAll('.','\\.')})(?:\\?[^"']*)?(["'])`,'g'),(_,a,b)=>`${a}?v=${tag}${b}`);fs.writeFileSync(path.join(site,file),news?content:withCovers(content));}
 console.log(JSON.stringify({version,pages:['index.html','news.html'],categories:order.length,summaryLimit:6}));
 
 
