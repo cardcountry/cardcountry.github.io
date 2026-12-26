@@ -115,18 +115,18 @@
     "asset": "home-assets/covers/marvel-0c94302d6433530a.webp"
   },
   "beyblade": {
-    "name": "メテオドラグーン3-70J メタルコート:オレンジ",
-    "code": "UX-00",
-    "set": "UX-00",
-    "variant": "app-event-limited",
+    "name": "バニッシュルシファーWW",
+    "code": "UX-22",
+    "set": "UX-22",
+    "variant": "starter",
     "locale": "ja-JP",
-    "releaseDate": "2026-12-23",
-    "productUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/ux00-md.html",
+    "releaseDate": "2026-12-26",
+    "productUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/ux22.html",
     "cardUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/",
-    "imageUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG76_01@1.png",
-    "checkedOn": "2026-12-25",
-    "sha256": "4ea694b64d853fef8fa7ee45abd2f8c53e3796d13204df0a93050ac861a74e19",
+    "imageUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX22_01@1.png",
+    "checkedOn": "2026-12-26",
+    "sha256": "13b375358eb2fce58f9a35a80826e916dc45fe2a0192f55019d9839f862b3e51",
     "circle": true,
-    "asset": "home-assets/covers/beyblade-4ea694b64d853fef.png"
+    "asset": "home-assets/covers/beyblade-13b375358eb2fce5.png"
   }
 }

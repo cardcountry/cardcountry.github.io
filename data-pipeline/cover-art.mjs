@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 
+export const coverGuard='<script defer src="home-assets/cover-guard.js?v=2026122502"></script>';
+
 // Resolve verified artwork while building. The original game art remains a local fallback.
 export function makeCovers(site, games, catalog=JSON.parse(fs.readFileSync(path.join(site,'home-assets/covers.json'),'utf8')), readAsset=p=>fs.readFileSync(path.join(site,p))) {
  const byDefault=new Map();
@@ -32,6 +34,6 @@ export function makeCovers(site, games, catalog=JSON.parse(fs.readFileSync(path.
    }
    return tag+' src="'+item.asset+'" data-cover-fallback="'+esc(original)+'" title="'+esc(item.name+' · '+item.code)+'"'+(style?' style="'+style+'"':'');
   });
-  return count?result.replace('</head>','<script defer src="home-assets/cover-guard.js?v=2026122502"></script></head>'):result;
+  return count&&!result.includes(coverGuard)?result.replace('</head>',coverGuard+'</head>'):result;
  };
 }

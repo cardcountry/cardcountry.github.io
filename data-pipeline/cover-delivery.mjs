@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {makeCovers} from './cover-art.mjs';
+import {makeCovers,coverGuard} from './cover-art.mjs';
 const games=['ptcg','gcg','opcg','unionarena','riftbound','marvel','beyblade'];
 const catalog='home-assets/covers.json', manifest='section-pages-manifest.json';
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -9,7 +9,7 @@ const date=r=>r.releaseDate||r.availableBy;
 const day=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 const check=(ok,error)=>{if(!ok)throw Error('cover_'+error)};
 const json=value=>Buffer.from(JSON.stringify(value,null,2)+'\n');
-const tag='<script defer src="home-assets/cover-guard.js?v=2026122502"></script>';
+
 const pattern=/src="(home-assets\/covers\/[a-z0-9.-]+)" data-cover-fallback="((?:home|bey)-assets\/[a-zA-Z0-9_.-]+)" title="[^"]*"(?: style="[^"]*")?/g;
 export function coverPath(p){
  return p===catalog||p===manifest||p==='index.html'||games.some(g=>p===g+'.html'||new RegExp('^home-assets/covers/'+g+'-[a-f0-9]{16}\\.(jpg|png|webp)$').test(p));
@@ -77,7 +77,9 @@ export function prepareCovers(site,offers,now=Date.now()){
  const before=makeCovers(site,defaults),after=makeCovers(site,defaults,next,p=>updates.get(p)??read(p));
  for(const p of ['index.html',...Array.from(changed,g=>g+'.html')]){
   const html=p==='index.html'?index:read(p).toString();
-  const template=html.replace(tag,'').replace(pattern,'src="$2"');
+  // Later styles may follow the guard. Preserve its exact position through the round trip.
+  check(html.split('</head>',1)[0].includes(coverGuard)&&(html.match(/home-assets\/cover-guard\.js/g)||[]).length===1,'guard');
+  const template=html.replace(pattern,'src="$2"');
   check(before(template)===html,'template_drift');
   const content=after(template);
   check(content!==html&&(content.match(/data-cover-fallback=/g)||[]).length===(p==='index.html'?10:1),'image_count');
