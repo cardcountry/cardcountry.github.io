@@ -26,8 +26,8 @@
   const timelineDate=(item,asOf)=>sourceDate(item)||(date(item.eventOn)&&item.eventOn<=asOf?item.eventOn:'');
   function select(items,filters={},asOf='9999-12-31'){
     const terms=normalize(filters.query).split(' ').filter(Boolean);
-    const matches=item=>{const fields=[item.title,item.originalTitle,item.summary,item.sourceName,item.format,item.region,gameNames[item.game],item.printEdition,({ja:'Japanese 日文 日本語',en:'English 英文','zh-TW':'Traditional Chinese 繁体中文 繁體中文','zh-CN':'Simplified Chinese 简体中文 簡體中文'})[item.printEdition]||'',...(item.aliases||[])];return window.MetaSearch?.matches?window.MetaSearch.matches(filters.query||'',fields):terms.every(term=>normalize(fields.join(' ')).includes(term))};
-    return items.filter(item=>(!filters.game||item.game===filters.game)&&(!filters.type||item.type===filters.type)&&(!filters.language||item.sourceLanguage===filters.language||(item.alternateSources||[]).some(source=>source.language===filters.language))&&matches(item)).sort((a,b)=>timelineDate(b,asOf).localeCompare(timelineDate(a,asOf))||String(a.title).localeCompare(String(b.title))||a.id.localeCompare(b.id));
+    const matches=item=>{const fields=[...['zh-cn','zh','ja','en'].map(l=>window.MetaNews?.title(item,l)),item.title,item.originalTitle,item.summary,item.sourceName,item.format,item.region,gameNames[item.game],item.printEdition,({ja:'Japanese 日文 日本語',en:'English 英文','zh-TW':'Traditional Chinese 繁体中文 繁體中文','zh-CN':'Simplified Chinese 简体中文 簡體中文'})[item.printEdition]||'',...(item.aliases||[])];return window.MetaSearch?.matches?window.MetaSearch.matches(filters.query||'',fields):terms.every(term=>normalize(fields.join(' ')).includes(term))};
+    return items.filter(item=>(!filters.game||item.game===filters.game)&&(!filters.type||(item.sourceScope==='official-event-schedule'?'event':item.type)===filters.type)&&(!filters.language||item.sourceLanguage===filters.language||(item.alternateSources||[]).some(source=>source.language===filters.language))&&matches(item)).sort((a,b)=>timelineDate(b,asOf).localeCompare(timelineDate(a,asOf))||String(a.title).localeCompare(String(b.title))||a.id.localeCompare(b.id));
   }
   const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   function sourceUrl(value){try{const u=new URL(value);return u.protocol==='https:'?u.href:''}catch{return ''}}
@@ -39,39 +39,27 @@
     const hash=suffix.match(/#([^?&]+)/)?.[1],target={meta:'decks',decks:'decks','official-decks':game==='gcg'?'official':'decks',cards:game==='beyblade'?'parts':'cards',catalog:'cards',rules:'rules',learn:'rules','usage-ranking':'usage',sources:'sources',parts:'parts',configs:'configs',builder:'builder',events:'events'}[hash];
     return target&&routeTopics[game].includes(target)?`${game}-${target}.html${suffix}`:value;
   }
-  function card(item,t){
-    const src=sourceUrl(item.sourceUrl),dest=internalUrl(item.internalUrl),day=dateOf(item);
-    const kind=sourceDate(item)?(day===date(item.sourceUpdatedOn)&&day!==date(item.publishedOn)?t.updated:t.published):t.eventDate;
-    const checked=item.status==='verified'&&date(item.verifiedOn),evidence=sourceUrl(item.dateEvidenceUrl),result=sourceUrl(item.resultSourceUrl);
-    const alternates=(item.alternateSources||[]).filter(x=>sourceUrl(x.url));
-    const sourceLanguages=[...new Set([item.sourceLanguage,...alternates.map(x=>x.language)])];
-    const tags=[gameNames[item.game]||item.game,t[item.type]||item.type,sourceLanguages.map(lang=>t[lang]||t.unknown).join(' / '),item.printEdition&&item.printEdition!=='unknown'?t.print+' '+(t[item.printEdition]||item.printEdition):'',item.format,item.region,item.sourceScope==='collection'?t.collection:''].filter(value=>value&&value!=='unknown');
-    const links=[
-      src?`<span class="activity-original">${escape(item.sourceName||new URL(src).hostname)}</span>`:'',
-      dest?`<a href="${escape(dest)}">${escape(t.database)} →</a>`:'',
-      evidence&&evidence!==src?`<span>${escape(t.dateEvidence)} · ${escape(new URL(evidence).hostname)}</span>`:'',
-      result&&result!==src?`<span>${escape(t.resultSource)} · ${escape(new URL(result).hostname)}</span>`:'',
-      date(item.coverageThrough)?`<span>${escape(t.through)} ${item.coverageThrough}</span>`:'',
-      date(item.availableOn)?`<span>${escape(t.available)} ${item.availableOn}</span>`:'',
-      date(item.eventOn)&&item.eventOn!==day?`<span>${escape(t.eventDate)} ${item.eventOn}${date(item.eventEndsOn)?' – '+item.eventEndsOn:''}</span>`:'',
-      `<span class="activity-verification">${escape(checked?`${t.verified} · ${t.verifiedOn} ${item.verifiedOn}`:t.indexed)}</span>`
-    ].join('');
-    const alternateHtml=alternates.length>1?`<details class="activity-alternates"><summary>${escape(t.otherSources)} · ${alternates.length}</summary><ul>${alternates.map(x=>`<li><span>${escape(t[x.language]||x.label||t.unknown)} · ${escape(new URL(x.url).hostname)}</span>${date(x.publishedOn)?` · ${escape(t.published)} ${x.publishedOn}`:''}</li>`).join('')}</ul></details>`:'';
-    return `<article class="activity-item"><div class="activity-date">${day?`<time datetime="${day}">${day}</time><span>${escape(kind)}</span>`:`<span class="undated">${escape(t.noDate)}</span>`}</div><div class="activity-item-content"><div class="activity-tags">${tags.map((x,i)=>`<span${i===0?' class="game-tag"':''}>${escape(x)}</span>`).join('')}</div><h3>${dest?`<a href="${escape(dest)}">${escape(item.title)}</a>`:escape(item.title)}</h3>${item.summary?`<p class="activity-summary">${escape(item.summary)}</p>`:''}<div class="activity-source-line">${links}</div>${alternateHtml}</div></article>`;
-  }
+  function card(item,t){return window.MetaNews.row(item,language())}
   // Pure helpers also support deterministic build checks without loading game catalogs.
   window.MetaLabActivity={select,dateOf,sourceUrl,internalUrl,card};
   const root=document.getElementById('activityFeed');if(!root)return;
   const declaredGame=document.documentElement?.getAttribute?.('data-page-game')||'';
   const fixedGame=declaredGame==='v22'?'ptcg':gameNames[declaredGame]?declaredGame:'';
   let data=null,visible=12,searchTimer=null,composing=false,filters={game:fixedGame,type:'',language:'',query:''};
+  const id=!fixedGame?new URLSearchParams(location.search).get('item'):null;
+  if(id)document.body.classList.add('cc-reading');
+  const saved=history.state?.ccFeed;
+  if(!id&&saved&&typeof saved.query==='string'){
+    filters={query:saved.query,game:fixedGame||((Object.hasOwn(gameNames,saved.game)&&saved.game)||''),type:types.includes(saved.type)?saved.type:'',language:languages.includes(saved.language)?saved.language:''};
+    visible=Number.isSafeInteger(saved.visible)?Math.max(12,Math.min(saved.visible,5000)):12;
+  }
   const cancelSearch=()=>{clearTimeout(searchTimer);searchTimer=null;};
   function scheduleSearch(){cancelSearch();if(composing)return;if(!filters.query.trim()){renderResults();return;}searchTimer=setTimeout(()=>{searchTimer=null;renderResults()},180);}
   const language=()=>document.getElementById('homeLang')?.value||document.getElementById('uiLang')?.value||'zh-cn';
   const dict=()=>translations[language()]||translations['zh-cn'];
   const options=(values,t)=>`<option value="">${escape(t.any)}</option>`+values.map(value=>`<option value="${value}">${escape(t[value])}</option>`).join('');
   function renderResults(){
-    cancelSearch();if(!data)return;const t=dict(),items=select(data.items,filters,data.builtOn);
+    cancelSearch();if(!data)return;history.replaceState({...history.state,ccFeed:{...filters,visible}},'');const t=dict(),items=select(data.items,filters,new Date(Date.now()+28800000).toISOString().slice(0,10));
     root.querySelector('[data-activity-results]').innerHTML=items.length?items.slice(0,visible).map(item=>card(item,t)).join(''):`<p class="activity-empty">${escape(t.empty)}</p>`;
     root.querySelector('[data-activity-count]').textContent=`${items.length} ${t.results} · ${t.shown} ${Math.min(visible,items.length)}`;
     root.querySelector('[data-activity-more]').hidden=visible>=items.length;
@@ -79,6 +67,7 @@
   }
   function render(){
     cancelSearch();composing=false;if(!data)return;const t=dict();
+    if(id){window.MetaNews.story(root,id,data.items,language());return;}
     const games=fixedGame?data.games.filter(game=>game.id===fixedGame):data.games;
     const gameControls=fixedGame?`<span class="activity-fixed-game">${escape(gameNames[fixedGame])}</span>`:[['',t.all],...games.map(game=>[game.id,gameNames[game.id]||game.name])].map(([id,label])=>`<button type="button" data-activity-game="${escape(id)}" aria-pressed="${id===filters.game}">${escape(label)}</button>`).join('');
     root.innerHTML=`<div class="activity-controls"><fieldset class="activity-games"><legend>${escape(t.game)}</legend>${gameControls}</fieldset><div class="activity-fields"><label>${escape(t.search)}<input type="search" data-activity-search placeholder="${escape(t.placeholder)}" value="${escape(filters.query)}" autocomplete="off"></label><label>${escape(t.type)}<select data-activity-type>${options(types,t)}</select></label><label>${escape(t.language)}<select data-activity-language>${options(languages,t)}</select></label></div></div><div class="activity-meta"><p data-activity-count role="status" aria-live="polite"></p><p>${escape(t.snapshot)} <time datetime="${escape(data.builtOn)}">${escape(data.builtOn)}</time></p></div><div class="activity-list" data-activity-results></div><button class="activity-more" type="button" data-activity-more>${escape(t.more)}</button><details class="activity-coverage"><summary>${escape(t.coverage)}</summary><p>${escape(t.coverageText)}</p><p>${escape(t.coverageNote)}</p><div class="activity-coverage-grid">${games.map(game=>`<a href="${escape(internalUrl(game.page))}"><b>${escape(gameNames[game.id]||game.name)}</b><span>${game.recordCount} ${escape(t.records)} · ${game.sourceCount} ${escape(t.sources)}</span><span>${escape(t.latestSource)} ${escape(date(game.latestSourceDate)||t.unknown)}</span><span>${escape(t.latestEvent)} ${escape(date(game.latestEventDate)||t.unknown)}</span><span>${escape(t.checked)} ${escape(date(game.reviewedOn)||t.pending)}</span></a>`).join('')}</div></details>`;
@@ -94,11 +83,11 @@
   }
   async function load(){
     const t=dict();root.innerHTML=`<p class="activity-loading" role="status">${escape(t.loading)}</p>`;
-    try{const response=await fetch('activity-feed.json?v=2026110801',{cache:'no-cache'});if(!response.ok)throw Error(response.status);const next=await response.json();if(next.schemaVersion!==1||!Array.isArray(next.items)||!Array.isArray(next.games))throw Error('Unsupported feed');data=next;render()}
+    try{const response=await fetch('activity-feed.json?v=2026110801',{cache:'no-cache'});if(!response.ok)throw Error(response.status);const next=await response.json();if(next.schemaVersion!==1||!Array.isArray(next.items)||!Array.isArray(next.games))throw Error('Unsupported feed');await window.MetaNews.ready;data=next;render()}
     catch(error){root.innerHTML=`<p class="activity-error" role="status">${escape(dict().failed)} <button type="button">${escape(dict().retry)}</button></p>`;root.querySelector('button').addEventListener('click',load)}
   }
   const updateLanguage=()=>{if(data)render()};
   window.addEventListener('metalab:home-language',updateLanguage);
-  window.addEventListener('metalab:section-language',updateLanguage);
-  ['homeLang','uiLang'].forEach(id=>document.getElementById(id)?.addEventListener('change',updateLanguage));load();
+  document.addEventListener('metalab:section-language',updateLanguage);
+  load();
 })();

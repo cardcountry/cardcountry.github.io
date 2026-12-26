@@ -5,7 +5,7 @@
       "path": "ptcg.html",
       "game": "ptcg",
       "view": "overview",
-      "bytes": 7664
+      "bytes": 7774
     },
     {
       "path": "ptcg-decks.html",
@@ -23,7 +23,7 @@
       "path": "ptcg-news.html",
       "game": "ptcg",
       "view": "news",
-      "bytes": 4805
+      "bytes": 4915
     },
     {
       "path": "ptcg-usage.html",
@@ -47,7 +47,7 @@
       "path": "gcg.html",
       "game": "gcg",
       "view": "overview",
-      "bytes": 8235
+      "bytes": 8345
     },
     {
       "path": "gcg-decks.html",
@@ -65,7 +65,7 @@
       "path": "gcg-news.html",
       "game": "gcg",
       "view": "news",
-      "bytes": 4987
+      "bytes": 5097
     },
     {
       "path": "gcg-official.html",
@@ -95,7 +95,7 @@
       "path": "opcg.html",
       "game": "opcg",
       "view": "overview",
-      "bytes": 7695
+      "bytes": 7805
     },
     {
       "path": "opcg-decks.html",
@@ -113,7 +113,7 @@
       "path": "opcg-news.html",
       "game": "opcg",
       "view": "news",
-      "bytes": 4819
+      "bytes": 4929
     },
     {
       "path": "opcg-usage.html",
@@ -137,7 +137,7 @@
       "path": "unionarena.html",
       "game": "unionarena",
       "view": "overview",
-      "bytes": 7794
+      "bytes": 7904
     },
     {
       "path": "unionarena-decks.html",
@@ -155,7 +155,7 @@
       "path": "unionarena-news.html",
       "game": "unionarena",
       "view": "news",
-      "bytes": 4906
+      "bytes": 5016
     },
     {
       "path": "unionarena-usage.html",
@@ -179,7 +179,7 @@
       "path": "riftbound.html",
       "game": "riftbound",
       "view": "overview",
-      "bytes": 7755
+      "bytes": 7865
     },
     {
       "path": "riftbound-decks.html",
@@ -197,7 +197,7 @@
       "path": "riftbound-news.html",
       "game": "riftbound",
       "view": "news",
-      "bytes": 4884
+      "bytes": 4994
     },
     {
       "path": "riftbound-usage.html",
@@ -221,7 +221,7 @@
       "path": "marvel.html",
       "game": "marvel",
       "view": "overview",
-      "bytes": 8261
+      "bytes": 8371
     },
     {
       "path": "marvel-decks.html",
@@ -239,7 +239,7 @@
       "path": "marvel-news.html",
       "game": "marvel",
       "view": "news",
-      "bytes": 5036
+      "bytes": 5146
     },
     {
       "path": "marvel-events.html",
@@ -269,7 +269,7 @@
       "path": "beyblade.html",
       "game": "beyblade",
       "view": "overview",
-      "bytes": 7722
+      "bytes": 7832
     },
     {
       "path": "beyblade-configs.html",
@@ -293,7 +293,7 @@
       "path": "beyblade-news.html",
       "game": "beyblade",
       "view": "news",
-      "bytes": 5076
+      "bytes": 5186
     },
     {
       "path": "beyblade-decks.html",

@@ -1,7 +1,7 @@
 {
-  "home.js": "2026121109",
-  "section-pages.js": "2026121401",
-  "activity-feed.js": "2026122205",
+  "home.js": "2026122601",
+  "section-pages.js": "2026122601",
+  "activity-feed.js": "2026122601",
   "multilingual-search.js": "2026111301",
   "ptcg-jp-recent.js": "2026111301",
   "ptcg-official-details.js": "2026111301",
@@ -114,5 +114,9 @@
   "bey-config-download.js": "2026122208",
   "cc-compute.js": "2026122501",
   "cc-finish.css": "2026122501",
-  "cc-sections.css": "2026122501"
+  "cc-sections.css": "2026122501",
+  "newsroom.js": "2026122601",
+  "newsroom.css": "2026122601",
+  "news-decks.js": "2026122601",
+  "news-decks.css": "2026122601"
 }
