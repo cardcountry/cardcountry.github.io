@@ -52,7 +52,7 @@ function deckUaFields(id,series,colors,rarities,language){
   return deckFields({language,color:colors?.map(v=>deckColors[v]||v),rarity:rarities,series,energy,ap,bp,trigger});
 }
 function indexGame(game) {
-  importScripts(...sources[game].map(name => name + '.js'+(name==='marvel-data'?'?v=2026122101':name==='unionarena-catalog-jp'?'?v=2026121901':'')));
+  importScripts(...sources[game].map(name => name + '.js'+(name==='marvel-data'?'?v=2026122101':name==='unionarena-catalog-jp'?'?v=2026122602':'')));
   const index = new Map();
   function add(id, name, code, image, aliases = [], meta = {}) {
     if (!id || !name || !image) return;
@@ -89,7 +89,7 @@ function indexGame(game) {
       add(c.code,c.name,c.code,/^https:\/\//.test(c.image)?c.image:'https://img.egmanevents.com/gundam/'+encodeURIComponent(c.image),[c.name_ja,c.types?.join(' '),c.link],{type:c.category,set:c.code.split('-')[0],facets});
     }
   } else if (game === 'unionarena') {
-    try { importScripts('ua-zh/names.js?v=2026121901'); } catch { /* Base catalog remains usable offline. */ }
+    try { importScripts('ua-zh/names.js?v=2026122602'); } catch { /* Base catalog remains usable offline. */ }
     try { importScripts('ua-deck-facets.js?v=2026122201'); } catch { /* Base catalog remains usable offline. */ }
     function aliasesFor(id){
       const n=id.replace(/_p\d+$/i,''), zh=self.UA_ZH, k=zh?.bridge[n]||n;

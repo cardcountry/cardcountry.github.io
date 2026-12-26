@@ -34,7 +34,7 @@ function uaPreview(card){
  if(url.hostname!=='www.unionarena-tcg.com')return null;
  if(!lookup)lookup=new Promise(resolve=>{
    const tag=document.createElement('script');
-   tag.src='ua-zh/prints.js?v=2026121901';
+   tag.src='ua-zh/prints.js?v=2026122602';
    tag.onload=()=>resolve(self.UA_PRINT_PREVIEWS);
    tag.onerror=()=>{lookup=null;resolve(null)};
    document.head.append(tag);
@@ -200,7 +200,7 @@ function open(game, rows, save) {
   selected=clean(rows); commit=save; resetFilters();detailMenu?.remove();detailMenu=null;needFacets=true;
   if(workerGame!==game || !worker) {
     worker?.terminate(); workerGame=game;
-    worker=new Worker('battle-deck-catalog.js?v=2026122201');
+    worker=new Worker('battle-deck-catalog.js?v=2026122602');
     worker.onmessage=({data})=>{
       if(data.seq!==seq)return;
       const results=$('builtResults');results.replaceChildren();
@@ -249,7 +249,7 @@ $('builtCancel').onclick=()=>$('builtDialog').close();
 $('builtApply').onclick=()=>{commit(clean(selected));$('builtDialog').close();};
 async function restoreTypes(game,rows) {
   if(!game || !rows?.some(c=>!c.type)) return rows;
-  const index=new Worker('battle-deck-catalog.js?v=2026122201');
+  const index=new Worker('battle-deck-catalog.js?v=2026122602');
   try{
     const metadata=await new Promise((resolve,reject)=>{
       const timeout=setTimeout(()=>reject(Error(uiText('图鉴读取超时，请重试'))),15000);

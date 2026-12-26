@@ -275,6 +275,23 @@ if(fs.existsSync(autoPath)){
 }
 const timelineDate = item => [item.publishedOn,item.sourceUpdatedOn].filter(Boolean).sort().at(-1) || (item.eventOn && item.eventOn<=builtOn ? item.eventOn : '') || '';
 const sort=(a,b)=>timelineDate(b).localeCompare(timelineDate(a))||a.id.localeCompare(b.id);
+
+// Reviewed dates belong to an exact, unchanged source entry. Never replace
+// imported dates, infer tournament legality or use a check as publication.
+const briefPath=path.join(site,'news-briefs.json');
+if(fs.existsSync(briefPath)){
+  const briefs=JSON.parse(fs.readFileSync(briefPath,'utf8'));
+  for(const item of records.values()){
+    const b=briefs[item.id], d=b?.dates;
+    if(!d||b.url!==item.sourceUrl||b.indexedTitle!==item.title||b.indexedOn!==(item.sourceUpdatedOn||item.publishedOn)||(!b.indexedOn&&(!b.indexHash||b.indexHash!==item.ingestEvidence?.contentSha256))||!date(b.checkedOn))continue;
+    if(d.availableOn&&!item.availableOn&&date(d.availableOn))item.availableOn=d.availableOn;
+    if(item.type!=='event'||!date(d.eventOn)||(item.eventOn&&item.eventOn!==d.eventOn))continue;
+    if(d.eventEndsOn&&(!date(d.eventEndsOn)||d.eventEndsOn<d.eventOn))continue;
+    if(item.eventEndsOn&&item.eventEndsOn<d.eventOn)continue;
+    item.eventOn=d.eventOn;
+    if(d.eventEndsOn&&!item.eventEndsOn)item.eventEndsOn=d.eventEndsOn;
+  }
+}
 const all=[...records.values()].sort(sort),included=[],trimmed=[];
 for(const game of games) {
   const entries=all.filter(x=>x.game===game.id);

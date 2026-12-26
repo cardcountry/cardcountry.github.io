@@ -36,7 +36,7 @@
    const key=card.number?.split('/')[1]?.split('-')[0];
    if(!sets.has(key))return false;
    if(!requests.has(key)){
-    const request=fetch('ua-card-text/'+key+'.json?v='+(key==='DGM'?'2026121901':['BLC','HTR','MGS','UPD'].includes(key)?'2026121402':key==='SLG'?'2026121301':'2026121113')).then(async response=>{
+    const request=fetch('ua-card-text/'+key+'.json?v='+(key==='DGM'?'2026121901':key==='UPD'?'2026122602':['BLC','HTR','MGS'].includes(key)?'2026121402':key==='SLG'?'2026121301':'2026121113')).then(async response=>{
      if(!response.ok)throw Error('Card text HTTP '+response.status);
      const rows=await response.json();for(const row of rows)add(row);
      return true;

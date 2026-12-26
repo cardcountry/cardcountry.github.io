@@ -573,7 +573,13 @@
         "事前申込制で当日参加は不可。シニアとマスターは顔写真付き身分証が必要。",
         "マスター予選はリアルタイムスイスドロー。本人のLINEアカウントを使えるスマホとセカナビを用意する。"
       ]
-    }
+    },
+    "dates": {
+      "eventOn": "2027-02-12",
+      "eventEndsOn": "2027-02-14"
+    },
+    "indexedTitle": "「チャンピオンズリーグ2027 宮城」 2027年2月12日（金）～14日（日）開催！",
+    "indexedOn": "2026-12-25"
   },
   "ptcg-acc489a62ff63f4f": {
     "url": "https://www.pokemon-card.com/info/005827.html",
@@ -773,7 +779,12 @@
         "公式サイト記載の発売日　2027-02-27",
         "メーカー希望小売価格　¥250"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-02-27"
+    },
+    "indexedTitle": "Cosmic Crisis [EB02]",
+    "indexedOn": "2026-11-30"
   },
   "gcg-06f2d98e7518d085": {
     "url": "https://www.gundam-gcg.com/zh-tw/products/gd08.html",
@@ -805,7 +816,12 @@
         "1パックにカード6枚入り。",
         "公式サイト記載の発売日　2027-04-24"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-04-24"
+    },
+    "indexedTitle": "Astral Brightness [GD08]",
+    "indexedOn": "2026-12-21"
   },
   "gcg-23fc62098359bf58": {
     "url": "https://www.gundam-gcg.com/zh-tw/products/st16.html",
@@ -837,7 +853,12 @@
         "デッキ50枚とリソースカード10枚を収録。",
         "公式サイト記載の発売日　2027-07-17"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-07-17"
+    },
+    "indexedTitle": "[ST16]",
+    "indexedOn": "2026-12-21"
   },
   "gcg-259afc8446519cff": {
     "url": "https://www.gundam-gcg.com/jp/products/gd08.html",
@@ -873,7 +894,12 @@
         "公式サイト記載の発売日　2027-04-24",
         "メーカー希望小売価格　¥250"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-04-24"
+    },
+    "indexedTitle": "Astral Brightness [GD08]",
+    "indexedOn": "2026-12-21"
   },
   "gcg-2752d5530b784ca2": {
     "url": "https://www.gundam-gcg.com/jp/products/st15.html",
@@ -905,7 +931,12 @@
         "公式サイト記載の発売日　2027-04-17",
         "メーカー希望小売価格　¥3,850"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-04-17"
+    },
+    "indexedTitle": "Unicorn Awakening [ST15]",
+    "indexedOn": "2026-12-21"
   },
   "gcg-2cb96e2e97d83cb9": {
     "url": "https://www.gundam-gcg.com/jp/products/gd07.html",
@@ -941,7 +972,12 @@
         "公式サイト記載の発売日　2027-01-30",
         "メーカー希望小売価格　¥250"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-01-30"
+    },
+    "indexedTitle": "Blazing Fist [GD07]",
+    "indexedOn": "2026-11-30"
   },
   "gcg-31e79ed5ee50ec9b": {
     "url": "https://www.gundam-gcg.com/zh-tw/products/evx15.html",
@@ -973,7 +1009,12 @@
         "ストレージボックス1個とリソースカード10枚入り。",
         "公式サイト記載の発売日　2027-01-09"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-01-09"
+    },
+    "indexedTitle": "收納盒＆能源卡套裝EX 02 [EVX15]",
+    "indexedOn": "2026-10-30"
   },
   "gcg-324e54e643120185": {
     "url": "https://www.gundam-gcg.com/en/products/gd08.html",
@@ -1009,7 +1050,12 @@
         "公式サイト記載の発売日　2027-04-23",
         "メーカー希望小売価格　$4.99"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-04-23"
+    },
+    "indexedTitle": "Astral Brightness [GD08]",
+    "indexedOn": "2026-12-21"
   },
   "gcg-33aed2d257d8df5d": {
     "url": "https://www.gundam-gcg.com/en/products/st16.html",
@@ -1041,7 +1087,12 @@
         "公式サイト記載の発売日　2027-07-16",
         "メーカー希望小売価格　$15.99"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-07-16"
+    },
+    "indexedTitle": "[ST16]",
+    "indexedOn": "2026-12-21"
   },
   "gcg-33c82bfe2f0201da": {
     "url": "https://www.gundam-gcg.com/zh-tw/products/gd09.html",
@@ -1073,7 +1124,12 @@
         "1パックにカード6枚入り。",
         "公式サイト記載の発売日　2027-07-31"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-07-31"
+    },
+    "indexedTitle": "Newtype Resonance [GD09]",
+    "indexedOn": "2026-12-21"
   },
   "gcg-3efbb0ba1f15ebab": {
     "url": "https://www.gundam-gcg.com/en/products/gd06.html",
@@ -1109,7 +1165,12 @@
         "公式サイト記載の発売日　2026-10-30",
         "メーカー希望小売価格　$4.99"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2026-10-30"
+    },
+    "indexedTitle": "Stardust Trails[GD06]",
+    "indexedOn": "2026-10-31"
   },
   "gcg-41a16d49f28426db": {
     "url": "https://www.gundam-gcg.com/zh-tw/products/eb02.html",
@@ -1141,7 +1202,12 @@
         "1パックにカード6枚入り。",
         "公式サイト記載の発売日　2027-02-27"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-02-27"
+    },
+    "indexedTitle": "Cosmic Crisis [EB02]",
+    "indexedOn": "2026-11-30"
   },
   "gcg-59b68bd88685156a": {
     "url": "https://www.gundam-gcg.com/jp/products/gd09.html",
@@ -1177,7 +1243,12 @@
         "公式サイト記載の発売日　2027-07-31",
         "メーカー希望小売価格　¥250"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-07-31"
+    },
+    "indexedTitle": "Newtype Resonance [GD09]",
+    "indexedOn": "2026-12-21"
   },
   "gcg-7a9646393caca6e2": {
     "url": "https://www.gundam-gcg.com/en/products/st15.html",
@@ -1209,7 +1280,12 @@
         "公式サイト記載の発売日　2027-04-16",
         "メーカー希望小売価格　$39.99"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-04-16"
+    },
+    "indexedTitle": "Unicorn Awakening [ST15]",
+    "indexedOn": "2026-12-21"
   },
   "gcg-955fa2138fbdde42": {
     "url": "https://www.gundam-gcg.com/zh-tw/products/evx16.html",
@@ -1241,7 +1317,12 @@
         "デッキケース1個、EXリソースとセパレーター各1枚入り。",
         "公式サイト記載の発売日　2027-01-09"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-01-09"
+    },
+    "indexedTitle": "官方卡盒套裝EX 01 [EVX16]",
+    "indexedOn": "2026-10-30"
   },
   "gcg-a0914de107272fc2": {
     "url": "https://www.gundam-gcg.com/en/products/evx15.html",
@@ -1273,7 +1354,12 @@
         "公式サイト記載の発売日　2027-05-07",
         "メーカー希望小売価格　$19.99"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-05-07"
+    },
+    "indexedTitle": "Storage Box ＆ Resource Card Set EX 02[EVX15]",
+    "indexedOn": "2026-10-30"
   },
   "gcg-ab82b5e8cdd71a8f": {
     "url": "https://www.gundam-gcg.com/zh-tw/products/st15.html",
@@ -1305,7 +1391,12 @@
         "デッキ50枚とリソースカード10枚を収録。",
         "公式サイト記載の発売日　2027-04-17"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-04-17"
+    },
+    "indexedTitle": "Unicorn Awakening [ST15]",
+    "indexedOn": "2026-12-21"
   },
   "gcg-beaa479d4877e8f7": {
     "url": "https://www.gundam-gcg.com/zh-tw/products/gd07.html",
@@ -1337,7 +1428,12 @@
         "1パックにカード6枚入り。",
         "公式サイト記載の発売日　2027-01-30"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-01-30"
+    },
+    "indexedTitle": "Blazing Fist [GD07]",
+    "indexedOn": "2026-11-30"
   },
   "gcg-bf8aba16342386fd": {
     "url": "https://www.gundam-gcg.com/en/products/gd09.html",
@@ -1373,7 +1469,12 @@
         "公式サイト記載の発売日　2027-07-30",
         "メーカー希望小売価格　$4.99"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-07-30"
+    },
+    "indexedTitle": "Newtype Resonance [GD09]",
+    "indexedOn": "2026-12-21"
   },
   "gcg-d028ce98537b31ce": {
     "url": "https://www.gundam-gcg.com/en/products/eb02.html",
@@ -1409,7 +1510,12 @@
         "公式サイト記載の発売日　2027-02-26",
         "メーカー希望小売価格　$4.99"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-02-26"
+    },
+    "indexedTitle": "Cosmic Crisis [EB02]",
+    "indexedOn": "2026-11-30"
   },
   "gcg-db72c6d14310a4e6": {
     "url": "https://www.gundam-gcg.com/zh-tw/products/gd06.html",
@@ -1441,7 +1547,12 @@
         "1パックにカード6枚入り。",
         "公式サイト記載の発売日　2026-10-31"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2026-10-31"
+    },
+    "indexedTitle": "Stardust Trails[GD06]",
+    "indexedOn": "2026-10-31"
   },
   "gcg-ecdd8c2bada9d615": {
     "url": "https://www.gundam-gcg.com/jp/products/st16.html",
@@ -1473,7 +1584,12 @@
         "公式サイト記載の発売日　2027-07-17",
         "メーカー希望小売価格　¥1,650"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-07-17"
+    },
+    "indexedTitle": "[ST16]",
+    "indexedOn": "2026-12-21"
   },
   "gcg-f16509c36d6e7304": {
     "url": "https://www.gundam-gcg.com/en/products/evx16.html",
@@ -1505,7 +1621,12 @@
         "公式サイト記載の発売日　2027-05-07",
         "メーカー希望小売価格　$11.99"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-05-07"
+    },
+    "indexedTitle": "Official Card Case Set EX 01 [EVX16]",
+    "indexedOn": "2026-10-30"
   },
   "gcg-fb0f704d6facf49c": {
     "url": "https://www.gundam-gcg.com/en/products/evx14.html",
@@ -1537,7 +1658,12 @@
         "公式サイト記載の発売日　2027-05-07",
         "メーカー希望小売価格　$10.00"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-05-07"
+    },
+    "indexedTitle": "Official Sleeves EX 04 [EVX14]",
+    "indexedOn": "2026-10-30"
   },
   "gcg-fbed5ce4f37f1bbe": {
     "url": "https://www.gundam-gcg.com/zh-tw/products/evx14.html",
@@ -1569,7 +1695,12 @@
         "スリーブ70枚入り。",
         "公式サイト記載の発売日　2027-01-09"
       ]
-    }
+    },
+    "dates": {
+      "availableOn": "2027-01-09"
+    },
+    "indexedTitle": "官方卡套EX 04 [EVX14]",
+    "indexedOn": "2026-10-30"
   },
   "beyblade-445807eeca36f0a7": {
     "url": "https://beyblade.takaratomy.co.jp/beyblade-x/event/g1_jcs2027.html",
@@ -1601,7 +1732,13 @@
         "2027年2月21日に東京都内で開催予定です。",
         "GP 2026 TOKYOとX-TREME CUP G1の2シーズンの優勝者が対象です。"
       ]
-    }
+    },
+    "dates": {
+      "eventOn": "2027-02-21"
+    },
+    "indexedTitle": "BEYBLADE Xの王者が集う最高峰の大会「BEYBLADE X GP 2027 JAPAN CHAMPIONSHIP」が開催決定",
+    "indexedOn": null,
+    "indexHash": "cb401afdb5612282ab5b4b60b137269dd82cca026f835478c46ceeb88a17fb2a"
   },
   "beyblade-8068349744c7ab63": {
     "url": "https://beyblade.takaratomy.co.jp/beyblade-x/event/g2_corporateTeambattle2027.html",
@@ -1633,6 +1770,48 @@
         "2027年2月11日に東京都内で開催予定です。",
         "3人分の参加費が必要です。1人3,000円で、当日現金払いです。交流会は別料金です。"
       ]
-    }
+    },
+    "dates": {
+      "eventOn": "2027-02-11"
+    },
+    "indexedTitle": "BEYBLADE X 第2回企業対抗戦が2027年2月11日（木・祝）に開催決定",
+    "indexedOn": "2026-11-30"
+  },
+  "unionarena-9621634d9068329a": {
+    "url": "https://www.unionarena-tcg.com/jp/news/178.php",
+    "checkedOn": "2026-12-26",
+    "zh-cn": {
+      "title": "《V Jump》附赠特别周异图卡",
+      "points": [
+        "2027 年 2 月特大号附赠「特别周」UAPR/UPD-1-082，封面月份和实际发售月份不同。",
+        "这张异图的 BP 为 1500，触发 GET 时将此卡加入手牌。可在图鉴用卡号查看。"
+      ]
+    },
+    "zh": {
+      "title": "《V Jump》附贈特別週異圖卡",
+      "points": [
+        "2027 年 2 月特大號附贈「特別週」UAPR/UPD-1-082，封面月份和實際發售月份不同。",
+        "這張異圖的 BP 為 1500，觸發 GET 時將此卡加入手牌。可在圖鑑用卡號查看。"
+      ]
+    },
+    "en": {
+      "title": "Special Week alternate art in V Jump",
+      "points": [
+        "The February 2027 issue includes UAPR/UPD-1-082. The cover month differs from the release month.",
+        "This 1500 BP print has a GET trigger that adds the card to your hand. Search the card library by number."
+      ]
+    },
+    "ja": {
+      "title": "Vジャンプ付録のスペシャルウィークを収録",
+      "points": [
+        "2027年2月特大号に付く別イラスト版のカード番号はUAPR/UPD-1-082です。",
+        "BPは1500で、ゲットのトリガーにより手札に加わります。カード番号で図鑑を検索できます。"
+      ]
+    },
+    "dates": {
+      "availableOn": "2026-12-21"
+    },
+    "indexedTitle": "Vジャンプ2月特大号付録「スペシャルウィーク」を公開",
+    "indexedOn": "2026-12-04"
   }
 }
