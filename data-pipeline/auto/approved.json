@@ -3,6 +3,36 @@
   "items": [
     {
       "game": "beyblade",
+      "type": "news",
+      "title": "「BEYBLADE X サウンドライブラリー」公開",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/bgm/",
+      "sourceName": "BEYBLADE X タカラトミー公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-26",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-26",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "beyblade-news.html",
+      "semanticKey": "auto-index|bey-ja|2026-12-26",
+      "firstCollectedOn": "2026-12-26",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "bey-ja",
+        "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/bgm/",
+        "evidenceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/news/",
+        "fetchedAt": "2026-12-26T05:03:21.349Z",
+        "contentSha256": "3c95f9767afb92942eb289972303e6fde549170617d92e63b6e1f94de6f32bf4",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "beyblade",
       "type": "event",
       "title": "BEYBLADE Xの王者が集う最高峰の大会「BEYBLADE X GP 2027 JAPAN CHAMPIONSHIP」が開催決定",
       "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/event/g1_jcs2027.html",
@@ -1136,6 +1166,36 @@
           "title": "【11月13日更新】世界中のプレイヤーとRobloxでベイバトル！無料で遊べるBEYBLADE X公式バーチャル空間"
         }
       ]
+    },
+    {
+      "game": "beyblade",
+      "type": "news",
+      "title": "BLADE WORKS COMING SOON",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/bladeworks/",
+      "sourceName": "BEYBLADE X タカラトミー公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-26",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-26",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "beyblade-news.html",
+      "semanticKey": "auto-index|bey-ja|2026-12-26",
+      "firstCollectedOn": "2026-12-26",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "bey-ja",
+        "sourceUrl": "https://beyblade.takaratomy.co.jp/bladeworks/",
+        "evidenceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/news/",
+        "fetchedAt": "2026-12-26T05:03:21.349Z",
+        "contentSha256": "3c95f9767afb92942eb289972303e6fde549170617d92e63b6e1f94de6f32bf4",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
     },
     {
       "game": "beyblade",
@@ -9830,6 +9890,106 @@
     },
     {
       "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · ホビーステーション名駅2号店",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MANZH5M1PX4ET3K9P62Z9Z5R.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-25",
+      "verifiedOn": "2026-12-26",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MANZH5M1PX4ET3K9P62Z9Z5R",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MANZH5M1PX4ET3K9P62Z9Z5R.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-26T05:03:21.349Z",
+        "contentSha256": "df23aff50a38db3eda627be85ff0e01333281940d88cff0be161b7584bde3175",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · BOOKOFF SUPER BAZZAR 町田中央通り店（本・ホビー館）",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MANZJ7M1JD33R41KMAD59KBD.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-25",
+      "verifiedOn": "2026-12-26",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MANZJ7M1JD33R41KMAD59KBD",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MANZJ7M1JD33R41KMAD59KBD.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-26T05:03:21.349Z",
+        "contentSha256": "df23aff50a38db3eda627be85ff0e01333281940d88cff0be161b7584bde3175",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · カードラボ姫路店",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MAP2ZXM24MDJ3RBTKN98MY8G.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-25",
+      "verifiedOn": "2026-12-26",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MAP2ZXM24MDJ3RBTKN98MY8G",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MAP2ZXM24MDJ3RBTKN98MY8G.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-26T05:03:21.349Z",
+        "contentSha256": "df23aff50a38db3eda627be85ff0e01333281940d88cff0be161b7584bde3175",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "ニュータイプチャレンジ 2026 MISSION5（12月開催） · プレイズ大阪日本橋本店",
+      "sourceUrl": "https://gcg-stats.com/events/ntcd-01MAP9VMB2A11ZXCP8CBBPNE99.html",
+      "sourceName": "GCG Stats · 日本公开赛事",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": null,
+      "eventOn": "2026-12-25",
+      "verifiedOn": "2026-12-26",
+      "status": "verified",
+      "internalUrl": "gcg-decks.html",
+      "semanticKey": "gcg-stats-ntcd-01MAP9VMB2A11ZXCP8CBBPNE99",
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-japan-decks",
+        "sourceUrl": "https://gcg-stats.com/events/ntcd-01MAP9VMB2A11ZXCP8CBBPNE99.html",
+        "evidenceUrl": "https://gcg-stats.com/data/events.json",
+        "fetchedAt": "2026-12-26T05:03:21.349Z",
+        "contentSha256": "df23aff50a38db3eda627be85ff0e01333281940d88cff0be161b7584bde3175",
+        "adapter": "gcg-japan",
+        "verification": "complete-deck"
+      }
+    },
+    {
+      "game": "gcg",
       "type": "news",
       "title": "GUNDAM CARD GAME Buy-a-Box Promotion",
       "sourceUrl": "https://www.gundam-gcg.com/en/events/buy_a_box.html",
@@ -10886,6 +11046,36 @@
         "evidenceUrl": "https://www.gundam-gcg.com/jp/news/",
         "fetchedAt": "2026-12-01T01:51:17.266Z",
         "contentSha256": "26b9bbcd7f406630f5f20e5bbf5ff0224f80736a2e751d1f9319a85392377180",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "gcg",
+      "type": "event",
+      "title": "新弾構築戦[GD07]",
+      "sourceUrl": "https://www.gundam-gcg.com/jp/events/event_GD07.html",
+      "sourceName": "GUNDAM CARD GAME 日本公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-25",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-26",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "gcg-news.html",
+      "semanticKey": "auto-index|gcg-ja|2026-12-25",
+      "firstCollectedOn": "2026-12-26",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "gcg-ja",
+        "sourceUrl": "https://www.gundam-gcg.com/jp/events/event_GD07.html",
+        "evidenceUrl": "https://www.gundam-gcg.com/jp/news/",
+        "fetchedAt": "2026-12-26T05:03:21.349Z",
+        "contentSha256": "c862141281097ec0a0fe69829798a495c9207d201a9ba96fd1ba0d5e5af3c2f1",
         "adapter": "html-list",
         "verification": "official-index"
       }
@@ -15504,8 +15694,7 @@
         "OP18-021",
         "PH Final",
         "Bandai",
-        "EB05 / OP18 · Philippines",
-        "Franky"
+        "EB05 / OP18 · Philippines"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -17338,8 +17527,7 @@
         "P-117",
         "EGB",
         "DragonStar(22)",
-        "JP OP18",
-        "P Nami"
+        "JP OP18"
       ],
       "ingestEvidence": {
         "schemaVersion": 1,
@@ -57299,6 +57487,36 @@
         "evidenceUrl": "https://www.unionarena-tcg.com/jp/news/",
         "fetchedAt": "2026-12-11T04:46:55.720Z",
         "contentSha256": "100298115949c14b76c6453b8663f371bef231049784cc00b11c78d112df88e5",
+        "adapter": "html-list",
+        "verification": "official-index"
+      }
+    },
+    {
+      "game": "unionarena",
+      "type": "news",
+      "title": "THE★JOJO WORLDにてプロモーションカードの配布が決定！",
+      "sourceUrl": "https://www.unionarena-tcg.com/jp/news/179.php",
+      "sourceName": "UNION ARENA 日本公式",
+      "sourceLanguage": "ja",
+      "printEdition": "unknown",
+      "publishedOn": "2026-12-25",
+      "sourceUpdatedOn": null,
+      "eventOn": null,
+      "availableOn": null,
+      "verifiedOn": "2026-12-26",
+      "status": "verified",
+      "sourceScope": "index-entry",
+      "internalUrl": "unionarena-news.html",
+      "semanticKey": "auto-index|ua-ja|2026-12-25",
+      "firstCollectedOn": "2026-12-26",
+      "aliases": [],
+      "ingestEvidence": {
+        "schemaVersion": 1,
+        "sourceId": "ua-ja",
+        "sourceUrl": "https://www.unionarena-tcg.com/jp/news/179.php",
+        "evidenceUrl": "https://www.unionarena-tcg.com/jp/news/",
+        "fetchedAt": "2026-12-26T05:03:21.349Z",
+        "contentSha256": "8ffcf475c4bc9cbea3c3ee3f411cc73ef60f9ae9fd474573c963fe4a31ddba08",
         "adapter": "html-list",
         "verification": "official-index"
       }
