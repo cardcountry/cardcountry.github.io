@@ -62,6 +62,7 @@ function render({data}){
  else{update();$('saved').textContent=t[3]+' · '+favs.size}
  }
  row.append(info,price,btn)
+ window.priceMarkets.attach(row,price,game,card)
  $('rows').append(row)
  }
 }
@@ -78,7 +79,7 @@ function load(){
  $('back').href='index.html?lang='+lang
  $('query').placeholder=t[2]
  $('query').setAttribute('aria-label',t[2])
- $('notice').textContent=t[4]
+ window.priceMarkets.init(lang,search)
  $('catalog').textContent=names[game]+' '+t[5]+' ↗'
  $('catalog').href=game+'-cards.html?lang='+lang
  $('more').textContent=t[10]

@@ -21,10 +21,33 @@ button[aria-pressed=true]{background:#bb1634;border-color:#db2446}
 input{min-width:0;flex:1}
 #notice{border-left:3px solid #c01a37;padding-left:12px;margin:20px 0 8px}
 article{padding:16px 0;border-bottom:1px solid #282930}
-article div{min-width:0;flex:1;overflow-wrap:anywhere}
+article>div{min-width:0;flex:1;overflow-wrap:anywhere}
 article b{display:block}
 article small{font:13px/1.7 ui-monospace,monospace}
 article span{color:#b9bdc7;font-size:14px}
-article button{width:46px;padding:0;font-size:23px}
+article>button{width:46px;padding:0;font-size:23px}
 #more{margin-top:22px;width:100%}
-@media(max-width:520px){header{gap:4px}select{padding:6px}#games{display:grid;grid-template-columns:repeat(3,1fr)}#games button{padding:8px 2px;font-size:13px}.search,article{gap:8px}.summary{flex-wrap:wrap;gap:0}article{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:2px}article button{grid-column:2;grid-row:1/3}}
+@media(max-width:520px){header{gap:4px}select{padding:6px}#games{display:grid;grid-template-columns:repeat(3,1fr)}#games button{padding:8px 2px;font-size:13px}.search,article{gap:8px}.summary{flex-wrap:wrap;gap:0}article{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:2px}article>button{grid-column:2;grid-row:1/3}}
+#markets div{display:flex;gap:6px;flex-wrap:wrap}
+#markets small{display:block;margin-top:10px}
+#markets a,details a{color:#e5c389;text-decoration:underline}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%) 46px;gap:6px 12px}
+article span{overflow-wrap:anywhere;text-align:right}
+article details{grid-column:1/-1;min-width:0}
+summary{cursor:pointer;color:#e5c389;font-size:14px;line-height:44px;width:fit-content}
+details section{background:#15171c;border-left:3px solid #bb1634;padding:16px;overflow-wrap:anywhere}
+details form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+details form>*{min-width:0;width:100%}
+details input[type=text]{grid-column:span 2}
+details form button{background:#b71434}
+details svg{width:100%;max-width:580px;display:block;background:repeating-linear-gradient(#101116 0 24px,#272831 24px 25px)}
+details circle{fill:#fff}
+details p,details h3{font-size:14px}
+@media(max-width:680px){
+ article{grid-template-columns:minmax(0,1fr) 46px}
+ article span{text-align:left;grid-column:1}
+ article>button{grid-column:2;grid-row:1/3}
+ details form{grid-template-columns:1fr}
+ details input[type=text]{grid-column:auto}
+ details section{padding:10px}
+}
