@@ -46,3 +46,37 @@ body.lab-page{--green:#ff8995;--bg:#0e1015;--panel:#171a22;--raised:#222631;--in
 .lab-page .cc-scene small:empty,.lab-page .cc-scene [hidden]{display:none!important}
 .lab-page .cc-breakdown{color:#efbdc3;display:block;margin:10px 0}
 .lab-page .cc-scene details small:not(:empty){display:block;margin-bottom:8px}
+
+/* Put play controls ahead of optional calculations and privacy settings. */
+.lab-page .lab-intro{margin:clamp(18px,3vw,32px) 0 16px}
+.lab-page .lab-intro h1{font-size:clamp(1.6rem,4vw,2.45rem);font-weight:800}
+.lab-main .lab-bar{margin-bottom:15px}
+.lab-main .lab-tools{justify-content:space-between;margin:0 0 12px}
+.lab-tools button:first-child{background:#37222b;color:#ffccd3;border-color:#79404e}
+.lab-main .lab-tools button,.lab-main .lab-buttons button,.lab-controls button{min-height:44px}
+.lab-page .lab-side,.lab-page .lab-output,.lab-page .lab-controls,.lab-page .lab-fan{border-radius:8px}
+.lab-page .lab-fan{min-height:80px}
+.lab-main .lab-tuning{margin:16px 0 0;border-top:1px solid var(--line)}
+.lab-tuning summary{min-height:48px;font-weight:650}
+.lab-tuning small{display:inline-block;margin-inline-start:1em;font-weight:450;color:#d9c29c}
+.lab-tuning summary:hover{color:#fff}
+.lab-tuning [hidden]{display:none!important}
+.lab-parameters,.lab-diagnostics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lab-parameters{margin:0 0 14px}
+.lab-parameters label{font-size:14px;color:var(--muted);min-width:0}
+.lab-main .lab-parameters :is(input,select){display:block;min-height:44px;font-size:16px;width:100%;color:white;background-color:#171a22;border:1px solid #424858;border-radius:6px;padding:9px;margin-top:6px}
+.lab-diagnostics{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#343944;border:1px solid #343944;overflow:hidden;border-radius:6px;margin-top:14px}
+.lab-diagnostics div{background:#11141a;padding:14px;display:grid;gap:5px;align-content:space-between;overflow-wrap:anywhere}
+.lab-diagnostics span{color:var(--muted);font-size:.85rem}
+.lab-diagnostics strong{font-size:1.05rem;line-height:1.4;font-variant-numeric:tabular-nums}
+@media(max-width:780px){
+ .lab-parameters,.lab-diagnostics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab-tuning small{display:block;margin:4px 0 0}
+ .lab-main .lab-tools button{font-size:14px}
+ .lab-diagnostics div{padding:10px}
+ .lab-diagnostics strong{font-size:.95rem}
+ .lab-page .lab-fan{min-height:46px}
+ .lab-main .lab-buttons button{font-size:14px;flex-basis:100px}
+ .lab-page .lab-controls{padding:13px;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:370px){.lab-diagnostics{grid-template-columns:1fr}.lab-main .lab-parameters :is(input,select){padding-inline:4px}}

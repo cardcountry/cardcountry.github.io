@@ -6,7 +6,19 @@
  if (html.dataset.pageView !== 'cards') return;
  const game = html.dataset.pageGame, ua = game === 'unionarena', pt = game === 'ptcg';
  const locales = ['zh-cn','zh','en','ja'];
+ const bilingual=game==='opcg'||game==='gcg';
+ const reference=bilingual?new Promise(resolve=>{
+  const script=document.createElement('script');
+  script.src='effect-reference.js?v=2026122809';
+  script.onload=()=>resolve(window.MetaLabCardText);script.onerror=()=>resolve(null);
+  document.head.append(script);
+ }):null;
  const words = {
+  effectTag:['效果关键词','效果關鍵字','Effect keyword','効果キーワード'],
+  compare:['简体转写与原文对照','簡體轉寫與原文對照','Compare card text','カード本文を比較'],
+  original:['暂无中文卡文 · 查看可用原文','暫無中文卡文 · 查看可用原文','Available card text','収録済み本文'],
+  assist:['简体辅助转写 · 请以繁中原文为准','簡體輔助轉寫 · 請以繁中原文為準','Simplified transcription of Traditional Chinese','繁体字原文の簡体字表記'],
+  effectSearch:['卡名、卡号或已收录效果','卡名、卡號或已收錄效果','Name, number or indexed effect','カード名・番号・収録済みの効果'],
   search:['搜索卡名或卡号','搜尋卡名或卡號','Search by name or number','カード名・番号で検索'],
   clear:['清空搜索','清空搜尋','Clear search','検索を消去'],
   reset:['全部清除','全部清除','Reset all','すべて解除'],
@@ -165,6 +177,48 @@
    document.dispatchEvent(new CustomEvent('metalab:atlas',{detail:{bindCatalog(api){catalogue=api}}}));
    let current = 0;
    const t = key => words[key][current];
+   if(bilingual&&catalogue){
+     const extend=async()=>{
+       const ref=await reference;
+       if(!ref)return;
+       const entries=await ref.source(game);
+       catalogue.effectFields=card=>{
+         const record=entries[card.code],zh=game==='opcg'?record:record?.zh;
+         return [zh?.name,ref.simplify(zh?.name),record?.ja?.name,
+           ...ref.texts(game,card,entries).map(pair=>pair[1]),
+           ...ref.tags(game,card).flatMap(key=>ref.labels[key])];
+       };
+       if(input.value.trim())catalogue.refresh();
+     };
+     input.addEventListener('input',extend,{once:true});
+     if(input.value.trim())extend();
+     const code=document.querySelector('#cardModalCode'),panel=document.querySelector('#cardModal .effect-panel');
+     if(code&&panel){
+       const box=node('details','ca-compare');panel.before(box);box.hidden=true;
+       let previous='',revision=0;
+       const refresh=async()=>{
+         const version=++revision,id=code.textContent.split('·')[0].trim();
+         if(id!==previous){box.hidden=true;box.open=false;previous=id}
+         if(!id)return;
+         const ref=await reference;
+         if(!ref)return;
+         const entries=await ref.source(game);
+         if(version!==revision)return;
+         const card=catalogue.rows().find(row=>row.code===id);
+         const texts=card?ref.texts(game,card,entries):[];
+         box.hidden=!texts.length;
+         const hasZH=texts.some(([lang])=>lang==='zh-Hans*');
+         box.replaceChildren(node('summary','',t(hasZH?'compare':'original')));
+         for(const [lang,content] of texts){
+           const body=node('p','',content);body.lang=lang.replace('*','');
+           box.append(node('strong','',lang==='zh-Hans*'?t('assist'):ref.names[lang]),body);
+         }
+       };
+       new MutationObserver(refresh).observe(code,{childList:true,subtree:true,characterData:true});
+       document.addEventListener('metalab:section-language',()=>requestAnimationFrame(refresh));
+       refresh();
+     }
+   }
    const fieldKeys=ua?['region','title','series','color','type','rarity']:fields.map(f=>({setFilter:'series',artEdition:'art'})[f.id]||f.id.replace('Filter',''));
    // Read only the user's own confirmed queries. Never send them elsewhere.
    const historyKey='cc-atlas-history-v1-'+game;
@@ -243,6 +297,7 @@
    for(const n of [loading,retry,note]){n.hidden=true;extra.append(n);}
    retry.onclick=()=>loadFacets();
    function labelFor(key,value){
+     if(key==='effectTag')return window.MetaLabCardText?.labels[value]?.[current]||value;
      if(key==='hp'&&pt)return '≥ '+value;
      const labels=valueLabels.get(key)?.get(value);
      if(labels)return labels?.[locales[current]]||labels.en||value;
@@ -380,6 +435,13 @@
        }else{
          const rows=catalogue.rows();
          buildTerms(rows);
+         if(bilingual){
+           const ref=await reference;
+           if(ref){
+             const read=c=>ref.tags(game,c);
+             add('effectTag',sorted(rows,read),read);
+           }
+         }
          for(const [key,read] of localSpecs[game]||[])add(key,sorted(rows,read),read);
          if(ua){sync();await uaFacets(rows);}
        }
@@ -479,7 +541,7 @@
      current=locales.indexOf(lng);
      translateFacets();
      for(const [button,key]of actions){button.title=t(key);button.setAttribute('aria-label',t(key));}
-     input.setAttribute('aria-label',t('search'));input.placeholder=t('search');
+     input.setAttribute('aria-label',t(bilingual?'effectSearch':'search'));input.placeholder=t(bilingual?'effectSearch':'search');
      moreTitle.textContent=t('more');sourceTitle.textContent=t('sources');
      reset.textContent=t('reset');done.textContent=t('apply');modes.setAttribute('aria-label',t('view'));
      if(langs)langs.setAttribute('aria-label',t('editions'));

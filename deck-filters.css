@@ -8,3 +8,14 @@
 #builtDialog .deck-refine select{box-sizing:border-box;min-width:0;max-width:100%;width:100%;font-size:16px;height:44px;padding:6px;border-radius:6px;border:1px solid #494c56;background:#101218;color:white}
 #builtDialog .deck-refine select:focus{outline:2px solid #ff98a4}
 @media(max-width:500px){#builtDialog .deck-refine>div,#builtDialog .deck-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#builtDialog .deck-chips:not(:empty){display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:8px}
+#builtDialog .deck-chips button,#builtDialog .deck-read{font-size:14px;min-height:42px;background:#232832;border:1px solid #424957;color:#f4e5c5;white-space:normal;overflow-wrap:anywhere;padding:6px 9px}
+#builtDialog .deck-chips button{background:#35212a;border-color:#874555;color:#ffdadf}
+#builtDialog .deck-read:hover,#builtDialog .deck-read:focus-visible{border-color:#e7c789}
+dialog.deck-text{box-sizing:border-box;width:min(35rem,94vw);max-height:85dvh;padding:0 18px 14px;border:1px solid #515762;border-radius:9px;background:#171a20;color:#fff;overflow-wrap:anywhere;overscroll-behavior:contain}
+dialog.deck-text::backdrop{background:rgba(0,0,0,.72)}
+dialog.deck-text header{display:flex;gap:10px;position:sticky;top:0;align-items:center;justify-content:space-between;padding:10px 0;background:#171a20;border-bottom:1px solid #434853}
+dialog.deck-text header button{min-height:44px;flex:none}
+dialog.deck-text b,dialog.deck-text small{display:block;color:#e7c789;font-size:14px;margin:14px 0 4px}
+dialog.deck-text p{font-size:16px;line-height:1.7;white-space:pre-line;margin:0 0 1em;color:#eef1f6}

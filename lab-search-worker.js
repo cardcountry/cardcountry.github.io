@@ -1,7 +1,7 @@
 /* Search the same versioned catalogs as the builder. Never execute a query or a feed value as code. */
 'use strict';
 self.window=self;
-importScripts('multilingual-search.js?v=2026111301','battle-deck-catalog.js?v=2026122201');
+importScripts('multilingual-search.js?v=2026111301','battle-deck-catalog.js?v=2026122819');
 const games=['ptcg','gcg','opcg','unionarena','riftbound','marvel','beyblade'];
 const aliases=[
  /pok[eé]mon\s*tcg|\bptcg\b|宝可梦卡牌|寶可夢卡牌|ポケカ/iu,
@@ -92,12 +92,24 @@ function loadGame(game){
  }
  const index={rows,byId};cache.set(game,index);return index;
 }
+async function withEffects(game){
+ const data=loadGame(game);
+ if(game!=='beyblade'&&game!=='unionarena'&&typeof attachDeckEffects==='function'){
+  data.effectsReady??=attachDeckEffects(game,data.rows).catch(()=>{});
+  await data.effectsReady;
+ }
+ return data;
+}
 function cardInfo(game,row,lang){
  const {byId}=cache.get(game),c=byId.get(row.id)||byId.get(row.family)||{};
  const text=[typeof c.effect==='string'?c.effect:'',c.trigger,...(c.attacks||[]).map(x=>[x.name,x.effect,x.damage].filter(Boolean).join(' '))].filter(Boolean).join('\n');
- const tuple=c.l?.[lang],zh=lang.startsWith('zh'),key=lang==='ja'?'en':lang;
+ const tuple=c.l?.[lang],zh=lang.startsWith('zh'),key=lang;
  let title=c.names?.[key]||tuple?.[0]||(lang==='ja'&&c.name_ja)||(game==='riftbound'&&c.name)||(zh&&row.translation?.[lang==='zh'?0:1])||(zh&&row.translation?.[0])||row.name;
- const effect=c.effects?.[key]||c.effects?.en||tuple?.[3]||c.text||(lang==='ja'&&c.effect_ja)||text;
+ const refs=(row.references||[]).map(([tag,value])=>[tag,self.MetaLabCardText.names[tag]||tag,value]);
+ const prefer=lang==='zh-cn'?['zh-Hans','zh-Hans*','zh-Hant']:lang==='zh'?['zh-Hant','zh-Hans','zh-Hans*']:[lang];
+ const priority=x=>prefer.includes(x[0])?prefer.indexOf(x[0]):10;
+ refs.sort((a,b)=>priority(a)-priority(b));
+ const effect=refs[0]?.[2]||c.effects?.[key]||tuple?.[3]||(lang==='ja'&&c.effect_ja)||c.effects?.en||c.text||text;
  const bp=game==='marvel'&&c.series==='BP02';
  const f=row.facets||{},rarity=f.rarity?.join('/')||c.rarity;
  const subtitle=[row.set,rarity,typeLabel(row.type,lang),f.color?.join('/')||c.color];
@@ -110,7 +122,7 @@ function cardInfo(game,row,lang){
  if(f.language?.length)subtitle.push(f.language[0].toUpperCase());
  return {game,kind:'card',title,code:row.code,image:row.localized?.[lang]?.image||row.image,
   detail:subtitle.filter(Boolean).join(' · '),
-  effect:String(effect||'').slice(0,1100),date:c.verifiedOn||c.checked||'',dateKind:'check',source:bp?'MARVEL HERO RUSH':'',url:c.sourceUrl||c.source,
+  references:refs,effect:String(effect||''),date:c.verifiedOn||c.checked||'',dateKind:'check',source:bp?'MARVEL HERO RUSH':'',url:c.sourceUrl||c.source,
   href:game+'-cards.html'+(bp?'?set=BP02':''),ua:game==='unionarena'?row.family:null,zhKey:game==='unionarena'?self.UA_ZH?.bridge?.[row.family]:null};
 }
 async function getFeed(){
@@ -147,8 +159,8 @@ function feedRows(data,game,score,plan){
 const facetIndex=new Map();
 const fieldOrder={
  ptcg:'type set language rarity category element hp mark trait retreat art',
- gcg:'type set color rarity level cost ap hp location trait trigger art',
- opcg:'type set color rarity cost power counter attribute life trigger trait block art',
+ gcg:'type color effectTag set rarity level cost ap hp location trait trigger art',
+ opcg:'type color effectTag set rarity cost power counter attribute life trigger trait block art',
  unionarena:'type series color rarity language set energy ap bp trigger art',
  riftbound:'type set domain rarity energy might power timing subtype trait art',
  marvel:'type set color rarity level range power trait art',
@@ -185,7 +197,8 @@ function resultBatch(offset){
  const {ranked,game,lang,parts}=lastBrowse;
  return ranked.slice(offset,offset+48).map(({row})=>parts?row:cardInfo(game,row,lang));
 }
-function browseCatalog({seq,game,lang,query,filters={}}){
+async function browseCatalog({seq,game,lang,query,filters={}}){
+ await withEffects(game);
  const {parts,rows,options}=getFacetIndex(game),plan=understand(query,game);
  const match=plan.word?matcher(plan.word):null;
  const counts={},keys=Object.keys(options),active=keys.filter(k=>options[k].includes(filters[k]));
@@ -217,7 +230,7 @@ function browseCatalog({seq,game,lang,query,filters={}}){
  lastBrowse={game,lang,seq,parts,ranked};
  const facets={};
  for(const key of keys){
-  facets[key]=options[key].map(v=>[v,counts[key].get(v)||0,key==='type'?typeLabel(v,lang):v]);
+  facets[key]=options[key].map(v=>[v,counts[key].get(v)||0,key==='type'?typeLabel(v,lang):key==='effectTag'?self.MetaLabCardText.labels[v]?.[{'zh-cn':0,zh:1,en:2,ja:3}[lang]]||v:v]);
  }
  const focus=parts?'parts':'card';
  postMessage({seq,plan,facets,focus,failed:[],totals:{[focus]:ranked.length},pages:{[focus]:resultBatch(0)},
@@ -246,7 +259,7 @@ async function search({query,game,lang,seq,browse,filters,offset}){
  if(!onlyFeed||plan.game==='all'&&focus==='deck')for(const g of gamesToLoad){
   if(onlyFeed&&g!=='beyblade')continue;
   try{
-   const data=loadGame(g);
+   const data=await withEffects(g);
    if(g==='beyblade'){
     for(const p of data){
      const rank=match([p.title,p.code,p.detail],p.title,p.code);

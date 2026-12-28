@@ -109,6 +109,15 @@ const typeLabels={
 function typeLabel(type,lang){return typeLabels[type]?.[{zh:0,en:1,ja:2}[lang]]||type}
 
 const deckFieldNames={
+ effectTag:['效果关键词','效果關鍵字','Effect keyword','効果キーワード'],
+ play:['登场时','登場時','On Play','登場時'],attack:['攻击时','攻擊時','When Attacking','アタック時'],
+ main:['主要阶段发动','主要階段發動','Activate Main','起動メイン'],once:['每回合一次','每回合一次','Once per Turn','ターン1回'],
+ blocker:['阻挡者','阻擋者','Blocker','ブロッカー'],rush:['速攻','速攻','Rush','速攻'],
+ deploy:['配置时','配置時','Deploy','配備時'],burst:['爆发','爆發','Burst','バースト'],
+ readText:['查看效果','查看效果','Card text','効果を見る'],closeText:['关闭','關閉','Close','閉じる'],
+ queryHint:['卡名、卡号或已收录效果','卡名、卡號或已收錄效果','Name, number or indexed effect','カード名・番号・収録済みの効果'],
+ transcription:['简体转写 · 以繁中原文为准','簡體轉寫 · 以繁中原文為準','Simplified transcription of Traditional Chinese','繁体字原文の簡体字表記'],
+ noText:['暂无此语言卡文，以下为收录原文。','暫無此語言卡文，以下為已收錄原文。','No card text in this language. Available texts below.','この言語の本文は未収録です。収録済みの本文を表示します。'],
  part:['零件','零件','Part','パーツ'],type:['类别','類別','Type','種類'],set:['系列','系列','Set','収録弾'],category:['大类','大類','Category','カテゴリー'],
  color:['颜色','顏色','Color','色'],series:['作品','作品','Title','作品'],rarity:['稀有度','稀有度','Rarity','レアリティ'],
  language:['印刷语言','印刷語言','Print language','印刷言語'],element:['属性','屬性','Element','タイプ'],mark:['赛制标记','賽制標記','Regulation mark','レギュレーションマーク'],
@@ -141,6 +150,35 @@ const deckLabels={
 };
 
 let detailMenu;
+function showText(card,refs){
+ const dialog=element('dialog');dialog.className='deck-text';
+ const title=card.code+' · '+card.name;
+ dialog.setAttribute('aria-label',title);
+ const head=element('header'),close=button(facetTitle('closeText'),()=>dialog.close());
+ head.append(element('strong',title),close);dialog.append(head);
+ const current=document.documentElement.lang;
+ const names={'zh-Hans*':facetTitle('transcription'),'zh-Hans':'简体中文','zh-Hant':'繁體中文',en:'English',ja:'日本語',und:'Original'};
+ if(!refs.some(([lang])=>lang.replace('*','')===current))dialog.append(element('small',facetTitle('noText')));
+ for(const [lang,text] of [...refs].sort((a,b)=>Number(b[0].startsWith(current))-Number(a[0].startsWith(current)))){
+  const p=element('p',text);p.lang=lang.replace('*','');
+  dialog.append(element('b',names[lang]||lang),p);
+ }
+ dialog.onclose=()=>dialog.remove();
+ document.body.append(dialog);dialog.showModal();
+}
+const chosen=element('div');chosen.className='deck-chips';
+$('deckFamily').before(chosen);
+function showFilters(){
+ chosen.replaceChildren();
+ const fields=[$('deckType'),$('deckSet'),$('deckArt'),...document.querySelectorAll('#builtDialog [data-deck-field]')];
+ for(const field of fields){
+  if(!field.value)continue;
+  const text=field.selectedOptions[0].textContent;
+  const label=field.dataset.deckField?facetTitle(field.dataset.deckField)+' · '+text:text;
+  const chip=button(label+' ×',()=>{field.value='';field.dispatchEvent(new Event('change'));(chosen.firstChild||$('builtSearch')).focus()});
+  chip.setAttribute('aria-label',uiText('清除筛选')+' '+label);chosen.append(chip);
+ }
+}
 function extraFields(){
  return Object.fromEntries([...document.querySelectorAll('#builtDialog [data-deck-field]')].filter(x=>x.value).map(x=>[x.dataset.deckField,x.value]));
 }
@@ -192,15 +230,17 @@ function change(card, by) {
   tally();
 }
 function search() {
-  clearTimeout(timer);
+  showFilters();clearTimeout(timer);
   const request=++seq;
   timer=setTimeout(()=>worker?.postMessage({seq:request,/* BP02 · Doomsday */game:workerGame,locale:document.documentElement.lang,query:$('builtSearch').value,limit,family,type:$('deckType').value,set:$('deckSet').value,art:$('deckArt').value,filters:extraFields(),facets:needFacets}),90);
 }
 function open(game, rows, save) {
+  const input=$('builtSearch');
+  input.placeholder=game==='unionarena'?uiText('输入卡名或卡号'):facetTitle('queryHint');
   selected=clean(rows); commit=save; resetFilters();detailMenu?.remove();detailMenu=null;needFacets=true;
   if(workerGame!==game || !worker) {
     worker?.terminate(); workerGame=game;
-    worker=new Worker('battle-deck-catalog.js?v=2026122602');
+    worker=new Worker('battle-deck-catalog.js?v=2026122809');
     worker.onmessage=({data})=>{
       if(data.seq!==seq)return;
       const results=$('builtResults');results.replaceChildren();
@@ -221,10 +261,20 @@ function open(game, rows, save) {
         const by=element('a','路基亞 · rugiacreation.com');by.href='https://rugiacreation.com/ua/search?Name=HK';by.target='_blank';by.rel='noopener';
         $('builtStatus').append(' · ',by);
       }
-      for(const {translation,...c} of data.rows){
+      if(!data.total&&chosen.children.length){
+        $('builtStatus').append(' ',button(uiText('清除筛选'),()=>{
+          const query=$('builtSearch').value;resetFilters();$('builtSearch').value=query;search();
+        }));
+      }
+      for(const {translation,references,...c} of data.rows){
         const locale=document.documentElement.lang;
         const translated=translation&&locale.startsWith('zh')?(locale==='zh-Hant'||locale==='zh'?translation[0]:translation[1]||translation[0]):null;
         const wrap=element('div');wrap.className='deck-pick';const b=button('',()=>change(c,1));b.ariaLabel=uiText('加入 ')+c.name+' '+c.code;b.append(tile(translated?{...c,name:translated}:c));if(translated)b.ariaLabel=uiText('加入 ')+translated+' '+c.code;wrap.append(b);
+        if(references?.length){
+          const read=button(facetTitle('readText'),()=>showText(c,references));
+          read.className='deck-read';read.setAttribute('aria-label',facetTitle('readText')+' '+c.code);
+          wrap.append(read);
+        }
         if(c.versions>1&&!family){
           const variants=button(uiText('选版本 · ')+c.versions,()=>{resetFilters();family=c.family;$('deckFamily').hidden=false;search();});
           wrap.append(variants);
@@ -249,7 +299,7 @@ $('builtCancel').onclick=()=>$('builtDialog').close();
 $('builtApply').onclick=()=>{commit(clean(selected));$('builtDialog').close();};
 async function restoreTypes(game,rows) {
   if(!game || !rows?.some(c=>!c.type)) return rows;
-  const index=new Worker('battle-deck-catalog.js?v=2026122602');
+  const index=new Worker('battle-deck-catalog.js?v=2026122809');
   try{
     const metadata=await new Promise((resolve,reject)=>{
       const timeout=setTimeout(()=>reject(Error(uiText('图鉴读取超时，请重试'))),15000);
@@ -291,5 +341,5 @@ async function appendPng(base,rows,game) {
   }}
   await Promise.all(Array.from({length:Math.min(rows.length,8)},draw));return canvas;
 }
-window.BattleDeckBuilder={clean,total,display,open,appendPng,restoreTypes};
+window.BattleDeckBuilder={clean,total,display,open,appendPng,restoreTypes,artSources};
 })();

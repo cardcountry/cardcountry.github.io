@@ -2,6 +2,11 @@
 'use strict';
 const names={all:'META LAB',ptcg:'PTCG',gcg:'GCG',opcg:'OPCG',unionarena:'UNION ARENA',riftbound:'RIFTBOUND',marvel:'MARVEL HERO RUSH',beyblade:'BEYBLADE X'};
 const labels={
+ effectTag:['效果关键词','效果關鍵字','Effect keyword','効果キーワード'],
+ compareText:['对照其他语言','對照其他語言','Compare languages','他言語と比較'],
+ fallback:['暂无对应译文，以下为已收录文本。','暫無對應譯文，以下為已收錄文字。','Translation unavailable. Showing the available text.','翻訳なし。収録済みの本文を表示します。'],
+ restart:['清空搜索和筛选','清空搜尋及篩選','Clear search and filters','検索と条件をクリア'],
+ matches:['查看结果','查看結果','Show results','結果を表示'],
  refine:['筛选卡牌','篩選卡牌','Card filters','カード絞り込み'],refineParts:['筛选零件','篩選零件','Part filters','パーツ絞り込み'],
  refineAll:['卡牌与零件筛选','卡牌與零件篩選','Card & part filters','カード・パーツ絞り込み'],
  pick:['先选择游戏，再按资料库中的参数组合筛选。','先選擇遊戲，再依資料庫中的參數組合篩選。','Choose a game to browse its filters.','ゲームを選んで条件を指定できます。'],
@@ -110,6 +115,7 @@ function mount(container,{lang='zh-cn',game='all',query='',ask=null}={}){
  const box=make('section','panel'),form=make('form','form'),input=make('input','input'),submit=make('button','submit',t('find'));
  let worker=null,seq=0,watch,dead=false,runId=0,active='',request='',acceptBatch;
  input.type='search';input.autocomplete='off';input.placeholder=t('placeholder');input.setAttribute('aria-label',t('placeholder'));input.maxLength=150;
+ if(['opcg','gcg'].includes(game))input.placeholder=['输入卡号、卡名或效果关键词','輸入卡號、卡名或效果關鍵字','Card number, name or effect keyword','カード番号・名前・効果で検索'][i];
  // Keep selections through a language switch within this workbench only.
  const owner=container.parentElement?.id==='workbench'?container.parentElement:container;
  const prev=memory.get(owner);
@@ -117,14 +123,15 @@ function mount(container,{lang='zh-cn',game='all',query='',ask=null}={}){
  let open=prev?.open||false,advanced=restore&&prev.advanced,filters=restore?prev.filters:{},facets={};
  const expand=button(t(game==='beyblade'?'refineParts':game==='all'?'refineAll':'refine'),'filter-toggle',()=>{
   open=!open;paintFilters();
-  if(open&&game!=='all')run();
+  if(open&&game!=='all'&&(!Object.keys(facets).length||input.value.trim()!==request))run();
  });
  const toolbar=make('div','filter-bar'),pane=make('div','filter-pane'),selected=make('div','selected');
+ const apply=button(t('matches'),'apply',()=>{open=false;paintFilters();content.scrollIntoView({block:'start'});content.focus({preventScroll:true})});
  const reset=button(t('reset'),'reset',()=>{filters={};paintFilters();run()});
  const grid=make('div','fields'),extra=button('', 'extra',()=>{advanced=!advanced;paintFilters()});
  toolbar.append(expand,reset);
  function optionText(k,v,label){
-  if(k==='trigger'||k==='rarity'||k==='set'||k==='series'||k==='domain'||k==='part'||k==='trait'&&game!=='ptcg')return label;
+  if(k==='effectTag'||k==='trigger'||k==='rarity'||k==='set'||k==='series'||k==='domain'||k==='part'||k==='trait'&&game!=='ptcg')return label;
   if((v==='R'||v==='L')&&k!=='spin')return label;
   return values[v]?.[i]||label;
  }
@@ -177,12 +184,24 @@ function mount(container,{lang='zh-cn',game='all',query='',ask=null}={}){
    else mount(container,{game:g,lang,query:input.value,ask});
   }));
   pane.append(picker);
- }else pane.append(grid,extra,make('p','muted',t('narrow')));
+ }else pane.append(grid,extra,apply);
+ content.tabIndex=-1;apply.hidden=true;
  form.append(input,submit);box.append(form,toolbar,selected,pane,chips,status,content);container.replaceChildren(box);
  paintFilters();
  function cardText(r,body){
   const details=make('details','text'),summary=make('summary','read',t('read')),bodyText=make('p','effect',r.effect||(/rush point/i.test(r.title)&&/^BP02-1/.test(r.code)?t('noEffect'):t('noText')));
   details.append(summary,bodyText);body.append(details);
+  if(r.references?.length){
+   const [[tag,locale],...other]=r.references;
+   const preferred=[/^zh-Hans/,/^zh-Hant/,/^en$/, /^ja$/][i].test(tag);
+   summary.textContent=t('read')+' · '+locale;
+   if(!preferred)details.insertBefore(make('small','fallback',t('fallback')),bodyText);
+   if(other.length){
+    const compare=make('details','compare');compare.append(make('summary','read',t('compareText')));
+    for(const [,name,value] of other)compare.append(make('strong','locale',name),make('p','effect',value));
+    details.append(compare);
+   }
+  }
   if(!r.ua)return;
   details.ontoggle=async()=>{
    if(!details.open||details.dataset.loaded)return;
@@ -216,7 +235,16 @@ function mount(container,{lang='zh-cn',game='all',query='',ask=null}={}){
    const preview=make('a','art'),img=make('img','image');
    preview.href=src;preview.target='_blank';preview.rel='noopener noreferrer';preview.setAttribute('aria-label',r.title);
    img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.alt=String(r.title);
-   const direct=()=>{preview.href=src;img.onload=null;img.onerror=()=>preview.remove();img.src=src};
+   const direct=()=>{
+    const candidates=window.BattleDeckBuilder?.artSources?.({image:src},false)||[src];
+    img.onload=null;
+    const next=()=>{
+     const candidate=candidates.shift();
+     if(!candidate){img.onerror=null;preview.remove();return}
+     preview.href=candidate;img.src=candidate;
+    };
+    img.onerror=next;next();
+   };
    if(r.ua&&new URL(src).hostname==='www.unionarena-tcg.com'){
     // Only the exact print may supply artwork. The effect-text bridge can
     // point to a different language or illustration and is never used here.
@@ -245,7 +273,16 @@ function mount(container,{lang='zh-cn',game='all',query='',ask=null}={}){
   }
   const total=d.totals;
   const keys=['card','parts','deck','news'].filter(k=>total[k]>0);
-  if(!keys.length){status.textContent=d.failed.length?t('failed'):d.facets?t('noMatch'):t('empty');return}
+  if(d.facets){
+   const qty=total[d.focus]||0;
+   apply.hidden=!qty;apply.disabled=false;
+   apply.textContent=t('matches')+' · '+qty.toLocaleString();
+  }
+  if(!keys.length){
+   status.textContent=d.failed.length?t('failed'):d.facets?t('noMatch'):t('empty');
+   if(game!=='all')content.append(button(t('restart'),'example',()=>{input.value='';filters={};open=true;paintFilters();run();input.focus()}));
+   return
+  }
   const warn=d.failed.length?t('partial')+' ':'';
   status.textContent=warn+(d.plan.game==='all'?t('all'):names[d.plan.game])+' · '+keys.map(k=>t(k)+' '+total[k]).join(' / ');
   const tabs=make('div','tabs'),summary=make('section','summary'),list=make('div','list'),footer=make('div','footer');
@@ -315,10 +352,10 @@ function mount(container,{lang='zh-cn',game='all',query='',ask=null}={}){
   if(dead)return;
   const val=input.value.trim().slice(0,150),browse=game!=='all'&&(open||!!Object.keys(filters).length||!val);
   if(!val&&game==='all'){open=true;paintFilters();status.textContent=t('pick');return}
-  request=val;runId++;seq++;clearTimeout(watch);acceptBatch=null;content.replaceChildren();status.textContent=t('loading');submit.disabled=true;
+  apply.disabled=true;request=val;runId++;seq++;clearTimeout(watch);acceptBatch=null;content.replaceChildren();status.textContent=t('loading');submit.disabled=true;
   try{
    if(!worker){
-    worker=new Worker('lab-search-worker.js?v=2026122201');
+    worker=new Worker('lab-search-worker.js?v=2026122819');
     worker.onerror=failure;
     worker.onmessage=({data})=>{
      if(dead||data.seq!==seq)return;

@@ -451,3 +451,94 @@
     }
   }
 }
+/* Match the landing page. Keep tools and results visible without a large masthead. */
+@media screen {
+  html[data-page-game][data-page-view]:where(:not(
+    [data-theme="light"], [data-skin]:not([data-skin="default"]),
+    :has(> body:is([data-theme="light"], [data-skin]:not([data-skin="default"])))
+  )) {
+    --section-radius:7px;
+    --section-panel:#171a21;
+    /* Carry each game's existing cover colors into the banner without changing control contrast. */
+    --game-banner:#491824;
+    --game-ink:#ffafba;
+    &[data-page-game="gcg"] {--game-banner:#103a48;--game-ink:#94ebff}
+    &[data-page-game="ptcg"] {--game-banner:#403521;--game-ink:#ffdb84}
+    &[data-page-game="beyblade"] {--game-banner:#212e53;--game-ink:#a8ddff}
+    &[data-page-game="unionarena"] {--game-banner:#3d254b;--game-ink:#e6c1ff}
+    &[data-page-game="riftbound"] {--game-banner:#143c3b;--game-ink:#a6ede0}
+    &[data-page-game="marvel"] {--game-banner:#222d4c;--game-ink:#a9caff}
+    --section-line:#343841;
+    --section-accent:#ff9caa;
+    --section-muted:#c1c6d1;
+    & .ml-hub-main {padding-block-start:18px}
+    & .ml-breadcrumb {margin-bottom:12px}
+    & .ml-site-header {background:#101116;border-bottom:1px solid #30333c}
+    & .ml-site-header .ml-header-nav a {border-radius:4px}
+    & .ml-site-header .ml-header-nav a[aria-current="page"] {background:#2d1921;box-shadow:inset 0 -2px #ff4b63}
+    & .ml-overview-hero {
+      background:linear-gradient(109deg,#1c202a,#13151b 48%,var(--game-banner) 83%,#15151b);
+      grid-template-columns:minmax(0,1fr) minmax(0,33%);
+      padding:22px clamp(20px,4vw,54px);min-height:0;
+      border:1px solid #393139;border-radius:8px;box-shadow:none;margin-bottom:22px;
+    }
+    & .ml-overview-hero::before {
+      background:linear-gradient(118deg,transparent 62%,#ffffff0a 62%,transparent 70%,#ffffff0f 70%,transparent 84%);
+    }
+    & .ml-overview-hero::after {display:none}
+    & .ml-overview-hero h1 {font-size:clamp(2rem,5vw,4.7rem);letter-spacing:-.035em}
+    & .ml-overview-hero .ml-kicker {color:var(--game-ink);letter-spacing:.08em}
+    & .ml-overview-hero [data-section-topic="overview"] {display:none}
+    & .ml-overview-art,& .ml-overview-hero:hover .ml-overview-art {
+      height:clamp(124px,13vw,178px);transform:rotate(6deg);filter:drop-shadow(0 8px 11px #0008)
+    }
+    & .ml-topic-grid > .ml-topic-card:nth-child(n){
+      min-height:0;gap:13px;background:var(--section-panel);box-shadow:none;
+      align-items:center;padding-block:19px;
+    }
+    & .ml-topic-grid > .ml-topic-card:nth-child(-n+2) {
+      background:linear-gradient(115deg,#331a24,#1b181f);
+      border-color:#693442;
+    }
+    & .ml-topic-grid > .ml-topic-card:nth-child(n) .ml-topic-icon {
+      border:0;background:#262932;color:#e1e5ee;border-radius:5px;
+    }
+    & .ml-topic-grid > .ml-topic-card:nth-child(-n+2) .ml-topic-icon {background:#aa1432;color:#fff}
+    & .ml-topic-grid > .ml-topic-card:nth-child(n):is(:hover,:focus-visible) {border-color:#ff506a;background:#2a1b24}
+    & .ml-topic-grid .ml-topic-card .ml-arrow {color:#d6dbe3}
+    & .ml-recent {margin-top:32px}
+    & main > .ml-page-heading:not(.ml-return) {
+      margin-block:14px 12px;padding:12px 18px;
+      background:linear-gradient(106deg,#1b1e27 55%,var(--game-banner));
+      border:0;box-shadow:none;
+    }
+    & main > .ml-page-heading:not(.ml-return)::after {background:#c5213e;height:64%;top:18%}
+    & .ml-page-title {font-size:clamp(1.55rem,3.2vw,2.6rem)!important}
+    & .ml-page-desc {margin-block:8px 0;line-height:1.5}
+    & .ml-page-heading .ml-breadcrumb {margin-block:0 7px}
+    & :is(.ml-site-header, .ml-hub-main,.ml-page-heading) :is(a,select,button):focus-visible {
+      outline:2px solid #ffca87;outline-offset:3px
+    }
+    @media (max-width:760px) {
+      & .ml-hub-main {padding-block-start:10px}
+      & .ml-overview-hero {padding:14px 16px;margin-bottom:14px;gap:8px}
+      & .ml-overview-hero h1 {font-size:clamp(24px,6.6vw,38px)}
+      & .ml-overview-hero .ml-kicker {font-size:.76rem;line-height:1.3;margin-bottom:6px}
+      & .ml-overview-art,& .ml-overview-hero:hover .ml-overview-art {height:clamp(86px,22vw,132px)}
+      & .ml-topic-grid {gap:9px}
+      & .ml-topic-grid > .ml-topic-card:nth-child(n) {padding:13px 11px;align-items:start;gap:9px}
+      & .ml-topic-grid > .ml-topic-card:nth-child(n) .ml-topic-icon {width:32px;height:32px}
+      & .ml-topic-grid > .ml-topic-card:nth-child(n) .ml-topic-copy strong {font-size:1rem}
+      & .ml-topic-grid > .ml-topic-card:nth-child(n) .ml-topic-copy small {font-size:.85rem;line-height:1.48}
+      & main > .ml-page-heading:not(.ml-return) {padding:11px 14px;margin-block:10px 6px}
+      &[data-page-view="cards"] .ml-page-heading .ml-page-desc {display:none}
+      & .ml-heading-row {align-items:center;gap:8px}
+      & .ml-mobile-nav {flex:0 1 128px}
+      & .ml-page-heading #mlTopic {min-height:44px}
+    }
+    @media(max-width:359px){
+      & .ml-topic-grid > .ml-topic-card:nth-child(n) {grid-template-columns:32px minmax(0,1fr);padding-inline-end:29px}
+      & .ml-mobile-nav {flex-basis:108px}
+    }
+  }
+}

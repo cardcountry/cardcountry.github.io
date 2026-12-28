@@ -142,8 +142,25 @@ function deckFacetMenu(cards){
   for(const key in fields)fields[key]=[...fields[key]].sort(sort);
   return {fields,hasAlt:cards.some(c=>c.alt),types:[...types].sort(),sets:[...sets].sort(sort)};
 }
-let cards,deckMenu;
-self.onmessage = ({data}) => {
+async function attachDeckEffects(game,rows){
+  if(game==='unionarena')return;
+  if(!self.MetaLabCardText)importScripts('effect-reference.js?v=2026122809');
+  const ref=self.MetaLabCardText,entries=await ref.source(game);
+  const original={opcg:self.OPCG_CARDS,gcg:self.GCG_DATA?.cards,ptcg:self.PTCG_OFFICIAL_DETAILS?.cards,marvel:self.MARVEL_DATA?.cards,riftbound:self.RIFTBOUND_CARDS}[game];
+  const simple=game==='opcg'||game==='gcg';
+  const byKey=new Map((original||[]).map(c=>[simple?c.code:c.id,c]));
+  for(const row of rows){
+    const c=byKey.get(simple?row.code:row.id);
+    if(!c)continue;
+    const references=ref.texts(game,c,entries),tags=ref.tags(game,c);
+    const zh=game==='opcg'?entries[row.code]?.name:game==='gcg'?entries[row.code]?.zh?.name:'';
+    if(tags.length)row.facets.effectTag=tags;
+    if(references.length)row.references=references;
+    row.search+=' '+normalize([zh,ref.simplify(zh),...references.map(pair=>pair[1]),...tags.flatMap(k=>ref.labels[k])].join(' '));
+  }
+}
+let cards,deckMenu,ready;
+self.onmessage = async ({data}) => {
   try {
     cards ??= indexGame(data.game);
     if(data.ids) {
@@ -151,10 +168,12 @@ self.onmessage = ({data}) => {
       self.postMessage({metadata:cards.filter(c=>wanted.has(c.id)).map(c=>({id:c.id,type:c.type,edition:c.edition}))});
       return;
     }
+    // Missing supplementary text must not disable the base index.
+    await (ready??=attachDeckEffects(data.game,cards).catch(()=>{}));
     const terms = normalize(data.query).split(/\s+/).filter(Boolean);
     const filters=Object.entries(data.filters||{}).filter(([,v])=>v);
     const matches = cards.filter(c=>(!data.family || c.family===data.family) && (!data.type || c.type===data.type) && (!data.set || c.set===data.set) && (!data.art || (data.art==='alt'?c.alt:c.versions>1))
-      && filters.every(([key,value])=>c.facets[key]?.includes(value)) && terms.every(term=>c.search.includes(term)));
+      && filters.every(([key,value])=>c.facets[key]?.includes(value)) && terms.every(term=>c.search.includes(term)||(/^[a-z]{1,5}\d{3,}$/i.test(term)&&normalize(c.code).replace(/[-/]/g,'')===term)));
     const locale=String(data.locale||'zh-Hans').toLowerCase();
     const lang=/^zh(?:$|-(?:hant|tw|hk|mo))/.test(locale)?'zh':locale.startsWith('zh')?'zh-cn':'en';
     const rows = matches.slice(0,data.limit).map(({search,localized,facets,...card})=>localized?.[lang]?{...card,...localized[lang]}:card);

@@ -68,3 +68,13 @@
 .sl-panel .sl-bar{background:var(--sl-teal);min-width:1px}
 @media(hover:hover){.sl-panel :is(a,summary):hover{text-decoration:underline}.sl-panel button:hover{color:#fff;border-color:var(--sl-rose)}}
 @media(max-width:520px){.sl-panel .sl-form{gap:7px}.sl-panel .sl-input{padding:10px;min-height:46px}.sl-panel .sl-submit{padding:9px 12px;font-size:15px}.sl-panel .sl-item{gap:11px}.sl-panel .sl-summary{padding:13px}.sl-panel .sl-tab,.sl-panel .sl-example{font-size:13px}.sl-panel .sl-tabs{gap:0 12px}.sl-panel .sl-art{width:19%}}
+
+.sl-panel .sl-filter-pane .sl-apply{min-height:44px;background:#ae1734;border-color:#c8314b;color:white;width:100%;font-weight:650;margin-top:10px}
+.sl-panel .sl-filter-pane .sl-extra{margin-block:4px;min-height:44px}
+.sl-panel .sl-choice,.sl-panel .sl-pill{min-height:44px}
+.sl-panel .sl-content{scroll-margin-top:12px}
+.sl-panel .sl-content:focus{outline:none}
+.sl-panel .sl-compare{margin:6px 0 10px;padding:0 12px;background:#10131a;border-radius:5px}
+.sl-panel .sl-locale,.sl-panel .sl-fallback{display:block;font-size:13px;color:#e1c28b;margin-bottom:6px}
+.sl-panel .sl-compare .sl-effect{padding-bottom:8px;line-height:1.75}
+.sl-panel .sl-text .sl-read{min-height:44px;cursor:pointer;overflow-wrap:anywhere}
