@@ -1,0 +1,60 @@
+# Build the offline market reference package only. No Pages or inventory access.
+name: Build MetaLab offline reference prices
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        description: Verify without writing a package
+        default: true
+permissions: {}
+concurrency:
+  group: metalab-reference-package
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.repository == 'cardcountry/cardcountry.github.io' && github.ref == 'refs/heads/main' && github.event.repository.private == false && (vars.METALAB_PRICE_BUILD == '1' || (github.event_name == 'workflow_dispatch' && inputs.dry_run))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/market
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Load previous build without running its contents
+        run: |
+          set -eu
+          remote=https://github.com/cardcountry/cardcountry.github.io.git
+          ref=metalab-offline-prices
+          current=$(git ls-remote --heads "$remote" "refs/heads/$ref")
+          git init -q -b "$ref" snapshot
+          git -C snapshot remote add origin "$remote"
+          if [ -n "$current" ]; then
+            git -C snapshot fetch --no-tags --depth 1 origin "refs/heads/$ref"
+            git -C snapshot update-ref HEAD FETCH_HEAD
+            git -C snapshot show HEAD:market.enc > snapshot/market.enc
+            test -s snapshot/market.enc
+          fi
+      - name: Build and verify encrypted reference package
+        env:
+          METALAB_PACKAGE_KEY: ${{ secrets.METALAB_PACKAGE_KEY }}
+        run: node .github/market/build.mjs
+      - name: Publish only the package to the data branch
+        if: vars.METALAB_PRICE_BUILD == '1' && (github.event_name == 'schedule' || inputs.dry_run == false)
+        working-directory: snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git add -- market.enc
+          if git diff --cached --quiet; then exit 0; fi
+          git -c 'user.name=github-actions[bot]' -c 'user.email=41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Build offline reference prices'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/metalab-offline-prices
