@@ -16,7 +16,7 @@ const clock=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?`<time datetime="${d}">${d}</time
 const href=(r,l)=>'news.html?item='+encodeURIComponent(r.id)+'&lang='+encodeURIComponent(l);
 const get=url=>fetch(url,{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
 let briefs={},art={};
-const ready=Promise.all([get('news-briefs.json?v=2026122601'),get('home-assets/covers.json')]).then(([a,b])=>{briefs=a||{};art=b||{}});
+const ready=Promise.all([get('news-briefs.json?v=2026122801'),get('home-assets/covers.json')]).then(([a,b])=>{briefs=a||{};art=b||{}});
 const brief=r=>Object.hasOwn(briefs,r.id)&&briefs[r.id].url===r.sourceUrl?briefs[r.id]:null;
 const title=(r,l)=>brief(r)?.[l]?.title||r.title;
 const picture=r=>{
