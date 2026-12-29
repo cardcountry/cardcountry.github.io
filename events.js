@@ -1,15 +1,119 @@
-(()=>{'use strict';const M=window.METALAB_SECTIONS,langSelect=document.getElementById('homeLang'),gameSelect=document.getElementById('eventsGame');if(!M||!gameSelect)return;const hasGame=value=>typeof value==='string'&&Object.hasOwn(M.games,value);const q=new URLSearchParams(location.search);let game=hasGame(q.get('game'))?q.get('game'):'';if(!q.has('game'))try{const saved=sessionStorage.getItem('metalab-event-game');if(hasGame(saved))game=saved;}catch{}
-const words={
-'zh-cn':{title:'活动中心',library:'资料库',back:'返回资料库',intro:'准备卡组，报名参赛，把每一轮记下来。',myGame:'我的游戏',allGames:'选择游戏',gameHelp:'选择游戏，快速返回对应卡表和本机战报。',prepare:'准备卡表',join:'活动报名',record:'记录对局',loading:'正在读取活动…',eventPlaceholder:'店家活动',date:'日期',time:'时间',venue:'地点',fee:'报名费',deadline:'截止时间',openForm:'查看详情并报名',browseDecks:'先看卡表',eventNote:'活动安排与报名状态，以店家报名页显示为准。',afterTitle:'打完这一场，留下下一场的答案。',afterText:'记录胜负、对手卡组和关键回合，赛后导出自己的战报。',myRecords:'我的战报',unknown:'待公布',closed:'暂未开放报名',checkStatus:'查看报名状态',preparing:'活动资料准备中',preparingText:'请留意店家后续公布的活动安排。',failed:'暂时未能同步活动资料。请进入报名页查看最新详情。',enter:'前往报名页',details:'查看活动详情',gameBack:'返回'},
-zh:{title:'活動中心',library:'資料庫',back:'返回資料庫',intro:'準備牌組，報名參賽，把每一輪記下來。',myGame:'我的遊戲',allGames:'選擇遊戲',gameHelp:'選擇遊戲，快速返回對應牌組和本機戰報。',prepare:'準備牌組',join:'活動報名',record:'記錄對局',loading:'正在讀取活動…',eventPlaceholder:'店家活動',date:'日期',time:'時間',venue:'地點',fee:'報名費',deadline:'截止時間',openForm:'查看詳情並報名',browseDecks:'先看牌組',eventNote:'活動安排與報名狀態，以店家報名頁顯示為準。',afterTitle:'打完這一場，留下下一場的答案。',afterText:'記錄勝負、對手牌組和關鍵回合，賽後匯出自己的戰報。',myRecords:'我的戰報',unknown:'待公布',closed:'暫未開放報名',checkStatus:'查看報名狀態',preparing:'活動資料準備中',preparingText:'請留意店家後續公布的活動安排。',failed:'暫時未能同步活動資料。請進入報名頁查看最新詳情。',enter:'前往報名頁',details:'查看活動詳情',gameBack:'返回'},
-ja:{title:'イベント',library:'情報庫',back:'情報庫へ戻る',intro:'デッキを準備し、大会に参加。対戦を次の一戦へ。',myGame:'自分のゲーム',allGames:'ゲームを選択',gameHelp:'デッキと戦績に戻るゲームを選んでください。',prepare:'デッキ準備',join:'参加申込',record:'対戦を記録',loading:'イベントを読み込み中…',eventPlaceholder:'店舗イベント',date:'日付',time:'時間',venue:'会場',fee:'参加費',deadline:'受付締切',openForm:'詳細・参加申込',browseDecks:'デッキを見る',eventNote:'日程と受付状況は店舗の申込ページでご確認ください。',afterTitle:'この一戦を、次の答えに。',afterText:'勝敗、相手デッキ、重要なターンを残して戦績を書き出せます。',myRecords:'自分の戦績',unknown:'未発表',closed:'受付開始前',checkStatus:'受付状況を確認',preparing:'イベント情報を準備中',preparingText:'店舗からの次の発表をお待ちください。',failed:'イベント情報を取得できません。申込ページで最新情報をご確認ください。',enter:'申込ページへ',details:'イベント詳細',gameBack:'戻る'},
-en:{title:'Events',library:'Library',back:'Back to the library',intro:'Prepare your deck. Join the event. Keep every round.',myGame:'My game',allGames:'Choose a game',gameHelp:'Choose where to return for decks and your match record.',prepare:'Prepare a deck',join:'Event signup',record:'Record a match',loading:'Loading the event…',eventPlaceholder:'Store event',date:'Date',time:'Time',venue:'Venue',fee:'Entry fee',deadline:'Registration deadline',openForm:'Event details & signup',browseDecks:'Explore decks first',eventNote:'Check the store registration page for the final schedule and signup status.',afterTitle:'TAKE THE NEXT ROUND FURTHER.',afterText:'Keep the result, the opposing deck and the turns that mattered. Export your own report.',myRecords:'My records',unknown:'To be announced',closed:'Registration not open',checkStatus:'Check signup status',preparing:'Event details coming soon',preparingText:'Watch for the store’s next event announcement.',failed:'Event details could not be synced. Open registration for the latest information.',enter:'Open registration',details:'View event details',gameBack:'Back to'}
-};let event=null,failed=false,loading=true;
-for(const [id,G]of Object.entries(M.games)){const option=document.createElement('option');option.value=id;option.textContent=G.code;gameSelect.append(option);}gameSelect.value=game;
-function lang(){return Object.hasOwn(words,langSelect.value)?langSelect.value:'zh-cn';}function url(file,params={}){const u=new URL(file,location.href);for(const [k,v]of Object.entries(params))if(v)u.searchParams.set(k,v);return u.href;}function registration(){const u=new URL('https://register.cardcountrymetalab.run.place/');u.searchParams.set('lang',lang());if(game)u.searchParams.set('game',game);return u.href;}
-function render(){const l=lang(),t=words[l];for(const node of document.querySelectorAll('[data-events-copy]'))if(t[node.dataset.eventsCopy])node.textContent=t[node.dataset.eventsCopy];document.title=t.title+' — META LAB';const record=url('battle-records.html',{game,lang:l}),decks=game?url(game+'-decks.html',{lang:l}):url('index.html?connectionCheck=202611230219#games',{lang:l});for(const id of ['recordBattle','afterBattle'])document.getElementById(id).href=record;for(const id of ['prepareDeck','eventDecks'])document.getElementById(id).href=decks;const back=document.getElementById('eventBack');back.href=game?url(game+'.html',{lang:l}):url('index.html?connectionCheck=202611230219',{lang:l});back.textContent=game?t.gameBack+' '+M.games[game].code:t.back;document.getElementById('eventRegister').href=registration();const status=document.getElementById('eventStatus'),title=document.getElementById('eventTitle'),message=document.getElementById('eventMessage'),button=document.querySelector('#eventRegister>span');title.textContent=t.eventPlaceholder;document.getElementById('eventSubtitle').textContent='';for(const [field,id]of Object.entries({date:'eventDate',time:'eventTime',venue:'eventVenue',fee:'eventFee',deadline:'eventDeadline'})){const value=event?.[field]||'';document.getElementById(id).textContent=value?value.replace('T',' ').replace(/^(\d{4})-(\d{2})-(\d{2})/,'$1.$2.$3'):t.unknown;}if(loading){status.textContent=t.loading;message.textContent='';return;}if(failed){status.textContent=t.details;message.textContent=t.failed;button.textContent=t.enter;return;}const preparing=!event.date&&!event.time&&!event.venue&&!event.open;title.textContent=preparing?t.preparing:event.title||t.eventPlaceholder;document.getElementById('eventSubtitle').textContent=preparing?'':event.subtitle||'';status.textContent=event.open?t.checkStatus:t.closed;message.textContent=preparing?t.preparingText:'';button.textContent=event.open?t.openForm:t.details;}
-gameSelect.addEventListener('change',()=>{game=hasGame(gameSelect.value)?gameSelect.value:'';try{sessionStorage.setItem('metalab-event-game',game);}catch{}const u=new URL(location.href);if(game)u.searchParams.set('game',game);else u.searchParams.delete('game');u.searchParams.set('lang',lang());history.replaceState(null,'',u);render();});window.addEventListener('metalab:home-language',render);render();
-const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);fetch('https://register.cardcountrymetalab.run.place/api/public-event',{credentials:'omit',mode:'cors',cache:'no-store',signal:controller.signal}).then(async r=>{if(!r.ok)throw Error('Event metadata unavailable');const d=await r.json(),e=d.event;if(d.schemaVersion!==1||!e||typeof e.open!=='boolean'||!['title','subtitle','date','time','venue','fee','deadline'].every(k=>typeof e[k]==='string'))throw Error('Invalid public metadata');event=e;}).catch(()=>{failed=true;}).finally(()=>{clearTimeout(timer);loading=false;render();});
+(() => {
+  'use strict';
+  const el=id=>document.getElementById(id);
+  const games=window.METALAB_SECTIONS?.games||{};
+  const gameSelect=el('eventsGame');
+  const hasGame=value=>typeof value==='string'&&Object.hasOwn(games,value);
+  const query=new URLSearchParams(location.search);
+  let game=hasGame(query.get('game'))?query.get('game'):'';
+  if(!query.has('game'))try{
+    const saved=sessionStorage.getItem('metalab-event-game');
+    if(hasGame(saved))game=saved;
+  }catch{}
+  const words={
+    'zh-cn':{
+      title:'店家活动报名',library:'资料库',back:'返回资料库',gameBack:'返回',calendar:'活动日历',
+      myGame:'我的游戏',allGames:'选择游戏',tools:'备赛与战报',gameHelp:'切换游戏可查看对应卡表和本机战报，不影响上方活动。',prepare:'查看卡表',myRecords:'我的战报',
+      loading:'正在读取活动…',eventPlaceholder:'店家活动',date:'日期',time:'时间（马来西亚）',venue:'地点',fee:'报名费',deadline:'报名截止',
+      openForm:'前往报名',eventNote:'活动安排与报名状态以报名页为准。',unknown:'待公布',closed:'暂未开放报名',listed:'报名开放',preparing:'活动资料准备中',preparingText:'请留意店家后续公布的活动安排。',failed:'暂时无法读取活动资料，请直接前往报名页查看。',enter:'打开报名页',details:'查看活动详情',offline:'暂未同步'
+    },
+    zh:{
+      title:'店家活動報名',library:'資料庫',back:'返回資料庫',gameBack:'返回',calendar:'活動日曆',
+      myGame:'我的遊戲',allGames:'選擇遊戲',tools:'備賽與戰報',gameHelp:'切換遊戲可查看對應牌組和本機戰報，不影響上方活動。',prepare:'查看牌組',myRecords:'我的戰報',
+      loading:'正在讀取活動…',eventPlaceholder:'店家活動',date:'日期',time:'時間（馬來西亞）',venue:'地點',fee:'報名費',deadline:'報名截止',
+      openForm:'前往報名',eventNote:'活動安排與報名狀態以報名頁為準。',unknown:'待公布',closed:'暫未開放報名',listed:'報名開放',preparing:'活動資料準備中',preparingText:'請留意店家後續公布的活動安排。',failed:'暫時無法讀取活動資料，請直接前往報名頁查看。',enter:'開啟報名頁',details:'查看活動詳情',offline:'尚未同步'
+    },
+    ja:{
+      title:'店舗イベント申込',library:'情報庫',back:'情報庫へ戻る',gameBack:'戻る',calendar:'イベントカレンダー',
+      myGame:'ゲーム',allGames:'ゲームを選択',tools:'デッキと戦績',gameHelp:'ゲームを切り替えるとデッキとこの端末の戦績が変わります。上のイベントは変わりません。',prepare:'デッキを見る',myRecords:'自分の戦績',
+      loading:'読み込み中…',eventPlaceholder:'店舗イベント',date:'日付',time:'開始時刻（MYT）',venue:'会場',fee:'参加費',deadline:'申込締切',
+      openForm:'申込へ進む',eventNote:'日程と受付状況は申込ページでご確認ください。',unknown:'未発表',closed:'受付停止中',listed:'受付中',preparing:'イベント情報を準備中',preparingText:'店舗からの次の発表をお待ちください。',failed:'イベント情報を取得できません。申込ページでご確認ください。',enter:'申込ページへ',details:'詳細を見る',offline:'未取得'
+    },
+    en:{
+      title:'Store registration',library:'Library',back:'Back to library',gameBack:'Back to',calendar:'Event calendar',
+      myGame:'My game',allGames:'Choose a game',tools:'Decks & records',gameHelp:'Choose a game for decks and local records. This does not change the event above.',prepare:'View decks',myRecords:'My records',
+      loading:'Loading…',eventPlaceholder:'Store event',date:'Date',time:'Start time (MYT)',venue:'Venue',fee:'Entry fee',deadline:'Signup deadline',
+      openForm:'Register for event',eventNote:'Confirm the schedule and availability on the signup page.',unknown:'To be announced',closed:'Registration not open',listed:'Registration open',preparing:'Event details coming soon',preparingText:'Watch for the store’s next event announcement.',failed:'Event details are unavailable. Open the registration page for the latest information.',enter:'Open registration',details:'View event details',offline:'Not synced'
+    }
+  };
+  let event=null, failed=false;
+  for(const [id,G] of Object.entries(games)){
+    gameSelect.append(new Option(G.code,id));
+  }
+  gameSelect.value=game;
+  const lang=()=>Object.hasOwn(words,el('homeLang').value)?el('homeLang').value:'zh-cn';
+  function url(file,includeGame=false){
+    const u=new URL(file,location.href);
+    u.searchParams.set('lang',lang());
+    if(includeGame&&game)u.searchParams.set('game',game);
+    return u.href;
+  }
+
+  function render(){
+    const t=words[lang()];
+    for(const node of document.querySelectorAll('[data-events-copy]')){
+      node.textContent=t[node.dataset.eventsCopy];
+    }
+    document.title=t.title+' — META LAB';
+    el('afterBattle').href=url('battle-records.html',true);
+    el('eventDecks').href=url(game?game+'-decks.html':'index.html?connectionCheck=202611230219#games');
+    el('eventBack').href=url(game?game+'.html':'index.html?connectionCheck=202611230219');
+    el('eventBack').textContent=game?t.gameBack+' '+games[game].code:t.back;
+    el('eventCalendar').href=url('calendar.html');
+    const register=new URL(url('https://register.cardcountrymetalab.run.place/',true));
+    const id=event?.id;
+    if((typeof id==='string'&&id.trim())||Number.isSafeInteger(id))register.searchParams.set('event',String(id));
+    el('eventRegister').href=register.href;
+
+    const details=el('eventDetails');
+    const button=el('eventRegister').querySelector('span');
+    if(!event){
+      details.dataset.state=failed?'failed':'loading';
+      if(failed){
+        el('eventStatus').textContent=t.offline;
+        el('eventMessage').textContent=t.failed;
+      }
+      button.textContent=t.enter;
+      return;
+    }
+    const preparing=!event.date&&!event.time&&!event.venue&&!event.open;
+    details.dataset.state=preparing?'preparing':event.open?'listed':'closed';
+    el('eventTitle').textContent=preparing?t.preparing:event.title||t.eventPlaceholder;
+    el('eventSubtitle').textContent=preparing?'':event.subtitle;
+    el('eventStatus').textContent=event.open?t.listed:t.closed;
+    el('eventMessage').textContent=preparing?t.preparingText:'';
+    button.textContent=event.open?t.openForm:t.details;
+    for(const [field,id] of Object.entries({date:'eventDate',time:'eventTime',venue:'eventVenue',fee:'eventFee',deadline:'eventDeadline'})){
+      const value=event[field].trim();
+      // Only the date fields can contain ISO separators. Venue and price are verbatim.
+      el(id).textContent=!value?t.unknown:
+        field==='date'||field==='deadline'?value.replace(/^(\d{4})-(\d\d)-(\d\d)(?:T(?=\d\d:))?/,'$1.$2.$3 ').trim():value;
+    }
+  }
+
+  gameSelect.addEventListener('change',()=>{
+    game=hasGame(gameSelect.value)?gameSelect.value:'';
+    try{sessionStorage.setItem('metalab-event-game',game);}catch{}
+    const u=new URL(location.href);
+    if(game)u.searchParams.set('game',game);
+    else u.searchParams.delete('game');
+    u.searchParams.set('lang',lang());
+    history.replaceState(null,'',u);
+    render();
+  });
+  window.addEventListener('metalab:home-language',render);
+  render();
+
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  fetch('https://register.cardcountrymetalab.run.place/api/public-event',{credentials:'omit',mode:'cors',cache:'no-store',signal:controller.signal})
+    .then(async response=>{
+      if(!response.ok)throw Error('Public metadata unavailable');
+      const {schemaVersion,event:data}=await response.json();
+      if(schemaVersion!==1||!data||typeof data.open!=='boolean'||!['title','subtitle','date','time','venue','fee','deadline'].every(k=>typeof data[k]==='string'))throw Error('Invalid public metadata');
+      event=data;
+    })
+    .catch(()=>{failed=true;})
+    .finally(()=>{clearTimeout(timer);render();});
 })();
 
 // Keep the chosen interface language across site and registration links.
