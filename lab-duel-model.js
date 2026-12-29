@@ -71,6 +71,27 @@ function deploy(hand,canPlay,budget,slots,usesAP){
  return best<0?null:hand.splice(best,1)[0];
 }
 const counts=()=>({trials:0,winsA:0,winsB:0,draws:0});
+// Keep only histograms, never hands or replays. A is a deck identity, not
+// necessarily the starting seat. A score is an increase in model points.
+function timing(limit){
+ const firstAttackByRound=Array(limit).fill(0);
+ const firstScoreByRound=Array(limit).fill(0);
+ function record(attack,score){
+  if(attack)firstAttackByRound[attack-1]++;
+  if(score)firstScoreByRound[score-1]++;
+ }
+ const sum=hist=>hist.reduce((n,count)=>n+count,0);
+ const mean=(hist,n)=>n?Math.round(100*hist.reduce((v,count,i)=>v+(i+1)*count,0)/n)/100:null;
+ function summarize(trials){
+  const attacked=sum(firstAttackByRound),scored=sum(firstScoreByRound);
+  return {
+   attacked,noAttack:trials-attacked,attackedBy2:firstAttackByRound[0]+firstAttackByRound[1],
+   meanFirstAttack:mean(firstAttackByRound,attacked),firstAttackByRound,
+   scored,noScore:trials-scored,meanFirstScore:mean(firstScoreByRound,scored),firstScoreByRound
+  };
+ }
+ return {record,summarize};
+}
 function create(options,a,b,profile,t){
  const {roundLimit=12,styleA='auto',styleB='auto',first='alternate',trials=500}=options;
  const styles=['auto','tempo','power'];
@@ -78,25 +99,36 @@ function create(options,a,b,profile,t){
   throw Error(t('请核对策略及回合上限（6–24）。','請核對策略及回合上限（6–24）。','Check strategies and round limit (6–24).','戦略とターン上限（6～24）を確認してください。'));
  }
  const split={first:counts(),second:counts()};
+ const byRound=Array.from({length:roundLimit},(_,i)=>({round:i+1,...counts()}));
+ const sideA=timing(roundLimit),sideB=timing(roundLimit);
  let rounds=0;
  function play(g,second,stream,totalsA,totalsB,policy,setup,turn,random){
   // Draw streams belong to each seat. A redraw cannot alter the other hand.
   const setupSide=(deck,lead,total,style)=>setup(g,deck,lead,random(Math.floor(stream()*4294967296)),total,styles.indexOf(style)||policy,true);
   const lead=second?setupSide(b,true,totalsB,styleB):setupSide(a,true,totalsA,styleA);
   const reply=second?setupSide(a,false,totalsA,styleA):setupSide(b,false,totalsB,styleB);
-  let result=0;
+  let result=0,last=0,leadAttack=0,replyAttack=0,leadScore=0,replyScore=0;
   for(let i=1;i<=roundLimit;i++){
    rounds++;
+   last=i;
    turn(g,lead,reply,i);
+   if(!leadAttack&&lead.active)leadAttack=i;
+   if(!leadScore&&lead.points>0)leadScore=i;
    if(lead.points>=reply.d.goal){result=second?-1:1;break}
    turn(g,reply,lead,i);
+   if(!replyAttack&&reply.active)replyAttack=i;
+   if(!replyScore&&reply.points>0)replyScore=i;
    if(reply.points>=lead.d.goal){result=second?1:-1;break}
   }
+  (second?sideB:sideA).record(leadAttack,leadScore);
+  (second?sideA:sideB).record(replyAttack,replyScore);
   lead.totals.goal+=Math.min(1,lead.points/reply.d.goal);
   reply.totals.goal+=Math.min(1,reply.points/lead.d.goal);
-  const bucket=second?split.second:split.first;
-  bucket.trials++;
-  bucket[result===1?'winsA':result===-1?'winsB':'draws']++;
+  const outcome=result===1?'winsA':result===-1?'winsB':'draws';
+  for(const bucket of [second?split.second:split.first,byRound[last-1]]){
+   bucket.trials++;
+   bucket[outcome]++;
+  }
   return result;
  }
  function finish(g,assumptions){
@@ -111,6 +143,7 @@ function create(options,a,b,profile,t){
    return [Math.max(0,Math.floor((wins-radius)*1000/trials)/10),Math.min(100,Math.ceil((wins+radius)*1000/trials)/10)];
   }
   return {model:'Arena 2.0',roundLimit,styleA,styleB,...split,meanRounds:Math.round(rounds*100/trials)/100,
+   byRound,sideA:sideA.summarize(trials),sideB:sideB.summarize(trials),
    openingA:opening(a,profile.hand),openingB:opening(b,profile.hand),
    boundsA:interval(split.first.winsA+split.second.winsA),boundsB:interval(split.first.winsB+split.second.winsB)};
  }

@@ -1,0 +1,40 @@
+/* Round report for tactical card simulations */
+.duel-insights{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;
+  --team-a:#ff778b;--team-b:#64e1d5;--draw:#acb5c7;
+}
+.duel-insights>section{min-width:0;padding:16px;background:#0f121a;border:1px solid #303642;border-radius:6px}
+.lab-output .duel-insights h3{font-size:17px;font-weight:700;line-height:1.3;margin:0;color:#f5f6fa}
+.di-stats h3,.di-head{display:flex;min-height:44px;gap:8px;align-items:center;justify-content:space-between}
+.lab-output .di-select{min-height:44px;width:auto;max-width:62%;border:1px solid #424958;border-radius:5px;background-color:#191e29;color:#edf1fa;padding:6px 10px;font-size:14px}
+.duel-insights table{width:100%;font-size:14px;line-height:1.4;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+.duel-insights :is(td,th){padding:8px 0;text-align:right;border-bottom:1px solid #292e39;color:#eef1f7}
+.duel-insights th{font-weight:550;color:#c6cfdd;overflow-wrap:anywhere}
+.duel-insights th:first-child{text-align:left}
+.di-stats th:first-child{width:54%}
+.di-chart th:first-child{width:16%}
+.di-chart th:nth-child(2){width:31%;text-align:left}
+.di-stats tr>:nth-child(2),.di-chart tr>:nth-child(3){color:var(--team-a)}
+.di-stats tr>:nth-child(3),.di-chart tr>:nth-child(4){color:var(--team-b)}
+.di-strip{display:flex;height:8px;background:#272e3a;overflow:hidden;border-radius:2px}
+.di-strip i{display:block;background:var(--draw)}
+.di-strip i:first-child{background:var(--team-a)}
+.di-strip i:nth-child(2){background:var(--team-b)}
+.lab-output p.di-note{font-size:13px;line-height:1.6;color:#b6bfd1;margin:10px 0 0}
+.di-advice{grid-column:1/-1;background:#24222a;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;border-left:3px solid #d2ab6c}
+.lab-output .lab-scores .di-name{display:block;color:#ecf2fa;font-size:14px;line-height:1.35;overflow-wrap:anywhere;padding-inline:3px}
+.lab-output .lab-scores>div{min-width:0}
+.di-advice p{font-size:15px;margin:0;color:#f9e6c6;line-height:1.6}
+.di-advice button{flex:none;min-height:44px;border-radius:5px}
+.lab-output .lab-compare summary{min-height:44px;padding:11px 0;font-weight:650;cursor:pointer}
+@media(max-width:850px){
+  .duel-insights{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .duel-insights{gap:10px}
+  .duel-insights>section{padding:10px}
+  .duel-insights table{font-size:13px}
+  .di-chart th:nth-child(2){width:26%}
+  .di-advice{align-items:stretch;flex-direction:column}
+  .lab-output .di-select{padding:4px}
+}

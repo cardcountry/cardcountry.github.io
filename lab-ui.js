@@ -12,6 +12,7 @@ const failure=()=>t('此项未能载入，请检查网络后重试。','此項�
 const cleanGame=()=>{if(!Object.hasOwn(games,game))game=mode==='duel'?'ptcg':'all'};
 function stop(){if(worker){worker.terminate();worker=null}}
 function render(){
+ document.body.dataset.labMode=mode;
  const version=++token;stop();window.LabTournaments?.close();search?.destroy();search=null;cleanGame();
  url.searchParams.set('game',game);url.searchParams.set('mode',mode);url.searchParams.set('lang',lang);
  history.replaceState(null,'',url.href);
@@ -44,7 +45,7 @@ function cards(root,version){
  const parts=['A','B'].map((id,i)=>{try{return B.clean(stored[id]||[])}catch{return []}});
  const meta=Array.isArray(stored.meta)?stored.meta:[null,null];
  const msg=create('p','lab-status');msg.setAttribute('role','status');
- const rows=create('div','lab-pair'),controls=create('div','lab-controls'),report=create('section','lab-output');
+ const rows=create('div','lab-pair lab-matchup'),controls=create('div','lab-controls'),report=create('section','lab-output');
  report.tabIndex=-1;report.hidden=true;
  const num=create('input');num.type='number';num.id='trials';num.min='1';num.max='10000';num.step='1';num.value=stored.trials||1000;num.inputMode='numeric';
  const first=create('select');first.id='first';options(first,{alternate:t('轮流先攻','輪流先攻','Alternate','交互'),a:t('A 先攻','A 先攻','A first','A が先攻'),b:t('B 先攻','B 先攻','B first','B が先攻')},stored.first||'alternate');
@@ -85,7 +86,7 @@ function cards(root,version){
  const strategy=t('打法','打法','strategy','戦略');
  setting(styleA,'A · '+strategy);setting(styleB,'B · '+strategy);
  setting(roundLimit,t('回合上限 · 6–24','回合上限 · 6–24','Round limit · 6–24','上限 · 6～24 ラウンド'));
- const caption=create('span','',t('对战设置','對戰設定','Match settings','対戦設定')),recap=create('small');
+ const caption=create('span','',t('打法与回合','打法與回合','Strategy & rounds','戦略とラウンド')),recap=create('small');
  summary.append(caption,recap);advanced.append(summary,config);
  const consent=$('ccComputeControl');
  if(consent)advanced.append(consent);
@@ -99,14 +100,21 @@ function cards(root,version){
   recap.textContent=active?[types.advanced,'A '+styles[styleA.value],'B '+styles[styleB.value],roundLimit.value+t(' 回合',' 回合',' rounds',' ラウンド')].join('   /   '):types.classic;
  }
  settings();
- root.append(actions,rows,advanced,controls,info,msg,report);
+ const stage=(order,label)=>{
+  const h=create('h2','lab-stage-title');
+  h.append(create('span','lab-step',order),document.createTextNode(label));return h;
+ };
+ const top=create('div','lab-stage-head');
+ top.append(stage('01',t('选择对战卡组','選擇對戰牌組','Choose your decks','対戦デッキを選択')),actions);
+ const settingsTitle=stage('02',t('设定对局','設定對局','Configure the match','対戦条件'));
+ root.append(top,rows,settingsTitle,advanced,controls,info,msg,report);
  const persist=()=>{try{localStorage.setItem(key,JSON.stringify({A:parts[0],B:parts[1],meta,trials:num.value,first:first.value,seed:seed.value,model:model.value,styleA:styleA.value,styleB:styleB.value,roundLimit:roundLimit.value}))}catch{msg.textContent=t('本机存储空间不足，配置无法保留。','本機空間不足，無法儲存。','Unable to save on this device.','端末に保存できません。')}};
  function invalidate(){stop();run.textContent=ready;report.hidden=true;msg.textContent=''}
  for(const el of [num,seed,first,model,styleA,styleB,roundLimit])el.oninput=()=>{invalidate();settings();persist()};
  function paint(){
   invalidate();rows.replaceChildren();persist();
   parts.forEach((list,i)=>{
-   const side=i?'B':'A',card=create('article','lab-side '+side),head=create('div','lab-caption');
+   const side=i?'B':'A',card=create('article','lab-side '+side+(list.length?' filled':'')),head=create('div','lab-caption');
    head.append(create('b','',side),create('strong','',games[game]),create('span','',B.total(list)+t(' 张',' 張',' cards',' 枚')));
    const art=create('div','lab-fan');
    if(!list.length)art.append(create('span','',t('选择赛事卡表或自组卡组','選擇賽事牌組或自組牌組','Pick a tournament deck or build your own','大会デッキを選択、または自分で作成')));
@@ -160,7 +168,8 @@ function cards(root,version){
     d.append(button(t('清空','清空','Clear','クリア'),()=>{if(confirm(overwrite)){meta[i]=null;parts[i]=[];paint()}}));card.append(d);
    }
    rows.append(card);
-  })
+  });
+  const vs=create('span','lab-versus','VS');vs.setAttribute('aria-hidden','true');rows.append(vs);
  }
  function simulate(){
   if(worker){invalidate();return}
@@ -171,7 +180,7 @@ function cards(root,version){
   report.hidden=true;run.textContent=t('停止模拟','停止模擬','Stop','中止');msg.textContent=t('正在读取卡牌参数并模拟…','正在讀取卡牌參數並模擬…','Loading card stats and simulating…','カード情報を読み込んで計算中…');
   try{
    const context=advancedMode()?{source:'standard',means:null,total:0,share:false}:scenarios.snapshot();
-   const w=worker=new Worker('lab-duel-worker.js?v=2026122819');
+   const w=worker=new Worker('lab-duel-worker.js?v=2026122901');
    const finish=(err,r,cloud=false)=>{if(w!==worker)return;clearTimeout(timeout);invalidate();if(err||advancedMode()&&!r?.analysis)msg.textContent=err||failure();else show(r,context,cloud)};
    const timeout=setTimeout(()=>finish(failure()),70000);
    w.onerror=()=>finish(failure());w.onmessage=({data})=>finish(data.ok?null:data.error||failure(),data.result,data.cloud===true);
@@ -181,11 +190,13 @@ function cards(root,version){
  function show(r,context,cloud){
   const pct=x=>(100*x/r.trials).toFixed(1)+'%',box=create('div','lab-scores');
   const heading=t('模拟结果 · 非赛事胜率','模擬結果 · 非賽事勝率','Simulation · not tournament win rates','試算結果 · 大会勝率とは異なります');
-  report.replaceChildren(create('h2','',heading),create('p','lab-help',games[game]+' · '+r.trials+' × · '+first.selectedOptions[0].textContent+' · #'+seed.value));
+  report.replaceChildren(stage('03',heading),create('p','lab-help',games[game]+' · '+r.trials+' × · '+first.selectedOptions[0].textContent+' · #'+seed.value));
   if(r.warnings.length){const w=create('div','lab-warning');for(const text of r.warnings)w.append(create('p','',text));report.append(w)}
+  const names=parts.map((list,i)=>String(meta[i]?.name||'').slice(0,65));
   const bar=create('div','lab-distribution');
   for(const [label,n,cls] of [['A',r.winsA,'A'],[t('平局','平局','Draw','引分'),r.draws,'D'],['B',r.winsB,'B']]){
-   const col=create('div',cls);col.append(create('span','',label+' · '+n),create('strong','',pct(n)));box.append(col);
+   const col=create('div',cls);col.append(create('span','',label+' · '+n),create('strong','',pct(n)));if(cls!=='D'&&names[cls==='A'?0:1])col.append(create('small','di-name',names[cls==='A'?0:1]));
+   box.append(col);
    const f=create('i',cls);f.style.width=100*n/r.trials+'%';bar.append(f)
   }
   report.append(box,bar);
@@ -204,11 +215,22 @@ function cards(root,version){
    line(t('平均回合数','平均回合數','Mean rounds','平均ラウンド数'),Number(a.meanRounds).toFixed(2));
    report.append(create('p','lab-help',recap.textContent),metrics,create('p','lab-help',t('区间只反映抽样波动。起手概率按换牌前计算。','區間只反映抽樣波動。起手機率按換牌前計算。','Intervals cover sampling variation only. Opening probabilities are before redraws.','区間は標本誤差のみ。初手確率は引き直し前です。')));
   }
+  let insights;
+  if(r.analysis?.sideA&&window.LabInsights){
+   insights=window.LabInsights.insights(r,{t,create,button,names,
+    adjust:()=>{advanced.open=true;advanced.scrollIntoView({block:'center'});styleA.focus({preventScroll:true})}});
+   report.append(insights.area);
+  }
   r.variation={source:context.source,total:context.total,means:context.means};
   const modes=t(['标准','快攻','战力'],['標準','快攻','戰力'],['Standard','Tempo','Power'],['標準','速攻','戦力']);
   if(!r.analysis)report.append(create('p','lab-help cc-breakdown',[scenarios.marker(context),window.ccComputeLabel?.(cloud)].filter(Boolean).join(' · ')+(context.means?' · '+modes.map((s,i)=>s+' '+r.split[i]).join(' / '):'')));
   if(!advancedMode())scenarios.save(r.params,context,r.trials,r.winsA,r.draws,{alternate:0,a:1,b:2}[first.value]);
   if(r.trials<100)report.append(create('p','lab-help',t('局数较少，结果容易波动。','局數較少，結果容易波動。','Small sample. Results may vary.','試行回数が少なく変動が大きくなります。')));
+  const comparison=insights?create('details','lab-compare'):report;
+  if(insights){
+   comparison.append(create('summary','',t('卡组指标对比','牌組指標比較','Compare deck metrics','デッキ指標の比較')));
+   report.append(comparison);
+  }
   for(const [position,m] of r.metrics.entries()){
    const metric=create('div','lab-metric');
    const caption=position===1&&r.analysis?t('模拟样本 · ','模擬樣本 · ','Sample · ','試行結果 · '):'';
@@ -217,7 +239,7 @@ function cards(root,version){
    for(const [label,val] of [['A',m.a],['B',m.b]]){
     const track=create('div','lab-barline '+label),line=create('div'),fill=create('i');fill.style.width=Math.max(0,Math.min(100,100*val/max))+'%';line.append(fill);
     track.append(create('b','',label),line,create('span','',val+' '+m.unit));metric.append(track)
-   }report.append(metric);
+   }comparison.append(metric);
   }
   const pair=create('div','lab-pair');for(const [k,notes] of [['A',r.notesA],['B',r.notesB]]){
    const panel=create('article','lab-side '+k);panel.append(create('h3','',k+' · '+t('构筑分析','構築分析','Deck analysis','構築分析')));for(const text of notes)panel.append(create('p','',text));pair.append(panel)
@@ -225,7 +247,7 @@ function cards(root,version){
   const d=create('details');d.append(create('summary','',t('计算方法与限制','計算方法與限制','Method and limitations','計算方法と制限')));
   for(const line of r.assumptions)d.append(create('p','',line));report.append(pair,d);
   report.append(button(t('下载分析报告','下載分析報告','Download report','レポートを保存'),()=>{
-    const txt=report.textContent&&[heading,games[game],first.selectedOptions[0].textContent,'#'+seed.value,JSON.stringify(r,null,2),...parts.map((l,i)=>(i?'B':'A')+'\n'+l.map(x=>x.qty+' × '+x.name+' '+x.code).join('\n'))].join('\n');
+    const txt=report.textContent&&[heading,games[game],first.selectedOptions[0].textContent,'#'+seed.value,...names.map((name,i)=>name?(i?'B · ':'A · ')+name:''),insights?.text||'',JSON.stringify(r,null,2),...parts.map((l,i)=>(i?'B':'A')+'\n'+l.map(x=>x.qty+' × '+x.name+' '+x.code).join('\n'))].join('\n');
     const a=create('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=UTF-8'}));a.download='CardCountry-'+game+'-analysis.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   }));
   window.LabExport?.cards(report,{lang,game,title:games[game],result:r,parts,meta,first:first.selectedOptions[0].textContent,source:context.source});

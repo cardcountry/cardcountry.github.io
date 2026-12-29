@@ -1,10 +1,10 @@
 'use strict';
 self.onmessage=async({data})=>{
  try{
-  importScripts('lab-card-engine.js?v=2026122807');
+  importScripts('lab-card-engine.js?v=2026122901');
   const {game,a,b,options}=data,engine=self.CardLabEngine;
   await engine.prepare?.(game,a,b);
-  if(options?.model==='advanced')importScripts('lab-duel-model.js?v=2026122807');
+  if(options?.model==='advanced')importScripts('lab-duel-model.js?v=2026122901');
   else if(data.cloud===true&&engine.encode&&engine.verify){
    try{
     const payload=engine.encode(game,a,b,options);
