@@ -1,0 +1,27 @@
+name: MetaLab verified edge release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  deployments: read
+  id-token: write
+concurrency:
+  group: metalab-edge-main
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.repository == 'cardcountry/cardcountry.github.io' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: data-pipeline/auto
+          fetch-depth: 1
+      - name: Verify Pages deployment and synchronize gateway
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node data-pipeline/auto/edge-release.mjs
