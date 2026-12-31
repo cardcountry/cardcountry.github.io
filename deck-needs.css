@@ -1,0 +1,24 @@
+#needs{margin:12px 0 24px;background:#15171c;padding:0 14px;color:#f6f6f7;border-left:3px solid #c5324c}
+#needs summary{cursor:pointer;line-height:1.5;padding:16px 0;font-weight:750}
+#needs small{display:block;color:#c2c5cb;line-height:1.5}
+#needs .needs-tools{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0}
+#needs button,#needs input{font:inherit;min-height:44px;background:#242730;border:1px solid #545963;color:white;border-radius:4px;padding:8px}
+#needs button[aria-pressed=true]{background:#9b2037}
+#needs :is(input,summary,button):focus-visible{outline:2px solid #edcd96;outline-offset:2px}
+#needs .need:not([hidden]){display:grid;grid-template-columns:66px minmax(0,1fr) 92px 96px;gap:10px;align-items:center;border-top:1px solid #393942;padding:12px 0;overflow-wrap:anywhere}
+#needs label{display:grid;gap:3px;color:#c2c5cb;font-size:14px}
+#needs input{width:100%;box-sizing:border-box;font-size:16px}
+#needs textarea{width:100%;box-sizing:border-box;min-height:160px;background:#101114;color:#fff;font-size:16px;line-height:1.55;padding:12px}
+#needs section{margin-bottom:14px}
+#needs .need-art{display:grid;place-items:center;width:100%;aspect-ratio:5/7;font-size:12px;background:#101114;color:#bfc1cb;text-align:center}
+#needs .need-art img{display:block;width:100%;height:100%;object-fit:contain;min-width:0}
+#needs .need-gallery>div:not([hidden]){display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;overflow-wrap:anywhere;border-top:1px solid #393942}
+#needs .need-gallery strong{font-size:19px;color:#edcd96}
+#needs section:not([hidden]){padding:0 12px 12px;background:#101114}
+#needs textarea[hidden]{display:none}
+@media(max-width:680px){#needs .need:not([hidden]){grid-template-columns:56px minmax(0,1fr) 68px;gap:4px 9px}#needs .need-art{grid-row:span 2}#needs .need-gallery .need-art{grid-row:auto}#needs .need-gallery>div:not([hidden]){grid-template-columns:62px minmax(0,1fr) auto;gap:9px}#needs button{font-size:14px}}
+#studioPreview .deck-missing-art{display:grid;place-items:center;aspect-ratio:5/7;color:#c2c5cb;background:#17191e;font-size:13px;text-align:center}
+#needs strong{color:#edcd96}
+#needs button:disabled{opacity:.55;cursor:default}
+#needs .need strong{font-size:14px}
+@media(max-width:680px){#needs .need strong{grid-column:2}#needs .need label{grid-row:1/3;grid-column:3}#needs .need-art{align-self:start}}

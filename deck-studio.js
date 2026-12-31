@@ -19,6 +19,7 @@ function storeDraft() {
 function render() {
   const preview = $('studioPreview'); preview.replaceChildren();
   builder.display(preview, rows);
+  window.CardCountryNeeds?.render(current,rows);
   download.disabled = !rows.length;
   edit.textContent = rows.length ? uiText('调整卡表') : uiText('选择卡牌');
   $('studioCount').textContent = rows.length+uiText(' 种 · ')+builder.total(rows)+uiText(' 张');

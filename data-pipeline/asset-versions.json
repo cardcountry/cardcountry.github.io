@@ -55,7 +55,7 @@
   "opcg-op18-cards.js": "2026121902",
   "opcg-op18-jp.js": "2026112303",
   "opcg-op18-images.js": "2026112303",
-  "battle-deck-builder.js": "2026122819",
+  "battle-deck-builder.js": "2026123101",
   "battle-records.js": "2026122208",
   "battle-records.css": "2026120403",
   "gcg-auto-events.js": "2026121112",
@@ -73,7 +73,7 @@
   "brand-logo.js": "2026120408",
   "brand-logo.css": "2026120408",
   "calendar-link.js": "2026120304",
-  "deck-studio.js": "2026122208",
+  "deck-studio.js": "2026123101",
   "deck-filters.css": "2026122819",
   "beyblade-data.js": "2026121112",
   "beyblade.css": "2026121301",
@@ -118,5 +118,7 @@
   "newsroom.js": "2026122801",
   "newsroom.css": "2026122601",
   "news-decks.js": "2026122601",
-  "news-decks.css": "2026122601"
+  "news-decks.css": "2026122601",
+  "deck-needs.css": "2026123101",
+  "deck-needs.js": "2026123101"
 }

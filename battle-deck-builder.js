@@ -41,13 +41,14 @@ function uaPreview(card){
  });
  return lookup.then(lib=>lib?.preview(card.id)||'');
 }
-function cardThumbnail(card) {
+function cardThumbnail(card, missing) {
   const img = element('img');
   img.loading='lazy';img.referrerPolicy='no-referrer';img.alt=card.name;
   function render(preview){
    const sources=preview?[preview,card.image]:artSources(card,false);
    img.onerror=()=>{
     if(sources.length)img.src=sources.shift();
+    else if(missing)missing(img);
     else img.alt=card.name+uiText(' · 图片暂时未载入');
    };
    img.src=sources.shift();
@@ -341,5 +342,5 @@ async function appendPng(base,rows,game) {
   }}
   await Promise.all(Array.from({length:Math.min(rows.length,8)},draw));return canvas;
 }
-window.BattleDeckBuilder={clean,total,display,open,appendPng,restoreTypes,artSources};
+window.BattleDeckBuilder={cardThumbnail,clean,total,display,open,appendPng,restoreTypes,artSources};
 })();
