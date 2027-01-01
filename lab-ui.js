@@ -180,7 +180,7 @@ function cards(root,version){
   report.hidden=true;run.textContent=t('停止模拟','停止模擬','Stop','中止');msg.textContent=t('正在读取卡牌参数并模拟…','正在讀取卡牌參數並模擬…','Loading card stats and simulating…','カード情報を読み込んで計算中…');
   try{
    const context=advancedMode()?{source:'standard',means:null,total:0,share:false}:scenarios.snapshot();
-   const w=worker=new Worker('lab-duel-worker.js?v=2026122901');
+   const w=worker=new Worker('lab-duel-worker.js?v=2027010101');
    const finish=(err,r,cloud=false)=>{if(w!==worker)return;clearTimeout(timeout);invalidate();if(err||advancedMode()&&!r?.analysis)msg.textContent=err||failure();else show(r,context,cloud)};
    const timeout=setTimeout(()=>finish(failure()),70000);
    w.onerror=()=>finish(failure());w.onmessage=({data})=>finish(data.ok?null:data.error||failure(),data.result,data.cloud===true);
@@ -213,7 +213,14 @@ function cards(root,version){
    }
    if(a.openingA!=null&&a.openingB!=null)line(t('起手理论概率','起手理論機率','Exact opening probability','初手の理論確率')+' · '+r.metrics[0].label+' (A / B)',rate(a.openingA)+' / '+rate(a.openingB));
    line(t('平均回合数','平均回合數','Mean rounds','平均ラウンド数'),Number(a.meanRounds).toFixed(2));
-   report.append(create('p','lab-help',recap.textContent),metrics,create('p','lab-help',t('区间只反映抽样波动。起手概率按换牌前计算。','區間只反映抽樣波動。起手機率按換牌前計算。','Intervals cover sampling variation only. Opening probabilities are before redraws.','区間は標本誤差のみ。初手確率は引き直し前です。')));
+   if(a.quality){
+    const q=a.quality,sides=[q.a,q.b];
+    line(t('达到上限未决（计平局）','達到上限未決（計平局）','Round limit (counted as draws)','上限到達（引き分け）'),a.unresolved+' / '+r.trials+' ('+pct(a.unresolved)+')');
+    line(t('估算或未识别的主牌','估算或未識別的主牌','Estimated or unknown main cards','推定・未識別のメインカード')+' (A / B)',sides.map(s=>(s.estimated+s.unknown)+'/'+s.main).join(' · '));
+    if(q.full&&['ptcg','opcg','gcg','unionarena'].includes(game))line(t('换过起手的对局','換過起手的對局','Games with redraws','引き直し率')+' (A / B)',sides.map(s=>pct(s.redrawn)).join(' / '));
+   }
+   const scope=a.quality&&!a.quality.full?t('练习估算 · 请核对牌组','練習估算 · 請核對牌組','Practice estimate · Check deck setup','練習用・デッキ構成を確認'):['marvel','riftbound'].includes(game)?t('仅按综合数值估算','僅按綜合數值估算','Aggregate stats only','集計値のみで推定'):t('仅模拟部分机制与卡效','僅模擬部分機制與卡效','Limited mechanics and card effects','一部のルールと効果のみ対応');
+   report.append(create('p','lab-help',[a.model,scope,recap.textContent].join(' · ')),metrics,create('p','lab-help',t('区间只反映抽样波动。起手概率按换牌前计算。','區間只反映抽樣波動。起手機率按換牌前計算。','Intervals cover sampling variation only. Opening probabilities are before redraws.','区間は標本誤差のみ。初手確率は引き直し前です。')));
   }
   let insights;
   if(r.analysis?.sideA&&window.LabInsights){
