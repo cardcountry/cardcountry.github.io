@@ -22,6 +22,7 @@ async function headers(){
 import {execFileSync} from 'node:child_process';
 import os from 'node:os';
 import {install} from './install.mjs';
+import {registerPacket,requireDelivery} from './daily-confirmation.mjs';
 
 function status(outcome, ready=false){
   console.log('Data snapshot: '+outcome);
@@ -58,8 +59,12 @@ export function verifyPacket(root,body,{now=Date.now(),head,apply=install}={}){
     const candidate=decode(body,inbox);
     const at=Date.parse(candidate?.result?.checkedAt);
     if(!Number.isFinite(at)||at>now+300000||!/^[a-f0-9]{40}$/.test(candidate?.base))throw Error('Invalid snapshot');
-    if(now-at>36*3600000)return status('Expired snapshot skipped');
+    if(test&&now-at>36*3600000)return status('Expired snapshot skipped');
     const current=head||execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+    if(!test){
+      const kind=registerPacket(root,body,candidate,current,()=>apply(root,inbox),now);
+      return kind==='repeat'?status('Already received, verifying public bytes again'):status('Verified for publication',true);
+    }
     if(current!==candidate.base)return status('Site changed since collection, old snapshot skipped');
     apply(root,inbox);
     return status(test?'Test snapshot verified, publishing disabled':'Verified for publication',true);
@@ -70,6 +75,7 @@ export function verifyPacket(root,body,{now=Date.now(),head,apply=install}={}){
 export async function receive(root){
   if(process.env.GITHUB_REPOSITORY!=='cardcountry/cardcountry.github.io'||process.env.GITHUB_REF!=='refs/heads/main'||(!test&&process.env.METALAB_IMPORT_ENABLED!=='1'))throw Error('Unexpected context');
   const response=await fetch(endpoint+(test?'?test=1':''),{headers:await headers(),redirect:'error',signal:AbortSignal.timeout(100000)});
+  requireDelivery(response.status,test);
   if(response.status===204||response.status===410)return status('No current snapshot');
   if(response.status!==200)throw Error('Delivery service HTTP '+response.status);
   return verifyPacket(root,await readBody(response));
@@ -77,7 +83,8 @@ export async function receive(root){
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{await receive(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'));}
   catch(e){
-    console.error(/^Delivery service HTTP \d+$/.test(e.message)?e.message:'Import stopped before publication. Verify identity, bytes, age and site compatibility.');
+    if(e.daily)console.error('Daily import stopped: '+e.daily);
+    else console.error(/^Delivery service HTTP \d+$/.test(e.message)?e.message:'Import stopped before publication. Verify identity, bytes, age and site compatibility.');
     process.exitCode=1;
   }
 }

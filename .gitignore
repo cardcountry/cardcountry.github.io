@@ -30,6 +30,8 @@ META-LAB-*.json
 !/data-pipeline/auto/output-schema.mjs
 !/data-pipeline/auto/publish.mjs
 !/data-pipeline/auto/receive.mjs
+!/data-pipeline/auto/daily-confirmation.mjs
+!/data-pipeline/auto/edge-release.mjs
 !/data-pipeline/auto/render.mjs
 !/data-pipeline/auto/upgrade.mjs
 /engine/

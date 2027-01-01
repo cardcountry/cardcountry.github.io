@@ -2,6 +2,8 @@ name: META LAB verified automatic data
 on:
   schedule:
     - cron: '47 1 * * *'
+    # One bounded catch-up after the private nightly recovery. Same concurrency group and receipt.
+    - cron: '23 20 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -18,7 +20,7 @@ permissions:
   id-token: write
 jobs:
   import-verified-data:
-    if: github.repository == 'cardcountry/cardcountry.github.io' && github.ref == 'refs/heads/main' && (vars.METALAB_IMPORT_ENABLED == '1' || (github.event_name == 'workflow_dispatch' && inputs.dry_run))
+    if: github.repository == 'cardcountry/cardcountry.github.io' && github.event.repository.private == false && github.ref == 'refs/heads/main' && (vars.METALAB_IMPORT_ENABLED == '1' || (github.event_name == 'workflow_dispatch' && inputs.dry_run))
     runs-on: ubuntu-latest
     timeout-minutes: 36
     env:
@@ -64,6 +66,13 @@ jobs:
             printf '%s\n' '{"changed":false,"expectedFiles":[]}' > .cache/metalab-auto/refresh-result.json
             node data-pipeline/auto/publish.mjs
           fi
+      - name: Restore last daily confirmation without changing the existing outbox cache
+        if: env.DRY_RUN != 'true'
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .cache/metalab-auto/daily-confirmation.json
+          key: metalab-verified-day-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: metalab-verified-day-v1-
       - name: Validate current snapshot and regenerate public data locally
         id: snapshot
         env:
@@ -77,6 +86,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node data-pipeline/auto/publish.mjs
+      - name: Confirm live data even on unchanged or already processed snapshots
+        if: env.DRY_RUN != 'true' && vars.METALAB_IMPORT_ENABLED == '1'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node data-pipeline/auto/daily-confirmation.mjs
+      - name: Retain daily hashes for bounded recovery
+        if: always() && env.DRY_RUN != 'true' && hashFiles('.cache/metalab-auto/daily-confirmation.json') != ''
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .cache/metalab-auto/daily-confirmation.json
+          key: metalab-verified-day-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Retain only the publication receipts
         if: always() && env.DRY_RUN != 'true'
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
