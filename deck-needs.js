@@ -6,18 +6,29 @@ const labels={
  en:['Missing cards','Needed','Owned','Missing','Show staff','Deck complete','Counts stay on this device. Prints are counted separately.','Unable to save. Session only.','Missing only','Copy list','Copied','Copy manually','Hide list'],
  ja:['不足カード','必要','所持','不足','店員に見せる','すべて揃いました','所持枚数はこの端末に版別で保存されます。','保存できません。今回のみ有効です。','不足のみ','リストをコピー','コピー済み','手動でコピー','閉じる']
 }
+const quantityHelp={
+ 'zh-cn':['请检查已有数量','请输入 0 到 999 的整数，没有请填 0。','恢复为'],
+ zh:['請檢查已有數量','請輸入 0 到 999 的整數，沒有請填 0。','恢復為'],
+ en:['Check owned counts','Enter a whole number from 0 to 999. Use 0 for none.','Restore'],
+ ja:['所持枚数を確認してください','0～999の整数を入力してください。未所持の場合は0です。','元に戻す']
+}
 const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n}
 const panel=el('details','')
 panel.id='needs'
 document.getElementById('studioPreview').before(panel)
 const transient=new Map()
 let filter=false
+// Only the focused field can have an uncommitted valid edit.
+let pendingSave=null
+window.addEventListener('pagehide',()=>pendingSave?.())
 function render(game,rows){
+ pendingSave?.()
  panel.hidden=!rows.length
  panel.replaceChildren()
  if(panel.hidden)return
  const lang=document.querySelector('[data-tool-language]').value
  const l=labels[lang]||labels['zh-cn']
+ const [check,range,restore]=quantityHelp[lang]||quantityHelp['zh-cn']
  const summary=el('summary','')
  const storage=el('small',l[6])
  const toolbar=el('div','')
@@ -56,7 +67,7 @@ function render(game,rows){
  handoff.append(gallery,copy,text)
  text.hidden=true
  panel.append(summary,storage,toolbar,handoff)
- const items=rows.map(c=>{
+ const items=rows.map((c,index)=>{
   const key='cc-owned-v1:'+JSON.stringify([game,c.id])
   let n=transient.get(key)
   if(n===undefined)try{n=Number(localStorage.getItem(key))}catch{storage.textContent=l[7]}
@@ -74,7 +85,13 @@ function render(game,rows){
   label.append(input)
   const count=el('strong','')
   count.setAttribute('aria-live','polite')
-  row.append(art(c,edition),info,label,count)
+  const fix=el('div',''),hint=el('small',range),undo=el('button','')
+  fix.className='need-fix'
+  fix.hidden=true
+  hint.id='need-range-'+index
+  undo.type='button'
+  fix.append(hint,undo)
+  row.append(art(c,edition),info,label,count,fix)
   const entry=el('div','')
   const description=el('div','')
   description.append(el('b',c.name),el('small',edition))
@@ -82,18 +99,48 @@ function render(game,rows){
   entry.append(art(c,edition),description,need)
   gallery.append(entry)
   panel.append(row)
-  const item={row,count,c,edition,n,entry,need}
+  const item={row,count,c,edition,n,entry,need,invalid:false}
+  function validate(invalid){
+   item.invalid=invalid
+   fix.hidden=!invalid
+   if(invalid){
+    input.setAttribute('aria-invalid','true')
+    input.setAttribute('aria-describedby',hint.id)
+    undo.textContent=restore+' '+n
+   }else{
+    input.removeAttribute('aria-invalid')
+    input.removeAttribute('aria-describedby')
+   }
+  }
+  // Preview each keystroke, but never save the "100" prefix of an invalid "1000".
+  function save(){
+   if(pendingSave!==save)return
+   pendingSave=null
+   if(item.invalid||n===item.n)return
+   n=item.n
+   transient.set(key,n)
+   try{localStorage.setItem(key,String(n))}catch{storage.textContent=l[7]}
+  }
   input.oninput=()=>{
-   if(!input.validity.valid||!input.value)return
-   item.n=input.valueAsNumber
-   transient.set(key,item.n)
-   try{localStorage.setItem(key,String(item.n))}catch{storage.textContent=l[7]}
+   validate(!input.value||!input.validity.valid||!Number.isInteger(input.valueAsNumber))
+   item.n=item.invalid?n:input.valueAsNumber
+   pendingSave=item.invalid?null:save
    update()
   }
-  input.onblur=()=>{input.value=item.n}
+  input.onchange=save
+  input.onblur=()=>{save();if(!item.invalid)input.value=item.n}
+  undo.onclick=()=>{
+   input.value=item.n
+   input.focus()
+   validate(false)
+   update()
+  }
+  input.onkeydown=e=>{
+   if(item.invalid&&e.key==='Escape'&&!e.isComposing){e.preventDefault();undo.click()}
+  }
   // Keep keyboard focus stable when a completed row leaves the filtered list.
   row.addEventListener('focusout',()=>{
-   setTimeout(()=>{row.hidden=filter&&item.n>=c.qty&&!row.contains(document.activeElement)},0)
+   setTimeout(()=>{row.hidden=filter&&!item.invalid&&item.n>=c.qty&&!row.contains(document.activeElement)},0)
   })
   return item
  })
@@ -101,29 +148,31 @@ function render(game,rows){
  panel.ontoggle=()=>{if(!panel.open)copyAttempt++}
  function update(){
   copyAttempt++
+  const invalid=items.some(item=>item.invalid)
   let missing=0
   const lines=['CARD COUNTRY · '+game.toUpperCase()+' · '+l[0]]
   for(const item of items){
    const diff=Math.max(0,item.c.qty-item.n)
-   item.row.hidden=filter&&!diff&&!item.row.contains(document.activeElement)
+   item.row.hidden=filter&&!item.invalid&&!diff&&!item.row.contains(document.activeElement)
    item.entry.hidden=!diff
    item.need.textContent='× '+diff
-   item.count.textContent=l[3]+' '+diff
+   item.count.textContent=l[3]+' '+(item.invalid?'—':diff)
    if(diff)lines.push(diff+' × '+item.edition+'  '+item.c.name)
    missing+=diff
   }
-  summary.textContent=l[0]+' · '+(missing?l[3]+' '+missing:l[5])
+  summary.textContent=l[0]+' · '+(invalid?check:missing?l[3]+' '+missing:l[5])
   only.setAttribute('aria-pressed',String(filter))
-  show.disabled=!missing
-  if(!missing)handoff.hidden=true
+  show.disabled=invalid||!missing
+  if(show.disabled)handoff.hidden=true
   show.textContent=handoff.hidden?l[4]:l[12]
   text.hidden=true
-  text.value=lines.join('\n')
+  text.value=invalid?'':lines.join('\n')
   copy.textContent=l[9]
  }
  only.onclick=()=>{filter=!filter;update()}
  show.onclick=()=>{handoff.hidden=!handoff.hidden;update()}
  copy.onclick=async()=>{
+  if(handoff.hidden||show.disabled)return
   const attempt=++copyAttempt
   const snapshot=text.value
   const current=()=>attempt===copyAttempt&&text.value===snapshot&&!handoff.hidden&&panel.open&&copy.isConnected
